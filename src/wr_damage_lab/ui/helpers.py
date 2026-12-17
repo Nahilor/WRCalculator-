@@ -22,6 +22,12 @@ from wr_damage_lab.champions import (
     apply_generic_stats,
     apply_hwei_stats,
     apply_way_of_the_hunter,
+    is_generic_kit,
+    is_generic_stats,
+    is_hwei_kit,
+    is_hwei_stats,
+    is_yone_kit,
+    is_yone_stats,
 )
 from wr_damage_lab.data_loader import ChampionKit, GameDatabase
 from wr_damage_lab.engine import CritMode, DamageType, damage_curve_over_resistance
@@ -259,9 +265,9 @@ def compute_effective_stats_snapshot(
         attack_speed_cap=attack_speed_cap,
         base_crit_multiplier=base_crit_multiplier,
     )
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         is_ap_adaptive = True
-    elif isinstance(kit, YoneKitDefinition):
+    elif is_yone_kit(kit):
         is_ap_adaptive = False
     else:
         item_ap = sum(i.stats.ability_power for i in items) + (
@@ -287,7 +293,7 @@ def compute_effective_stats_snapshot(
         ),
         attack_speed_cap=attack_speed_cap,
     )
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         h_ranks = HweiSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r) if ranks else HweiSkillRanks()
         return apply_hwei_stats(
             agg,
@@ -295,7 +301,7 @@ def compute_effective_stats_snapshot(
             ranks=h_ranks,
             item_ids=item_ids,
         )
-    if isinstance(kit, GenericChampionKitDefinition):
+    if is_generic_kit(kit):
         g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r) if ranks else GenericSkillRanks()
         return apply_generic_stats(
             agg,
@@ -442,8 +448,8 @@ def resistance_sweep_dataframe(
 ) -> pd.DataFrame:
     """Generate a resistance curve DataFrame comparing Physical, Magical, and True hit scaling."""
     resistances = np.arange(0, max_resistance + 1, step, dtype=np.float64)
-    if isinstance(eff_stats, HweiEffectiveStats) or (
-        isinstance(eff_stats, GenericEffectiveStats) and eff_stats.effective_ap > eff_stats.effective_total_ad
+    if is_hwei_stats(eff_stats) or (
+        is_generic_stats(eff_stats) and eff_stats.effective_ap > eff_stats.effective_total_ad
     ):
         raw_qq = 155.0 + 0.70 * eff_stats.effective_ap
         raw_eq = 220.0 + 0.70 * eff_stats.effective_ap
@@ -476,7 +482,7 @@ def resistance_sweep_dataframe(
     raw = eff_stats.effective_total_ad
     crit_cfg = (
         eff_stats.crit_config(crit_mode)
-        if isinstance(eff_stats, YoneEffectiveStats)
+        if is_yone_stats(eff_stats)
         else eff_stats.base_stats.to_crit_config(mode=crit_mode)
     )
 
@@ -542,7 +548,7 @@ def run_ui_simulation(
         ranks=ranks,
         options=options,
     )
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         h_ranks = HweiSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
         if fight_duration_seconds is not None:
             sim = simulate_timed_hwei_fight(
@@ -572,7 +578,7 @@ def run_ui_simulation(
             )
         return eff_stats, sim
 
-    if isinstance(kit, GenericChampionKitDefinition):
+    if is_generic_kit(kit):
         g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
         if fight_duration_seconds is not None:
             sim = simulate_generic_timed_fight(

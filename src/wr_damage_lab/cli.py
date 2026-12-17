@@ -4,12 +4,12 @@ import argparse
 from collections.abc import Sequence
 
 from wr_damage_lab.champions import (
-    GenericChampionKitDefinition,
     GenericSkillRanks,
-    HweiKitDefinition,
     HweiSkillRanks,
     TargetProfile,
     YoneSkillRanks,
+    is_generic_kit,
+    is_hwei_kit,
 )
 from wr_damage_lab.data_loader import (
     ChampionKit,
@@ -403,9 +403,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     combo_str = _COMBO_PRESETS[args.preset] if args.preset else (args.combo or default_combo)
     steps = parse_combo_string(combo_str)
 
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         ranks: YoneSkillRanks | HweiSkillRanks | GenericSkillRanks = HweiSkillRanks()
-    elif isinstance(kit, GenericChampionKitDefinition):
+    elif is_generic_kit(kit):
         ranks = GenericSkillRanks()
     else:
         ranks = YoneSkillRanks()
@@ -530,7 +530,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     item_ids = _split_csv(args.items or default_items)
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         assert isinstance(ranks, HweiSkillRanks)
         if args.timed is not None:
             result = simulate_timed_hwei_fight(
@@ -556,7 +556,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 target=target,
                 options=sim_options,
             )
-    elif isinstance(kit, GenericChampionKitDefinition):
+    elif is_generic_kit(kit):
         assert isinstance(ranks, GenericSkillRanks)
         if args.timed is not None:
             result = simulate_generic_timed_fight(

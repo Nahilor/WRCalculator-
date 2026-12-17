@@ -4,11 +4,10 @@ from collections.abc import Sequence
 
 from wr_damage_lab.champions import (
     CombatStyle,
-    GenericChampionKitDefinition,
-    HweiKitDefinition,
     TargetProfile,
-    YoneKitDefinition,
     classify_combat_style,
+    is_hwei_kit,
+    is_yone_kit,
 )
 from wr_damage_lab.data_loader import ChampionKit
 from wr_damage_lab.engine import DamageType
@@ -104,9 +103,9 @@ PRESET_ENEMY_COMPS: dict[str, list[str]] = {
 
 def _kit_damage_split(kit: ChampionKit) -> tuple[float, float]:
     """Estimate (physical_share, magical_share) dealt by an enemy champion."""
-    if isinstance(kit, YoneKitDefinition):
+    if is_yone_kit(kit):
         return 0.65, 0.35
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         return 0.05, 0.95
 
     phys_weight = 0.0
@@ -146,9 +145,9 @@ def analyze_enemy_champion(
     """Build a realistic Wild Rift target & threat profile for a single enemy champion."""
     lvl = max(1, min(15, enemy_level))
     base = champion_base_stats_at_level(champion, lvl)
-    if isinstance(kit, YoneKitDefinition):
+    if is_yone_kit(kit):
         arch = "fighter"
-    elif isinstance(kit, HweiKitDefinition):
+    elif is_hwei_kit(kit):
         arch = "mage"
     else:
         arch = kit.archetype
@@ -172,7 +171,7 @@ def analyze_enemy_champion(
 
     has_cc = (
         True
-        if isinstance(kit, (YoneKitDefinition, HweiKitDefinition))
+        if (is_yone_kit(kit) or is_hwei_kit(kit))
         else any(ab.applies_cc for ab in (kit.q, kit.w, kit.e, kit.r))
     )
 

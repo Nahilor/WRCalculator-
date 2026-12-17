@@ -204,3 +204,42 @@ def test_root_streamlit_entrypoint_boots() -> None:
     at.run()
     assert not at.exception
     assert any("Total Combo Damage" in m.label for m in at.metric)
+
+
+def test_stale_reloaded_kit_types_and_cache_guard() -> None:
+    from wr_damage_lab.champions import (
+        CombatStyle,
+        YoneKitDefinition,
+        classify_combat_style,
+        is_generic_kit,
+        is_hwei_kit,
+        is_yone_kit,
+    )
+    from wr_damage_lab.data_loader import load_all_kits
+    from wr_damage_lab.optimizer import champion_archetype, kit_prefers_ap
+    from wr_damage_lab.ui.app import _resources_match_current_classes
+
+    # Simulate hot-reloaded Pydantic kit classes that fail isinstance(..., CurrentClass)
+    StaleYoneKit = type("YoneKitDefinition", (), {"champion_id": "yone"})
+    StaleHweiKit = type("HweiKitDefinition", (), {"champion_id": "hwei"})
+    stale_yone = StaleYoneKit()
+    stale_hwei = StaleHweiKit()
+
+    assert not isinstance(stale_yone, YoneKitDefinition)
+    assert is_yone_kit(stale_yone)
+    assert not is_generic_kit(stale_yone)
+    assert champion_archetype(stale_yone) == "fighter"  # type: ignore[arg-type]
+    assert kit_prefers_ap(stale_yone) is False  # type: ignore[arg-type]
+    assert classify_combat_style(stale_yone) == CombatStyle.AUTO_DPS_CARRY  # type: ignore[arg-type]
+
+    assert is_hwei_kit(stale_hwei)
+    assert not is_generic_kit(stale_hwei)
+    assert champion_archetype(stale_hwei) == "mage"  # type: ignore[arg-type]
+    assert kit_prefers_ap(stale_hwei) is True  # type: ignore[arg-type]
+    assert classify_combat_style(stale_hwei) == CombatStyle.ARTILLERY_MAGE  # type: ignore[arg-type]
+
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+    assert _resources_match_current_classes(db, kits) is True
+    assert _resources_match_current_classes(db, {**kits, "yone": stale_yone}) is False
+    assert _resources_match_current_classes(db, {**kits, "hwei": stale_hwei}) is False

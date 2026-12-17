@@ -4,6 +4,7 @@ from enum import Enum
 
 from wr_damage_lab.champions.generic_kit import GenericChampionKitDefinition
 from wr_damage_lab.champions.hwei_kit import HweiKitDefinition
+from wr_damage_lab.champions.kit_types import is_hwei_kit, is_yone_kit
 from wr_damage_lab.champions.yone_kit import YoneKitDefinition
 
 
@@ -204,9 +205,9 @@ def classify_combat_style(
     kit: GenericChampionKitDefinition | HweiKitDefinition | YoneKitDefinition,
 ) -> CombatStyle:
     """Return the champion's canonical Wild Rift CombatStyle."""
-    if isinstance(kit, YoneKitDefinition):
+    if is_yone_kit(kit):
         return CombatStyle.AUTO_DPS_CARRY
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         return CombatStyle.ARTILLERY_MAGE
 
     override = _CHAMPION_STYLE_OVERRIDES.get(kit.champion_id)

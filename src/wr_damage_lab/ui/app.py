@@ -7,9 +7,7 @@ import streamlit as st
 from wr_damage_lab.champions import (
     CombatStyle,
     GenericChampionKitDefinition,
-    GenericEffectiveStats,
     GenericSkillRanks,
-    HweiEffectiveStats,
     HweiKitDefinition,
     HweiSkillRanks,
     TargetProfile,
@@ -18,6 +16,11 @@ from wr_damage_lab.champions import (
     classify_combat_style,
     combat_style_description,
     combat_style_label,
+    is_generic_kit,
+    is_generic_stats,
+    is_hwei_kit,
+    is_hwei_stats,
+    is_yone_kit,
 )
 from wr_damage_lab.data_loader import (
     ChampionKit,
@@ -29,12 +32,15 @@ from wr_damage_lab.engine import CritMode
 from wr_damage_lab.models import BuildValidationError, ItemDefinition, RuneDefinition, RuneSlot
 from wr_damage_lab.optimizer import (
     PRESET_ENEMY_COMPS,
+    BuildProgressionResult,
+    ChampionLeaderboardResult,
     OptimizationObjective,
+    OptimizationResult,
     WeightedTarget,
     champion_archetype,
     kit_prefers_ap,
 )
-from wr_damage_lab.simulator import SimulationOptions
+from wr_damage_lab.simulator import ComboSimulationResult, SimulationOptions
 from wr_damage_lab.ui.helpers import (
     CHAMPION_STARTER_LOADOUTS,
     COMBO_PRESETS,
@@ -161,11 +167,59 @@ def _compact_html(raw: str) -> str:
     return "\n".join(line.strip() for line in raw.splitlines() if line.strip())
 
 
+_CACHE_SCHEMA_VERSION = "7.3h-kit-guard-1"
+
+
 @st.cache_resource
-def _load_resources() -> tuple[GameDatabase, dict[str, ChampionKit]]:
+def _load_resources(
+    schema_version: str = _CACHE_SCHEMA_VERSION,
+) -> tuple[GameDatabase, dict[str, ChampionKit]]:
+    _ = schema_version
     db = load_game_database()
     kits = load_all_kits(expected_patch=db.metadata.patch_version)
     return db, kits
+
+
+def _resources_match_current_classes(db: object, kits: object) -> bool:
+    """Detect stale ``@st.cache_resource`` Pydantic objects left behind by module reloads."""
+    if not isinstance(db, GameDatabase) or not isinstance(kits, dict):
+        return False
+    yone = kits.get("yone")
+    hwei = kits.get("hwei")
+    if yone is None or not isinstance(yone, YoneKitDefinition):
+        return False
+    if hwei is None or not isinstance(hwei, HweiKitDefinition):
+        return False
+    for cid, kit in kits.items():
+        if cid not in ("yone", "hwei") and not isinstance(kit, GenericChampionKitDefinition):
+            return False
+    return True
+
+
+def _load_fresh_resources() -> tuple[GameDatabase, dict[str, ChampionKit]]:
+    db, kits = _load_resources()
+    if not _resources_match_current_classes(db, kits):
+        _load_resources.clear()
+        db, kits = _load_resources()
+    return db, kits
+
+
+def _sanitize_session_state() -> None:
+    """Drop stale Pydantic instances from ``st.session_state`` after module hot-reloads."""
+    expected: tuple[tuple[str, type], ...] = (
+        ("last_opt_result", OptimizationResult),
+        ("last_prog_result", BuildProgressionResult),
+        ("last_leaderboard_result", ChampionLeaderboardResult),
+    )
+    for key, cls in expected:
+        val = st.session_state.get(key)
+        if val is not None and not isinstance(val, cls):
+            st.session_state[key] = None
+    pinned = st.session_state.get("pinned_build_a")
+    if isinstance(pinned, dict):
+        res = pinned.get("result")
+        if res is not None and not isinstance(res, ComboSimulationResult):
+            st.session_state["pinned_build_a"] = None
 
 
 def _apply_starter_loadout(champion_id: str, kit: ChampionKit) -> None:
@@ -388,9 +442,9 @@ def _render_hero_banner(
         t_c2.caption(f"Role: **{arch}** | Style: **{style_lbl}** | Scaling: **{'AP' if kit_prefers_ap(kit) else 'AD / Physical'}**")
         t_c3.caption(style_desc)
 
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         ranks: SkillRanks = HweiSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
-    elif isinstance(kit, GenericChampionKitDefinition):
+    elif is_generic_kit(kit):
         ranks = GenericSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
     else:
         ranks = YoneSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
@@ -433,8 +487,8 @@ def _render_live_stats_strip(
     )
     phys_ehp, mag_ehp = compute_ehp_snapshot(eff, item_ids, level, sim=sim, rune_ids=rune_ids)
     s = eff.base_stats
-    if isinstance(eff, HweiEffectiveStats) or (
-        isinstance(eff, GenericEffectiveStats) and eff.effective_ap > eff.effective_total_ad
+    if is_hwei_stats(eff) or (
+        is_generic_stats(eff) and eff.effective_ap > eff.effective_total_ad
     ):
         mpen_str = f"{s.flat_magic_pen:g} Flat"
         if s.pct_magic_pen:
@@ -450,7 +504,7 @@ def _render_live_stats_strip(
             ("Phys / Mag EHP", f"{phys_ehp:,.0f} / {mag_ehp:,.0f}"),
             ("Build Gold", f"{s.total_gold_cost:,} g"),
         ]
-    elif isinstance(eff, GenericEffectiveStats):
+    elif is_generic_stats(eff):
         pen_str = f"{s.flat_armor_pen:g} Flat"
         if s.pct_armor_pen:
             pen_str += f" + {sum(s.pct_armor_pen) * 100:.0f}%"
@@ -717,8 +771,8 @@ def _render_combo_builder_and_results(
     st.divider()
     st.subheader("Combo / Fight Simulator & Build Comparison")
 
-    is_hwei = isinstance(kit, HweiKitDefinition)
-    is_yone = isinstance(kit, YoneKitDefinition)
+    is_hwei = is_hwei_kit(kit)
+    is_yone = is_yone_kit(kit)
     presets = HWEI_COMBO_PRESETS if is_hwei else (COMBO_PRESETS if is_yone else GENERIC_COMBO_PRESETS)
     m_col1, m_col2, m_col3 = st.columns([1.4, 1.0, 1.0])
     sim_mode = m_col1.radio(
@@ -919,8 +973,8 @@ def _render_optimizer_tab(
     sim_options: SimulationOptions,
 ) -> None:
     st.subheader("Auto Build & Keystone Optimizer")
-    is_hwei = isinstance(kit, HweiKitDefinition)
-    is_yone = isinstance(kit, YoneKitDefinition)
+    is_hwei = is_hwei_kit(kit)
+    is_yone = is_yone_kit(kit)
     prefers_ap = kit_prefers_ap(kit)
 
     f1, f2, f3 = st.columns([1.4, 1.2, 1.1])
@@ -1510,8 +1564,9 @@ def main() -> None:
     )
     st.markdown(_HEXTECH_CSS, unsafe_allow_html=True)
     _init_state()
+    _sanitize_session_state()
 
-    db, kits = _load_resources()
+    db, kits = _load_fresh_resources()
 
     (
         champion_id,

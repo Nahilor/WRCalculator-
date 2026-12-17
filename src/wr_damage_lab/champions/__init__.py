@@ -38,6 +38,14 @@ from wr_damage_lab.champions.hwei_kit import (
     StirringLightsData,
     TormentSpellData,
 )
+from wr_damage_lab.champions.kit_types import (
+    is_generic_kit,
+    is_generic_stats,
+    is_hwei_kit,
+    is_hwei_stats,
+    is_yone_kit,
+    is_yone_stats,
+)
 from wr_damage_lab.champions.yone import (
     TargetProfile,
     YoneCalculator,
@@ -94,4 +102,10 @@ __all__ = [
     "classify_combat_style",
     "combat_style_description",
     "combat_style_label",
+    "is_generic_kit",
+    "is_generic_stats",
+    "is_hwei_kit",
+    "is_hwei_stats",
+    "is_yone_kit",
+    "is_yone_stats",
 ]

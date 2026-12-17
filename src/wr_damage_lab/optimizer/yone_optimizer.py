@@ -16,6 +16,9 @@ from wr_damage_lab.champions import (
     apply_hwei_stats,
     apply_way_of_the_hunter,
     classify_combat_style,
+    is_generic_kit,
+    is_hwei_kit,
+    is_yone_kit,
 )
 from wr_damage_lab.engine import combine_multiplicative_percentages, effective_hp
 from wr_damage_lab.models import (
@@ -276,7 +279,7 @@ def _run_simulation(
     config: OptimizerConfig,
     collect_events: bool = False,
 ) -> ComboSimulationResult:
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         h_ranks = HweiSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
         if config.fight_duration_seconds is not None:
             return simulate_timed_hwei_fight(
@@ -305,7 +308,7 @@ def _run_simulation(
             collect_events=collect_events,
         )
 
-    if isinstance(kit, GenericChampionKitDefinition):
+    if is_generic_kit(kit):
         g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
         if config.fight_duration_seconds is not None:
             return simulate_generic_timed_fight(
@@ -381,9 +384,9 @@ def _evaluate_loadout(
 ) -> BuildRecommendation:
     item_ids = {item.id for item in loadout}
     rune_ids = {r.id for r in runes}
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         is_ap_adaptive = True
-    elif isinstance(kit, YoneKitDefinition):
+    elif is_yone_kit(kit):
         is_ap_adaptive = False
     else:
         item_ap = sum(i.stats.ability_power for i in loadout) + (
@@ -411,14 +414,14 @@ def _evaluate_loadout(
         attack_speed_cap=sim_options.attack_speed_cap,
         validate_loadout=False,
     )
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         h_ranks = HweiSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
         h_eff = apply_hwei_stats(agg, kit, ranks=h_ranks, item_ids=item_ids)
         eff_crit = agg.crit_chance
         eff_ad = agg.total_ad
         eff_ap = h_eff.effective_ap
         q_cd = h_eff.q_cooldown
-    elif isinstance(kit, GenericChampionKitDefinition):
+    elif is_generic_kit(kit):
         g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
         g_eff = apply_generic_stats(agg, kit, ranks=g_ranks, item_ids=item_ids)
         eff_crit = agg.crit_chance
@@ -589,9 +592,9 @@ def _item_raw_crit(item: ItemDefinition, assume_stacked: bool) -> float:
 
 
 def _kit_is_ap_primary(kit: ChampionKit) -> bool:
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         return True
-    if isinstance(kit, YoneKitDefinition):
+    if is_yone_kit(kit):
         return False
     ap_sum = sum(c.ap_ratio for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r) for c in ab.components)
     ad_sum = sum(
@@ -883,7 +886,7 @@ def _optimize_single_rune_page(
     search_cfg = _search_proxy_config(cfg) if cfg.beam_width is not None else cfg
     use_proxy = search_cfg is not cfg
     keystone = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
-    crit_mult = kit.passive.crit_chance_multiplier if isinstance(kit, YoneKitDefinition) else 1.0
+    crit_mult = kit.passive.crit_chance_multiplier if is_yone_kit(kit) else 1.0
 
     def _cached_eval(trial: Sequence[ItemDefinition], active_cfg: OptimizerConfig | None = None) -> BuildRecommendation:
         nonlocal evaluated
@@ -1092,9 +1095,9 @@ def optimize_champion_build(
     opts = sim_options or SimulationOptions()
     if ranks is not None:
         skill_ranks = ranks
-    elif isinstance(kit, HweiKitDefinition):
+    elif is_hwei_kit(kit):
         skill_ranks = HweiSkillRanks()
-    elif isinstance(kit, GenericChampionKitDefinition):
+    elif is_generic_kit(kit):
         skill_ranks = GenericSkillRanks()
     else:
         skill_ranks = YoneSkillRanks()
@@ -1110,8 +1113,8 @@ def optimize_champion_build(
             allowed_ks = set(cfg.candidate_keystone_ids)
             all_keystones = [k for k in all_keystones if k.id in allowed_ks]
         else:
-            if isinstance(kit, HweiKitDefinition) or (
-                isinstance(kit, GenericChampionKitDefinition) and kit.archetype in ("mage", "support")
+            if is_hwei_kit(kit) or (
+                is_generic_kit(kit) and kit.archetype in ("mage", "support")
             ):
                 combat_ks = {"electrocute", "arcane_comet", "first_strike", "conqueror", "dark_harvest", "summon_aery"}
             else:
@@ -1271,9 +1274,9 @@ def optimize_champion_build_progression(
     opts = sim_options or SimulationOptions()
     if ranks is not None:
         skill_ranks = ranks
-    elif isinstance(kit, HweiKitDefinition):
+    elif is_hwei_kit(kit):
         skill_ranks = HweiSkillRanks()
-    elif isinstance(kit, GenericChampionKitDefinition):
+    elif is_generic_kit(kit):
         skill_ranks = GenericSkillRanks()
     else:
         skill_ranks = YoneSkillRanks()

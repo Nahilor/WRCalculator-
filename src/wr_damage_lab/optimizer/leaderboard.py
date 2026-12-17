@@ -7,12 +7,11 @@ from pydantic import BaseModel, Field
 
 from wr_damage_lab.champions import (
     CombatStyle,
-    GenericChampionKitDefinition,
-    HweiKitDefinition,
     TargetProfile,
-    YoneKitDefinition,
     classify_combat_style,
     combat_style_label,
+    is_hwei_kit,
+    is_yone_kit,
 )
 from wr_damage_lab.data_loader import ChampionKit
 from wr_damage_lab.models import ChampionDefinition, ItemDefinition, RuneDefinition
@@ -57,18 +56,18 @@ class ChampionLeaderboardResult(BaseModel):
 
 def champion_archetype(kit: ChampionKit) -> str:
     """Return normalized champion archetype string."""
-    if isinstance(kit, YoneKitDefinition):
+    if is_yone_kit(kit):
         return "fighter"
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         return "mage"
     return kit.archetype
 
 
 def kit_prefers_ap(kit: ChampionKit) -> bool:
     """Return True when a champion kit scales primarily with Ability Power rather than AD."""
-    if isinstance(kit, HweiKitDefinition):
+    if is_hwei_kit(kit):
         return True
-    if isinstance(kit, YoneKitDefinition):
+    if is_yone_kit(kit):
         return False
     ap_sum = 0.0
     ad_sum = 0.0
@@ -82,7 +81,7 @@ def kit_prefers_ap(kit: ChampionKit) -> bool:
 
 
 def _verification_label(kit: ChampionKit) -> str:
-    if isinstance(kit, (YoneKitDefinition, HweiKitDefinition)):
+    if is_yone_kit(kit) or is_hwei_kit(kit):
         return "Hand-Verified (7.3h)"
     return "Official Import (v7.3)"
 
