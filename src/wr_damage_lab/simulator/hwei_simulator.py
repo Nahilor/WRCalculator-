@@ -27,6 +27,7 @@ from wr_damage_lab.simulator.yone_simulator import (
     SimulationOptions,
     _level_scale,
     prestacked_item_bonus_stats,
+    static_build_bonus_stats,
 )
 
 
@@ -82,34 +83,14 @@ class _HweiCombatState:
 
     def active_bonus_stats(self, *, elapsed_time: float) -> StatBlock:
         """Compute dynamic AP, haste, and magic shred active at the current timestamp."""
-        blocks: list[StatBlock] = [
-            prestacked_item_bonus_stats(
-                self.item_ids,
-                assume_stacked_items=self.options.assume_stacked_items,
-            )
-        ]
-
-        if "legend_alacrity" in self.rune_ids and self.options.alacrity_stacks > 0:
-            blocks.append(StatBlock(attack_speed=0.015 * self.options.alacrity_stacks))
-
-        if "legend_haste" in self.rune_ids:
-            blocks.append(StatBlock(ability_haste=15.0))
-
-        if "transcendence" in self.rune_ids and self.level >= 5:
-            blocks.append(StatBlock(ability_haste=6.0 if self.level < 9 else 12.0))
-
-        if "manaflow_band" in self.rune_ids:
-            blocks.append(StatBlock(mana=300.0))
-
-        if "eyeball_collector" in self.rune_ids and self.options.eyeball_stacks > 0:
-            ap = 2.0 * float(self.options.eyeball_stacks) + (20.0 if self.options.eyeball_stacks >= 10 else 0.0)
-            blocks.append(StatBlock(ability_power=ap))
-
-        if "absolute_focus" in self.rune_ids and self.options.attacker_hp_pct > 0.70:
-            blocks.append(StatBlock(ability_power=_level_scale(6.0, 30.0, self.level)))
-
-        if "gathering_storm" in self.rune_ids and self.options.game_minutes >= 3.0:
-            blocks.append(StatBlock(ability_power=_gathering_storm_ap(self.options.game_minutes)))
+        static_blk = static_build_bonus_stats(
+            self.item_ids,
+            self.rune_ids,
+            level=self.level,
+            is_ap=True,
+            options=self.options,
+        )
+        blocks: list[StatBlock] = [static_blk]
 
         if "conqueror" in self.rune_ids and self.conq_stacks > 0:
             ap_per_stack = _level_scale(3.0, 9.0, self.level)
@@ -118,7 +99,7 @@ class _HweiCombatState:
         if "malignance" in self.item_ids and elapsed_time <= self.malignance_shred_until:
             blocks.append(StatBlock(flat_magic_reduction=10.0))
 
-        return StatBlock.combine(blocks)
+        return blocks[0] if len(blocks) == 1 else StatBlock.combine(blocks)
 
     def build_damage_modifiers(
         self,

@@ -57,6 +57,7 @@ from wr_damage_lab.simulator import (
     simulate_timed_hwei_fight,
     simulate_timed_yone_fight,
     simulate_yone_combo,
+    static_build_bonus_stats,
 )
 
 EffectiveStats = YoneEffectiveStats | HweiEffectiveStats | GenericEffectiveStats
@@ -244,15 +245,42 @@ def compute_effective_stats_snapshot(
     base_crit_multiplier: float,
     assume_stacked_items: bool = True,
     ranks: SkillRanks | None = None,
+    options: SimulationOptions | None = None,
 ) -> EffectiveStats:
     """Aggregate stats and apply champion passives/item conversions for display cards."""
     item_ids = {item.id for item in items}
+    rune_ids = {r.id for r in runes}
+    opts = options or SimulationOptions(
+        assume_stacked_items=assume_stacked_items,
+        attack_speed_cap=attack_speed_cap,
+        base_crit_multiplier=base_crit_multiplier,
+    )
+    if isinstance(kit, HweiKitDefinition):
+        is_ap_adaptive = True
+    elif isinstance(kit, YoneKitDefinition):
+        is_ap_adaptive = False
+    else:
+        item_ap = sum(i.stats.ability_power for i in items) + (
+            (60.0 if "rod_of_ages" in item_ids else 0.0)
+            + (50.0 if "mejais_soulstealer" in item_ids else 0.0)
+            if opts.assume_stacked_items
+            else 0.0
+        )
+        item_ad = sum(i.stats.attack_damage for i in items)
+        is_ap_adaptive = (item_ap > item_ad * 1.4) if (item_ap > 0.0 or item_ad > 0.0) else kit.archetype in ("mage", "support")
+
     agg = aggregate_champion_stats(
         champion=champion,
         level=level,
         items=items,
         runes=runes,
-        extra_stats=prestacked_item_bonus_stats(item_ids, assume_stacked_items=assume_stacked_items),
+        extra_stats=static_build_bonus_stats(
+            item_ids,
+            rune_ids,
+            level=level,
+            is_ap=is_ap_adaptive,
+            options=opts,
+        ),
         attack_speed_cap=attack_speed_cap,
     )
     if isinstance(kit, HweiKitDefinition):
@@ -283,9 +311,18 @@ def compute_ehp_snapshot(
     eff_stats: EffectiveStats,
     item_ids: Sequence[str],
     level: int,
+    *,
+    sim: ComboSimulationResult | None = None,
+    rune_ids: Sequence[str] = (),
 ) -> tuple[float, float]:
-    """Return (physical_ehp, magical_ehp) for an effective stat snapshot."""
-    return compute_build_ehp(eff_stats.base_stats, set(item_ids), level)
+    """Return (physical_ehp, magical_ehp) matching the optimizer's sustain-aware EHP model."""
+    return compute_build_ehp(
+        eff_stats.base_stats,
+        set(item_ids),
+        level,
+        sim=sim,
+        rune_ids=set(rune_ids),
+    )
 
 
 def simulation_timeline_dataframe(result: ComboSimulationResult) -> pd.DataFrame:
@@ -499,6 +536,7 @@ def run_ui_simulation(
         base_crit_multiplier=options.base_crit_multiplier,
         assume_stacked_items=options.assume_stacked_items,
         ranks=ranks,
+        options=options,
     )
     if isinstance(kit, HweiKitDefinition):
         h_ranks = HweiSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)

@@ -130,6 +130,93 @@ def prestacked_item_bonus_stats(
     return StatBlock.combine(blocks)
 
 
+def static_build_bonus_stats(
+    item_ids: set[str],
+    rune_ids: set[str],
+    *,
+    level: int = 15,
+    is_ap: bool = False,
+    options: SimulationOptions | None = None,
+) -> StatBlock:
+    """Return canonical static bonus StatBlock from pre-stacked items and passive scaling runes."""
+    opts = options or SimulationOptions()
+    hp = 0.0
+    mana = 0.0
+    ad = 0.0
+    ap = 0.0
+    atk_spd = 0.0
+    crit = 0.0
+    ah = 0.0
+    ms_pct = 0.0
+
+    if opts.assume_stacked_items:
+        if "yun_tal_wildarrows" in item_ids:
+            crit += 0.25
+        if "manamune" in item_ids:
+            mana += 700.0
+        if "rod_of_ages" in item_ids:
+            hp += 200.0
+            mana += 400.0
+            ap += 60.0
+        if "mejais_soulstealer" in item_ids:
+            ap += 50.0
+            ms_pct += 0.10
+
+    if "legend_alacrity" in rune_ids and opts.alacrity_stacks > 0:
+        atk_spd += 0.015 * opts.alacrity_stacks
+    if "legend_haste" in rune_ids:
+        ah += 15.0
+    if "transcendence" in rune_ids and level >= 5:
+        # Base Rune provides +5 AH at level 1; adds +5 AH at level 5 (10 total)
+        ah += 5.0
+    if "manaflow_band" in rune_ids:
+        mana += 300.0
+    if "eyeball_collector" in rune_ids and opts.eyeball_stacks > 0:
+        if is_ap:
+            ap += 2.0 * float(opts.eyeball_stacks) + (20.0 if opts.eyeball_stacks >= 10 else 0.0)
+        else:
+            ad += float(opts.eyeball_stacks) + (10.0 if opts.eyeball_stacks >= 10 else 0.0)
+    if "absolute_focus" in rune_ids and opts.attacker_hp_pct > 0.70:
+        if is_ap:
+            ap += _level_scale(3.0, 30.0, level)
+        else:
+            ad += _level_scale(1.8, 18.0, level)
+    if "gathering_storm" in rune_ids and opts.game_minutes >= 3.0:
+        gs_ad = _gathering_storm_ad(opts.game_minutes)
+        if is_ap:
+            ap += 2.0 * gs_ad
+        else:
+            ad += gs_ad
+
+    return StatBlock.model_construct(
+        health=hp,
+        mana=mana,
+        attack_damage=ad,
+        ability_power=ap,
+        armor=0.0,
+        magic_resist=0.0,
+        attack_speed=atk_spd,
+        crit_chance=crit,
+        bonus_crit_damage=0.0,
+        ability_haste=ah,
+        ultimate_haste=0.0,
+        flat_armor_pen=0.0,
+        pct_armor_pen=[],
+        flat_magic_pen=0.0,
+        pct_magic_pen=[],
+        flat_armor_reduction=0.0,
+        pct_armor_reduction=[],
+        flat_magic_reduction=0.0,
+        pct_magic_reduction=[],
+        lifesteal=0.0,
+        omnivamp=0.0,
+        heal_and_shield_power=0.0,
+        move_speed_flat=0.0,
+        move_speed_pct=ms_pct,
+        tenacity=0.0,
+    )
+
+
 class _CombatState:
     """Mutable combat state tracked chronologically during a combo or timed fight."""
 
@@ -196,35 +283,17 @@ class _CombatState:
     def dynamic_stat_block(self) -> StatBlock:
         """Build bonus StatBlock from pre-stacked items, rune levels, and combat stacks."""
         blocks: list[StatBlock] = [
-            prestacked_item_bonus_stats(
+            static_build_bonus_stats(
                 self.item_ids,
-                assume_stacked_items=self.options.assume_stacked_items,
+                self.rune_ids,
+                level=self.level,
+                is_ap=False,
+                options=self.options,
             )
         ]
 
-        if "legend_alacrity" in self.rune_ids and self.options.alacrity_stacks > 0:
-            blocks.append(StatBlock(attack_speed=0.015 * self.options.alacrity_stacks))
-
-        if "legend_haste" in self.rune_ids:
-            blocks.append(StatBlock(ability_haste=15.0))
-
-        if "transcendence" in self.rune_ids and self.level >= 5:
-            blocks.append(StatBlock(ability_haste=5.0))
-
-        if "eyeball_collector" in self.rune_ids and self.options.eyeball_stacks > 0:
-            ad = float(self.options.eyeball_stacks) + (10.0 if self.options.eyeball_stacks >= 10 else 0.0)
-            blocks.append(StatBlock(attack_damage=ad))
-
-        if "absolute_focus" in self.rune_ids and self.options.attacker_hp_pct > 0.70:
-            blocks.append(StatBlock(attack_damage=_level_scale(1.8, 18.0, self.level)))
-
-        if "gathering_storm" in self.rune_ids:
-            gs_ad = _gathering_storm_ad(self.options.game_minutes)
-            if gs_ad > 0.0:
-                blocks.append(StatBlock(attack_damage=gs_ad))
-
         if not self.options.dynamic_stacking:
-            return StatBlock.combine(blocks)
+            return blocks[0]
 
         if "phantom_dancer" in self.item_ids and self.pd_stacks > 0:
             blocks.append(

@@ -162,6 +162,7 @@ def _load_resources() -> tuple[GameDatabase, dict[str, ChampionKit]]:
 
 def _apply_starter_loadout(champion_id: str, kit: ChampionKit) -> None:
     starter = starter_loadout_for_champion(champion_id, kit)
+    st.session_state.champion_id = champion_id
     st.session_state.boots_id = starter["boots_id"]
     st.session_state.core_item_ids = list(starter["core_item_ids"])  # type: ignore[arg-type]
     st.session_state.keystone_id = starter["keystone_id"]
@@ -176,6 +177,7 @@ def _init_state() -> None:
     yone_starter = CHAMPION_STARTER_LOADOUTS["yone"]
     defaults: dict[str, object] = {
         "champion_id": "yone",
+        "hero_champ_select": "yone",
         "boots_id": yone_starter["boots_id"],
         "core_item_ids": list(yone_starter["core_item_ids"]),  # type: ignore[arg-type]
         "keystone_id": yone_starter["keystone_id"],
@@ -186,6 +188,14 @@ def _init_state() -> None:
         "target_armor": 100.0,
         "target_mr": 60.0,
         "target_bonus_hp": 500.0,
+        "lab_sim_mode": "Fixed Combo",
+        "lab_fight_window": 5.0,
+        "lab_include_e": True,
+        "lab_include_r": True,
+        "opt_sim_mode": "Timed Fight (AS & CD Aware)",
+        "opt_fight_window": 5.0,
+        "opt_include_e": True,
+        "opt_include_r": True,
         "pinned_build_a": None,
         "last_opt_result": None,
         "last_prog_result": None,
@@ -193,6 +203,10 @@ def _init_state() -> None:
     }
     for key, value in defaults.items():
         if key not in st.session_state:
+            st.session_state[key] = value
+    pending = st.session_state.pop("_pending_updates", None)
+    if isinstance(pending, dict):
+        for key, value in pending.items():
             st.session_state[key] = value
 
 
@@ -273,15 +287,16 @@ def _render_hero_banner(
         (cid for cid in db.champions if cid in kits),
         key=lambda cid: (0 if cid == "yone" else 1 if cid == "hwei" else 2, db.champions[cid].name),
     )
+    if st.session_state.hero_champ_select not in champ_ids:
+        st.session_state.hero_champ_select = champ_ids[0]
     h_left, h_right = st.columns([3.4, 1.3], vertical_alignment="center")
     selected_champ_id = h_right.selectbox(
         "Champion",
         options=champ_ids,
-        index=champ_ids.index(st.session_state.champion_id) if st.session_state.champion_id in champ_ids else 0,
+        key="hero_champ_select",
         format_func=lambda cid: f"{db.get_champion(cid).name} — {db.get_champion(cid).title}",
     )
     if selected_champ_id != st.session_state.champion_id:
-        st.session_state.champion_id = selected_champ_id
         _apply_starter_loadout(selected_champ_id, kits[selected_champ_id])
         st.rerun()
 
@@ -389,7 +404,8 @@ def _render_live_stats_strip(
     level: int,
     item_ids: list[str],
     rune_ids: list[str],
-    assume_stacked_items: bool = True,
+    options: SimulationOptions,
+    sim=None,
 ) -> None:
     eff = compute_effective_stats_snapshot(
         db.get_champion(champion_id),
@@ -397,12 +413,13 @@ def _render_live_stats_strip(
         level=level,
         items=db.get_items(item_ids),
         runes=db.get_runes(rune_ids),
-        attack_speed_cap=db.metadata.system_constants.attack_speed_cap,
-        base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
-        assume_stacked_items=assume_stacked_items,
+        attack_speed_cap=options.attack_speed_cap,
+        base_crit_multiplier=options.base_crit_multiplier,
+        assume_stacked_items=options.assume_stacked_items,
         ranks=ranks,
+        options=options,
     )
-    phys_ehp, mag_ehp = compute_ehp_snapshot(eff, item_ids, level)
+    phys_ehp, mag_ehp = compute_ehp_snapshot(eff, item_ids, level, sim=sim, rune_ids=rune_ids)
     s = eff.base_stats
     if isinstance(eff, HweiEffectiveStats) or (
         isinstance(eff, GenericEffectiveStats) and eff.effective_ap > eff.effective_total_ad
@@ -696,19 +713,20 @@ def _render_combo_builder_and_results(
         "Simulation Mode",
         options=["Fixed Combo", "Timed Fight (AS & CD Aware)"],
         horizontal=True,
+        key="lab_sim_mode",
     )
     fight_duration: float | None = None
     include_e = True
     include_r = True
     if sim_mode == "Timed Fight (AS & CD Aware)":
-        fight_duration = float(m_col2.slider("Fight Window (s)", min_value=2.0, max_value=12.0, value=5.0, step=0.5))
+        fight_duration = float(m_col2.slider("Fight Window (s)", min_value=2.0, max_value=12.0, step=0.5, key="lab_fight_window"))
         if is_yone:
-            include_e = m_col3.checkbox("Use Soul Unbound (E)", value=True)
-            include_r = m_col3.checkbox("Use Fate Sealed (R)", value=True)
+            include_e = m_col3.checkbox("Use Soul Unbound (E)", key="lab_include_e")
+            include_r = m_col3.checkbox("Use Fate Sealed (R)", key="lab_include_r")
         elif is_hwei:
-            include_r = m_col3.checkbox("Use Spiraling Despair (R)", value=True)
+            include_r = m_col3.checkbox("Use Spiraling Despair (R)", key="lab_include_r")
         else:
-            include_r = m_col3.checkbox("Use Ultimate (R)", value=True)
+            include_r = m_col3.checkbox("Use Ultimate (R)", key="lab_include_r")
     else:
         if is_hwei:
             ability_buttons = [
@@ -802,7 +820,7 @@ def _render_combo_builder_and_results(
         st.error(f"Cannot simulate build: {exc}")
         return
 
-    phys_ehp, mag_ehp = compute_ehp_snapshot(eff_stats, item_ids, level)
+    phys_ehp, mag_ehp = compute_ehp_snapshot(eff_stats, item_ids, level, sim=sim_result, rune_ids=rune_ids)
 
     # Pin / Compare Build A vs Current Build
     cmp1, cmp2 = st.columns([1.2, 2.8])
@@ -897,6 +915,7 @@ def _render_optimizer_tab(
         "Evaluation Mode",
         options=["Timed Fight (AS & CD Aware)", "Fixed Combo"],
         horizontal=True,
+        key="opt_sim_mode",
         help="Timed Fight rewards Attack Speed and Cooldown Reduction with extra Qs and AAs inside the fight window.",
     )
     fight_duration: float | None = None
@@ -910,14 +929,14 @@ def _render_optimizer_tab(
     combo_text = ", ".join(st.session_state.combo_tokens) if st.session_state.combo_tokens else default_combo
 
     if opt_fight_mode == "Timed Fight (AS & CD Aware)":
-        fight_duration = float(f2.slider("Fight Window (seconds)", min_value=3.0, max_value=10.0, value=5.0, step=0.5))
+        fight_duration = float(f2.slider("Fight Window (seconds)", min_value=2.0, max_value=12.0, step=0.5, key="opt_fight_window"))
         if is_yone:
-            include_e = f3.checkbox("Opt: Soul Unbound (E)", value=True)
-            include_r = f3.checkbox("Opt: Fate Sealed (R)", value=True)
+            include_e = f3.checkbox("Opt: Soul Unbound (E)", key="opt_include_e")
+            include_r = f3.checkbox("Opt: Fate Sealed (R)", key="opt_include_r")
         elif is_hwei:
-            include_r = f3.checkbox("Opt: Spiraling Despair (R)", value=True)
+            include_r = f3.checkbox("Opt: Spiraling Despair (R)", key="opt_include_r")
         else:
-            include_r = f3.checkbox("Opt: Ultimate (R)", value=True)
+            include_r = f3.checkbox("Opt: Ultimate (R)", key="opt_include_r")
 
     oc1, oc2, oc3, oc4, oc5 = st.columns(5)
     objective_str = oc1.selectbox(
@@ -1161,10 +1180,18 @@ def _render_optimizer_tab(
                             loaded_items = db.get_items(rec.item_ids)
                             boots = [i.id for i in loaded_items if i.is_boots]
                             cores = [i.id for i in loaded_items if not i.is_boots]
-                            st.session_state.boots_id = boots[0] if boots else None
-                            st.session_state.core_item_ids = cores
+                            updates: dict[str, object] = {
+                                "boots_id": boots[0] if boots else None,
+                                "core_item_ids": cores,
+                                "lab_sim_mode": opt_fight_mode,
+                            }
                             if rec.keystone_id:
-                                st.session_state.keystone_id = rec.keystone_id
+                                updates["keystone_id"] = rec.keystone_id
+                            if fight_duration is not None:
+                                updates["lab_fight_window"] = fight_duration
+                                updates["lab_include_e"] = include_e
+                                updates["lab_include_r"] = include_r
+                            st.session_state["_pending_updates"] = updates
                             st.rerun()
 
             with res_tab2:
@@ -1289,12 +1316,23 @@ def _render_leaderboard_tab(
         st.write("")
         if st.button("Load #1 Champion & Build", use_container_width=True):
             loaded_items = db.get_items(champ_one.best_build.item_ids)
-            st.session_state.champion_id = champ_one.champion_id
-            _apply_starter_loadout(champ_one.champion_id, kits[champ_one.champion_id])
-            st.session_state.boots_id = next((i.id for i in loaded_items if i.is_boots), None)
-            st.session_state.core_item_ids = [i.id for i in loaded_items if not i.is_boots]
-            if champ_one.best_build.keystone_id:
-                st.session_state.keystone_id = champ_one.best_build.keystone_id
+            starter = starter_loadout_for_champion(champ_one.champion_id, kits[champ_one.champion_id])
+            st.session_state["_pending_updates"] = {
+                "champion_id": champ_one.champion_id,
+                "hero_champ_select": champ_one.champion_id,
+                "boots_id": next((i.id for i in loaded_items if i.is_boots), None),
+                "core_item_ids": [i.id for i in loaded_items if not i.is_boots],
+                "keystone_id": champ_one.best_build.keystone_id or starter["keystone_id"],
+                "minor_rune_ids": list(starter["minor_rune_ids"]),  # type: ignore[arg-type]
+                "combo_tokens": list(starter["combo_tokens"]),  # type: ignore[arg-type]
+                "last_opt_result": None,
+                "last_prog_result": None,
+                "pinned_build_a": None,
+                "lab_sim_mode": "Timed Fight (AS & CD Aware)",
+                "lab_fight_window": lb_window,
+                "lab_include_e": True,
+                "lab_include_r": True,
+            }
             st.rerun()
 
     lb_df = leaderboard_dataframe(lb_result)
@@ -1338,32 +1376,6 @@ def main() -> None:
         [st.session_state.keystone_id] if st.session_state.keystone_id else []
     ) + list(st.session_state.minor_rune_ids)
 
-    try:
-        _render_live_stats_strip(
-            db,
-            kit,
-            champion_id=champion_id,
-            ranks=ranks,
-            level=level,
-            item_ids=active_item_ids,
-            rune_ids=active_rune_ids,
-            assume_stacked_items=assume_stacked,
-        )
-        eff_snapshot = compute_effective_stats_snapshot(
-            champ,
-            kit,
-            level=level,
-            items=db.get_items(active_item_ids),
-            runes=db.get_runes(active_rune_ids),
-            attack_speed_cap=db.metadata.system_constants.attack_speed_cap,
-            base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
-            assume_stacked_items=assume_stacked,
-            ranks=ranks,
-        )
-    except (BuildValidationError, ValueError, KeyError) as exc:
-        st.error(f"Build validation error: {exc}")
-        eff_snapshot = None
-
     target = TargetProfile(
         max_hp=float(st.session_state.target_max_hp),
         armor=float(st.session_state.target_armor),
@@ -1380,6 +1392,55 @@ def main() -> None:
         attack_speed_cap=db.metadata.system_constants.attack_speed_cap,
         base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
     )
+
+    try:
+        strip_sim = None
+        if st.session_state.lab_sim_mode == "Timed Fight (AS & CD Aware)" or st.session_state.combo_tokens:
+            _, strip_sim = run_ui_simulation(
+                db,
+                kit,
+                champion_id=champion_id,
+                level=level,
+                item_ids=active_item_ids,
+                rune_ids=active_rune_ids,
+                combo_text=", ".join(st.session_state.combo_tokens),
+                ranks=ranks,
+                target=target,
+                options=sim_options,
+                fight_duration_seconds=(
+                    float(st.session_state.lab_fight_window)
+                    if st.session_state.lab_sim_mode == "Timed Fight (AS & CD Aware)"
+                    else None
+                ),
+                include_e=bool(st.session_state.lab_include_e),
+                include_r=bool(st.session_state.lab_include_r),
+            )
+        _render_live_stats_strip(
+            db,
+            kit,
+            champion_id=champion_id,
+            ranks=ranks,
+            level=level,
+            item_ids=active_item_ids,
+            rune_ids=active_rune_ids,
+            options=sim_options,
+            sim=strip_sim,
+        )
+        eff_snapshot = compute_effective_stats_snapshot(
+            champ,
+            kit,
+            level=level,
+            items=db.get_items(active_item_ids),
+            runes=db.get_runes(active_rune_ids),
+            attack_speed_cap=sim_options.attack_speed_cap,
+            base_crit_multiplier=sim_options.base_crit_multiplier,
+            assume_stacked_items=assume_stacked,
+            ranks=ranks,
+            options=sim_options,
+        )
+    except (BuildValidationError, ValueError, KeyError) as exc:
+        st.error(f"Build validation error: {exc}")
+        eff_snapshot = None
 
     tab_lab, tab_opt, tab_lb, tab_ref = st.tabs(
         [

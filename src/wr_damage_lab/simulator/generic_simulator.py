@@ -30,6 +30,7 @@ from wr_damage_lab.simulator.yone_simulator import (
     SimulationOptions,
     _level_scale,
     prestacked_item_bonus_stats,
+    static_build_bonus_stats,
 )
 
 
@@ -362,40 +363,21 @@ class _GenericComboExecutor:
         self.champ_base_bonus_as = champion.base_stats.level_1.base_bonus_attack_speed
         self.total_gold_cost = sum(i.cost for i in items)
 
-        # Precompute static build StatBlock once per build
+        # Precompute static build StatBlock once per build (using canonical static_build_bonus_stats)
         static_blocks: list[StatBlock] = [i.stats for i in items] + [r.stats for r in runes]
         prestacked = prestacked_item_bonus_stats(self.item_ids, assume_stacked_items=options.assume_stacked_items)
-        if prestacked != StatBlock():
+        if prestacked != _EMPTY_STAT_BLOCK:
             static_blocks.append(prestacked)
-        # Permanent passive rune stat bonuses (adaptive AD/AP determined below)
         self._static_pre = StatBlock.combine(static_blocks)
         is_ap = _adaptive_is_ap(kit, self._static_pre)
-        extra_static: list[StatBlock] = []
-        if "legend_alacrity" in self.rune_ids and options.alacrity_stacks > 0:
-            extra_static.append(StatBlock(attack_speed=0.015 * options.alacrity_stacks))
-        if "legend_haste" in self.rune_ids:
-            extra_static.append(StatBlock(ability_haste=15.0))
-        if "transcendence" in self.rune_ids and level >= 5:
-            extra_static.append(StatBlock(ability_haste=6.0 if level < 9 else 12.0))
-        if "manaflow_band" in self.rune_ids:
-            extra_static.append(StatBlock(mana=300.0))
-        if "eyeball_collector" in self.rune_ids and options.eyeball_stacks > 0:
-            if is_ap:
-                ap = 2.0 * options.eyeball_stacks + (20.0 if options.eyeball_stacks >= 10 else 0.0)
-                extra_static.append(StatBlock(ability_power=ap))
-            else:
-                ad = float(options.eyeball_stacks) + (10.0 if options.eyeball_stacks >= 10 else 0.0)
-                extra_static.append(StatBlock(attack_damage=ad))
-        if "absolute_focus" in self.rune_ids and options.attacker_hp_pct > 0.70:
-            if is_ap:
-                extra_static.append(StatBlock(ability_power=_level_scale(6.0, 30.0, level)))
-            else:
-                extra_static.append(StatBlock(attack_damage=_level_scale(3.0, 15.0, level)))
-        if "gathering_storm" in self.rune_ids and options.game_minutes >= 3.0:
-            tiers = int(options.game_minutes // 3.0)
-            val = float(sum((2 if is_ap else 1) * (t + 1) for t in range(1, tiers + 1)))
-            extra_static.append(StatBlock(ability_power=val) if is_ap else StatBlock(attack_damage=val))
-        self.static_block = StatBlock.combine([self._static_pre, *extra_static]) if extra_static else self._static_pre
+        full_static_bonus = static_build_bonus_stats(
+            self.item_ids,
+            self.rune_ids,
+            level=level,
+            is_ap=is_ap,
+            options=options,
+        )
+        self.static_block = StatBlock.combine([*(i.stats for i in items), *(r.stats for r in runes), full_static_bonus])
 
         self.state = _GenericCombatState(
             level=level,

@@ -46,6 +46,7 @@ from wr_damage_lab.simulator import (
     simulate_timed_hwei_fight,
     simulate_timed_yone_fight,
     simulate_yone_combo,
+    static_build_bonus_stats,
 )
 
 ChampionKit = YoneKitDefinition | HweiKitDefinition | GenericChampionKitDefinition
@@ -363,9 +364,27 @@ def _evaluate_loadout(
     collect_events: bool = False,
 ) -> BuildRecommendation:
     item_ids = {item.id for item in loadout}
-    extra_stats = prestacked_item_bonus_stats(
+    rune_ids = {r.id for r in runes}
+    if isinstance(kit, HweiKitDefinition):
+        is_ap_adaptive = True
+    elif isinstance(kit, YoneKitDefinition):
+        is_ap_adaptive = False
+    else:
+        item_ap = sum(i.stats.ability_power for i in loadout) + (
+            (60.0 if "rod_of_ages" in item_ids else 0.0)
+            + (50.0 if "mejais_soulstealer" in item_ids else 0.0)
+            if sim_options.assume_stacked_items
+            else 0.0
+        )
+        item_ad = sum(i.stats.attack_damage for i in loadout)
+        is_ap_adaptive = (item_ap > item_ad * 1.4) if (item_ap > 0.0 or item_ad > 0.0) else kit.archetype in ("mage", "support")
+
+    extra_stats = static_build_bonus_stats(
         item_ids,
-        assume_stacked_items=sim_options.assume_stacked_items,
+        rune_ids,
+        level=level,
+        is_ap=is_ap_adaptive,
+        options=sim_options,
     )
     agg = aggregate_champion_stats(
         champion=champion,

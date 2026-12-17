@@ -21,6 +21,7 @@ from wr_damage_lab.simulator.yone_simulator import (
     prestacked_item_bonus_stats,
     simulate_timed_yone_fight,
     simulate_yone_combo,
+    static_build_bonus_stats,
 )
 
 __all__ = [
@@ -38,4 +39,5 @@ __all__ = [
     "simulate_timed_hwei_fight",
     "simulate_timed_yone_fight",
     "simulate_yone_combo",
+    "static_build_bonus_stats",
 ]

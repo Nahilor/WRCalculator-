@@ -145,8 +145,9 @@ def _extract_spell_component(detail_ranks: list[str], cd_vals: list[float], spel
         elif r_idx == 0:
             if m := re.search(r"目标(?:当前)生命值(?:的)?\s*(\d+(?:\.\d+)?)\s*[%％]|(\d+(?:\.\d+)?)\s*[%％]\s*目标当前生命值", text):
                 target_current_hp_ratio = float(m.group(1) or m.group(2)) / 100.0
-            if m := re.search(r"目标已损失生命值(?:的)?\s*(\d+(?:\.\d+)?)\s*[%％]|(\d+(?:\.\d+)?)\s*[%％]\s*目标已损失生命值", text):
-                target_missing_hp_ratio = float(m.group(1) or m.group(2)) / 100.0
+            if "~" not in text and "对应" not in text:
+                if m := re.search(r"目标已损失生命值(?:的)?\s*(\d+(?:\.\d+)?)\s*[%％]|(\d+(?:\.\d+)?)\s*[%％]\s*目标已损失生命值", text):
+                    target_missing_hp_ratio = float(m.group(1) or m.group(2)) / 100.0
 
         if base_val is not None and not (spell_slot == "passive" and len(base_by_rank) == 2):
             base_by_rank.append(base_val)

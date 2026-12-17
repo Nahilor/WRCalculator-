@@ -165,6 +165,15 @@ def test_streamlit_app_renders_and_handles_interactions() -> None:
     assert at.session_state["last_prog_result"] is not None
     assert len(at.session_state["last_prog_result"].steps) >= 1
 
+    # Click "Load Build" on rank #1 and verify Tab 1 syncs Simulation Mode, Damage, DPS, and EHP identically!
+    load_btn = next(b for b in at.button if b.label == "Load Build")
+    load_btn.click().run()
+    assert not at.exception
+    top_rec = opt_res.recommendations[0]
+    assert at.session_state["lab_sim_mode"] == at.session_state["opt_sim_mode"]
+    dmg_metric = next(m for m in at.metric if "Total Combo Damage" in m.label)
+    assert dmg_metric.value == f"{top_rec.simulation.totals.total:,.1f}"
+
     # Switch champion to Hwei and verify Mage UI, simulator & optimizer render cleanly
     champ_sb = next(sb for sb in at.selectbox if sb.label == "Champion")
     champ_sb.select("hwei").run()

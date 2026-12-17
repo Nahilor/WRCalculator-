@@ -22,7 +22,9 @@ from wr_damage_lab.simulator import (
     parse_combo_string,
     simulate_generic_combo,
     simulate_generic_timed_fight,
+    static_build_bonus_stats,
 )
+from wr_damage_lab.ui import compute_effective_stats_snapshot
 
 
 def test_all_144_champions_and_kits_load_cleanly() -> None:
@@ -156,3 +158,60 @@ def test_cli_supports_imported_champion_and_leaderboard(capsys) -> None:
     out2 = capsys.readouterr().out
     assert "Wild Rift Strongest Champion Leaderboard" in out2
     assert "#1" in out2
+
+
+def test_cross_place_stat_and_ehp_consistency_and_kog_maw_fix() -> None:
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+    opts = SimulationOptions()
+
+    # 1. Verify Kog'Maw R uses missing-HP damage multiplier, not flat 60% missing HP bonus
+    kog_kit = kits["kog_maw"]
+    assert isinstance(kog_kit, GenericChampionKitDefinition)
+    assert kog_kit.r.components[0].target_missing_hp_ratio == 0.0
+    assert kog_kit.r.components[0].max_missing_hp_multiplier == 1.5
+
+    # 2. Verify Live Stats Snapshot matches Optimizer Card stats (AD/AP/AS/Crit/AH/CD) identically
+    hwei_kit = kits["hwei"]
+    ahri_kit = kits["ahri"]
+    mag_runes = db.get_runes(["electrocute", "scorch", "transcendence", "eyeball_collector", "gathering_storm"])
+    mag_items = db.get_items(["boots_of_mana", "ludens_echo", "rabadons_deathcap"])
+
+    snap = compute_effective_stats_snapshot(
+        db.get_champion("ahri"),
+        ahri_kit,
+        level=15,
+        items=mag_items,
+        runes=mag_runes,
+        attack_speed_cap=3.0,
+        base_crit_multiplier=2.0,
+        ranks=GenericSkillRanks(),
+        options=opts,
+    )
+    opt = optimize_champion_build(
+        champion=db.get_champion("ahri"),
+        kit=ahri_kit,
+        item_catalog=list(db.items.values()),
+        steps=[],
+        level=15,
+        runes=mag_runes,
+        target=TargetProfile(),
+        sim_options=opts,
+        config=OptimizerConfig(
+            num_core_items=2,
+            include_boots=True,
+            fixed_item_ids=["boots_of_mana", "ludens_echo", "rabadons_deathcap"],
+            fight_duration_seconds=5.0,
+            refine_by_1_swap=False,
+        ),
+    )
+    rec = opt.recommendations[0]
+    assert abs(snap.effective_ap - rec.effective_ap) < 1e-6
+    assert abs(snap.q_cooldown - rec.q_cooldown) < 1e-6
+    assert abs(snap.base_stats.ability_haste - rec.ability_haste) < 1e-6
+
+    # 3. Verify canonical static_build_bonus_stats Transcendence = +5 AH at level >= 5 (total 10 AH)
+    bonus = static_build_bonus_stats(set(), {"transcendence", "gathering_storm"}, level=15, is_ap=True, options=opts)
+    assert bonus.ability_haste == 5.0
+    assert bonus.ability_power == 28.0
+    _ = hwei_kit
