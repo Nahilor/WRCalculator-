@@ -1,0 +1,232 @@
+{
+  "champion_id": "smolder",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "smolder_passive",
+    "name": "龙之研习",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "龙之研习： 使用技能命中敌方英雄，或通过超级灼热龙息击败敌人，均可叠加1层龙之研习，用于强化基础技能。  龙之研习 - 强化效果 · 超级灼热龙息：附加相当于30%  &Smolder& 的魔法伤害，并在25、100、175层时解锁额外效果； · 阿嚏！：爆炸附加55% &Smolder& 的魔法伤害； · 扑棱，扑棱，扑棱！：每次命中附加12% &Smolder& 的魔法伤害，且每累积65层增加一个弹体。"
+  },
+  "q": {
+    "id": "smolder_q",
+    "name": "超级灼热龙息",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "true",
+        "base_damage": [
+          45.0,
+          80.0,
+          115.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "喷出烈焰，造成45物理伤害并附加30% &Smolder& 的魔法伤害。 若目标阵亡，回复15法力值（每次施放仅触发一次）。  龙之研习 - 强化效果 · 25层：伤害扩展至目标周围所有敌人； · 100层：在目标后方引发2次爆炸，造成此技能50%的伤害； · 175层：灼烧目标，3秒内持续造成共0%目标最大生命值的真实伤害。如果敌方英雄在灼烧期间生命值低于6.5%最大 ，将被直接击败。  此技能的伤害随暴击率暴击几率和暴击率暴击伤害而提升（最多可提升58.5%）。"
+  },
+  "w": {
+    "id": "smolder_w",
+    "name": "阿嚏！",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          65.0,
+          85.0,
+          105.0,
+          125.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "打出一记烈焰喷嚏，对目标造成65物理伤害并施加35%减速，持续1.5秒。  爆裂龙嚏： · 命中英雄时触发爆炸，对周围敌人造成10物理伤害并附加55% &Smolder& 的魔法伤害； · 后续爆炸的伤害衰减至75%； · 每命中一名英雄叠加1层龙之研习。"
+  },
+  "e": {
+    "id": "smolder_e",
+    "name": "扑棱，扑棱，扑棱！",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "立即获得75%移速加成并可穿越地形，持续1.25秒。  轰！： · 飞行期间，自动锁定范围内生命值最低的敌方单位，进行5次轰击； · 每次命中造成32物理伤害并附加 12% &Smolder& 的魔法伤害。  龙之视野： · 飞行期间扩大自身视野范围； · 轰击优先以英雄为目标。"
+  },
+  "r": {
+    "id": "smolder_r",
+    "name": "妈----！",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          300.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤龙母从天空喷吐烈焰，对范围内敌人造成200物理伤害。  烈焰范围中心的敌人将受到300物理伤害，并被施加40%减速效果，持续2秒。  若自身处于烈焰范围内，将回复100生命值。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10138.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

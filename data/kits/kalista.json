@@ -1,0 +1,204 @@
+{
+  "champion_id": "kalista",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "kalista_passive",
+    "name": "武术姿态",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "在攻击的起手阶段，可通过移动左摇杆使自身在投掷长矛后朝摇杆的方向冲刺一小段距离。 在游戏开始后，可选择一名我方英雄成为誓约者。"
+  },
+  "q": {
+    "id": "kalista_q",
+    "name": "穿刺",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          30.0,
+          110.0,
+          190.0,
+          270.0
+        ],
+        "total_ad_ratio": 1.1,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "掷出一支长矛，对命中的首个目标造成93物理伤害。如果该目标被此技能击败，长矛还会继续前进，下一个命中的目标将继承上个目标身上的撕裂层数。 可在施放此技能后使用武术姿态的冲刺。"
+  },
+  "w": {
+    "id": "kalista_w",
+    "name": "哨兵",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.16,
+          0.17,
+          0.18,
+          0.19
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 当与誓约者之间距离小于800，并在4秒内共同使用普攻或穿刺攻击了相同的目标，自身将造成16%目标最大生命值的额外魔法伤害。此效果在8秒内无法作用于相同目标。 主动： 派出一个灵魂哨兵巡视一个区域，哨兵将在巡视3个来回后消失。发现敌方英雄后，哨兵会跟随目标4秒，被哨兵发现的敌方英雄会显形4秒。 充能： 此技能有2层充能，充能时间为45秒。"
+  },
+  "e": {
+    "id": "kalista_e",
+    "name": "撕裂",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          30.0,
+          45.0,
+          60.0,
+          75.0
+        ],
+        "total_ad_ratio": 0.7,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 长矛命中目标后，会在其身上存留4秒并施加撕裂（层数可叠加）。 主动： 从附近敌人身上拔出长矛，造成70物理伤害，每根后续叠加长矛造成33物理伤害，并对命中的敌人施加15%的移速降低效果，持续2秒。 如果至少有一个目标被此技能击败，则会刷新此技能的冷却时间，并返还12法力值。"
+  },
+  "r": {
+    "id": "kalista_r",
+    "name": "命运的召唤",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      60.0,
+      55.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使誓约者进入凝滞状态并将其拖拽回自身身边，最多持续4秒。 誓约者可选择一个方向将自身投掷出去。在命中第一名敌方英雄时誓约者将击飞附近所有敌人1秒，并根据自身最大攻击距离回弹后落地。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10134.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

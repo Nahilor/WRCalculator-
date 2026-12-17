@@ -1,0 +1,180 @@
+{
+  "champion_id": "taliyah",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "taliyah_passive",
+    "name": "浮石冲",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在非战斗状态下，靠近墙体时，获得5%移速加成（随等级成长）。"
+  },
+  "q": {
+    "id": "taliyah_q",
+    "name": "石穿",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      5.0,
+      4.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          40.0,
+          60.0,
+          80.0,
+          100.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝目标方向掷出5块岩石。每块岩石在命中首名敌人时，会在其附近区域造成40魔法伤害，并在该区域生成掘石场。 对同一目标造成的后续伤害降低60%。  若在掘石场上施放此技能： · 消耗10法力值并清除该掘石场； · 冷却时间缩减30%； · 挥出一块巨石，对主目标造成100魔法伤害，并对命中目标施加持续1.5秒的25%移速降低效果。 · 被巨石命中的野怪会陷入晕眩3秒。"
+  },
+  "w": {
+    "id": "taliyah_w",
+    "name": "岩突",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      12.0,
+      10.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "撼动目标区域的地面，短暂延迟后，将范围内敌人强制位移至所选方向。"
+  },
+  "e": {
+    "id": "taliyah_e",
+    "name": "撒石阵",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      13.0,
+      13.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          65.0,
+          120.0,
+          175.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.55,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "布下碎石阵，对命中目标造成65魔法伤害并施加持续0.5秒的20%移速降低效果。  若敌人使用冲刺技能或被强制位移经过碎石，会触发爆炸： · 造成20魔法伤害； · 对敌人施加晕眩效果，持续时间为剩余位移时长+0.75秒晕眩。  伤害与晕眩限制： · 单个目标最多受到5颗碎石爆炸的伤害，后续碎石不再造成伤害； · 单次施放对同一目标仅触发一次晕眩效果。"
+  },
+  "r": {
+    "id": "taliyah_r",
+    "name": "墙幔",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      90.0,
+      80.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "创造一道持续4秒的巨型石墙： · 墙体生成时会击退周围的敌人； · 墙体完全形成后，可通过再次施放此技能来提前摧毁它。  若立刻再次施放此技能： · 自身将踏上石墙并沿其骑行； · 移动或陷入定身状态都将结束这段骑行。  若在3秒内受到过敌方英雄或建筑物的伤害，则无法施放此技能。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10146.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

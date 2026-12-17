@@ -1,0 +1,248 @@
+{
+  "champion_id": "sett",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "sett_passive",
+    "name": "沙场豪情",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          9.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "交替进行左右重拳攻击。右重拳会紧随着左重拳击出，并可额外造成9物理伤害。  每5%的已损失生命值，将提供0.25额外生命回复。"
+  },
+  "q": {
+    "id": "sett_q",
+    "name": "屈人之威",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0,
+          20.0,
+          35.0,
+          50.0
+        ],
+        "total_ad_ratio": 0.0001,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "摩拳擦掌，向敌方英雄移动时获得35%移动速度，持续1.5秒。  此外，强化接下来的两次普攻，额外造成5加上相当于目标1.6%最大生命值的物理伤害。"
+  },
+  "w": {
+    "id": "sett_w",
+    "name": "蓄意轰拳",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      14.0,
+      13.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "true",
+        "base_damage": [
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0028,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：将受到伤害的100%储存为豪意，最多储存345。豪意会在受到伤害4秒后快速衰减。  主动：消耗全部豪意，获得一道相当于100%所消耗豪意的护盾，该护盾会在3秒内衰减。随后打出强力一拳，对处于中心的敌人造成80加上相当于豪意消耗25%的真实伤害（最高167伤害）。未处于中心的敌人会转为受到物理伤害。"
+  },
+  "e": {
+    "id": "sett_e",
+    "name": "强手裂颅",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      11.0,
+      10.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          75.0,
+          100.0,
+          125.0
+        ],
+        "total_ad_ratio": 0.6,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将自己两侧的敌人抓起来猛撞到一起，对其造成88物理伤害，并令其减速50%，持续0.5秒。若在每侧都至少抓住了一名敌人，那么所有敌人还会被晕眩1秒。"
+  },
+  "r": {
+    "id": "sett_r",
+    "name": "叹为观止",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          300.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "冲向一名敌方英雄，顺势将其压制并带到空中然后猛砸到地上，并对着陆点附近的所有敌人造成200加上相当于被压制目标额外生命值35%的物理伤害，并使其减速99%，持续1秒。附近敌人距离着陆的位置越远，受到的伤害越低。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10068.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

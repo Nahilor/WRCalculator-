@@ -1,0 +1,223 @@
+{
+  "champion_id": "zoe",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "zoe_passive",
+    "name": "烟火四射！",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          9.0,
+          128.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在施放一次技能后，佐伊的下次普攻将额外造成9魔法伤害。"
+  },
+  "q": {
+    "id": "zoe_q",
+    "name": "飞星乱入！",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          45.0,
+          80.0,
+          115.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一颗飞星，根据其飞行距离对命中的第一个敌人造成48到120不断提升的魔法伤害。目标附近的敌人会受到80%伤害。  再次施放这个技能，可将飞星重新导向到自己附近的新位置。"
+  },
+  "w": {
+    "id": "zoe_w",
+    "name": "窃法巧手",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          25.0,
+          35.0,
+          45.0,
+          55.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：敌人在使用召唤师技能或主动装备时会掉落一个技能碎片。特定小兵被自身或附近友军击败后也会掉落一个技能碎片。拾取这些碎片后，即可使用一次相应技能。  被动：施放此技能或任一召唤师技能时，获得25%移动速度，持续2秒，并对近期攻击过的目标投出3颗飞弹。每颗飞弹造成25魔法伤害。  主动：施放一次自已拾取技能碎片的相应技能。"
+  },
+  "e": {
+    "id": "zoe_e",
+    "name": "催眠气泡",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "true",
+        "base_damage": [
+          40.0,
+          90.0,
+          140.0,
+          190.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "踢出一个气泡，造成40魔法伤害，如果未命中任何单位，则如陷阱一般留在原地。飞跃墙体后，气泡的距离会得到延长。  在一段延迟后，被气泡命中的目标会陷入昏睡状态，持续2秒。攻击和技能在命中目标时都会将其惊醒并造成200%伤害，最多可造成40真实伤害。"
+  },
+  "r": {
+    "id": "zoe_r",
+    "name": "折返跃迁",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      11.0,
+      8.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "传送到附近的一个位置1秒。然后传送回原来的位置。在此期间可以使用技能和攻击，但无法移动。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10014.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

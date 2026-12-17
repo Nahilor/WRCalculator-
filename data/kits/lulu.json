@@ -1,0 +1,201 @@
+{
+  "champion_id": "lulu",
+  "patch_version": "7.3h",
+  "archetype": "support",
+  "passive": {
+    "id": "lulu_passive",
+    "name": "皮克斯，仙灵伙伴",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          12.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "皮克斯会对璐璐攻击的目标连续发射3个魔法飞弹，造成共12魔法伤害，目标外的其他敌方单位可以格挡这些飞弹。  通过璐璐的技能，皮克斯可依附于其他英雄，若依附对象是敌人，皮克斯就会显露他们；若依附对象是队友，皮克斯则会辅助他们。"
+  },
+  "q": {
+    "id": "lulu_q",
+    "name": "闪耀长枪",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      7.0,
+      7.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          85.0,
+          120.0,
+          155.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "璐璐和皮克斯各发射一枚穿刺飞弹，对第一个命中的敌人造成50魔法伤害，并对后续敌人造成70%魔法伤害。  被飞弹命中的目标，移动速度降低80%并随时间衰减，持续2秒。"
+  },
+  "w": {
+    "id": "lulu_w",
+    "name": "奇思妙想",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "皮克斯在指定区域创造一个奇幻法阵，然后依附在第一个进入法阵的英雄身上5秒，对其施加额外效果。   依附队友：为其提供20%移动速度和25%攻击速度加成，持续3.5秒。   依附敌人：使敌人变形1秒。依附时将显露敌人。"
+  },
+  "e": {
+    "id": "lulu_e",
+    "name": "帮忙，皮克斯！",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "让皮克斯依附在目标敌方或我方英雄身上5秒。  依附队友：为其提供一个可吸收60伤害的护盾，持续2.5秒。  依附敌人：获得敌人的真实视野，并对其造成80魔法伤害。"
+  },
+  "r": {
+    "id": "lulu_r",
+    "name": "狂野生长",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "让一名我方英雄变大，并击飞附近的敌人。在接下来7秒内，我方英雄会获得250额外生命值加成，而其附近的敌人则会移动速度降低30%。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10048.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

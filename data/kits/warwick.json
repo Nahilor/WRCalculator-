@@ -1,0 +1,205 @@
+{
+  "champion_id": "warwick",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "warwick_passive",
+    "name": "血之饥渴",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          12.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.15,
+        "ap_ratio": 0.1,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普攻命中时可额外造成12魔法伤害。  低于50%生命值时，治疗相当于造成伤害100%的生命值。"
+  },
+  "q": {
+    "id": "warwick_q",
+    "name": "野兽之口",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      6.0,
+      6.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          12.0,
+          12.0,
+          12.0,
+          12.0
+        ],
+        "total_ad_ratio": 1.2,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.85,
+        "target_max_hp_ratio": [
+          0.06,
+          0.07,
+          0.08,
+          0.09
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "点击施放：向前猛扑，撕咬目标敌人，造成等同于70加上目标最大生命值6%的魔法伤害，并回复相当于自身造成伤害42.5%的生命值。  拖拽施放：跳到目标背后，跟随其移动。"
+  },
+  "w": {
+    "id": "warwick_w",
+    "name": "鲜血追猎",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      70.0,
+      60.0,
+      50.0,
+      40.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：标记生命值低于50%的敌方英雄，向标记目标移动时获得40%移动速度，在攻击生命值低于50%的任何敌人时获得60%攻击速度。若目标生命值低于35%，加成效果提升至原本的150%。  主动：短时间内提升视野范围且视野无视地形，感知全地图范围内的所有敌人，并标记距离最近的敌方英雄，持续8秒。与英雄战斗时无法使用。"
+  },
+  "e": {
+    "id": "warwick_e",
+    "name": "远祖嗥叫",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放： 获得35%伤害减免，持续2.5秒。效果结束时发出嗥叫，使附近敌人陷入恐惧并逃离自身，持续1秒，同时将其减速90%。  再次施放：提前发出嗥叫并结束技能，但伤害减免仍会持续至原定结束时间。  若在首次施放后的1秒内再次施放，则不会触发恐惧，返还45%冷却时间，并在再次施放后继续获得最多1秒的伤害减免。"
+  },
+  "r": {
+    "id": "warwick_r",
+    "name": "无尽束缚",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      90.0,
+      80.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          275.0,
+          450.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.67,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "根据移动速度向前猛扑一大段距离，落地后2.5秒内强化自身下一次普攻。  若强化普攻可命中敌方英雄，会扑向目标，压制对方1秒，并在此期间攻击目标4次，对其施加4次攻击特效，造成100魔法伤害。  在压制目标时，回复相当于自身造成伤害100%的生命值。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10131.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

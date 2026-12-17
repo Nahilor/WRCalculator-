@@ -1,0 +1,224 @@
+{
+  "champion_id": "gwen",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "gwen_passive",
+    "name": "千穿百孔",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0001,
+        "target_max_hp_ratio": [
+          0.01
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "攻击可以造成目标最大生命值1%的额外魔法伤害。对敌方英雄造成伤害时，为自己回复相当于此技能造成伤害70%的生命值，最多可回复12。"
+  },
+  "q": {
+    "id": "gwen_q",
+    "name": "快刀剪乱",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      5.0,
+      4.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "true",
+        "base_damage": [
+          14.0,
+          18.0,
+          22.0,
+          26.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.06,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：每次攻击命中敌人时叠加1层（最高可叠加4层，持续6秒）。  主动：进行两次剪切，每消耗一层即可多进行一次剪切。每次剪切造成14魔法伤害，最后一次剪切造成70魔法伤害。  每次攻击的中心都可造成真实伤害，并对命中的敌人造成千穿百孔。"
+  },
+  "w": {
+    "id": "gwen_w",
+    "name": "丝缕缠流",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤圣霭，持续4秒，令自己对区域外的所有敌人变为无法选中状态，直至离开区域位置。处于圣霭中时，获得18护甲与魔法抗性。  第一次试图自行离开圣霭的范围时，圣霭将随你移动。"
+  },
+  "e": {
+    "id": "gwen_e",
+    "name": "断续疾走",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.18,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "发动冲刺，并强化接下来的普攻，持续4秒。强化普攻会获得20%攻击速度加成，命中时获得10魔法伤害加成，和100范围加成。  第一次命中敌方英雄和小兵的强化普攻可返还此技能50%的冷却时间。"
+  },
+  "r": {
+    "id": "gwen_r",
+    "name": "引针簇射",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0,
+          50.0,
+          65.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.1,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：掷出1根针，造成35魔法伤害，并造成35%减速，持续1.5秒，并对所有命中的敌人造成千穿百孔。此技能可再次施放2次。  再次施放：射出3根针，造成总计105魔法伤害。  第三次施放：射出5根针，造成总计175魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10054.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

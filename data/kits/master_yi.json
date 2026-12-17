@@ -1,0 +1,198 @@
+{
+  "champion_id": "master_yi",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "master_yi_passive",
+    "name": "双重打击",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          15.0
+        ],
+        "total_ad_ratio": 1.5,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "连续四次普通攻击，第四次攻击将对目标进行双重打击，以造成81物理伤害。"
+  },
+  "q": {
+    "id": "master_yi_q",
+    "name": "阿尔法突袭",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          60.0,
+          100.0,
+          140.0
+        ],
+        "total_ad_ratio": 0.6,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "变为不可选取状态，并对最多4名敌人造成53物理伤害。如果没有其它目标，则会重复打击之前的目标，每次造成25%伤害。  每次普通攻击可减少此技能1秒冷却时间。"
+  },
+  "w": {
+    "id": "master_yi_w",
+    "name": "冥想",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      25.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "进行可持续4秒的引导，以获得55%伤害减免，并每秒回复40生命值。引导的前0.5秒内，伤害减免会提升至90%。"
+  },
+  "e": {
+    "id": "master_yi_e",
+    "name": "无极剑道",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "true",
+        "base_damage": [
+          40.0,
+          45.0,
+          50.0,
+          55.0
+        ],
+        "total_ad_ratio": 0.08,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：技能冷却完毕后，增加5攻击力。  主动：普通攻击附带30额外真实伤害。"
+  },
+  "r": {
+    "id": "master_yi_r",
+    "name": "高原血统",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：在达成击败或助攻的同时，减少冥想90%冷却时间，自身其余基础技能减少70%冷却时间。  主动：提升自身35%移动速度和30%攻击速度，并免疫所有减速效果，持续7秒。击败或者助攻都会延长该技能效果的持续时间。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10070.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

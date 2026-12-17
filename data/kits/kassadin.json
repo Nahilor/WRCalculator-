@@ -1,0 +1,248 @@
+{
+  "champion_id": "kassadin",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "kassadin_passive",
+    "name": "虚空之石",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在可见的敌人附近施放技能时，可获得一道吸收50魔法伤害的护盾，持续1.5秒。（冷却时间9秒。）"
+  },
+  "q": {
+    "id": "kassadin_q",
+    "name": "虚无法球",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          145.0,
+          210.0,
+          275.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射虚无法球，对首名命中的目标造成80魔法伤害，并使其沉默，持续1秒。"
+  },
+  "w": {
+    "id": "kassadin_w",
+    "name": "虚空之刃",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          80.0,
+          110.0,
+          140.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化自己的下一次普攻，获得250攻击范围，造成额外50魔法伤害，并回复已损失法力值的5%（攻击英雄时变为15%）。  如果攻击击败目标，则该技能的剩余冷却时间降低50%。"
+  },
+  "e": {
+    "id": "kassadin_e",
+    "name": "能量脉冲",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      10.0,
+      8.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对敌人造成60魔法伤害并令其减速30%，持续1秒。  附近区域内施放6次其它技能后，能量脉冲会得到增强，造成魔法伤害提升40%，且减速效果提升至90%。"
+  },
+  "r": {
+    "id": "kassadin_r",
+    "name": "虚空行走",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      5.0,
+      3.0,
+      2.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          100.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.015,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "瞬移至目标区域，对附近所有敌人造成88魔法伤害。 接下来在12秒内施放的虚空行走造成的伤害提升50%，消耗200%法力值（可叠加3次）。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10103.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

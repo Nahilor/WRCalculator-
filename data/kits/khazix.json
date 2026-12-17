@@ -1,0 +1,225 @@
+{
+  "champion_id": "khazix",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "khazix_passive",
+    "name": "无形威胁",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          23.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化下一次普攻，对敌方英雄造成额外23魔法伤害，并使其移动速度降低25%，持续2秒。  脱离敌方视野后，无形威胁立即刷新。"
+  },
+  "q": {
+    "id": "khazix_q",
+    "name": "品尝恐惧",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      4.0,
+      4.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          75.0,
+          110.0,
+          145.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.3,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "用利爪劈砍，造成75物理伤害。若目标孤立无援，伤害将增加110%。  进化收割利爪：攻击与品尝恐惧的范围增加50，对孤立无援的目标施放品尝恐惧时会返还40%冷却时间。"
+  },
+  "w": {
+    "id": "khazix_w",
+    "name": "虚空突刺",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      9.0,
+      9.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          110.0,
+          150.0,
+          190.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射爆炸性尖刺，对命中的敌人造成70物理伤害。若处于爆炸范围内，则为自己回复40生命值。  进化刺鞘：额外发射两根尖刺，令被命中目标显形并令其移动速度降低60%，持续2秒。"
+  },
+  "e": {
+    "id": "khazix_e",
+    "name": "跃击",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          65.0,
+          110.0,
+          155.0,
+          200.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "跃至目标区域，着陆时造成65物理伤害。  进化虫翼：跃击距离提升250，并在参与击败敌方英雄时，重置技能冷却时间。"
+  },
+  "r": {
+    "id": "khazix_r",
+    "name": "虚空来袭",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：该技能每升一级，可选择进化一项技能。  主动：变为隐形状态，并获得40%移动速度加成，持续1.25秒。该技能可在10秒内再次施放。  进化动态遮蔽：隐形时间延长至2秒，技能可在14秒内连续施放3次。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10017.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

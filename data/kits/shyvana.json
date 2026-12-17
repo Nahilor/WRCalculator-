@@ -1,0 +1,227 @@
+{
+  "champion_id": "shyvana",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "shyvana_passive",
+    "name": "龙血之力",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "击败大型野怪可获得8层龙血之力。  参与击败敌方英雄、击败峡谷先锋或纳什男爵，可获得15层龙血之力。  击败一条亚龙，可获得35层龙血之力。  每获得100层龙血之力，即可强化希瓦娜的一项技能。"
+  },
+  "q": {
+    "id": "shyvana_q",
+    "name": "龙牙突刺",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      6.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "total_ad_ratio": 1.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化下一次普攻为双重攻击，对目标造成62和13的双重物理伤害。普通攻击可以减少龙牙突刺0.5秒的冷却时间。  魔龙形态：扩大攻击范围，并对所有敌人施加普通攻击的攻击特效。  获得100层龙血之力，即可获得山脉之重，使魔龙形态下龙牙突刺命中的敌人移速额外降低30%。"
+  },
+  "w": {
+    "id": "shyvana_w",
+    "name": "烈火燎原",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0,
+          50.0,
+          65.0,
+          80.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.3,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在3秒内，对附近敌人造成每秒35魔法伤害，同时获得一个可持续衰减的30%移动速度加成。普通攻击可以额外延长该技能效果的持续时间，最多可延长4秒。  魔龙形态：扩张火圈，对更大的区域造成伤害。  获得200层龙血之力，即可获得云端之翼，使魔龙形态下的烈火燎原额外获得15%移动速度加成。"
+  },
+  "e": {
+    "id": "shyvana_e",
+    "name": "烈焰吐息",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "true",
+        "base_damage": [
+          60.0,
+          110.0,
+          160.0,
+          210.0
+        ],
+        "total_ad_ratio": 0.5,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一颗火球，对命中的敌人造成91魔法伤害并灼烧他们5秒。此外，希瓦娜的普通攻击会对被灼烧的敌人造成额外魔法伤害，伤害相当于对方3%的最大生命值。  魔龙形态：火球在撞击时会爆炸，在范围内造成172魔法伤害，并留下持续燃烧4秒的火焰，每秒对区域内敌人造成38魔法伤害和灼烧效果。  获得300层龙血之力，即可获得炼狱吐息，将魔龙形态下灼烧敌人所造成的伤害转化为真实伤害。"
+  },
+  "r": {
+    "id": "shyvana_r",
+    "name": "魔龙降世",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：每秒产生1怒气，每次普通攻击产生2怒气。达到100怒气时，即可施放魔龙降世，维持魔龙形态直至怒气耗尽。  主动：变身为巨龙，增加350生命值并飞至目标位置。沿途的敌人会受到150魔法伤害，并被震向目标区域。  获得400层龙血之力，即可获得海洋之息，在魔龙形态下获得10%全能吸血。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10049.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

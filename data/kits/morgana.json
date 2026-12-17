@@ -1,0 +1,227 @@
+{
+  "champion_id": "morgana",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "morgana_passive",
+    "name": "灵魂吸取",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "当技能对英雄、大型小兵、大型野怪造成伤害时，可获得相当于技能所造成伤害20%的生命值回复。"
+  },
+  "q": {
+    "id": "morgana_q",
+    "name": "暗之禁锢",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      9.0,
+      9.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          160.0,
+          240.0,
+          320.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.9,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "射出一枚暗黑能量形成的飞弹，对命中的第一名敌人造成禁锢，持续2秒，并造成80魔法伤害。"
+  },
+  "w": {
+    "id": "morgana_w",
+    "name": "折磨之影",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          7.0,
+          12.0,
+          17.0,
+          22.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.07,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对一片目标区域施展诅咒之影，持续5秒，每0.5秒对此区域内的敌人造成7魔法伤害。该伤害会基于目标已损失的生命值提升，最高可提升170%。  可对野怪造成195%伤害。 灵魂吸取触发时，该技能的剩余冷却时间将减少最大冷却时间的3.5%。"
+  },
+  "e": {
+    "id": "morgana_e",
+    "name": "黑暗之盾",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          150.0,
+          230.0,
+          310.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为一位我方英雄提供一道可吸收70魔法伤害的护盾，持续5秒。护盾在被打破或消散前会阻挡限制性效果。"
+  },
+  "r": {
+    "id": "morgana_r",
+    "name": "灵魂镣铐",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          225.0,
+          300.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "灵魂枷锁：对附近敌方英雄施加持续3秒的灵魂枷锁，立即造成150魔法伤害，并对其施加15%减速效果。  枷锁持续期间： · 提供目标视野； · 若目标未脱离范围，自身获得10%移速加成。  终结禁锢： 3秒后若仍与目标链接，将再次对其造成150魔法伤害和持续1.5秒的眩晕效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10028.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

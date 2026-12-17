@@ -1,0 +1,36 @@
+{
+  "id": "fiora",
+  "name": "Fiora",
+  "title": "the Grand Duelist",
+  "patch_version": "7.3h",
+  "range_type": "melee",
+  "resource_type": "mana",
+  "base_stats": {
+    "level_1": {
+      "health": 630.0,
+      "mana": 300.0,
+      "attack_damage": 70.0,
+      "armor": 42.0,
+      "magic_resist": 38.0,
+      "move_speed": 355.0,
+      "base_attack_speed": 0.69,
+      "attack_speed_ratio": 0.69,
+      "base_bonus_attack_speed": 0.16
+    },
+    "per_level": {
+      "health": 130.0,
+      "mana": 49.0,
+      "attack_damage": 4.55,
+      "armor": 4.8,
+      "magic_resist": 2.0,
+      "attack_speed": 0.026
+    }
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10032.js (version 7.3)",
+    "Riot Data Dragon 16.24.1 EN metadata & Base Attack Speed"
+  ],
+  "unverified_notes": [
+    "Auto-imported from Tencent Wild Rift API v7.3; verify any Patch 7.3h micro-adjustments and exact base AS ratio in Practice Tool."
+  ]
+}

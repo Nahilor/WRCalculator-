@@ -1,0 +1,201 @@
+{
+  "champion_id": "mordekaiser",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "mordekaiser_passive",
+    "name": "黑暗起兮",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.01
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得3%法术穿透 （随等级成长），且普攻额外造成30%魔法伤害。 每击败一个敌人，或施放基础技能、普攻命中敌方英雄或大型野怪时，都会获得1层黑暗起兮效果，持续5秒。叠至3层时，自身将笼罩在负能量场中。 负能量场每秒造成5法术强度（随等级成长）加上1%目标最大生命值（随等级成长）的魔法伤害并为自身提供3%移动速度（随等级成长），持续5秒。 击败敌人，或施放基础技能、普攻命中敌方英雄或大型野怪时将刷新负能量场的持续时间。"
+  },
+  "q": {
+    "id": "mordekaiser_q",
+    "name": "破灭之锤",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      6.0,
+      5.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          122.0,
+          171.0,
+          224.0,
+          279.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.74,
+        "ap_ratio": 1.015,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "用夜陨砸击地面，造成84魔法伤害。 如果此技能只命中了一个敌人，则伤害提升45%，造成122魔法伤害。"
+  },
+  "w": {
+    "id": "mordekaiser_w",
+    "name": "不坏之身",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：将自身造成的35%伤害和受到的7%伤害储存起来。对非英雄单位的伤害储存率为25%。 主动：获得相当于已储存伤害值的护盾，持续4秒。可再次施放此技能为自身回复相当于35%剩余护盾值的生命值。 最小护盾值相当于5%的生命值； 最大护盾值相当于30%的生命值。"
+  },
+  "e": {
+    "id": "mordekaiser_e",
+    "name": "断魂一扼",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      13.0,
+      11.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          80.0,
+          100.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.55,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将敌人拉向自身，对其造成60魔法伤害以及持续1秒的30%减速效果。"
+  },
+  "r": {
+    "id": "mordekaiser_r",
+    "name": "轮回绝境",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      105.0,
+      90.0,
+      75.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将自身和一名敌方英雄放逐至亡者领域，持续7秒。在此期间： · 偷取目标8%的核心属性（法术强度，攻击力，攻击速度，护甲，魔法抗性，最大） · 若击败了目标，则保留已偷取的属性，直至对方复活。 · 若未击败目标，窃取的属性将在技能结束时归还。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10035.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

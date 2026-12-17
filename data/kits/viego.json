@@ -1,0 +1,201 @@
+{
+  "champion_id": "viego",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "viego_passive",
+    "name": "君命已决",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "如果敌方英雄在受到佛耶戈伤害后的3秒内被击败，会变为一个在原地停留8秒的幽魂。佛耶戈可通过1秒的引导占据该英雄的躯壳，持续10秒，占据期间： · 不可被选中； · 可无消耗施放一次自身终极技能； · 朝敌方英雄移动时额外获得10%移动速度； · 获得该英雄的基础技能、普通攻击和装备的使用权； · 回复5%的目标最大生命值。"
+  },
+  "q": {
+    "id": "viego_q",
+    "name": "破败王剑",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      4.0,
+      4.0,
+      3.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total_ad_ratio": 0.15,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 普攻额外造成相当于目标3%当前生命值的物理伤害。  使用自身技能对敌人造成伤害后，5秒内对该目标发起的首次普攻会连续打击2次。第二次打击造成9物理伤害，并回复相当于实际伤害135%的生命值。此次伤害可以暴击，且受益于暴击伤害率。  被动增益在占据躯壳期间保留。  主动： 向前方戳刺，造成67物理伤害。此伤害受益于暴击几率和暴击伤害率，效能为60%。"
+  },
+  "w": {
+    "id": "viego_w",
+    "name": "千载幽咽",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          150.0,
+          220.0,
+          290.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.9,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "蓄力： 聚拢黑雾，蓄力最多3秒，期间自身的移动速度降低10%。 施放： 向前冲刺并掷出聚拢的黑雾之球，对命中的第一个敌人造成80魔法伤害，并基于蓄力时间对目标造成0.4-1.25秒的眩晕。"
+  },
+  "e": {
+    "id": "viego_e",
+    "name": "茫茫焦土",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      10.0,
+      8.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向前方派出一个幽鬼，幽鬼会用黑雾萦绕它命中的第一个地形，持续8秒。 在黑雾中将获得伪装状态，并提升自身25%移动速度和35%攻击速度。"
+  },
+  "r": {
+    "id": "viego_r",
+    "name": "痛贯天灵",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      75.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          12.0,
+          12.0,
+          12.0,
+          12.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "传送至附近的目标位置，并在抵达时对范围内的敌方英雄造成72物理伤害。该伤害受益于暴击几率和暴击伤害，效能为70%。  将范围内百分比生命值最低的敌方英雄选为主要目标，并额外造成相当于目标（14%+5%攻击力%额外攻击力）已损失生命值的物理伤害，同时使其减速99%，持续0.25秒。  主要目标附近的其他敌人将被击退。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10057.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

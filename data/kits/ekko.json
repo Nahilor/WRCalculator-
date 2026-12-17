@@ -1,0 +1,243 @@
+{
+  "champion_id": "ekko",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "ekko_passive",
+    "name": "Z型驱动共振",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          30.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对同个目标每使用三次普攻或伤害性技能可额外造成30魔法伤害。如果目标为英雄，将获得40%移动速度，持续2.5秒。"
+  },
+  "q": {
+    "id": "ekko_q",
+    "name": "时间卷曲器",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          90.0,
+          110.0,
+          130.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "投出一件时间装置，造成90魔法伤害。命中英雄或到达距离上限时，时间装置展开为一道力场，使移动速度降低30%。随后装置回到自己身上，造成70魔法伤害。"
+  },
+  "w": {
+    "id": "ekko_w",
+    "name": "时光交错",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      18.0,
+      16.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0003,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：针对低生命值目标的普攻可额外造成相当于已损失生命值3%的魔法伤害。  主动：发射一颗时空球体，持续1.5秒，使范围内的敌人移动速度降低40%。如果本人走进时间场，时间场会爆炸，对范围内的敌人造成晕眩，持续2.25秒，并赋予自身一道可吸收70伤害的护盾，持续2秒。"
+  },
+  "e": {
+    "id": "ekko_e",
+    "name": "相位俯冲",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向目标方向冲刺。接下来3秒内的首次普攻将获得250额外射程，并闪现至目标处，额外造成60魔法伤害。"
+  },
+  "r": {
+    "id": "ekko_r",
+    "name": "时空断裂",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      60.0,
+      40.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          200.0,
+          350.0,
+          500.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "变为不可选中状态，回到3.5秒前的所在位置，并回复150生命值，3.5秒内每损失1%生命值，回复量额外提升3%。  到达目的地时，对附近敌人造成200魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10011.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

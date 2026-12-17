@@ -1,0 +1,203 @@
+{
+  "champion_id": "veigar",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "veigar_passive",
+    "name": "超凡邪力",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每使用技能命中一名敌方英雄，可获得1层超凡邪力。  每使用技能消灭小兵或野怪，可获得1层超凡邪力。  参与击败敌方英雄，可获得7层超凡邪力。  超凡邪力已累计提供0法术强度。"
+  },
+  "q": {
+    "id": "veigar_q",
+    "name": "黑暗祭祀",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          65.0,
+          125.0,
+          185.0,
+          245.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.55,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "释放一束黑暗能量，对最先被命中的两个敌人造成65魔法伤害。"
+  },
+  "w": {
+    "id": "veigar_w",
+    "name": "黑暗物质",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      8.0,
+      8.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          160.0,
+          220.0,
+          280.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.95,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "从空中召唤黑暗物质，对目标造成100魔法伤害。  每50层超凡邪力可令此技能的冷却时间缩短10%。"
+  },
+  "e": {
+    "id": "veigar_e",
+    "name": "扭曲空间",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      17.0,
+      16.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤出一座牢笼，对经过它的敌人造成1.75秒的晕眩效果。牢笼将持续存在3秒。  黑暗物质快速施法时，会优先针对受扭曲空间击晕的敌人。"
+  },
+  "r": {
+    "id": "veigar_r",
+    "name": "能量爆裂",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      60.0,
+      55.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          185.0,
+          250.0,
+          315.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.75,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "用源力魔法引爆目标，对其造成185魔法伤害，并基于目标的已损失生命值提升0%-100%伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10122.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

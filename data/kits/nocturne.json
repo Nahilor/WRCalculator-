@@ -1,0 +1,224 @@
+{
+  "champion_id": "nocturne",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "nocturne_passive",
+    "name": "暗影之刃",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          12.0
+        ],
+        "total_ad_ratio": 1.2,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "暗影之刃：每过12秒就会强化自身下一次普攻，对目标及其周围敌人造成65物理伤害（120%攻击力）并根据命中目标的数量治疗自身，每命中一个目标回复16生命值。  除主目标外，此技能仅对小兵单位造成50%伤害且其提供的治疗效果减少50%。 此技能可对主目标产生暴击。 普通攻击可减少此技能1秒冷却时间，若目标为英雄或野怪，则会减少3秒。"
+  },
+  "q": {
+    "id": "nocturne_q",
+    "name": "梦魇之径",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      7.0,
+      7.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          60.0,
+          115.0,
+          170.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.85,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝目标方向施放一只暗影利爪，造成60物理伤害并留下一条持续5秒的幽灵影径，被命中的敌方英雄和大型野怪也会在移动时留下影径踪迹。  自身位于幽灵影径上时，额外获得10攻击力和20%移速加成效果。"
+  },
+  "w": {
+    "id": "nocturne_w",
+    "name": "黑暗庇护",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：获得35%攻速加成效果。  主动：展开一个可格挡一次敌方技能的暗影屏障，持续1.5秒。 成功格挡敌方技能将提升此技能的被动效果，转而获得70%攻击速度，持续5秒，并使自身周围敌人的移速降低20%，持续2秒。"
+  },
+  "e": {
+    "id": "nocturne_e",
+    "name": "无言恐惧",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          140.0,
+          200.0,
+          260.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：朝陷入恐惧的目标移动时获得90%移速加成效果。  主动：将梦魇植入目标的大脑中，在2秒内持续造成80魔法伤害，若持续时间内目标未能逃离技能影响范围，将被施加持续1.2秒的恐惧和移速降低90%效果。"
+  },
+  "r": {
+    "id": "nocturne_r",
+    "name": "鬼影重重",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      120.0,
+      100.0,
+      80.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          150.0,
+          275.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "使地图变暗，同时降低所有敌方英雄的视野范围并移除其友方视野，持续6秒。持续时间内可再次点击施放。  再次施放：突进到一名敌方英雄身边，对其造成150物理伤害，期间不可阻挡。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10151.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

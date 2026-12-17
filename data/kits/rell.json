@@ -1,0 +1,244 @@
+{
+  "champion_id": "rell",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "rell_passive",
+    "name": "溃敌沉力",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.05,
+        "magic_resist_ratio": 0.05,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "自身攻击或技能命中目标时： · 窃取敌人2.5%护甲和2.5%魔法抗性（可窃取总上限12.5%，单目标上限5层），持续5秒； · 普攻额外附带5魔法伤害。"
+  },
+  "q": {
+    "id": "rell_q",
+    "name": "裂阵",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      10.0,
+      9.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          130.0,
+          190.0,
+          250.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向前戳刺，造成70魔法伤害和持续0.65秒的眩晕效果，同时摧毁所有护盾。"
+  },
+  "w": {
+    "id": "rell_w",
+    "name": "驭铁术：轰落",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      9.0,
+      9.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          100.0,
+          130.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "骑乘形态  被动 - 铁骑疾行： · 骑乘状态下获得15移速加成。  主动 - 驭铁术：轰落： · 化马为甲，对敌人造成70魔法伤害； · 造成击飞效果； · 自身获得可吸收116伤害的护盾，持续至重新骑乘。  施放后会切换至披甲形态，并可施放驭铁术：驾临。"
+  },
+  "e": {
+    "id": "rell_e",
+    "name": "全速冲锋",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      13.0,
+      13.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0,
+          6.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0003,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使自身和一名指定的附近我方英雄获得10%移速加成，若未指定目标，则选择距离最近的我方英雄。  面向敌方英雄或彼此相对时，此加成提升至25%，持续3秒。  下一次发起攻击或施放裂阵会引爆一个区域，造成5.5%目标最大生命值的魔法伤害。"
+  },
+  "r": {
+    "id": "rell_r",
+    "name": "极涌",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      70.0,
+      65.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          120.0,
+          200.0,
+          280.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "爆发怒火，将区域内的敌方英雄拉向自身。 持续牵引：技能生效期间，怒火将不断地把范围内敌人拉向自身，并在2秒内持续造成共计120魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10116.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,5 +1,9 @@
 """Phase 4: Chronological combo & timed-fight simulation engine."""
 
+from wr_damage_lab.simulator.generic_simulator import (
+    simulate_generic_combo,
+    simulate_generic_timed_fight,
+)
 from wr_damage_lab.simulator.hwei_simulator import (
     simulate_hwei_combo,
     simulate_timed_hwei_fight,
@@ -28,6 +32,8 @@ __all__ = [
     "SimulationOptions",
     "parse_combo_string",
     "prestacked_item_bonus_stats",
+    "simulate_generic_combo",
+    "simulate_generic_timed_fight",
     "simulate_hwei_combo",
     "simulate_timed_hwei_fight",
     "simulate_timed_yone_fight",

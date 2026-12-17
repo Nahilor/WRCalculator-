@@ -1,0 +1,178 @@
+{
+  "champion_id": "nidalee",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "nidalee_passive",
+    "name": "寻觅",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "进入对局即拥有1级终极技能美洲狮形态。  丛林女王：位于草丛时获得10%移速加成；朝敌方英雄移动时，该加成提升至30%。 此效果离开草丛后仍会持续2秒。  捕猎标记：用标枪投掷或丛林伏击命中附近的敌方英雄或野怪时，会将其标记为被捕猎状态，持续4秒。标记目标会立即被显露，同时自身将获得10%移速加成；朝此目标移动时，该加成提升至30%。  两种移速加成可叠加，总加成上限为30%。"
+  },
+  "q": {
+    "id": "nidalee_q",
+    "name": "标枪投掷",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          90.0,
+          120.0,
+          150.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "投掷标枪，对命中目标造成90魔法伤害，此伤害随标枪飞行距离提升，最高可达225魔法伤害。"
+  },
+  "w": {
+    "id": "nidalee_w",
+    "name": "丛林伏击",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          10.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.04,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "放置一个持续120秒的隐形陷阱。敌人踩到陷阱时会被显露，每秒受到120魔法伤害，持续4秒。 最多可同时存在4（随等级成长）个陷阱。"
+  },
+  "e": {
+    "id": "nidalee_e",
+    "name": "野性奔腾",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为目标回复40生命值，同时提供持续7秒的30%攻速加成。 治疗量随目标已损失生命值提升，最高可达80生命值。"
+  },
+  "r": {
+    "id": "nidalee_r",
+    "name": "美洲狮形态",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： · 人类形态时，对目标施加捕猎标记将刷新此技能冷却时间； · 美洲狮形态时，基础技能伤害提升（基于此技能等级），并获得3额外护甲和魔法抗性。  主动 - 人类形态：变为美洲狮形态，获得近战攻击，主动技能将被替换为美洲狮形态技能。  主动 - 美洲狮形态：变为人类形态，获得远程攻击，主动技能将被替换为人类形态技能。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10084.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

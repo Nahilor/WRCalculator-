@@ -1,0 +1,224 @@
+{
+  "champion_id": "ahri",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "ahri_passive",
+    "name": "摄魂夺魄",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "用技能命中敌人时，会获得一层摄魂夺魄效果。获得3层效果后，下一次再用技能命中敌人，可回复40生命值。  如果对敌方英雄造成伤害后3秒内，该敌方英雄被消灭，则使用摄取的魂魄为自己回复80生命值。"
+  },
+  "q": {
+    "id": "ahri_q",
+    "name": "欺诈宝珠",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      7.0,
+      7.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "true",
+        "base_damage": [
+          40.0,
+          75.0,
+          110.0,
+          145.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "放出宝珠，沿途造成40魔法伤害，随后回收宝珠，返程造成40真实伤害。"
+  },
+  "w": {
+    "id": "ahri_w",
+    "name": "妖异狐火",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          45.0,
+          80.0,
+          115.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "提升45%移动速度，1.5秒内持续衰减，并放出三团狐火，搜索附近敌人主动出击，对其造成45魔法伤害。  除第一团狐火外，当敌人被后续狐火命中时，只会受到30%伤害。"
+  },
+  "e": {
+    "id": "ahri_e",
+    "name": "魅惑妖术",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "献出红唇热吻，对命中的第一个敌人造成60魔法伤害并施加魅惑，使其走向自己，持续1.4秒。"
+  },
+  "r": {
+    "id": "ahri_r",
+    "name": "灵魄突袭",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.35,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向前突进并发射灵魄弹，对3名附近敌人造成60魔法伤害。  此技能可在12秒内再次施放最多2次。  灵魄突袭期间，如果使用摄魂夺魄吞噬了敌方英雄的魂魄，则灵魄突袭的再次施放持续时间延长至10秒，同时额外获得一次灵魄突袭使用次数（最多可储存3次）。  升级时，冲刺范围也会提升。魂魄利箭会优先攻击敌方英雄。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10038.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

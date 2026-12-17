@@ -1,0 +1,200 @@
+{
+  "champion_id": "braum",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "braum_passive",
+    "name": "震荡猛击",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          45.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "通过普通攻击和寒冬之咬来对目标施加标记。在施加第一层标记后，我方英雄的普攻也会叠加此标记。  当目标身上的此标记达到4层，就会陷入晕眩1.25秒并承受45魔法伤害。"
+  },
+  "q": {
+    "id": "braum_q",
+    "name": "寒冬之咬",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          120.0,
+          180.0,
+          240.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射冰块，对命中的目标造成79魔法伤害并使其移速降低70%，持续2秒。"
+  },
+  "w": {
+    "id": "braum_w",
+    "name": "挺身而出",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      10.0,
+      9.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "跃向一名我方英雄或小兵。抵达时，布隆和队友都会获得10护甲和10魔法抗性加成。"
+  },
+  "e": {
+    "id": "braum_e",
+    "name": "坚不可摧",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      14.0,
+      12.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "举起盾牌并拦截飞行道具，抵挡来自正前方的首次伤害，且此后所承受的伤害将减免35%。  举起盾牌时，获得移动速度加成。"
+  },
+  "r": {
+    "id": "braum_r",
+    "name": "冰川裂隙",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      70.0,
+      65.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "猛击地面并砸开一道冰川裂隙，造成150魔法伤害并击飞敌人1秒。裂隙使敌人移速降低40%"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10021.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

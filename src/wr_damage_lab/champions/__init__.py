@@ -1,5 +1,17 @@
 """Phase 3: Champion-specific abilities and passive mechanics."""
 
+from wr_damage_lab.champions.generic import (
+    GenericChampionCalculator,
+    GenericEffectiveStats,
+    GenericSkillRanks,
+    apply_generic_stats,
+)
+from wr_damage_lab.champions.generic_kit import (
+    ChampionArchetype,
+    DamageComponentSpec,
+    GenericAbilitySpec,
+    GenericChampionKitDefinition,
+)
 from wr_damage_lab.champions.hwei import (
     HweiCalculator,
     HweiEffectiveStats,
@@ -37,8 +49,15 @@ from wr_damage_lab.champions.yone_kit import (
 )
 
 __all__ = [
+    "ChampionArchetype",
+    "DamageComponentSpec",
     "DevastatingFireData",
     "FateSealedData",
+    "GenericAbilitySpec",
+    "GenericChampionCalculator",
+    "GenericChampionKitDefinition",
+    "GenericEffectiveStats",
+    "GenericSkillRanks",
     "HweiCalculator",
     "HweiEData",
     "HweiEffectiveStats",
@@ -62,6 +81,7 @@ __all__ = [
     "YoneKitDefinition",
     "YonePassiveData",
     "YoneSkillRanks",
+    "apply_generic_stats",
     "apply_hwei_stats",
     "apply_way_of_the_hunter",
 ]

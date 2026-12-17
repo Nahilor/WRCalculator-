@@ -1,0 +1,200 @@
+{
+  "champion_id": "yasuo",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "yasuo_passive",
+    "name": "浪客之道",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "百折不屈： 移动时积攒剑意。剑意槽充满后，受到敌方英雄或野怪的伤害时，获得一道可吸收77伤害（随等级成长）的护盾，持续1秒。  向死而生： 暴击率暴击率加倍，但暴击时仅造成95%暴击伤害。"
+  },
+  "q": {
+    "id": "yasuo_q",
+    "name": "斩钢闪",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          50.0,
+          80.0,
+          110.0
+        ],
+        "total_ad_ratio": 1.05,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": true,
+    "description": "向前猛刺，以造成81物理伤害（可产生暴击，攻击速度越高，刺得越快）。若命中敌人，会获得一层旋风烈斩效果，积攒2层后，会形成可击飞敌人的旋风。  若在踏前斩的突进期间施放该技能，斩钢闪将呈环形出剑。"
+  },
+  "w": {
+    "id": "yasuo_w",
+    "name": "风之障壁",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      22.0,
+      20.0,
+      18.0,
+      16.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "形成一面气流之墙，可以阻挡敌方的所有飞行道具4秒。"
+  },
+  "e": {
+    "id": "yasuo_e",
+    "name": "踏前斩",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          90.0,
+          110.0,
+          130.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.2,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向目标敌人突进，造成70魔法伤害，并使下一次突进的基础伤害提升25%，最多增加75%。  在7秒内无法对同一敌人重复施放。  若在突进期间施放斩钢闪，斩钢闪将呈环状出剑。"
+  },
+  "r": {
+    "id": "yasuo_r",
+    "name": "狂风绝息斩",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      50.0,
+      40.0,
+      30.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          350.0,
+          500.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "闪烁到一名被击飞的敌方英雄身边，对其造成200物理伤害，并使范围内所有被击飞的敌人在空中多停留1.3秒。获得满额的剑意值，但会重置斩钢闪的旋风烈斩层数。  在接下来的15秒内，暴击会获得55%额外护甲穿透效果（仅作用于目标的额外护甲）。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10037.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

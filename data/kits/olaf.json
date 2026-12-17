@@ -1,0 +1,180 @@
+{
+  "champion_id": "olaf",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "olaf_passive",
+    "name": "狂战之怒",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每损失1%生命值，提升1%（随等级成长）攻速和0.2%（随等级成长）物理吸血。最多在损失70%生命值时获得70%（随等级成长）攻速和15%（随等级成长）物理吸血。"
+  },
+  "q": {
+    "id": "olaf_q",
+    "name": "逆流投掷",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      7.0,
+      7.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          115.0,
+          180.0,
+          245.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.05,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将战斧投至目标区域，对战斧穿过的敌人造成50物理伤害并降低其20%移动速度，持续2秒。被命中的敌方英雄护甲减少20%，持续4秒。  拾取斧头，可令该技能冷却时间减少4.5秒。"
+  },
+  "w": {
+    "id": "olaf_w",
+    "name": "残暴打击",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得35%攻击速度，持续4秒，同时获得一个可吸收105伤害的护盾，持续2.5秒，护盾值在自身损失70%生命值时达到上限。"
+  },
+  "e": {
+    "id": "olaf_e",
+    "name": "鲁莽挥击",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "true",
+        "base_damage": [
+          45.0,
+          95.0,
+          145.0,
+          195.0
+        ],
+        "total_ad_ratio": 0.55,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "挥舞双斧冲向敌人，对其造成81真实伤害。若敌人未被击败，自身会受到28真实伤害的反噬。  普通攻击会减少该技能1秒的冷却时间。  可对野怪造成95%伤害。"
+  },
+  "r": {
+    "id": "olaf_r",
+    "name": "诸神黄昏",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      60.0,
+      55.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：获得15护甲与魔法抗性。  主动：免疫控制效果，获得5攻击力，持续4秒。除此之外，技能施放后1秒内，向敌方英雄移动时还会获得20%移动速度加成。每次对一名敌方英雄进行普攻或施放鲁莽挥击时，诸神黄昏的持续时间将增加至2.5秒。  诸神黄昏可在被控制的状态下施放。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10106.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

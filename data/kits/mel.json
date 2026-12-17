@@ -1,0 +1,224 @@
+{
+  "champion_id": "mel",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "mel_passive",
+    "name": "灼灼之光",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.08,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普攻或技能造成伤害时，施加并刷新持续5秒的夺命残影： · 储存60外加3 *层数的魔法伤害； · 若储存伤害大于目标当前生命值与护盾值之和，则立即处决目标。  弹体迸发： · 施放技能后，下次普攻发射3个额外弹体； · 每个弹体造成3魔法伤害； · 此效果可叠加，最多积累9个额外弹体。"
+  },
+  "q": {
+    "id": "mel_q",
+    "name": "耀光齐射",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          11.0,
+          14.0,
+          17.0,
+          20.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.06,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "释放一道由7枚耀光飞弹组成的弹幕，飞弹会在目标周围爆炸。 每次爆炸造成11魔法伤害，总计可达77魔法伤害。"
+  },
+  "w": {
+    "id": "mel_w",
+    "name": "灵魂折镜",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      38.0,
+      36.0,
+      34.0,
+      32.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "生成一道围绕自身的屏障，可阻挡来自敌方英雄的飞行道具并免疫伤害，持续1秒。 屏障会反弹所阻挡的飞行道具，并为自身提供在1秒内持续衰减的30%移速加成。  被反弹的飞行道具造成相当于40%原伤害值的魔法伤害。"
+  },
+  "e": {
+    "id": "mel_e",
+    "name": "阳炎涡旋",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      11.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          55.0,
+          110.0,
+          165.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一颗阳炎法球，对中心区域的敌人造成55魔法伤害，并施加持续1.2秒的禁锢效果。  法球会在其周围逐渐形成外围妨害区域，对其中敌人施加30%减速效果，并每1秒造成20魔法伤害。  在敌人离开此区域后，减速与持续伤害效果仍会存留0.75秒。"
+  },
+  "r": {
+    "id": "mel_r",
+    "name": "鎏金蚀日",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      95.0,
+      80.0,
+      65.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          70.0,
+          80.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.08,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 提升夺命残影的伤害。 · 基础伤害： 60魔法伤害； · 每层额外伤害： 3魔法伤害。  主动： 对所有携有夺命残影的敌人释放能量，造成伤害。 · 基础伤害： 100魔法伤害； · 每层额外伤害： 4魔法伤害。  仅当至少一名敌方英雄携有夺命残影时才可施放。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10139.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

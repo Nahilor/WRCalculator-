@@ -1,0 +1,199 @@
+{
+  "champion_id": "nasus",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "nasus_passive",
+    "name": "吞噬灵魂",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得6%物理吸血加成。"
+  },
+  "q": {
+    "id": "nasus_q",
+    "name": "汲魂痛击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      6.0,
+      5.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          50.0,
+          80.0,
+          110.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "赋予武器能量，强化下一次普攻，造成额外20物理伤害。  若该技能击败目标，该技能所造成的伤害将增加5点（本局内有效）。"
+  },
+  "w": {
+    "id": "nasus_w",
+    "name": "枯萎",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "降低敌人35%移动速度，并使其攻击速度降低22.5%，持续5秒。在此期间，移速最低可降至45%。"
+  },
+  "e": {
+    "id": "nasus_e",
+    "name": "灵魂烈焰",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          90.0,
+          130.0,
+          170.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向目标区域释放灵魂烈焰，以造成50魔法伤害。接下来5秒，还将对区域内的敌人每秒造成11魔法伤害，并削弱其20%护甲。"
+  },
+  "r": {
+    "id": "nasus_r",
+    "name": "死神降临",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      80.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0001,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "释放一个具有强大魔力的沙漠风暴，为自身增加300生命值、40护甲和魔法抗性，持续12秒。与此同时，对附近敌人造成相当于其3%最大生命值的魔法伤害。风暴每秒伤害的最大值为240。  在此期间，汲魂痛击的冷却时间减少50%。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10065.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

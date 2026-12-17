@@ -1,0 +1,243 @@
+{
+  "champion_id": "lillia",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "lillia_passive",
+    "name": "梦满枝",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0001,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使用技能可播散梦尘，3秒间造成6%最大生命值的魔法伤害。若目标为大型野怪，在持续期间回复20生命值；若目标为英雄，在持续期间回复10生命值。"
+  },
+  "q": {
+    "id": "lillia_q",
+    "name": "飞花挞",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "true",
+        "base_damage": [
+          4.5,
+          5.5,
+          6.5,
+          7.5
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.02,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：使用技能命中目标即可获得4.5%移动速度，持续6秒，最多叠加4次。  主动：挥舞香炉，造成35魔法伤害，并对位于攻击范围外围的敌人额外造成35真实伤害。  可对野怪造成110%伤害。"
+  },
+  "w": {
+    "id": "lillia_w",
+    "name": "惊惶木",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          110.0,
+          150.0,
+          190.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.35,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "进行一次强力攻击，造成70魔法伤害。在打击中心的敌人将转为受到140魔法伤害。  对小兵造成50%伤害。"
+  },
+  "e": {
+    "id": "lillia_e",
+    "name": "流涡种",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          105.0,
+          140.0,
+          175.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.45,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "掷出一枚涡流种子，对落地位置的敌人造成70魔法伤害，使命中的敌人显露身形并减速40%，持续3秒。如果未击中任何敌人，种子会继续向前滚动，直到击中敌人或地形为止。"
+  },
+  "r": {
+    "id": "lillia_r",
+    "name": "夜阑谣",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      85.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          150.0,
+          200.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "让所有受到梦尘影响的敌方英雄进入困倦状态，持续1.5秒，并在之后陷入昏睡，持续2秒。  昏睡的敌人受到伤害醒来时，将额外受到100魔法伤害。  困倦的单位在持续期间内会遭到减速，并在之后陷入昏睡状态。 昏睡的单位无法移动或行动，只有受到敌方的非周期性伤害才会被唤醒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10135.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

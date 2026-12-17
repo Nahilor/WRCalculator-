@@ -1,0 +1,224 @@
+{
+  "champion_id": "akali",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "akali_passive",
+    "name": "我流忍法！潜龙印",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          37.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.65,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使用主动技能对敌方英雄造成伤害时，目标脚下会出现一个持续4秒的圆形光环。  阿卡丽穿过光环后，下一次普攻将被强化，以造成额外37魔法伤害，并扩大100攻击范围。"
+  },
+  "q": {
+    "id": "akali_q",
+    "name": "我流奥义！寒影",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0,
+          70.0,
+          105.0,
+          140.0
+        ],
+        "total_ad_ratio": 0.65,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "投掷五枚苦无，对命中目标造成77魔法伤害。在最大攻击范围边缘的敌人，移速降低50%，持续0.5秒。"
+  },
+  "w": {
+    "id": "akali_w",
+    "name": "我流奥义！霞阵",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      17.0,
+      16.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "生成一团可提供100最大能量值的烟雾，烟雾会存在5.5秒并持续扩散。在烟雾内，阿卡丽进入隐形状态，移速提升35%。"
+  },
+  "e": {
+    "id": "akali_e",
+    "name": "我流奥义！隼舞",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      13.0,
+      11.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          30.0,
+          60.0,
+          90.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.25,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：向后翻腾并投掷手里剑，对命中的目标造成46魔法伤害并将其标记3秒。 若未命中敌方目标，手里剑仍可命中并标记我流奥义！霞阵的烟雾。  再次点击施放：冲向标记目标，造成92魔法伤害。"
+  },
+  "r": {
+    "id": "akali_r",
+    "name": "我流秘奥义！表里杀缭乱",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      65.0,
+      45.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          200.0,
+          320.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "首次点击施放：朝敌方英雄冲刺，对其造成80魔法伤害。可在2.5秒后再次施放。  再次点击施放：朝目标方向冲刺，并基于目标已损失的生命值造成70至210魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10031.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

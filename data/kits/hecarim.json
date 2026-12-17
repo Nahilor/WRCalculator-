@@ -1,0 +1,227 @@
+{
+  "champion_id": "hecarim",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "hecarim_passive",
+    "name": "征战之路",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "提升0攻击力（随等级成长）。"
+  },
+  "q": {
+    "id": "hecarim_q",
+    "name": "暴走",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      4.0,
+      4.0,
+      3.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0,
+          15.0,
+          25.0,
+          35.0
+        ],
+        "total_ad_ratio": 1.1,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为长戟蓄力0.75秒，增加伤害面积。蓄力完成后自动施放，造成65物理伤害。 命中敌方英雄或大型野怪，可对其触发暴击暴击率，造成120%伤害，并获得18%移动速度移动速度加成，在3秒内持续衰减。在接下来8秒内再次施放技能，可造成120%的强化伤害。"
+  },
+  "w": {
+    "id": "hecarim_w",
+    "name": "恐惧之灵",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      15.0,
+      14.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          12.0,
+          18.0,
+          24.0,
+          30.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得6护甲护甲和魔法抗性魔法抗性，并对附近敌人造成每0.5秒一次的12魔法伤害，持续4秒。每命中一个单位，治疗自身5生命值。 对目标造成伤害时，可以基于自身所造成伤害回复生命值。"
+  },
+  "e": {
+    "id": "hecarim_e",
+    "name": "毁灭冲锋",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      17.0,
+      16.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0,
+          10.0,
+          15.0,
+          20.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.3,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得25%移动速度，在4秒里逐渐提高至55%移动速度。 5秒内，下次攻击会冲向敌人，额外造成5物理伤害并击退敌人，自身将紧追被击退的敌人。命中敌人会显露其视野。"
+  },
+  "r": {
+    "id": "hecarim_r",
+    "name": "暗影冲击",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      85.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤幽灵骑兵，并向前冲锋，造成150魔法伤害，命中敌人会显露其视野。在冲锋的终点释放一道冲击波，基于移动距离造成0.75到1.5秒的恐惧效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10019.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

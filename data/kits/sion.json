@@ -1,0 +1,227 @@
+{
+  "champion_id": "sion",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "sion_passive",
+    "name": "死亡荣耀",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每次消灭一个普通单位，可永久获得5额外生命值。消灭大型单位或参与击败敌方英雄时，可永久获得20额外生命值。  受到致命伤害后，可原地复活，使附近敌人陷入恐惧，持续1秒，并使其移动速度降低90%。复活后，可继续移动和发起攻击，但复活期间生命值迅速衰减。复活时将拥有100%生命值，以每秒1.75次的频率发动普攻，并获得100%物理吸血物理吸血，且普攻将对目标额外造成相当于其最大生命值10%的魔法伤害，对野怪最多可造成75额外伤害，并可对建筑造成50%伤害。  所有技能将被替换为死亡冲动，可提供67%移动速度移动速度，效果在2.38秒内不断衰减。"
+  },
+  "q": {
+    "id": "sion_q",
+    "name": "残虐猛击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          75.0,
+          100.0,
+          125.0
+        ],
+        "total_ad_ratio": 0.45,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "蓄力最多1.75秒，准备进行重击。  再次施放：使用战斧向下猛击，暂时令命中的敌人移动速度降低50%，持续0.25秒，并根据蓄力时间造成79至187的物理伤害。如果蓄力至少0.75秒，敌人将被击飞并晕眩，根据蓄力时间，持续1-2秒。  对小兵造成60%伤害，对野怪造成120%伤害。"
+  },
+  "w": {
+    "id": "sion_w",
+    "name": "灵魂熔炉",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          75.0,
+          100.0,
+          125.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得一道可吸收138伤害的护盾，持续6秒。若2秒后护盾仍然存在，即可再次施放并引爆护盾，对附近全体敌人造成60加上相当于其最大生命值10%的魔法伤害。  护盾会在6秒后自动引爆。对野怪最多可造成400额外伤害。"
+  },
+  "e": {
+    "id": "sion_e",
+    "name": "杀手怒吼",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      10.0,
+      9.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          75.0,
+          120.0,
+          165.0,
+          210.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.55,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "射出一道冲击波，造成75魔法伤害。令敌人移动速度降低50%，持续2.5秒；同时移除其20%护甲护甲，持续4秒。命中的非英雄单位会被击退。被击退单位命中的敌人也会受到同样的伤害和效果。"
+  },
+  "r": {
+    "id": "sion_r",
+    "name": "蛮横冲撞",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      70.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          150.0,
+          300.0,
+          450.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.4,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "以无法阻止的状态向一个方向猛冲，期间可控制方向。撞击敌人、建筑、地形，或再次点击施放方可停下脚步。  撞击敌人、建筑、地形或再次点击施放时，将大力猛击地面，造成150至 400的物理伤害，并基于蓄力时间，将敌人击晕并击飞，持续0.5-1.5秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10125.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

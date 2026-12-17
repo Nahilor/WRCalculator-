@@ -1,0 +1,177 @@
+{
+  "champion_id": "dr_mundo",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "dr_mundo_passive",
+    "name": "想去哪就去哪",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "抵抗第一个定身效果，转为损失3%当前生命值，并在附近掉落一个化学制品罐。取回化学制品罐，即可使此效果的冷却时间减少10秒，并回复4%最大生命值。（40秒冷却）  每5秒回复1%最大生命值。  如果敌方英雄先接触到化学制品罐，则会将其摧毁。"
+  },
+  "q": {
+    "id": "dr_mundo_q",
+    "name": "病毒屠刀",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "投掷一把屠刀，对命中目标造成相当于其20%当前生命值的魔法伤害（最小造成90伤害），并使其移动速度降低40%，持续2秒。  若屠刀命中敌人即可为自己回复25生命值；如果命中英雄或野怪，则回复50生命值。"
+  },
+  "w": {
+    "id": "dr_mundo_w",
+    "name": "电击疗法",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0,
+          40.0,
+          60.0,
+          80.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为电击器充能4秒，每秒对附近敌人造成20魔法伤害。  再次施放：引爆电击器，对附近敌人造成20魔法伤害。如果引爆时对敌人造成伤害，即可回复电击疗法期间所受伤害量15%的生命值。如果引爆时对英雄或野怪造成伤害，则转为回复30%生命值。"
+  },
+  "e": {
+    "id": "dr_mundo_e",
+    "name": "大力行医",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0,
+          20.0,
+          35.0,
+          50.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：增加15攻击力，并基于已损失生命值额外获得攻击力，最高可额外获得30攻击力。  主动：强化下一次普攻，以造成额外5物理伤害，并基于自身已损失生命值，最多可提升60%伤害。  若目标被击败，或目标为小型野怪，会将其击飞，并对受到撞击的敌人造成同等伤害。"
+  },
+  "r": {
+    "id": "dr_mundo_r",
+    "name": "极限剂量",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "蒙多医生提升基础生命值，数值相当于已损失生命值的25%。获得0攻击力、15%移动速度，持续10秒，期间回复最大生命值的15%。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10062.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

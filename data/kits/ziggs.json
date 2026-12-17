@@ -1,0 +1,248 @@
+{
+  "champion_id": "ziggs",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "ziggs_passive",
+    "name": "一触即发",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      24.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "自身所有技能均可对防御塔造成24%伤害。 强化弹跳炸弹，使其额外造成20魔法伤害，对防御塔造成32%伤害。 每施放一个技能，减少一触即发4秒冷却时间。"
+  },
+  "q": {
+    "id": "ziggs_q",
+    "name": "弹跳炸弹",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          135.0,
+          200.0,
+          265.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.65,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "扔出一个弹跳炸弹，对敌人造成70魔法伤害。"
+  },
+  "w": {
+    "id": "ziggs_w",
+    "name": "定点爆破",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          115.0,
+          160.0,
+          205.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "投掷一个可引爆的炸药包，对敌人造成70魔法伤害并击退他们。炸药包引爆时，自身也会被击退，但不会受伤。  若防御塔的生命值低于20%，炸药包可将其直接爆破。"
+  },
+  "e": {
+    "id": "ziggs_e",
+    "name": "海克斯爆破雷区",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      15.0,
+      15.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          105.0,
+          160.0,
+          215.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.35,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "布下一踩就炸的感应雷区，对踩雷的敌人造成50魔法伤害，并使其移速降低35%，持续2秒。  对重复踩雷的敌人，后续地雷爆炸造成的伤害会变低，伤害值相当于首发地雷的40%。地雷持续5秒。"
+  },
+  "r": {
+    "id": "ziggs_r",
+    "name": "科学的地狱火炮",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      75.0,
+      65.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          270.0,
+          375.0,
+          480.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.85,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "部署科学的地狱火炮，发射到极远的目标区域并爆炸，对区域内敌人造成270魔法伤害。 智能施法时，根据玩家操作设置的选项，搜索技能范围内的目标并发射火炮。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10087.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

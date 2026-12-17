@@ -1,0 +1,203 @@
+{
+  "champion_id": "viktor",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "viktor_passive",
+    "name": "光荣进化",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "参与击败敌人会获得海克斯碎片： · 击败小兵、普通野怪获得3个碎片； · 击败史诗级野怪、攻城单位、超级兵获得5个碎片； · 参与击败敌方英雄获得25个碎片。 每获得100个碎片即可永久进化一个主动技能。 所有基础技能都进化过后，海克斯核心将被完善，增强奥能风暴的威力。"
+  },
+  "q": {
+    "id": "viktor_q",
+    "name": "虹吸能量",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          70.0,
+          90.0,
+          110.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "引爆一个敌人，对其造成50魔法伤害并为自身施加一个可吸收30伤害的护盾，持续2.5秒。 在3.5秒内发起的下一次普攻将对敌人造成74额外魔法伤害。 进化（增益）：护盾可吸收的伤害提升至50，并获得持续2.5秒的30%移速加成。"
+  },
+  "w": {
+    "id": "viktor_w",
+    "name": "重力场",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "布置一个持续4秒的重力设备，对位于其中的敌人造成25%减速效果，且短暂延迟后还将每0.5秒对目标施加一层重力标记（最多3层）。 当标记叠加到3层时，目标将陷入眩晕1.5秒并清除所有标记，短时间内免疫重力标记效果。  进化（减速）：虹吸能量、海克斯射线和奥能风暴的首次伤害命中敌人都会对敌人额外施加20%减速效果。"
+  },
+  "e": {
+    "id": "viktor_e",
+    "name": "海克斯射线",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          115.0,
+          160.0,
+          205.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一束混乱射线，笔直地切割战场，对打击路径上的敌人造成70魔法伤害。 进化（地爆）：短暂延迟后，射线照射过的区域将产生爆炸，造成20魔法伤害。  操作方式 快速点击施放：根据智能施法设置，自动搜索周围的目标进行攻击。 拖动施放：拖动技能键选定打击路径的起点，根据智能施法设置，自动搜索周围的目标进行攻击。 精确施法： 1. 拖动技能键选定打击轨迹的起点，在技能施放前不可松开技能键； 2. 点击左上方对勾键（点击左上方返回键可取消确认），或等待固定时间（当设置中指定了瞄准确认停留时长时）； 3. 拖动技能键选择射线方向，松开施放。"
+  },
+  "r": {
+    "id": "viktor_r",
+    "name": "奥能风暴",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          175.0,
+          250.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在选定区域召唤一道持续5.5秒的奥能风暴，区域内的敌人的引导技能将被打断，并立即受到100魔法伤害，随后风暴每秒还会对范围内敌人造成50魔法伤害。  施放后拖动技能键：操控风暴进行移动。  进化（呼啸）：提升奥能风暴的移动速度。参与击败敌方英雄将强化风暴，延长持续时间3.5秒并扩大其肆虐范围，最多强化5次。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10144.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

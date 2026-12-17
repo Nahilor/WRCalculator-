@@ -1,0 +1,227 @@
+{
+  "champion_id": "fiddlesticks",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "fiddlesticks_passive",
+    "name": "巫骇草人",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "参与击败敌方英雄后，召唤一个持续3秒的草间人。 草间人将自动朝最近的一名敌方英雄移动，在抵达目标位置或持续时间结束时爆炸，对范围内所有敌方英雄施加恐惧效果。 同一时间最多只能存在1个草间人。"
+  },
+  "q": {
+    "id": "fiddlesticks_q",
+    "name": "恐惧",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      13.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          45.0,
+          70.0,
+          95.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 处于脱战状态且未被敌人视野发现时，或通过原地静止2秒伪装成草间人后，使用任一技能对敌人造成伤害将使其恐惧1.2秒。   主动：召唤群鸦，恐惧命中的目标1.2秒，并造成相当于其4%当前生命值的魔法伤害，最小伤害值为45。 若目标近期已受到恐惧，则此次伤害提升200%，但不再触发恐惧效果。"
+  },
+  "w": {
+    "id": "fiddlesticks_w",
+    "name": "五骨丰登",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      10.0,
+      9.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "汲取附近敌人灵魂2秒，每秒造成60魔法伤害。 汲取结束时，对目标造成相当于其10%已损失生命值的伤害。  痛苦转化：回复40%已造成伤害的生命值（按折前伤害计算）。  引导期间自身移速降低30%。 可随时再次施放以提前结束引导，若完整引导且未被打断，此技能剩余冷却时间减少50%。"
+  },
+  "e": {
+    "id": "fiddlesticks_e",
+    "name": "夜割",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          120.0,
+          170.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "挥舞夜之镰，对目标区域内敌人造成70魔法伤害，以及持续1.25秒的35%移速衰减，位于区域中心的敌人还会被沉默。"
+  },
+  "r": {
+    "id": "fiddlesticks_r",
+    "name": "群鸦风暴",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      80.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          30.0,
+          50.0,
+          70.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.1,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "引导1.5秒，然后闪烁到目标区域，召唤群鸦风暴，对范围内的敌人每0.25秒造成30魔法伤害，持续5秒，最多造成600魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10133.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

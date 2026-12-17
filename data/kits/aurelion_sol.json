@@ -1,0 +1,203 @@
+{
+  "champion_id": "aurelion_sol",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "aurelion_sol_passive",
+    "name": "星海焕然",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对敌人施放伤害型技能将获得星尘，星尘可强化自身技能。 星河冲荡：此技能爆发造成额外0%目标最大生命值的魔法伤害。 星穹流丽：提升0%的最大飞行距离。 星芒凝汇：提升0%的技能影响范围和0%的处决阈值。 星落 / 天瀑：提升0%的技能影响范围。"
+  },
+  "q": {
+    "id": "aurelion_sol_q",
+    "name": "星河冲荡",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          58.0,
+          73.0,
+          88.0,
+          103.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "喷吐星焰，持续3.25秒，对首名命中的敌人每秒造成58魔法伤害，同时对其附近的敌人造成等同于此伤害50%的伤害。 每对相同敌人吐息1秒，就会对目标造成爆发性的70 外加0%目标最大生命值的魔法伤害，如果目标是英雄，还将获得1星尘。"
+  },
+  "w": {
+    "id": "aurelion_sol_w",
+    "name": "星穹流丽",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      17.0,
+      16.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放： 朝一个方向飞行，在飞行期间星河冲荡没有冷却时间和最大引导时长，且伤害提升15%。 再次施放： 提前结束飞行。 如果自身造成伤害的英雄在3秒内被击败，则返还此技能90%的冷却时间。 飞行速度 = 300+100%移动速度。"
+  },
+  "e": {
+    "id": "aurelion_sol_e",
+    "name": "星芒凝汇",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0,
+          27.5,
+          35.0,
+          42.5
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤黑洞，对敌人每秒造成20魔法伤害，并将目标拖往黑洞的中心，持续5秒。 处于黑洞中心的敌人的生命值一旦低于5%，将会立即被击败。 当敌方英雄被困于黑洞范围内时，每秒将提供2星尘；当敌人在黑洞范围内被击败时，每个被击败的英雄和史诗级野怪都将提供5星尘，攻城车和大型野怪提供5星尘，小兵和小型野怪提供1星尘。"
+  },
+  "r": {
+    "id": "aurelion_sol_r",
+    "name": "星天落瀑",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      80.0,
+      75.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.65,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "星落：从诸天摘取一颗星星砸向地面，对范围内敌人造成150魔法伤害，并眩晕敌人1秒，且每命中一名敌方英雄都会获得8星尘。 每次收集65星尘都会将下一个星落转化为天瀑。 天瀑：从宇宙中将星座的怒火灌入地面，在更大的区域造成188魔法伤害，并击飞被命中的目标1秒，同时发出一道巨型冲击波，对敌方英雄和史诗级野怪造成150魔法伤害并对所有被命中的敌人造成50%减速，持续1秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10023.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

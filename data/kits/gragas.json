@@ -1,0 +1,229 @@
+{
+  "champion_id": "gragas",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "gragas_passive",
+    "name": "欢乐时光",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每次使用技能后都会喝一小杯，立即回复自身57生命值（8.5% 生命值）。"
+  },
+  "q": {
+    "id": "gragas_q",
+    "name": "滚动酒桶",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          65.0,
+          120.0,
+          175.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将酒桶滚到目标地点，到达目的地3秒后或再次点击施放，酒桶将会爆炸，对附近敌人造成65魔法伤害并使其移速降低30%，持续2秒。  技能造成的伤害和移速降低幅度会随着酒桶的发酵时间而提升，酒桶会在前1.5秒发酵，最高造成150%的效果。"
+  },
+  "w": {
+    "id": "gragas_w",
+    "name": "醉酒狂暴",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0004,
+        "target_max_hp_ratio": [
+          0.08,
+          0.08,
+          0.08,
+          0.08
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "举桶痛饮，降低11%自身所受伤害2.5秒，并强化下一次普攻为溅射攻击，以对附近的敌人造成额外的魔法伤害，伤害值相当于35加上目标最大生命值的8%。"
+  },
+  "e": {
+    "id": "gragas_e",
+    "name": "肉弹冲击",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          135.0,
+          200.0,
+          265.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向目标区域冲锋，在撞上第一个敌人后，对附近的所有敌人造成70魔法伤害，并将他们撞开，造成1秒晕眩效果。  若成功撞击到敌人，会减少该技能冷却时间3秒。"
+  },
+  "r": {
+    "id": "gragas_r",
+    "name": "爆破酒桶",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      70.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          200.0,
+          300.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "抛出酒桶。酒桶在着陆后会爆炸，对命中的敌人造成200魔法伤害，并且将他们从爆炸中心震开。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10089.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

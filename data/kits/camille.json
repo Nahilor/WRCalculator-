@@ -1,0 +1,232 @@
+{
+  "champion_id": "camille",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "camille_passive",
+    "name": "适应性防御",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对敌方英雄的普通攻击，能为自身提供一层专门吸收132物理/魔法伤害的护盾，持续2秒。"
+  },
+  "q": {
+    "id": "camille_q",
+    "name": "精准礼仪",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "true",
+        "base_damage": [
+          13.0,
+          14.0,
+          15.0,
+          16.0
+        ],
+        "total_ad_ratio": 1.3,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化下一次普通攻击，造成81物理伤害，并提高自身25%移动速度。  第一次攻击的1.6秒后，精准礼仪会自动强化下一次普通攻击，将伤害的40%转化为真实伤害。"
+  },
+  "w": {
+    "id": "camille_w",
+    "name": "战术横扫",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      13.0,
+      11.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          100.0,
+          130.0,
+          160.0,
+          190.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.03,
+          0.05,
+          0.07,
+          0.09
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝目标方向横扫切割，造成100 +目标最大生命值3%的物理伤害。  被外沿命中的敌人，移动速度降低80%，在2秒内持续衰减。自身根据对敌方英雄造成的伤害，回复80%生命值。"
+  },
+  "e": {
+    "id": "camille_e",
+    "name": "钩索",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      22.0,
+      20.0,
+      18.0,
+      16.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          60.0,
+          110.0,
+          160.0,
+          210.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.75,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：发射一个可附着在地形上的钩索，钩索碰到墙壁后会将自身迅速拉至钩索处。如果未命中，技能将进入3秒的冷却时间。  再次施放：从墙体上跳下，落地时造成60物理伤害。3秒内对敌方英雄进行的下一次普通攻击可以提供50%的攻击速度加成，持续5秒。若在冲刺时命中敌方英雄，还会将其击晕0.75秒，此技能的冷却时间也将减少5秒。"
+  },
+  "r": {
+    "id": "camille_r",
+    "name": "海克斯最后通牒",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      80.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          30.0,
+          30.0,
+          30.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "跃向目标，对目标造成相当于30加上其当前生命值的15%的魔法伤害，然后将其锁定在一个无法逃脱的区域，并震开其他敌人，持续2秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10055.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

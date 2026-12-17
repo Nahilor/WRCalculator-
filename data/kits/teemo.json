@@ -1,0 +1,200 @@
+{
+  "champion_id": "teemo",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "teemo_passive",
+    "name": "毒性射击",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          8.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普攻命中时造成8额外魔法伤害，且在4秒内，每秒额外造成8魔法伤害。"
+  },
+  "q": {
+    "id": "teemo_q",
+    "name": "致盲吹箭",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      8.0,
+      8.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          95.0,
+          140.0,
+          185.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对目标造成50魔法伤害并令其致盲1.25秒。"
+  },
+  "w": {
+    "id": "teemo_w",
+    "name": "小莫快跑",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动：若5秒内未受到来自敌方英雄或建筑物的伤害，移动速度提升15%。  主动：向前翻滚冲刺3秒，并因此获得该技能被动部分的双倍加成。这个移速加成效果在被攻击时也不会移除。"
+  },
+  "e": {
+    "id": "teemo_e",
+    "name": "游击队军备",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      25.0,
+      23.0,
+      21.0,
+      19.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "短暂延迟后，进入伪装状态。在草丛外移动超过3秒则会解除状态。  伪装状态结束后，获得30%的攻击速度加成，持续3秒。"
+  },
+  "r": {
+    "id": "teemo_r",
+    "name": "种蘑菇",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          225.0,
+          350.0,
+          475.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "布置一个蘑菇陷阱，陷阱会在被踩到时爆炸，3秒间造成225魔法伤害，并使敌人减速30%，持续3秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10046.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

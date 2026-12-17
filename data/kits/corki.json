@@ -1,0 +1,227 @@
+{
+  "champion_id": "corki",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "corki_passive",
+    "name": "海克斯科技军备",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "海克斯科技榴弹：普通攻击和咒刃效果造成16%额外真实伤害。  弹药包： 施放火箭轰击命中敌方英雄6次后，弹药包将送达自身位置，拾取弹药包即可获得4枚超级导弹。 弹药包最大存在时间为15秒。"
+  },
+  "q": {
+    "id": "corki_q",
+    "name": "磷光炸弹",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          120.0,
+          180.0,
+          240.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射炸弹，对区域内的敌人造成60魔法伤害，同时提供被命中英雄和目标区域的视野。"
+  },
+  "w": {
+    "id": "corki_w",
+    "name": "瓦尔基里俯冲",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "飞行一小段距离，留下一片燃烧2.5秒的区域，并对区域内的敌人造成最多150魔法伤害，每秒造成60魔法伤害。"
+  },
+  "e": {
+    "id": "corki_e",
+    "name": "格林机枪",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          35.0,
+          50.0,
+          65.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.55,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使用格林机枪扫射4秒，对目标造成最多80物理伤害，每秒造成20物理伤害，并削减目标12护甲和魔法抗性，持续2秒。"
+  },
+  "r": {
+    "id": "corki_r",
+    "name": "火箭轰击",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          140.0,
+          210.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.65,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝目标方向发射一枚导弹，命中首名目标后爆炸，对目标区域造成70物理伤害。  超级导弹：每发射的第三枚导弹为超级导弹，目标范围和爆炸半径扩大，并造成140物理伤害。  充能：此技能有4层充能，充能时间为16秒。每次对英雄的普攻会使充能时间缩短2秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10060.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

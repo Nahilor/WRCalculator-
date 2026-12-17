@@ -137,20 +137,20 @@ class AggregatedStats(BaseModel):
     def to_penetration_profile(self, damage_type: DamageType) -> PenetrationProfile:
         """Build a Phase 1 PenetrationProfile for physical or magical damage."""
         if damage_type == DamageType.PHYSICAL:
-            return PenetrationProfile(
+            return PenetrationProfile.model_construct(
                 flat_reduction=self.flat_armor_reduction,
                 pct_reduction=list(self.pct_armor_reduction),
                 pct_penetration=list(self.pct_armor_pen),
                 flat_penetration=self.flat_armor_pen,
             )
         if damage_type == DamageType.MAGICAL:
-            return PenetrationProfile(
+            return PenetrationProfile.model_construct(
                 flat_reduction=self.flat_magic_reduction,
                 pct_reduction=list(self.pct_magic_reduction),
                 pct_penetration=list(self.pct_magic_pen),
                 flat_penetration=self.flat_magic_pen,
             )
-        return PenetrationProfile()
+        return _EMPTY_PENETRATION
 
     def to_crit_config(
         self,
@@ -161,13 +161,16 @@ class AggregatedStats(BaseModel):
         mode: CritMode = CritMode.EXPECTED,
     ) -> CritConfig:
         """Build a Phase 1 CritConfig from aggregated crit stats."""
-        return CritConfig(
-            crit_chance=self.crit_chance * crit_chance_multiplier,
+        return CritConfig.model_construct(
+            crit_chance=max(0.0, self.crit_chance * crit_chance_multiplier),
             base_crit_multiplier=base_crit_multiplier,
             bonus_crit_damage=self.bonus_crit_damage,
             crit_damage_modifier=crit_damage_modifier,
             mode=mode,
         )
+
+
+_EMPTY_PENETRATION = PenetrationProfile()
 
 
 def aggregate_champion_stats(
@@ -206,7 +209,7 @@ def aggregate_champion_stats(
     cdr_pct = bonus.ability_haste / (100.0 + bonus.ability_haste) if bonus.ability_haste > 0 else 0.0
     move_speed = (base.move_speed + bonus.move_speed_flat) * (1.0 + bonus.move_speed_pct)
 
-    return AggregatedStats(
+    return AggregatedStats.model_construct(
         champion_id=champion.id,
         level=level,
         total_gold_cost=sum(item.cost for item in items),

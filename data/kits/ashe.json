@@ -1,0 +1,198 @@
+{
+  "champion_id": "ashe",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "ashe_passive",
+    "name": "冰霜射击",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普攻和伤害性技能命中敌人时，使其减速20%（随等级成长），持续2秒。  普攻对目标额外造成0%伤害。该伤害受益于暴击几率和暴击伤害，效能为95%。  普攻触发暴击时不会额外提高该次伤害，而是使目标减速40%（随等级成长），该减速效果会持续衰减。"
+  },
+  "q": {
+    "id": "ashe_q",
+    "name": "射手的专注",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 1.15,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：普攻叠加1层专注效果，持续4秒。  叠至4层即可施放此技能。  主动：获得20%攻击速度，持续6秒； 期间普攻转化为箭风齐射，对目标造成115%物理伤害。"
+  },
+  "w": {
+    "id": "ashe_w",
+    "name": "万箭齐发",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      12.0,
+      9.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          110.0,
+          150.0,
+          190.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对前方锥形区域发射5支箭，以造成70物理伤害。"
+  },
+  "e": {
+    "id": "ashe_e",
+    "name": "鹰击长空",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      45.0,
+      40.0,
+      35.0,
+      30.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "派出一只能在飞行时显露沿途敌方单位的猎鹰之灵。  再次点击施放：引爆猎鹰之灵，获得附近范围的视野5秒，且会令在爆炸范围内的敌方单位显形5秒。"
+  },
+  "r": {
+    "id": "ashe_r",
+    "name": "魔法水晶箭",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          200.0,
+          350.0,
+          500.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向前方射出魔法水晶箭，对命中的第一个敌方英雄造成200魔法伤害及晕眩效果。箭矢飞得越远，晕眩时间越长（晕眩上限：3.5秒）。  再次点击施放：进入飞箭视角，按住并拖动技能键即可控制其飞行路径。点击取消按钮，可停止操控。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10079.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

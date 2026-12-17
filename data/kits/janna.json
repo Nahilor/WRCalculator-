@@ -1,0 +1,177 @@
+{
+  "champion_id": "janna",
+  "patch_version": "7.3h",
+  "archetype": "support",
+  "passive": {
+    "id": "janna_passive",
+    "name": "顺风而行",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得5%移动速度加成。附近的我方英雄也会获得同样的移速加成。"
+  },
+  "q": {
+    "id": "janna_q",
+    "name": "飓风呼啸",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      1.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          90.0,
+          130.0,
+          170.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "蓄力0.75秒以召唤一股对沿途敌人造成50魔法伤害和击飞效果的强力旋风，旋风将在0.5秒内抵达终点。 每14秒积累一次该技能使用次数，最多可积累2次。"
+  },
+  "w": {
+    "id": "janna_w",
+    "name": "和风守护",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          90.0,
+          130.0,
+          170.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "提升自身10%移动速度，持续2秒。风灵将自动搜索范围内最近的3个英雄目标，对我方目标提供移动速度加成，对敌方目标造成50魔法伤害。"
+  },
+  "e": {
+    "id": "janna_e",
+    "name": "风暴之眼",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      14.0,
+      12.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "迦娜召唤庇佑之风，给自身以及血量最少的我方英雄施加一层可吸收80伤害的护盾，并为目标额外提供10攻击力，持续3秒"
+  },
+  "r": {
+    "id": "janna_r",
+    "name": "复苏季风",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      75.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤强大的魔法季风来围绕自己，击退敌人，并对附近的队友进行每秒50生命值的治疗，持续3秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10075.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

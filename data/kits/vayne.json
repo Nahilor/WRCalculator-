@@ -1,0 +1,204 @@
+{
+  "champion_id": "vayne",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "vayne_passive",
+    "name": "暗夜猎手",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向敌方英雄移动时，获得10移动速度加成。 终极时刻：提升加成效果，获得70移动速度加成。"
+  },
+  "q": {
+    "id": "vayne_q",
+    "name": "闪避突袭",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      4.0,
+      3.0,
+      2.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "total_ad_ratio": 0.5,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向前翻滚并强化下一次普攻以造成额外30物理伤害。  终极时刻：施放时获得1秒隐形效果。"
+  },
+  "w": {
+    "id": "vayne_w",
+    "name": "圣银弩箭",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      17.0,
+      16.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "true",
+        "base_damage": [
+          50.0,
+          65.0,
+          80.0,
+          95.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：对同一目标进行连续三次的普通攻击或技能施放，额外造成相当于其6%最大生命值的真实伤害。  主动：获得10%攻击速度和10%全能吸血，持续3秒。"
+  },
+  "e": {
+    "id": "vayne_e",
+    "name": "恶魔审判",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      21.0,
+      18.0,
+      15.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          80.0,
+          110.0,
+          140.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.55,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向敌人发射巨型弩箭，造成50物理伤害并击退目标。若敌人撞击到墙体上，则会受到额外105物理伤害，并晕眩1.5秒。"
+  },
+  "r": {
+    "id": "vayne_r",
+    "name": "终极时刻",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "增加30攻击力并强化暗夜猎手和闪避突袭，持续8秒。  当被薇恩所伤害的敌方英雄在3秒内阵亡，该技能的持续时间将延长4秒，最多延长至8秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10010.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

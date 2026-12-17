@@ -135,7 +135,10 @@ $$\text{MoveSpeed}_{\text{raw}} = (\text{BaseMS} + \text{FlatMS}) \cdot (1 + \te
   - Computes effective HP with Shieldbow / Sterak's / Maw / Bloodthirster Ichorshield / Rookern / Tier-3 boots shields, Plated Steelcaps (`-10%` physical) & Mercury's Treads (`-12%` magic), Death's Dance Cauterize stagger (`×1.15`), and fight-window lifesteal/omnivamp/Conqueror sustain capped at `60%` max HP.
 - **Constraints & Synergy-Bucketed Search**:
   - Enforces Wild Rift build constraints (`<= 1` boots, `<= 5` non-boots, unique item IDs, `exclusive_group` mutual exclusion, `max_gold` budget, `min_effective_crit_chance`, `fixed_item_ids`, `excluded_item_ids`).
-  - Supports exact pruned backtracking (`beam_width=None`), synergy-bucketed staged beam search (retaining top overall, top Crit-bearing, and top Attack-Speed/On-Hit builds at each stage plus 1-swap refinement on top 5 seeds), multi-target `WeightedTarget` breakdown aggregation, and level-scaled progression targets (`scale_target_by_level=True` from `0.35x` to `1.00x`).
+  - Supports exact pruned backtracking (`beam_width=None`), synergy-bucketed staged beam search (with 1-item solo + synergy shortlist pre-filtering `beam_shortlist_core` / `beam_shortlist_boots`, canonical `eval_cache`, `collect_events=False` during search + top-K event hydration, and 1-swap local search refinement), multi-target `WeightedTarget` aggregation, and level-scaled progression targets (`scale_target_by_level=True` from `0.35x` to `1.00x`).
+- **Strongest Champion Leaderboard (`rank_strongest_champions`)**:
+  - Evaluates all **144** champions (hand-verified `yone` and `hwei` + 142 official Tencent Wild Rift v7.3 / Data Dragon `GenericChampionKitDefinition` kits) with role & AD/AP-scaling-matched candidate item/rune pools (`kit_prefers_ap`) and ranks champions by `burst_ttk` (Fastest Kill), `total_damage`, or `dps`.
+  - Automatically imported champion kits (`data/kits/*.json`, excluding `yone` and `hwei`) preserve raw source provenance in `sources` and parser disclaimers in `unverified_notes` for complex multi-form/stacking mechanics.
 
 ---
 

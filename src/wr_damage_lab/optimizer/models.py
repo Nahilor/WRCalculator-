@@ -48,6 +48,8 @@ class OptimizerConfig(BaseModel):
     refine_by_1_swap: bool = True
     top_k: int = Field(default=5, ge=1, le=50)
     beam_width: int | None = Field(default=None, ge=1)
+    beam_shortlist_core: int = Field(default=20, ge=4, le=100)
+    beam_shortlist_boots: int = Field(default=3, ge=1, le=14)
     max_exhaustive_evaluations: int = Field(default=20000, ge=100)
 
 

@@ -1,0 +1,177 @@
+{
+  "champion_id": "bard",
+  "patch_version": "7.3h",
+  "archetype": "support",
+  "passive": {
+    "id": "bard_passive",
+    "name": "旅者的召唤",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "调和之音：收集地图上被引来的调和之音以获得增益效果。 当自身移动到调和之音附近时，会自动收集并获得以下增益： · 持续20秒的24%非战斗状态移速加成（最多可叠加10次，上限150%）； · 400经验值； · 回复12%最大法力值。 每个音符的持续时间为10分钟。 在游戏时间达到5分钟后，每过1分钟，就会提升20经验值。  木灵：每过7秒，即可召唤一个木灵跟随自身（上限1个），木灵可强化自身并基于已收集到的调和之音层数带来额外效果： · 消耗一个木灵强化自身普攻，造成35外加12（每3层调和之音）的额外魔法伤害； · 拥有3层调和之音时，额外造成25%移速降低效果，持续1秒； · 拥有9层调和之音时，额外命中目标周围及其身后的一片区域； · 拥有27层调和之音时，增加额外命中的区域范围。  木灵的生成时间、减速效果和跟随数量都会随着已收集的调和之音层数而提升。"
+  },
+  "q": {
+    "id": "bard_q",
+    "name": "星界束缚",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一束能量弹，对第一个命中的目标造成80魔法伤害和持续1.1秒的60%移速降低效果。   能量弹命中首个目标后，还会再飞行一段距离。 若在此期间命中了第二个敌人或墙体，将对第二个敌人造成相同伤害，且所有命中目标都会被晕眩1.1秒。"
+  },
+  "w": {
+    "id": "bard_w",
+    "name": "游神圣坛",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      14.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "祭起一座不断生长，5秒后达到最大效果的生命圣坛，首名进入圣坛的我方英雄将获得持续1.5秒的22.5%移速加成效果，并回复至少50生命值。 5秒后，回复效果将提升至100。  充能：此技能有2层充能。  最多可同时祭起3座圣坛。 若有敌方英雄进入，圣坛将被摧毁。"
+  },
+  "e": {
+    "id": "bard_e",
+    "name": "神奇旅程",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      19.0,
+      17.0,
+      16.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在附近地形开启一道单向传送门，持续10秒。 传送门附近的任何英雄都可以通过点击塔键进行传送。  我方英雄的传送速度比敌方英雄快50%。"
+  },
+  "r": {
+    "id": "bard_r",
+    "name": "调和命运",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在选定区域投射神奇防护罩，位于其中的所有单位与建筑物都会进入持续2.5秒的凝滞状态，期间免疫伤害，无法行动且不可选取。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10105.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

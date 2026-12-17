@@ -1,0 +1,200 @@
+{
+  "champion_id": "annie",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "annie_passive",
+    "name": "嗜火",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在施放4个技能后，下一个伤害类技能将会击晕敌人1秒。"
+  },
+  "q": {
+    "id": "annie_q",
+    "name": "碎裂之火",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.85,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "投掷一个火球，命中后爆炸，并对爆炸范围内的所有敌人造成80魔法伤害。如果敌人被该技能击败，则返还技能的法力消耗，并使其冷却时间减半。"
+  },
+  "w": {
+    "id": "annie_w",
+    "name": "焚烧",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      8.0,
+      8.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          130.0,
+          190.0,
+          250.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向锥形区域施放一道烈焰，对区域内的所有敌人造成70魔法伤害。"
+  },
+  "e": {
+    "id": "annie_e",
+    "name": "熔岩护盾",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为自己和提伯斯提供一个吸收50伤害的护盾，持续3秒，并获得25%逐渐衰减的移动速度加成，持续3秒。"
+  },
+  "r": {
+    "id": "annie_r",
+    "name": "提伯斯之怒",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          130.0,
+          230.0,
+          330.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤提伯斯，对目标区域内的敌人造成130魔法伤害。在接下来20秒内，提伯斯的普攻会造成70魔法伤害。 在下列情况中，提伯斯会触发暴怒效果（获得100%移动速度和210%攻击速度）： 刚被召唤出来时、飞扑敌人后、安妮死亡时。 再次释放：命令提伯斯飞扑目标，飞扑时不可阻挡，落地时造成110魔法伤害并将目标击飞。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10036.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

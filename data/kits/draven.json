@@ -1,0 +1,208 @@
+{
+  "champion_id": "draven",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "draven_passive",
+    "name": "德莱文联盟",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每接住一柄旋转飞斧或击败一个敌方单位，将获得一层崇拜效果。  当击败英雄时，获得额外60+(崇拜层数)*3的赏金，并消耗所有崇拜层数。  被击败时，崇拜层数减半。"
+  },
+  "q": {
+    "id": "draven_q",
+    "name": "旋转飞斧",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          45.0,
+          50.0,
+          55.0,
+          60.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得旋转飞斧，使下一次普攻附带额外45物理伤害。  投掷出的飞斧会从目标身上弹回。如果成功接住，会立刻准备好下一发旋转飞斧。  可同时持有两柄旋转飞斧。"
+  },
+  "w": {
+    "id": "draven_w",
+    "name": "血性冲刺",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [
+      0.25,
+      0.3,
+      0.35,
+      0.4
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "攻击速度提升25%，持续3秒。移动速度提升50%，且在1.5秒内持续衰减。  接住旋转飞斧，可重置技能冷却时间。"
+  },
+  "e": {
+    "id": "draven_e",
+    "name": "开道利斧",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          75.0,
+          120.0,
+          165.0,
+          210.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "快速扔出斧头，对目标造成75物理伤害，将其击退并使其移速降低25%，持续2秒。"
+  },
+  "r": {
+    "id": "draven_r",
+    "name": "冷血追命",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          300.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "掷出两柄大斧，对命中的敌人造成200物理伤害。  大斧抵达地图边缘、命中敌方英雄或再次施放此技能时，将调转方向并返回自身。  命中敌方英雄时，若目标的当前生命值低于自身的崇拜层数，则将其处决。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10077.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

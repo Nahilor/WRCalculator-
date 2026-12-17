@@ -1,0 +1,224 @@
+{
+  "champion_id": "lucian",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "lucian_passive",
+    "name": "圣光银弹",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0
+        ],
+        "total_ad_ratio": 0.1,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每使用一个技能后，3.5秒内的下一次普攻将会连续发射两发子弹。  第二发子弹将对目标造成45%（随等级成长）物理伤害，对小兵造成的伤害提升至100%。第二发子弹视为独立攻击，可施加攻击特效，产生暴击暴击率。  警惕：当获得了我方英雄给予的回复效果或护盾，或自身附近的敌方英雄被 定身类效果控制时，下两次普攻造成额外26魔法伤害（最多可储存4次强化普攻）。"
+  },
+  "q": {
+    "id": "lucian_q",
+    "name": "透体圣光",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          75.0,
+          125.0,
+          175.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "射出一束射穿敌方单位的透体圣光，对一条直线上的敌人造成75物理伤害。"
+  },
+  "w": {
+    "id": "lucian_w",
+    "name": "热诚烈弹",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      11.0,
+      10.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          75.0,
+          125.0,
+          175.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.9,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一枚飞弹，飞弹会在命中敌人时或者到达终点时爆炸。爆炸会造成75魔法伤害，短暂显露并标记敌人，持续6秒。  每当我方英雄对一名被标记的敌人造成伤害，将获得65移动速度，持续1秒。  在我方英雄触发标记时，会为自身施加警惕效果。"
+  },
+  "e": {
+    "id": "lucian_e",
+    "name": "冷酷追击",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      18.0,
+      15.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "冲刺一小段距离。  每当圣光银弹命中一名敌人时，此技能冷却时间减少1秒（若命中目标为英雄，则减少2秒）。"
+  },
+  "r": {
+    "id": "lucian_r",
+    "name": "圣枪洗礼",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          25.0,
+          30.0
+        ],
+        "total_ad_ratio": 0.25,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝目标方向快速射击3秒，共发射20发子弹（最多46颗）。 每发子弹对命中的首个敌人造成35物理伤害。  子弹数量受益于自身的暴击几率和暴击伤害，效能为100%。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10042.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -26,8 +26,10 @@ from wr_damage_lab.ui import (
 
 def test_all_items_runes_and_yone_have_local_icons() -> None:
     db = load_game_database()
+    assert len(db.champions) == 144
+    for champ_id in db.champions:
+        assert get_icon_path("champions", champ_id) is not None, f"Missing icon for champion {champ_id}"
     for champ_id in ("yone", "hwei"):
-        assert get_icon_path("champions", champ_id) is not None
         for suffix in ("passive", "q", "w", "e", "r"):
             assert get_icon_path("champions", f"{champ_id}_{suffix}") is not None
 
@@ -168,6 +170,13 @@ def test_streamlit_app_renders_and_handles_interactions() -> None:
     champ_sb.select("hwei").run()
     assert not at.exception
     assert at.session_state["champion_id"] == "hwei"
+    assert any("Total Combo Damage" in m.label for m in at.metric)
+
+    # Switch champion to an imported Wild Rift champion (Aatrox) and verify UI renders cleanly
+    champ_sb = next(sb for sb in at.selectbox if sb.label == "Champion")
+    champ_sb.select("aatrox").run()
+    assert not at.exception
+    assert at.session_state["champion_id"] == "aatrox"
     assert any("Total Combo Damage" in m.label for m in at.metric)
 
 

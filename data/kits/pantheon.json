@@ -1,0 +1,227 @@
+{
+  "champion_id": "pantheon",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "pantheon_passive",
+    "name": "矢志不退",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在发起5次普攻或技能后，下个基础技能会被强化。"
+  },
+  "q": {
+    "id": "pantheon_q",
+    "name": "贯星长枪",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      8.0,
+      7.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          120.0,
+          160.0,
+          200.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "点击施放：向前猛刺，以造成80物理伤害，并返还60%的技能冷却时间。  蓄力施放：投掷长枪，对第一个命中敌人造成同等伤害，并对后续目标所造成的伤害减少50%。  对生命值低于25%的敌人产生暴击，并造成120物理伤害。  矢志不退：造成额外30物理伤害。"
+  },
+  "w": {
+    "id": "pantheon_w",
+    "name": "斗盾跃击",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          120.0,
+          170.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "冲向一名敌军，将其击晕1秒，并造成70物理伤害。  矢志不退：下一次普攻会被强化，连续挥击3次，共造成87物理伤害。"
+  },
+  "e": {
+    "id": "pantheon_e",
+    "name": "神佑枪阵",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "total_ad_ratio": 1.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "格挡所有来自前方的非防御塔伤害1.5秒，并对扇形范围内敌人造成64物理伤害。最后向前猛击，造成60物理伤害。  矢志不退：猛击结束后，将获得60%移动速度加成，持续2.5秒。"
+  },
+  "r": {
+    "id": "pantheon_r",
+    "name": "大荒星陨",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      80.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          300.0,
+          500.0,
+          700.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：获得10%护甲穿透。  主动：蓄积力量并腾空而起。从空中投掷长矛，在小范围内造成40物理伤害，并使移速降低50%，持续2秒。  落地时轰击目标区域，造成最高300魔法伤害。  施放该技能后，会立刻使矢志不退准备就绪。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10030.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

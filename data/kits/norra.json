@@ -1,0 +1,253 @@
+{
+  "champion_id": "norra",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "norra_passive",
+    "name": "寄情琐物",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          15.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "琐物： 每隔21秒（随等级成长），下一次施放自身技能会在战场留下持续4秒的琐物。   当敌方英雄触碰到琐物时，其效果将被激活，并朝目标发射魔法能量，造成20魔法伤害。 使用基础技能命中英雄目标会使此效果的冷却时间缩短20%。"
+  },
+  "q": {
+    "id": "norra_q",
+    "name": "回忆涌现",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      6.0,
+      5.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          55.0,
+          110.0,
+          165.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动：此技能对被线缕印记增大体型的目标额外造成1% ~ 2.5%目标最大生命值的魔法伤害（随等级成长）。  主动 - 按住蓄力：开始积蓄回忆，同时自身受到20%减速；蓄满后若维持蓄力，减速提升至30%，且发射时自身会向后小幅位移。  主动 - 松开施放：将积攒的回忆释放，朝指定方向蓄力并发射魔法能量弹，能量弹会在命中首个英雄时停下，对目标及其周围敌人造成55魔法伤害。  蓄力期间： · 可自由调整方向； · 能量弹射程随蓄力时间逐渐提升； · 能量弹伤害随蓄力时间逐步增加，最多可提升140%（最大伤害值为77）； · 满蓄力状态下，激活范围内所有琐物，命中目标视为琐物激活目标。"
+  },
+  "w": {
+    "id": "norra_w",
+    "name": "奇异旅程",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      23.0,
+      22.0,
+      21.0,
+      20.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          65.0,
+          105.0,
+          145.0,
+          185.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在指定圆形区域揭示神奇传送门，对范围内所有敌人造成65魔法伤害，并将其放逐至异空间，持续1.5秒。  目标在异空间内时： · 无法攻击、施法，但仍可移动； · 持续受到80%减速效果。  1.5秒后，目标将被传送门抛回至当前位置，且减速效果仍会存续0.75秒。"
+  },
+  "e": {
+    "id": "norra_e",
+    "name": "思乡线缕",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      10.0,
+      9.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          120.0,
+          170.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：琐物对激活目标造成伤害时，会为其施加线缕印记。  主动：在目标横向区域两侧揭示传送门，短暂延迟后发射交织的缠绕线缕，对范围内所有敌人造成70魔法伤害，并施加线缕印记。  带有线缕印记的目标将受到以下效果影响： · 持续2秒的20%减速效果； · 在4秒内，目标的体型将被增大。"
+  },
+  "r": {
+    "id": "norra_r",
+    "name": "传送门欢腾！",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      105.0,
+      95.0,
+      85.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.55,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤一片大型传送法阵，笼罩范围内所有单位。通过在法阵区域内划屏，可依次指定4次方向。  每次指定方向的两端将生成传送门，并发射一颗魔法弹。命中首个敌方英雄时，对其施加持续0.5秒的80%减速，并对路径上所有敌人造成100魔法伤害。  第四次魔法弹将造成40%额外魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10166.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

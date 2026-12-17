@@ -1,0 +1,200 @@
+{
+  "champion_id": "garen",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "garen_passive",
+    "name": "坚韧",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "若在过去5秒内，没有受到伤害或者被敌方英雄技能命中，则每秒回复自身1.2%已损失生命值（随等级成长）。"
+  },
+  "q": {
+    "id": "garen_q",
+    "name": "致命打击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          40.0,
+          80.0,
+          120.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.4,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "移除并免疫所有移速降低效果，获得一段短暂的移动速度加成。  强化下一次普攻，以造成额外66物理伤害并沉默目标1.5秒。"
+  },
+  "w": {
+    "id": "garen_w",
+    "name": "勇气",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：获得10%的额外 魔法抗性和护甲。  主动：4秒内自身受到的伤害减少30%。施放时获得一个持续2.5秒、可吸收65伤害的护盾，并于1秒内增加自身60%韧性。护盾会在1秒后持续衰减。"
+  },
+  "e": {
+    "id": "garen_e",
+    "name": "审判",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          13.0,
+          17.0,
+          21.0,
+          25.0
+        ],
+        "total_ad_ratio": 0.25,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：快速旋舞巨剑发动剑之审判，对敌人施加8次斩击，持续3秒，每次对其造成29物理伤害。自身等级每提升4，伤害次数就会增加1（最高11次伤害）。 施放此技能1秒后，可点击技能键再次施放。 再次施放：提前结束审判，并根据所剩余持续时间返还等值的此技能冷却时间。 破甲：当敌方英雄被审判6次后，将被施加持续4.5秒的10%护甲击碎效果，且每次审判命中都会刷新此效果的持续时间。 此技能对距离最近的目标的命中伤害提升20%。"
+  },
+  "r": {
+    "id": "garen_r",
+    "name": "德玛西亚正义",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "true",
+        "base_damage": [
+          1.0,
+          2.0,
+          2.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0012,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.15,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤德玛西亚之力，对敌方英雄造成相当于150加上目标已损失生命值15%的真实伤害。附近的敌人则承受相当于75加上其已损失生命值7.5%的真实伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10001.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

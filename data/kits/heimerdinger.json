@@ -1,0 +1,224 @@
+{
+  "champion_id": "heimerdinger",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "heimerdinger_passive",
+    "name": "海克斯科技亲和",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在我方的炮台和防御塔附近时，获得20%额外移速。"
+  },
+  "q": {
+    "id": "heimerdinger_q",
+    "name": "H-28 G 进化炮台",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0,
+          10.0,
+          15.0,
+          20.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.25,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "架设一座可充能并缓慢积累能量的炮台攻击附近的敌人。 炮台每次命中目标都会造成5魔法伤害（5+25%法术强度），能量蓄满时将对敌人发射激光，造成25魔法伤害（25+55%法术强度）。 同一时间最多只能拥有3座H-28 G 进化炮台。 若自身与炮台距离过远，炮台会进入休眠模式。  升级！！！：通过科学改造，此技能可升级为 H-28 Q 尖端炮台。  H-28 G 进化炮台属性（随等级成长）  基础：110 基础护甲：20 基础魔法抗性：25"
+  },
+  "w": {
+    "id": "heimerdinger_w",
+    "name": "海克斯科技微型导弹",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          85.0,
+          110.0,
+          135.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一波由5颗导弹组成的弹幕，对首名命中的敌人造成60魔法伤害，每有一颗导弹命中敌方英雄，附近的炮台就会获得20%能量。 在一枚导弹命中敌方英雄或野怪后，后续导弹仅会对其造成20%魔法伤害，命中小兵时提升至60%。  升级！！！：通过科学改造，此技能可升级为海克斯导弹集群。"
+  },
+  "e": {
+    "id": "heimerdinger_e",
+    "name": "CH-2电子风暴手雷",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          120.0,
+          170.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "扔出一颗手雷，对目标区域造成70魔法伤害和持续2秒的35%减速效果。位于区域中心的敌人将晕眩1.25秒。 命中敌方英雄将使附近的炮台完全充能。  升级！！！：通过科学改造，此技能可升级为CH-3X闪电手雷。"
+  },
+  "r": {
+    "id": "heimerdinger_r",
+    "name": "升级！！！",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          100.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.35,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "主动施放：升级下一个施放的基础技能。  H-28 Q 尖端炮台：架设一座持续10秒的升级炮台攻击敌人，每次命中都将造成80魔法伤害，能量蓄满时，每次造成100魔法伤害。 炮台还会对命中的目标施加持续1秒的减速。  海克斯导弹集群：发射4波导弹弹幕，每一枚导弹对首名命中的敌人造成135魔法伤害。 在一枚导弹命中敌方英雄或野怪后，后续导弹仅会对其造成25%魔法伤害，目标被五枚导弹命中后，伤害将进一步衰减。所有导弹命中小兵都造成全额伤害。 导弹集群对同一个敌方英雄或野怪最多可造成524魔法伤害。  CH-3X闪电手雷：扔出一颗会弹跳3次的手雷，每次对敌人造成100魔法伤害，晕眩和减速的范围更广，且减速效果提升至40%。  再次施放： 取消此技能。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10127.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

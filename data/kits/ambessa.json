@@ -1,0 +1,253 @@
+{
+  "champion_id": "ambessa",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "ambessa_passive",
+    "name": "龙犬诡步",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.25,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "诡步：在技能施法结束时，可通过移动左摇杆朝摇杆方向冲刺一小段距离。  龙犬诡步（最高可叠加3层）：触发诡步时会在4秒内提升下一次普攻的攻击距离与50%攻击速度，对目标造成额外5物理伤害，并回复50能量（随等级成长）（1/6/11级提升）。"
+  },
+  "q": {
+    "id": "ambessa_q",
+    "name": "暗袭",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          30.0,
+          40.0,
+          50.0,
+          60.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.3,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.02,
+          0.025,
+          0.03,
+          0.035
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "暗袭：甩出链刃横扫前方半圆形区域，造成30外加2%目标最大生命值的物理伤害 ，被链刃边缘命中的敌人受到的伤害提升至60外加4%目标最大生命值 。  若此技能成功命中目标，短暂延迟后暗袭将变幻为裂斩，持续3.5秒。  裂斩：残忍地劈砍直线路径上的敌人，对首个命中目标造成70外加4%目标最大生命值的物理伤害 ，路径上的其他敌人受到 35外加2%目标最大生命值的物理伤害 。"
+  },
+  "w": {
+    "id": "ambessa_w",
+    "name": "铁令",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "准备决战，获得一个可吸收50伤害的护盾，持续1.5秒，并在0.5秒内摆出防御架势，期间抵御所有控制效果。 随后对周围敌人发起冲击，造成70物理伤害。  如果防御架势成功抵御了定身类效果，自身的冲击伤害将提升至105。"
+  },
+  "e": {
+    "id": "ambessa_e",
+    "name": "血戮",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          40.0,
+          80.0,
+          120.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "环绕自身挥舞链刃，对命中的敌人造成40物理伤害和在1秒内衰减的99%减速效果。  再次施放：若施放此技能后触发了诡步，则会在冲刺效果结束时额外施放一次此技能。"
+  },
+  "r": {
+    "id": "ambessa_r",
+    "name": "公开处刑",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          1.0,
+          17.0,
+          2.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0005,
+        "ap_ratio": 0.0005,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 获得10%的护甲穿透，并在主动技能造成伤害时回复相当于造成伤害的12.5%的生命值。 对小兵造成伤害的回复值为原回复值的25%；对野怪造成伤害的回复值为原回复值的40%。  龙犬诡步的强化攻击也可获得等量的回复效果。  主动：攫取前方直线路径距离最远的一名敌方英雄并瞬移至目标身旁，压制对方1秒，在此期间不可阻挡，并获得10%的伤害减免。随后将目标砸向地面，对其造成200加上10%目标已损失生命值的物理伤害和0.4秒的眩晕效果。  若此技能未命中敌方英雄，则返还35%冷却时间。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10082.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

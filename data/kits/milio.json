@@ -1,0 +1,177 @@
+{
+  "champion_id": "milio",
+  "patch_version": "7.3h",
+  "archetype": "support",
+  "passive": {
+    "id": "milio_passive",
+    "name": "热情洋溢",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          13.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "自身的技能触碰到我方英雄时，对方下一次主动技能和普攻造成相当于其10%攻击力的额外魔法伤害 ，并在1.5秒内持续造成15魔法伤害。 重复命中不会叠加灼烧伤害。"
+  },
+  "q": {
+    "id": "milio_q",
+    "name": "火爆飞踢",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          160.0,
+          240.0,
+          320.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "踢出一团火球，击退 命中的第一个敌人并弹至其身后爆炸， 对周围的敌人造成80魔法伤害和持续1.5秒的40%移速降低效果。"
+  },
+  "w": {
+    "id": "milio_w",
+    "name": "依依不舍",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      24.0,
+      22.0,
+      20.0,
+      18.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为自身或一名我方英雄燃起带有增益效果的安心火，持续6秒。持续时间内，每隔3秒施加一次热情洋溢。 对自身施放：自身和周围的我方英雄提升9%攻击距离，并持续回复共70生命值。 对我方英雄施放：与目标产生持续的链接，双方提升9%攻击距离，并持续回复共70生命值。施放融融情谊和生生不息时，双方将共享所有技能效果。 再次施放：重新选择目标（继承首次施放的剩余持续时间）。"
+  },
+  "e": {
+    "id": "milio_e",
+    "name": "融融情谊",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将自身或一名我方英雄裹入护体火焰，吸收60伤害并提供持续2.5秒的10%移速加成（护盾和移速效果可叠加）。 此技能有2层充能，充能时间为16秒。"
+  },
+  "r": {
+    "id": "milio_r",
+    "name": "生生不息",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      90.0,
+      80.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "以自身为中心施放一道安心火波纹，净化周围我方英雄受到的限制和定身类效果，回复150生命值并提供持续3秒的65%韧性。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10108.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

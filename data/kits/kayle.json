@@ -1,0 +1,203 @@
+{
+  "champion_id": "kayle",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "kayle_passive",
+    "name": "登神长阶",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "达到特定的等级会得到增强。  等级1：普通攻击时获得4%攻击速度，持续5秒，最多可叠加5层。层数叠满时，变成昂扬状态，获得8%移动速度。  等级5：普通攻击的攻击距离提升至525。  等级9：昂扬状态的普通攻击会激起焰浪，造成星火符刃的被动伤害。  等级13：本局内始终处于昂扬状态。普通攻击的攻击距离提升至575。"
+  },
+  "q": {
+    "id": "kayle_q",
+    "name": "耀焰冲击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      10.0,
+      9.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一把星界之剑，造成60魔法伤害。被命中的敌人减速26%，持续2秒，并减少20%护甲和魔法抗性，持续4秒。"
+  },
+  "w": {
+    "id": "kayle_w",
+    "name": "星界恩典",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      14.0,
+      14.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为自己和一名我方英雄治疗60生命值，并提供25%移动速度，持续2秒。"
+  },
+  "e": {
+    "id": "kayle_e",
+    "name": "星火符刃",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          8.0,
+          11.0,
+          14.0,
+          17.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.05,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：普攻造成额外8魔法伤害。  主动：强化下一次普攻，使其变为远程攻击，并对命中目标造成相当于其已损失生命值7%的额外魔法伤害。  到达9级时，被强化后的普攻会在命中目标时爆炸，对周围的敌人造成伤害。"
+  },
+  "r": {
+    "id": "kayle_r",
+    "name": "圣裁之刻",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      90.0,
+      80.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          225.0,
+          300.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.85,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使一名我方英雄免疫伤害2.5秒。随后会净化该英雄身边的区域，并给附近的敌人造成150魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10041.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

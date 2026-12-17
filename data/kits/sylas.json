@@ -1,0 +1,225 @@
+{
+  "champion_id": "sylas",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "sylas_passive",
+    "name": "破敌禁法",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          13.0
+        ],
+        "total_ad_ratio": 1.3,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每当施放技能后，将获得一层充能（充能上限3层），下次普攻会花费一层充能以挥舞盈能锁链，造成以下效果： · 对主要目标造成81魔法伤害； · 对次要目标造成25魔法伤害； · 拥有充能时，获得125%攻击速度。"
+  },
+  "q": {
+    "id": "sylas_q",
+    "name": "锁链鞭击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          40.0,
+          70.0,
+          100.0,
+          130.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向目标区域挥出两条呈X形交叉的锁链，对命中的敌人造成以下效果： · 造成40魔法伤害； · 施加15%减速效果，持续1.5秒； · 0.6秒后，魔法能量从交叉点迸发，造成80魔法伤害。"
+  },
+  "w": {
+    "id": "sylas_w",
+    "name": "弑君突刺",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      10.0,
+      8.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          75.0,
+          125.0,
+          175.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "携带魔法之力跃向目标敌人，造成75魔法伤害。 若目标为敌方英雄，则为自身回复回复30生命值。 自身每损失1%自身最大，治疗量提升1.67%，最多提升至回复60生命值。"
+  },
+  "e": {
+    "id": "sylas_e",
+    "name": "潜掠",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          150.0,
+          220.0,
+          290.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：向目标方向短距离突进。  再次施放：向目标方向挥出锁链，命中首个敌人时，将自身拉向目标，对其造成80魔法伤害，并晕眩目标0.5秒。 抵达目标位置时，还会击飞目标0.5秒。"
+  },
+  "r": {
+    "id": "sylas_r",
+    "name": "其人之道",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      55.0,
+      30.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向目标挥出锁链，命中敌方英雄时窃取其终极技能，使自身可以施放该技能： · 窃取的终极技能保留原有效果，技能等级与自身终极技能等级相同； · 从一名敌人处窃取终极技能后，会进入仅针对此目标的冷却阶段，持续时间为此目标终极技能冷却时间的200%（基于自身技能冷却时间，最小值为40秒），期间无法再次窃取其终极技能。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10120.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

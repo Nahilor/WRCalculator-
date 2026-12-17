@@ -1,0 +1,206 @@
+{
+  "champion_id": "kaisa",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "kaisa_passive",
+    "name": "体表活肤",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.12,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "活体武器：每购买一件高级装备，可选择进化一项技能。  苛性伤口：普通攻击和虚空索敌命中目标时，会施加持续4秒的电浆，并造成5额外魔法伤害。  结算伤害时，目标当前每有1层电浆，该伤害额外提高2。  电浆叠加至5层时会爆炸，造成相当于目标15%已损失生命值的额外魔法伤害。  附近我方英雄对敌方英雄施加定身效果时，也会为其施加1层电浆。"
+  },
+  "q": {
+    "id": "kaisa_q",
+    "name": "艾卡西亚暴雨",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          40.0,
+          60.0,
+          80.0,
+          100.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射6颗导弹攻击敌人，每颗导弹造成40物理伤害。除首发导弹命中外，后续导弹命中同一个单位将只造成25%伤害。  活体武器：升级后，发射导弹数量增至12颗。"
+  },
+  "w": {
+    "id": "kaisa_w",
+    "name": "虚空索敌",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      18.0,
+      16.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          30.0,
+          60.0,
+          90.0,
+          120.0
+        ],
+        "total_ad_ratio": 1.3,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一道虚空震波，命中首名敌人后，叠加2层电浆，并造成107魔法伤害。  活体武器：升级后，命中可叠加3层电浆效果，并在命中英雄时返还70%技能冷却时间。"
+  },
+  "e": {
+    "id": "kaisa_e",
+    "name": "极限超载",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      14.0,
+      12.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "蓄力充能0.92秒，以提升59%移动速度。充能完毕4秒内，提升40%攻击速度。  活体武器：升级后，可在充能时进入隐身状态。  普通攻击可使该技能的冷却时间减少0.5秒。"
+  },
+  "r": {
+    "id": "kaisa_r",
+    "name": "猎手本能",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "突进至一名被电浆标记的敌方英雄附近，可以获得一层可吸收148伤害的护盾，持续2秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10026.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

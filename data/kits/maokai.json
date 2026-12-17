@@ -1,0 +1,232 @@
+{
+  "champion_id": "maokai",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "maokai_passive",
+    "name": "吸元秘术",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每隔24秒，下一次普攻都将回复自身30生命值（随等级成长）。 每施放一次技能或被一名敌方英雄的技能命中时，都会缩短此技能的冷却时间3秒。"
+  },
+  "q": {
+    "id": "maokai_q",
+    "name": "荆棘重击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          115.0,
+          170.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [
+          0.025,
+          0.03,
+          0.035,
+          0.04
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将拳头砸入大地，释放一道冲击波，击退附近的敌人，并造成60外加2.5%目标最大生命值的魔法伤害并短暂减速目标。"
+  },
+  "w": {
+    "id": "maokai_w",
+    "name": "扭曲突刺",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          95.0,
+          130.0,
+          165.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "化作一团扭曲的移动根须，朝选定的敌方英雄突进，期间无法被选中。抵达后，对目标造成60魔法伤害和0.8秒禁锢。"
+  },
+  "e": {
+    "id": "maokai_e",
+    "name": "树苗投掷",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      14.0,
+      14.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.25,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "抛出一棵树苗，它会在落地位置戒备20秒。如果附近有敌人还将追击目标，并在追上后爆炸，对周围的敌人造成60魔法伤害和持续2秒的30%移速降低效果。 扔在草丛里的树苗会戒备30秒，追上目标将引发一次更大范围的爆炸，在3秒内对所有命中的目标造成200%魔法伤害和30%的移速降低效果。"
+  },
+  "r": {
+    "id": "maokai_r",
+    "name": "自然之握",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      75.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          175.0,
+          250.0,
+          325.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.65,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤一道缓慢前行的荆棘巨浪，对所有被命中的敌人造成175魔法伤害并禁锢对方0.8秒（时长随荆棘的行进距离提升）。 当此技能命中敌方英雄时，将为自身提供2秒内持续衰减的40%移动速度（命中新的目标将刷新持续时间）。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10074.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

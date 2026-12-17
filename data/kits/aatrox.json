@@ -1,0 +1,205 @@
+{
+  "champion_id": "aatrox",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "aatrox_passive",
+    "name": "赐死剑气",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.04
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每隔24秒强化下一次普攻，额外造成相当于目标最大生命值4%（随等级成长）的物理伤害，并为自己治疗等量生命值。使用普攻或技能命中一名英雄或大型野怪时，该技能冷却时间减少3秒。  若命中目标为小兵，治疗效果则降低至60%。"
+  },
+  "q": {
+    "id": "aatrox_q",
+    "name": "暗裔利刃",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      10.0,
+      8.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          10.0,
+          40.0,
+          70.0,
+          100.0
+        ],
+        "total_ad_ratio": 0.75,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "挥舞巨剑，对目标造成57物理伤害。施放后可再施放2次，且每次将造成额外25%伤害。  巨剑剑锋命中的敌人，将被击飞0.25秒并受到60%额外伤害。 可对小兵造成65%伤害。"
+  },
+  "w": {
+    "id": "aatrox_w",
+    "name": "恶火束链",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          25.0,
+          40.0,
+          55.0,
+          70.0
+        ],
+        "total_ad_ratio": 0.4,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "抛掷一条锁链，对命中的第一个敌人造成50物理伤害并使其减速25%，持续1.5秒。  若英雄或大型野怪在1.5秒后仍处于冲击区域内，将被拖拽到区域中心，并再次承受相同伤害。"
+  },
+  "e": {
+    "id": "aatrox_e",
+    "name": "暗影冲决",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": true,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动：针对敌方英雄获得19%全能吸血，大灭期间提升至24%。  主动：向前突进。此技能可重置自己的普通攻击。可在施放其它技能时使用。"
+  },
+  "r": {
+    "id": "aatrox_r",
+    "name": "大灭",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "显现恶魔形态10秒，提升30%攻击力、25%治疗效果和60%持续衰减的移动速度。  每参与一次击败可令该技能持续时间延长5秒，最多可提升10秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10002.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

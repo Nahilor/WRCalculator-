@@ -190,6 +190,7 @@ class _HweiComboExecutor:
         ranks: HweiSkillRanks,
         target: TargetProfile,
         options: SimulationOptions,
+        collect_events: bool = True,
     ) -> None:
         self.champion = champion
         self.kit = kit
@@ -201,6 +202,7 @@ class _HweiComboExecutor:
         self.ranks = ranks
         self.base_target = target
         self.options = options
+        self.collect_events = collect_events
 
         self.state = _HweiCombatState(
             level=level,
@@ -214,6 +216,7 @@ class _HweiComboExecutor:
         self.time_to_kill: float | None = None
         self.total_gold_cost = sum(i.cost for i in items)
         self._validated_once = False
+        self._calc_cache: dict[tuple[int, bool], HweiCalculator] = {}
 
         self.totals = DamageBreakdownTotals()
         self.by_action: dict[str, DamageBreakdownTotals] = {}
@@ -229,6 +232,12 @@ class _HweiComboExecutor:
         )
 
     def calculator(self) -> HweiCalculator:
+        has_mal = "malignance" in self.item_ids and self.elapsed <= self.state.malignance_shred_until
+        key = (self.state.conq_stacks, has_mal)
+        cached = self._calc_cache.get(key)
+        if cached is not None:
+            return cached
+
         extra = self.state.active_bonus_stats(elapsed_time=self.elapsed)
         agg = aggregate_champion_stats(
             champion=self.champion,
@@ -240,7 +249,7 @@ class _HweiComboExecutor:
             validate_loadout=not self._validated_once,
         )
         self._validated_once = True
-        return HweiCalculator(
+        calc = HweiCalculator(
             kit=self.kit,
             stats=agg,
             items=self.items,
@@ -248,6 +257,8 @@ class _HweiComboExecutor:
             ranks=self.ranks,
             base_crit_multiplier=self.options.base_crit_multiplier,
         )
+        self._calc_cache[key] = calc
+        return calc
 
     def _record_event(
         self,
@@ -265,20 +276,21 @@ class _HweiComboExecutor:
             self.time_to_kill = at_time
         self.current_hp = hp_after
 
-        self.events.append(
-            DamageEvent(
-                step_index=len(self.events),
-                timestamp=round(at_time, 4),
-                action=action,
-                description=description,
-                physical_damage=phys,
-                magical_damage=mag,
-                true_damage=true_dmg,
-                total_damage=total,
-                target_hp_before=hp_before,
-                target_hp_after=hp_after,
+        if self.collect_events:
+            self.events.append(
+                DamageEvent(
+                    step_index=len(self.events),
+                    timestamp=round(at_time, 4),
+                    action=action,
+                    description=description,
+                    physical_damage=phys,
+                    magical_damage=mag,
+                    true_damage=true_dmg,
+                    total_damage=total,
+                    target_hp_before=hp_before,
+                    target_hp_after=hp_after,
+                )
             )
-        )
 
         self.totals.physical += phys
         self.totals.magical += mag
@@ -586,7 +598,7 @@ class _HweiComboExecutor:
         return dt
 
     def finalize(self) -> ComboSimulationResult:
-        duration = max(self.elapsed, 1e-9) if self.events else 0.0
+        duration = max(self.elapsed, 1e-9) if (self.events or self.totals.count > 0) else 0.0
         dps = self.totals.total / duration if duration > 0.0 else 0.0
         shares = {
             "physical": (self.totals.physical / self.totals.total * 100.0) if self.totals.total > 0.0 else 0.0,
@@ -621,6 +633,7 @@ def simulate_hwei_combo(
     ranks: HweiSkillRanks | None = None,
     target: TargetProfile | None = None,
     options: SimulationOptions | None = None,
+    collect_events: bool = True,
 ) -> ComboSimulationResult:
     """Simulate a fixed chronological Hwei ability combo."""
     executor = _HweiComboExecutor(
@@ -632,6 +645,7 @@ def simulate_hwei_combo(
         ranks=ranks or HweiSkillRanks(),
         target=target or TargetProfile(),
         options=options or SimulationOptions(),
+        collect_events=collect_events,
     )
     for step in steps:
         executor.execute_step(step)
@@ -650,6 +664,7 @@ def simulate_timed_hwei_fight(
     target: TargetProfile | None = None,
     options: SimulationOptions | None = None,
     include_r: bool = True,
+    collect_events: bool = True,
 ) -> ComboSimulationResult:
     """Simulate an Ability-Haste-aware Hwei spell rotation over a fixed time window."""
     if fight_duration_seconds <= 0.0:
@@ -664,6 +679,7 @@ def simulate_timed_hwei_fight(
         ranks=ranks or HweiSkillRanks(),
         target=target or TargetProfile(),
         options=options or SimulationOptions(),
+        collect_events=collect_events,
     )
 
     w_ready_at = 0.0

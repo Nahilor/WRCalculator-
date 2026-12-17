@@ -1,0 +1,229 @@
+{
+  "champion_id": "nunu",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "nunu_passive",
+    "name": "弗雷尔卓德的召唤",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [
+      0.4
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对敌方英雄、大型野怪或建筑造成伤害时，提升40%攻击速度和15%移动速度，持续4秒。   拥有最高攻速的邻近友方英雄将获得此加成的一半。   8秒内无法在同一目标身上再次触发。"
+  },
+  "q": {
+    "id": "nunu_q",
+    "name": "吞噬",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "true",
+        "base_damage": [
+          55.0,
+          110.0,
+          165.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.65,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "啃噬敌人，对其造成55魔法伤害并为自己回复80生命值。生命值低于最大生命值的50%时，回复效果提升50%。  对小兵和野怪造成350真实伤害。"
+  },
+  "w": {
+    "id": "nunu_w",
+    "name": "史上最大雪球！",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0,
+          48.0,
+          61.0,
+          74.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.3,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "滚起一颗雪球，雪球的体积和速度在12秒间不断增加。雪球撞上敌方英雄、大型野怪或地形时，会对目标附近的敌人造成35至175魔法伤害并将其击飞0.5至1.25秒，击飞时长会随雪球体积的增加而延长。  再次点击施放：推出雪球，使其在击中第一个敌人时爆炸。  施放技能时，会移除自身移速降低效果，且在雪球滚动期间免疫移速降低效果。 对小兵和小型野怪造成33.33%伤害。"
+  },
+  "e": {
+    "id": "nunu_e",
+    "name": "雪球飞射",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          8.0,
+          12.0,
+          16.0,
+          20.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.05,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "引导最多2.5秒，期间投掷大量雪球，对命中目标造成8魔法伤害，并使其移动速度降低20%，持续0.5秒。  引导结束后，还将对敌人造成其最大生命值3%至15%的魔法伤害，并将其禁锢0.5至1.5秒。伤害与禁锢时长由命中目标的雪球数量决定。"
+  },
+  "r": {
+    "id": "nunu_r",
+    "name": "绝对零度",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      70.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          65.0,
+          75.0,
+          85.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.35,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得可吸收65伤害的护盾并开始引导长达3秒。邻近敌人将降低50%移动速度，且在此期间进一步减速至95%。  当引导结束时，根据引导时间的长短，邻近敌人将承受180至915魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10008.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

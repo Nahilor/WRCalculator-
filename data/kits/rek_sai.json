@@ -1,0 +1,203 @@
+{
+  "champion_id": "rek_sai",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "rek_sai_passive",
+    "name": "艾克塞之怒",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普攻命中英雄或野怪时获得25怒气，命中小兵获得4怒气，命中守卫获得4怒气； · 除女王之怒以外的技能，每命中至少一个单位时获得25怒气； · 猎物搜寻命中非英雄单位时不获得怒气； · 脱离战斗5秒后，每秒失去20怒气。  遁地回复： · 遁地时，将在3秒内消耗当前怒气，基于怒气量治疗自身最大生命值的9% ~ 18%（随等级成长），一旦怒气完全消耗或自身达到满血则停止。"
+  },
+  "q": {
+    "id": "rek_sai_q",
+    "name": "女王之怒",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      4.0,
+      3.0,
+      3.0,
+      2.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          4.0,
+          4.0,
+          5.0,
+          5.0
+        ],
+        "total_ad_ratio": 0.4,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "女王之怒 - 位于地表： · 获得35%攻速加成，持续3秒； · 强化普攻拥有不可取消的攻击前摇，命中时对目标及其周围敌人造成25物理伤害（40%攻击力）； · 对主要目标可暴击； · 每完成一次强化普攻，持续时间都会刷新，最多可进行3次强化普攻。"
+  },
+  "w": {
+    "id": "rek_sai_w",
+    "name": "遁地",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "遁地 - 位于地表： 进入遁地状态，并切换为遁地技能。 · 获得25移速加成； · 获得震动感知，每1秒感知一次自身周围未处于视野中且正在移动的敌人，并为自身及我方英雄提供其位置的模糊视野。"
+  },
+  "e": {
+    "id": "rek_sai_e",
+    "name": "狂野之噬",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      6.0,
+      6.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "true",
+        "base_damage": [
+          80.0,
+          110.0,
+          140.0,
+          170.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.8,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "狂野之噬 - 位于地表： · 撕咬目标，造成80物理伤害； · 怒气全满时，伤害提升至150%，并完全转化为真实伤害。"
+  },
+  "r": {
+    "id": "rek_sai_r",
+    "name": "虚空猛冲",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      60.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动：在虚空猛冲未处于冷却状态时，对敌方英雄造成伤害时为其施加猎物标记，持续5秒。  主动：锁定自身一定范围内带有猎物标记的敌方英雄，进入不可选中且无法移动的状态并遁入地下，同时使目标显形1.5秒。 0.9秒后，自身将闪现至目标附近，重新变为可被选取状态，钻出地面并向目标猛扑，用利爪撕裂目标，造成150物理伤害，随后向前冲刺并穿过目标。  若在遁地状态下施放此技能： · 施法结束时，自身将回到地面，不会造成破土而出的伤害或控制； · 遁地进入1秒冷却（若遁地已处于冷却中，则剩余冷却时间变为1秒）。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10145.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

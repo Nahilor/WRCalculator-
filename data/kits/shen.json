@@ -1,0 +1,185 @@
+{
+  "champion_id": "shen",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "shen_passive",
+    "name": "忍法！气合盾",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "完成一次技能施放后，获得一道吸收51伤害的护盾，持续2.5秒。若该技能影响了至少一名英雄，被动技能的冷却时间降低4（随等级成长）秒。  技能对敌人造成伤害时，获得10（随等级成长）能量。"
+  },
+  "q": {
+    "id": "shen_q",
+    "name": "奥义！暮临",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          3.0,
+          3.5,
+          4.0,
+          4.5
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.015,
+        "target_max_hp_ratio": [
+          0.03,
+          0.035,
+          0.04,
+          0.045
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召回魂刃，强化自己接下来3次普通攻击，造成额外12 加上相当于目标最大生命值3%的魔法伤害。如果魂刃穿过敌方英雄，则伤害加成提升至12 加上相当于目标最大生命值5.5%的魔法伤害，且自己获得50%攻速。  被魂刃穿过的敌方英雄在向远离慎的方向移动时，移动速度降低15%，持续2秒。  对野怪造成150%伤害。"
+  },
+  "w": {
+    "id": "shen_w",
+    "name": "奥义！魂佑",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将魂刃送至一名我方英雄处，生成一片可以格挡敌军攻击的区域，持续1.75秒。"
+  },
+  "e": {
+    "id": "shen_e",
+    "name": "奥义！影缚",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      14.0,
+      12.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向前冲刺，对敌方英雄和野怪造成60物理伤害，并对其进行嘲讽，持续1.5秒。"
+  },
+  "r": {
+    "id": "shen_r",
+    "name": "秘奥义！慈悲度魂落",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      120.0,
+      110.0,
+      100.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "引导3秒，为一名我方英雄提供一道吸收160伤害的护盾，持续5秒。伤害吸收量根据目标已损失的生命值提升0%-60%。  完成引导后，传送至该友方目标位置。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10118.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "champion_id": "karma",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "karma_passive",
+    "name": "梵咒",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每一次施放技能，都能获得一层梵咒效果。积累到3层时，进入梵咒状态，强化下一个基础技能。"
+  },
+  "q": {
+    "id": "karma_q",
+    "name": "心灵烈焰",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一道能量冲击波，在命中第一个敌人时爆炸，对其及附近敌人造成60魔法伤害，并使敌人移动速度降低35%，持续1.5秒。  梵咒：提升爆炸威力，对命中的第一个敌人及附近敌人造成65魔法伤害。爆炸会留下一片减速力场，使敌人移动速度降低42.5%，1.5秒后力场爆炸，造成40魔法伤害。"
+  },
+  "w": {
+    "id": "karma_w",
+    "name": "坚定不移",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      15.0,
+      15.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0,
+          60.0,
+          85.0,
+          110.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使用灵链束缚附近最多两名敌方英雄，造成35魔法伤害并将其显露1.75秒。如果目标未能摆脱灵链，则会受到40魔法伤害和禁锢，持续1秒。  梵咒：被灵链束缚的敌方英雄之间会生成一道新的灵链。如果被灵链束缚的敌方英雄只有一名，新的灵链则会额外扩散到一名附近的敌方英雄身上。如果目标未能挣脱灵链，则会受到40魔法伤害和禁锢，禁锢时间也会提升至1.5秒。"
+  },
+  "e": {
+    "id": "karma_e",
+    "name": "鼓舞",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为一名我方英雄提供60护盾，持续3秒，并使其提高30%移动速度，持续1.5秒。  梵咒：集中自己的力量，为我方英雄提供120护盾，4秒内不断衰减；同时为其提供60%移动速度加成，此加成将在同等时间内衰减至20%结束。得到护盾的目标周围会额外生成一个圆环，第一名进入圆环的我方英雄，也会获得同样的护盾和移动速度加成。"
+  },
+  "r": {
+    "id": "karma_r",
+    "name": "超凡之拥",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          170.0,
+          280.0,
+          390.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "立即进入梵咒状态。  在目标地点生成一个灵能圆环，1秒后圆环爆炸，对区域内全体敌人造成170魔法伤害并令其移动速度降低35%，持续1秒。如果敌人在区域边缘被命中，将被击退至区域中央。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10007.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

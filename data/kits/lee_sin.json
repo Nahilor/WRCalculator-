@@ -1,0 +1,224 @@
+{
+  "champion_id": "lee_sin",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "lee_sin_passive",
+    "name": "疾风骤雨",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "释放技能后3秒内的下2次普通攻击，将获得40%攻击速度加成。且第一次普攻恢复20能量，第二次普攻恢复的能量则减半。"
+  },
+  "q": {
+    "id": "lee_sin_q",
+    "name": "天音波",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "天音波：发出刺耳的声波定位敌人，对目标造成60物理伤害并显露他们。若成功命中一名敌人，即可在3秒内施放回音击。  回音击：冲向被天音波标记的敌人，并基于目标已损失生命值，对其造成60到120的物理伤害。"
+  },
+  "w": {
+    "id": "lee_sin_w",
+    "name": "金钟罩",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      14.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          160.0,
+          220.0,
+          280.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "金钟罩：冲向目标位置，若抵达时，附近有敌方英雄或者野怪，则会为自己提供一层可吸收100伤害的护盾。铁布衫可在3秒内施放。  每一次普通攻击都可以减少金钟罩0.5秒的冷却时间。  铁布衫：强化接下来的两次普通攻击，使其附带额外26魔法伤害和20%的全能吸血效果。"
+  },
+  "e": {
+    "id": "lee_sin_e",
+    "name": "天雷破",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0,
+          70.0,
+          105.0,
+          140.0
+        ],
+        "total_ad_ratio": 0.9,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "天雷破：施放冲击波，对周围敌人造成95魔法伤害并显露他们3秒。若成功命中一名敌人，即可在3秒内施放摧筋断骨。  摧筋断骨：使被天雷破命中的敌人移速降低30%，效果在4秒内持续衰减。"
+  },
+  "r": {
+    "id": "lee_sin_r",
+    "name": "猛龙摆尾",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      60.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          150.0,
+          375.0,
+          600.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对一名敌方英雄使用强力回旋踢，造成150物理伤害并将其击退。  沿途被目标英雄撞到的敌人会被击飞1秒，并承受150物理伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10059.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

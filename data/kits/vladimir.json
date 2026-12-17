@@ -1,0 +1,225 @@
+{
+  "champion_id": "vladimir",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "vladimir_passive",
+    "name": "血色契约",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得5%额外生命值的法术强度法术强度和150%法术强度的生命值加成。（这两个效果不能相互叠加）"
+  },
+  "q": {
+    "id": "vladimir_q",
+    "name": "鲜血转换",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      7.0,
+      6.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          100.0,
+          130.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "汲取敌人的生命力，造成70魔法伤害，并回复15生命值。施放此技能后会在冷却完成时获得一层嗜血效果。 当嗜血达到2层时，立即获得10%的移动速度加成（在1/5/9/13级变化），持续0.5秒，并进入绯红冲刺状态，持续2.5秒，嗜血层数会在此期间逐渐耗尽。 绯红冲刺：持续期间强化一次鲜血转换，使其造成85%的额外伤害，并治疗自身。强化的鲜血转换汲取小兵生命力带来的回复量为35%。"
+  },
+  "w": {
+    "id": "vladimir_w",
+    "name": "血红之池",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      25.0,
+      22.0,
+      19.0,
+      16.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0,
+          40.0,
+          60.0,
+          80.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "消耗自身20%生命值，潜入血池中，进入不可选取状态，持续2秒，并获得27.5%的额外移动速度，移速在1秒内逐渐衰减。血池内的敌人每0.5秒受到33魔法伤害，且移动速度降低40%。回复对敌人造成伤害15%的生命值。"
+  },
+  "e": {
+    "id": "vladimir_e",
+    "name": "血之潮汐",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      10.0,
+      7.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0,
+          40.0,
+          60.0,
+          80.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.08,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "蓄力最多1.5秒（消耗2-8%生命值，蓄力1秒达到最大消耗，若生命值低于12%则无消耗），对附近的敌人造成49魔法伤害，蓄力可额外提升最多100%的伤害。蓄力达到1秒时，使自身移动速度降低20%，并使被命中的敌人移动速度降低40%。"
+  },
+  "r": {
+    "id": "vladimir_r",
+    "name": "血之瘟疫",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "令一片区域感染剧毒瘟疫，被命中的敌人将受到感染，持续4秒。持续时间过后，瘟疫爆发，对所有受感染的目标造成150魔法伤害，并将目标感染时受到的10%伤害作为额外魔法伤害施加给该目标。0.4秒后，第一个被感染的敌方英雄将为弗拉基米尔治疗150生命值，之后被感染的每个敌方英雄将提供40%的回复量。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10090.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "champion_id": "senna",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "senna_passive",
+    "name": "赦除",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          10.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "黑雾吸收 - 灵魂收割： · 攻击已被击败敌人的灵魂，可直接吸收黑雾； · 未被攻击的灵魂消失时，若位于自身附近，也会被自动吸收。  黑雾吸收 - 活体抽取： · 在4秒内两次命中同一敌方英雄时，吸取其黑雾，并额外造成相当于目标1%当前生命值（随等级成长）的物理伤害； · 对同一目标的冷却时间为6秒。  黑雾增益： · 每层提供0.9攻击力； · 每获得20层，提升15攻击距离和10%暴击几率； · 超出上限的暴击几率会转化为物理吸血，转化率为35%。  圣物火炮： · 普攻需要更长时间才能发射； · 普攻额外造成10物理伤害； · 普攻后短暂获得目标10%移动速度； · 普攻触发暴击时，仅造成80%暴击伤害。"
+  },
+  "q": {
+    "id": "senna_q",
+    "name": "黑暗洞灭",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      15.0,
+      15.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          30.0,
+          60.0,
+          90.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一束可穿透任何物体的洞灭之影，对敌人造成30物理伤害，并使其减速15%，持续0.75秒，同时为我方英雄回复40生命值。  攻击会让黑暗洞灭的冷却时间缩短1秒。"
+  },
+  "w": {
+    "id": "senna_w",
+    "name": "无尽厮守",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      11.0,
+      11.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          90.0,
+          155.0,
+          220.0,
+          285.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.7,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向前发射一道黑雾，对命中的第一个敌人造成90物理伤害。在1秒的延迟后，对目标及目标附近的其他敌人造成1.3秒禁锢效果。"
+  },
+  "e": {
+    "id": "senna_e",
+    "name": "黑雾咒附",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      22.0,
+      20.0,
+      18.0,
+      16.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "融入一团黑雾，持续6秒，并变成幽魂。进入黑雾的我方英雄会变成伪装状态，并在离开时变成幽魂。幽魂可获得20%移动速度。幽魂无法被选中，并且会在附近没有敌方英雄时，长久地隐藏自己的身份。"
+  },
+  "r": {
+    "id": "senna_r",
+    "name": "暗影燎原",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      80.0,
+      75.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          120.0,
+          160.0,
+          200.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一道不限距离的光束，为我方英雄提供一层可抵挡120伤害的护盾，持续3秒，同时对光束中心的敌方英雄造成250物理伤害，并对其施加一层黑雾。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10123.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

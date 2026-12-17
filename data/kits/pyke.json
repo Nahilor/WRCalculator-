@@ -1,0 +1,203 @@
+{
+  "champion_id": "pyke",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "pyke_passive",
+    "name": "溺水之幸",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "将受到来自英雄的伤害储存10%，如果附近有两个或以上可见的敌方英雄，则提升至50%。储存的伤害不得超过160。  未处于敌方视野中时，可急速回复已储存的生命值。  最大生命值不会提升，额外的生命值会转化为攻击力。"
+  },
+  "q": {
+    "id": "pyke_q",
+    "name": "透骨尖钉",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          130.0,
+          195.0,
+          260.0,
+          325.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "按住蓄力：自身移动速度降低15%，最多持续3秒。前0.8秒间不断提升施放范围。  松开施放：投出鱼叉，造成130物理伤害，令目标移动速度降低90%，持续1秒，并将其拉向自己。若未蓄力快速施放，即可转为用鱼叉进行突刺，造成同等伤害。  对小兵造成50%伤害。 对野怪造成50%伤害。"
+  },
+  "w": {
+    "id": "pyke_w",
+    "name": "幽潭潜行",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      10.0,
+      9.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "进入伪装状态，持续5秒，并获得40%移动速度，在持续时间内不断衰减。"
+  },
+  "e": {
+    "id": "pyke_e",
+    "name": "魅影浪洄",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      10.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          120.0,
+          175.0,
+          230.0,
+          285.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向前冲刺，并在身后留下一个鬼影。1秒后，鬼影将返回自己身边，沿途造成120物理伤害并造成晕眩，持续1.5秒。  对小兵造成50%伤害。 对野怪造成50%伤害。"
+  },
+  "r": {
+    "id": "pyke_r",
+    "name": "涌泉之恨",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          250.0,
+          400.0,
+          550.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.8,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "为目标区域打上十字记号，直接击败低于250生命值的敌方英雄。非英雄单位以及高于该生命值的英雄将受到相当于该生命值50%的物理伤害。  如果命中一名敌方英雄，则闪现至相应位置。如果该英雄被直接击败，则可在15秒内再次施放该技能。  每次直接击败可为自己提供100%赏金金币。如果有助攻的友方英雄，则该英雄获得100%金币，同时自己获得160%金币（最多600）；每有一名敌方英雄在十字记号区域内被队友击败，自己可获得160%金币（最多600）。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10124.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

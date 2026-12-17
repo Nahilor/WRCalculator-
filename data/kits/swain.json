@@ -1,0 +1,224 @@
+{
+  "champion_id": "swain",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "swain_passive",
+    "name": "狂食鸦群",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "周围敌方英雄被击败，使用帝国视界命中敌人或用永不复行拖拽敌人时，可获得魂屑。   魂屑：每层共计回复4.5%生命值，同时每层提升16最大生命值。"
+  },
+  "q": {
+    "id": "swain_q",
+    "name": "解脱之触",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      5.0,
+      4.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          55.0,
+          90.0,
+          125.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.32,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向敌人释放恶魔之力，造成55魔法伤害，之后的每道恶魔之力造成10魔法伤害（最多造成95伤害）。"
+  },
+  "w": {
+    "id": "swain_w",
+    "name": "帝国视界",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      21.0,
+      20.0,
+      19.0,
+      18.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.55,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤一只恶魔之眼，造成80魔法伤害和30%的移动速度降低效果，持续2.5秒，并获得命中目标的视野，持续4秒。若帝国视界对受到定身的敌方英雄造成伤害，可对其触发暴击暴击率，造成额外50%伤害。"
+  },
+  "e": {
+    "id": "swain_e",
+    "name": "永不复行",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          35.0,
+          85.0,
+          135.0,
+          185.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.25,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一道恶魔能量波，造成35魔法伤害，能量波会在到达最远的距离后折返，造成35魔法伤害，同时敌人禁锢，持续1.5秒。  再次施放：将受到禁锢的英雄拉向自己，并从目标身上抽取1个魂屑。"
+  },
+  "r": {
+    "id": "swain_r",
+    "name": "恶魔升华",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          15.0,
+          25.0,
+          35.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.06,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：进入恶魔形态，每秒对范围内敌人造成15魔法伤害，并为自身回复15生命值。 首次施放2秒后可再次施放此技能，持续时间内的每6秒将周期性重置再次施放时间。  再次施放：对敌人造成150魔法伤害和在2秒里持续衰减的60%减速效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10126.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

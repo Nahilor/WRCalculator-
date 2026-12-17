@@ -1,0 +1,212 @@
+{
+  "champion_id": "kayn",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "kayn_passive",
+    "name": "暗裔魔镰",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "影流刺客凯隐和暗裔化身拉亚斯特展开对决。  对远程英雄造成伤害可为影流刺客充能，对近战英雄造成伤害可为暗裔化身充能。充能完成后，可在基地进行永久变身。  影流刺客：5秒内未受到敌方英雄的伤害或使用裂舍影后，自身的普攻和技能会对敌方英雄造成额外52%魔法伤害，持续3秒。  暗裔化身：对敌方英雄造成伤害时，回复伤害值24%的生命值（随等级成长）。"
+  },
+  "q": {
+    "id": "kayn_q",
+    "name": "巨镰横扫",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      6.0,
+      5.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          100.0,
+          130.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.07,
+          0.07,
+          0.07,
+          0.07
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向前冲刺，造成70物理伤害，然后再挥舞镰刀，造成相同伤害。  暗裔化身：转为造成42加上目标最大生命值7%的物理伤害。"
+  },
+  "w": {
+    "id": "kayn_w",
+    "name": "利刃纵贯",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          105.0,
+          165.0,
+          225.0,
+          285.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向上挥击镰刀，对命中目标造成105物理伤害，并使其移动速度降低90%，此效果将在1.5秒间不断衰减。  影流刺客：使用此技能时可以移动，且范围提升。  暗裔化身：额外将敌人击飞，持续1秒。"
+  },
+  "e": {
+    "id": "kayn_e",
+    "name": "掠影步",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得35%移动速度，且可以穿越地形，持续5秒。首次进入地形中时，回复100生命值。  受到禁锢效果、在地形外持续停留1.2秒或与敌方英雄交战，会使技能效果提前结束。  影流刺客：转为获得75%移动速度，免疫减速效果。技能冷却时间降低至7秒。"
+  },
+  "r": {
+    "id": "kayn_r",
+    "name": "裂舍影",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          300.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.65,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "感染一名敌人，并变为不可选中状态，持续2.5秒。感染效果结束时，对该敌人造成200物理伤害。  再次施放：提前结束感染效果。  影流刺客：提升此技能的范围与破体而出时的距离，并在破体而出时刷新暗裔魔镰的冷却时间。  暗裔化身：转为造成15%最大生命值的物理伤害并回复目标最大生命值12%的生命值。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10005.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "champion_id": "samira",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "samira_passive",
+    "name": "悍勇本色",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          6.0
+        ],
+        "total_ad_ratio": 0.058,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "使用不同的普攻和技能对敌人造成伤害，并构建一套连招。每道攻击会提升自身评价等级，从“E”至“S”级（共6级）。每一级将提升自身3%移动速度。  近战攻击可造成额外10魔法伤害，并可基于目标已损失的生命值最高提升至19魔法伤害。  若攻击遭受定身的敌人，便会冲刺至自己的攻击范围。此外，如果敌人被击飞，还可令其保持被击飞状态至少0.5秒。"
+  },
+  "q": {
+    "id": "samira_q",
+    "name": "交火",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      5.0,
+      3.0,
+      2.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          15.0,
+          20.0,
+          25.0,
+          30.0
+        ],
+        "total_ad_ratio": 1.15,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向目标方向射击，对命中的首个敌人造成84物理伤害。  对近战范围内的敌人施放时，将改用利剑向前方锥形区域斩击，对范围内的所有敌人造成相同伤害。  射击和斩击均可暴击，暴击时额外造成50%伤害（基于暴击伤害率）。"
+  },
+  "w": {
+    "id": "samira_w",
+    "name": "锋旋",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      22.0,
+      20.0,
+      18.0,
+      16.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          40.0,
+          60.0,
+          80.0
+        ],
+        "total_ad_ratio": 0.5,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "斩击周围的敌人，持续0.75秒，对每名敌人造成两次20物理伤害，并消灭该范围内的所有敌方飞弹。"
+  },
+  "e": {
+    "id": "samira_e",
+    "name": "狂飙",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      17.0,
+      14.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          45.0,
+          60.0,
+          75.0,
+          90.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "冲向一名敌军（包括敌方建筑）并切砍沿途的敌人，造成45魔法伤害并获得25%攻击速度，持续3秒。  参与击败可重置狂飙的冷却时间。  在冲向敌军时点击施放该技能，将会施放交火。"
+  },
+  "r": {
+    "id": "samira_r",
+    "name": "炼狱扳机",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          40.0,
+          60.0
+        ],
+        "total_ad_ratio": 0.45,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "只有在评价等级为“S”时才能使用此技能。   使用武器射出大量子弹，使自己的移动速度降低30%，同时在2.23秒间对周围最多5名敌人疯狂射击10次，每次射击可造成47物理伤害。每颗子弹均可造成暴击。   可对小兵造成25%伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10104.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

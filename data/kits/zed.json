@@ -1,0 +1,203 @@
+{
+  "champion_id": "zed",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "zed_passive",
+    "name": "影忍法！灭魂劫",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普通攻击会对生命值低于50%的敌人，造成相当于其7%最大生命值的额外魔法伤害（在10秒内只能对相同目标生效一次）。"
+  },
+  "q": {
+    "id": "zed_q",
+    "name": "影奥义！诸刃",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      6.0,
+      6.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          120.0,
+          170.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "与影分身一起投掷手里剑，每枚手里剑对命中的第一个敌人造成70物理伤害，并对沿途的其他敌人造成49物理伤害。"
+  },
+  "w": {
+    "id": "zed_w",
+    "name": "影奥义！分身",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动：当劫和他的影分身用同一个技能击中同一名敌方目标时，劫会获得40能量。每施放一次技能只能获得一次能量。  主动：影分身向前突进，并在一个地方维持4.5秒。再次点击施放，使劫与他的影分身互换位置。劫的影分身会模仿他的技能。"
+  },
+  "e": {
+    "id": "zed_e",
+    "name": "影奥义！鬼斩",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      4.0,
+      4.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          65.0,
+          95.0,
+          125.0,
+          155.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.7,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "与影分身一起进行斩击，对附近敌人造成65物理伤害，并降低敌人移动速度25%，持续1.5秒。当一名敌人被多个斩击同时命中时，减速效果增强50%，但只受到一次全额的斩击伤害，剩下的斩击只会造成50%伤害。  每个被劫本尊的斩击所命中的敌方英雄都会使影奥义！分身的冷却时间减少2秒。"
+  },
+  "r": {
+    "id": "zed_r",
+    "name": "禁奥义！瞬狱影杀阵",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      70.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "total_ad_ratio": 1.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "变为不可被选取状态，向目标敌方英雄冲刺并标记他们。该印记在2.8秒后会触发，对目标造成物理伤害，伤害值相当于64加上30%劫在标记期间对目标造成的所有伤害。  突进会留下一个影分身在身后，再次激活此技能会使劫与这个影分身互换位置。这个影分身的持续时间为6秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10039.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

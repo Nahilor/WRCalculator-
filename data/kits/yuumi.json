@@ -1,0 +1,177 @@
+{
+  "champion_id": "yuumi",
+  "patch_version": "7.3h",
+  "archetype": "support",
+  "passive": {
+    "id": "yuumi_passive",
+    "name": "猫的博爱",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：使用普攻或技能命中敌方英雄时，为自身回复67生命值（随等级成长），冷却时间为12秒（随等级成长）。 若在4秒内附身一名我方英雄，对方也会获得等量治疗效果。  友谊之绊：处于附身状态时，自身与宿主每击败一个敌方英雄或小兵，宿主获得友谊值。拥有最多友谊值的我方英雄会成为挚友。  挚友加成：附身挚友时，自身技能会对其触发额外效果。"
+  },
+  "q": {
+    "id": "yuumi_q",
+    "name": "摸鱼飞弹",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤飞弹： · 拖动技能摇杆操控飞弹。  基础效果： · 造成60魔法伤害。  附身状态强化： · 飞弹飞行1秒后，伤害提升至100； · 对目标施加45%移速降低效果并显露对方，持续1秒。  挚友加成： · 飞弹命中必触发减速效果；  · 命中敌方英雄时， 宿主的攻击在5秒内额外附加18魔法伤害。"
+  },
+  "w": {
+    "id": "yuumi_w",
+    "name": "悠米出动！",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动-挚友加成：附身挚友时，自身获得6%额外护盾与治疗强度提升。  主动-附身：冲刺到一名我方英雄身边，并对其附身。 附身时，自身将跟随宿主移动且不可被选取（防御塔除外）。  被定身时，此技能进入冷却时间（5秒）。"
+  },
+  "e": {
+    "id": "yuumi_e",
+    "name": "旺盛精力",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      9.0,
+      9.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得可吸收80伤害的护盾和持续3秒的24%攻速加成。  护盾存续期间，额外获得20%移速加成。   处于附身状态时，此技能效果将转移给宿主。"
+  },
+  "r": {
+    "id": "yuumi_r",
+    "name": "魔典终章",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      75.0,
+      65.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          100.0,
+          120.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "引导3.5秒，发射7道魔法波纹： · 附身时可拖动技能摇杆操控波纹方向。  对敌方效果（每道波纹）： · 造成80魔法伤害； · 施加持续1.25秒的10%移速降低效果（每道波纹额外提升10%）。  对我方效果（每道波纹）： · 为我方英雄回复20生命值； · 溢出的治疗效果将转化为护盾。  挚友加成： · 对挚友的治疗效果提升至26生命值。  波纹伤害叠加： · 后续波纹造成20魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10020.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

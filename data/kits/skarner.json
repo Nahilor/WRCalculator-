@@ -1,0 +1,232 @@
+{
+  "champion_id": "skarner",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "skarner_passive",
+    "name": "战栗",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普通攻击与技能（撼地、擎天 、毒刺贯体）会为目标施加持续4秒的战栗效果（最多叠加3层）。  战栗叠加至3层时，目标将在效果持续期间内受到5% ~ 10%（随等级成长） 目标最大生命值的魔法伤害。"
+  },
+  "q": {
+    "id": "skarner_q",
+    "name": "撼地",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      5.0,
+      4.0,
+      3.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          15.0,
+          30.0,
+          45.0,
+          60.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.11,
+          0.11,
+          0.11,
+          0.11
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放 - 撼地： 抓起巨石，使接下来三次普通攻击获得25%攻速加成，并对附近敌人造成15物理伤害。   第三次普攻将额外造成11%目标最大生命值的物理伤害，并施加持续1秒的45%移速降低效果。   再次施放 - 擎天： 结束此技能，并朝目标方向投掷巨石。 巨石在命中首个目标后爆炸，对其及周围敌人造成15外加11%目标最大生命值的物理伤害，同时施加持续1秒的45%移速降低效果。"
+  },
+  "w": {
+    "id": "skarner_w",
+    "name": "震地壁垒",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          70.0,
+          90.0,
+          110.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "立即获得10%最大生命值的护盾，持续2.5秒。 同时引发地震，对附近敌人造成50魔法伤害，并施加持续1秒的25%移速降低效果。"
+  },
+  "e": {
+    "id": "skarner_e",
+    "name": "以绪塔尔冲击",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放： · 向选定方向发起冲锋，且无视地形； · 冲锋期间，若命中敌方英雄或大型野怪，会在剩余技能持续时间内拖拽目标一同冲锋； · 若被拖拽的目标撞击到墙体，将对其造成100物理伤害并施加持续1.5秒的晕眩效果。  再次施放：提前结束冲锋。"
+  },
+  "r": {
+    "id": "skarner_r",
+    "name": "毒刺贯体",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向前甩出尾刺，造成150魔法伤害，并对最先命中的至多3个敌方英雄施加持续1.5秒的压制效果。 压制持续期间，命中的英雄目标会被自身拖行。  成功命中至少一个敌方英雄时： · 获得40%移速加成，持续1.5秒； · 若撼地处于激活状态，则会优先施放擎天。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10117.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

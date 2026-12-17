@@ -1,0 +1,253 @@
+{
+  "champion_id": "poppy",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "poppy_passive",
+    "name": "钢铁大使",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          1.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每过12秒（随等级成长），下次普攻就会投掷圆盾，获得额外350攻击距离并造成20额外魔法伤害（随等级成长）。  圆盾会从目标处弹开并在其附近位置存续4秒，拾取圆盾将获得能吸收82伤害的护盾（随等级成长），持续3秒。  如果圆盾击败了目标，或在命中目标前对方已被击败，则会自动折返回自身。圆盾存续期间，无法被敌方英雄踩毁。"
+  },
+  "q": {
+    "id": "poppy_q",
+    "name": "圣锤猛击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      6.0,
+      5.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          70.0,
+          90.0,
+          110.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.09,
+          0.09,
+          0.09,
+          0.09
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "猛砸地面，造成50外加9%目标最大生命值的物理伤害并使地面变得不稳定。  不稳定区域会使敌人减速25%并于1秒后喷发，再次造成50外加9%目标最大生命值的物理伤害。"
+  },
+  "w": {
+    "id": "poppy_w",
+    "name": "坚定风采",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      19.0,
+      16.0,
+      14.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          95.0,
+          140.0,
+          185.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动：获得12%护甲和12%魔法抗性，自身生命值低于40%时，增益效果翻倍。  主动：获得40%移动加成，并创造一个环绕自身且可中断敌人冲刺的领域，持续2秒。被领域中断冲刺的敌人会受到95魔法伤害以及2秒的缚地和25%减速效果。"
+  },
+  "e": {
+    "id": "poppy_e",
+    "name": "英勇冲锋",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          75.0,
+          100.0,
+          125.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "擒抱一名敌人，造成75物理伤害并将其推向前方。 如果将目标擒抱到地形上，该目标还会被晕眩1.7秒并受到额外75物理伤害。"
+  },
+  "r": {
+    "id": "poppy_r",
+    "name": "持卫的裁决",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      80.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          300.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "按住蓄力：为战锤蓄力，最多4秒，期间自身减速15%。  蓄力施放：猛砸地面产生一道冲击波，对命中的首个敌方英雄及其周围的敌人造成200物理伤害并将他们朝敌方水晶枢纽方向击退一段距离，飞行途中不可被选取。冲击波长度和击退距离取决于蓄力时长。  未蓄力的挥锤造成100物理伤害和持续1秒的击飞效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10076.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

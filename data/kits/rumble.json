@@ -1,0 +1,231 @@
+{
+  "champion_id": "rumble",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "rumble_passive",
+    "name": "机械重组",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          2.5
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.25,
+        "target_max_hp_ratio": [
+          0.05
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "施放技能会产生热量。 积聚的热量达到50以上时，会进入危险温度状态，自身基础技能将获得额外效果。当热量达到150时，会进入持续4秒的过热状态。  过热：沉默自身，获得55%攻击速度加成（随等级成长）且普攻会造成额外5外加5%目标最大生命值的魔法伤害。"
+  },
+  "q": {
+    "id": "rumble_q",
+    "name": "纵火盛宴",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          140.0,
+          180.0,
+          220.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.25,
+        "target_max_hp_ratio": [
+          0.07,
+          0.08,
+          0.09,
+          0.1
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "点燃火焰喷射器，在3秒内持续造成共100外加7%目标最大生命值的魔法伤害，对小兵造成的伤害为原伤害值的105%。  危险温度：转而造成150外加11%目标最大生命值的魔法伤害。"
+  },
+  "w": {
+    "id": "rumble_w",
+    "name": "破碎护盾",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "开启一道屏障，获得持续1.5秒，可吸收67伤害的护盾和持续1秒的20%移速加成。  危险温度：转而获得可吸收100伤害的护盾和30%移速加成。"
+  },
+  "e": {
+    "id": "rumble_e",
+    "name": "电击鱼叉",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一柄电击鱼叉，对命中目标造成60魔法伤害、持续1.5秒的30%减速和持续4秒的8%魔抗击碎效果。 若有敌人已被此技能减速，其受到的减速效果将提升至45%，魔抗击碎效果将提升至12%。  危险温度：鱼叉转而造成90魔法伤害，且减速和魔抗击碎效果提升50%。  充能：此技能有2层充能，充能时间为6秒。"
+  },
+  "r": {
+    "id": "rumble_r",
+    "name": "恒温灼烧",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          800.0,
+          1200.0,
+          1600.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 2.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一列火箭弹，砸落地面时形成一道燃烧小径，对范围内的敌人在5秒内持续造成800魔法伤害和45%的减速效果。  操作方式 快速点击施放：根据智能施法设置，自动搜索周围的目标进行攻击。 拖动施放：拖动技能键选定打击路径的起点，根据智能施法设置，自动搜索周围的目标进行攻击。 精确施法： 1. 拖动技能键选定打击轨迹的起点，在施放前不可松开技能键； 2. 点击左上方对勾键（点击左上方返回键可取消确认），或等待固定时间（当设置中指定了瞄准确认停留时长时）； 3. 拖动技能键选择打击轨迹的终点，松开施放。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10140.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "champion_id": "syndra",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "syndra_passive",
+    "name": "卓尔不凡",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每次对敌方英雄造成技能伤害都会获得1块怒法碎晶并回复自身13法力值（随等级成长）；每次升级技能时，获得4块怒法碎晶。收集上限为150块。 卓尔不凡：收集满50、75、100块怒法碎晶时，可强化任一基础技能； 收集满125块怒法碎晶时，可强化终极技能。 卓越超凡：收集满150块怒法碎晶时，法术强度提升12%。"
+  },
+  "q": {
+    "id": "syndra_q",
+    "name": "暗黑法球",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0,
+      6.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.65,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "幻化出一颗暗黑法球，对敌人造成80魔法伤害。 法球最多存留6秒，并可被自身其他技能操控。 卓尔不凡：每7秒充能并储存一颗暗黑法球，最多可储存2颗法球。"
+  },
+  "w": {
+    "id": "syndra_w",
+    "name": "驱使念力",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "true",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "抓取最近的一颗暗黑法球掷向目标区域，对区域内敌人造成60魔法伤害以及持续1.5秒的25%移动速度降低效果。 如果身边没有法球，则生成出一颗暗黑法球掷向目标区域，且法球对敌人的伤害衰减为80%。 卓尔不凡：此技能造成额外12%真实伤害。"
+  },
+  "e": {
+    "id": "syndra_e",
+    "name": "弱者退散",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          110.0,
+          150.0,
+          190.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发出一道扇形原力波，击退敌人和暗黑法球，同时对敌人造成70魔法伤害。 被击退的法球会沿途眩晕并击退其命中的所有敌人，持续1.25秒，并对其造成70魔法伤害。 卓尔不凡：原力波的扇形角度提升50%，半径范围扩大至720。"
+  },
+  "r": {
+    "id": "syndra_r",
+    "name": "能量倾泻",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          110.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "操控环绕于自身的3颗暗黑法球以及附近最多4颗暗黑法球，对一名敌方英雄进行轰击。每颗法球造成60魔法伤害。 卓尔不凡：施法距离提升100。此技能将处决生命值低于10%的目标。如果有敌方英雄被此技能击败，法球将在目标被击败的位置爆炸，对周围敌方英雄造成60魔法伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10024.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

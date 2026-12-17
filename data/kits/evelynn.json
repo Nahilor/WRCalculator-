@@ -1,0 +1,227 @@
+{
+  "champion_id": "evelynn",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "evelynn_passive",
+    "name": "恶魔魅影",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在非战斗下4秒后，进入恶魔魅影。当生命值低于320时，每秒回复17生命值。 达到等级5时，还能提供一层伪装效果。"
+  },
+  "q": {
+    "id": "evelynn_q",
+    "name": "憎恨之刺",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          40.0,
+          47.5,
+          55.0,
+          62.5
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "释放出两排尖刺，对命中的所有敌人造成40魔法伤害。在4秒内可再次点击施放。   对小兵造成 40%的伤害。"
+  },
+  "w": {
+    "id": "evelynn_w",
+    "name": "引诱",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          300.0,
+          350.0,
+          400.0,
+          450.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "诅咒目标，持续5秒。下一次普攻或技能将抹除诅咒，并使目标移速降低65%，持续1秒。若诅咒持续2.5秒及以上，抹除诅咒时会魅惑目标，持续1秒。如果目标是英雄，还会击碎其20%魔法抗性，持续4秒。如果目标是野怪，会对其造成额外300魔法伤害。  施放该技能，不会移除恶魔魅影状态。"
+  },
+  "e": {
+    "id": "evelynn_e",
+    "name": "鞭笞",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      8.0,
+      8.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          55.0,
+          75.0,
+          95.0,
+          115.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0001,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "鞭笞目标，造成55加上目标2%最大生命值的魔法伤害，并对其施加攻击特效。此外，还会提高自身30%移动速度，持续2秒。  恶魔魅影状态下，会强化该技能的下一次施放，将自己拉向目标，对其和沿途所有敌人造成额外魔法伤害，伤害值相当于80加上目标的4%最大生命值。"
+  },
+  "r": {
+    "id": "evelynn_r",
+    "name": "最终抚慰",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      75.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          260.0,
+          370.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.75,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "短暂进入不可被选取状态，并大肆攻击面前区域内的敌人，然后向后位移一大段距离。造成150魔法伤害，生命值低于35%的敌人，所承受的伤害将增至230%。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10029.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "champion_id": "tristana",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "tristana_passive",
+    "name": "瞄准",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "提升普攻、爆炸火花和毁灭射击的攻击范围，每级提升10。"
+  },
+  "q": {
+    "id": "tristana_q",
+    "name": "急速射击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [
+      0.6,
+      0.8,
+      1.0,
+      1.2
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "额外提升60%攻击速度，持续7秒。"
+  },
+  "w": {
+    "id": "tristana_w",
+    "name": "火箭跳跃",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      18.0,
+      16.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          120.0,
+          160.0,
+          200.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.8,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝地面开火，将自身推向目标位置。落地时，对附近敌人造成80魔法伤害，并使其减速50%，持续2秒。  参与击败敌方英雄，或在敌方英雄身上叠满并引爆爆炸火花时，重置此技能的冷却时间。"
+  },
+  "e": {
+    "id": "tristana_e",
+    "name": "爆炸火花",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      15.0,
+      14.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.25,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 击败目标时会引发爆炸，对附近敌人造成60魔法伤害。  主动： 在目标敌人或敌方防御塔上放置一枚炸弹。炸弹会在4秒后爆炸，对附近所有敌人造成80物理伤害。该伤害受益于暴击几率和暴击伤害，效能为50%。  每次普攻或技能命中带有炸弹的目标，都会使爆炸伤害提高25%，最多叠加4次。"
+  },
+  "r": {
+    "id": "tristana_r",
+    "name": "毁灭射击",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          300.0,
+          350.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.7,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝敌人发射巨型加农炮弹，造成300魔法伤害并将其击退。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10045.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

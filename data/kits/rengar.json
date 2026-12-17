@@ -1,0 +1,201 @@
+{
+  "champion_id": "rengar",
+  "patch_version": "7.3h",
+  "archetype": "assassin",
+  "passive": {
+    "id": "rengar_passive",
+    "name": "无形掠食者",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "当位于草丛或处于伪装状态中时，下一次普攻将跃至目标处进行攻击。 如果此时残暴值小于4且身上没有通过普攻获取的残暴值，则获得1点残暴值。 骨齿项链：每次在3秒内参与击败不同的敌方英雄，即可获得4%-20%额外攻击力，每个敌方英雄只会提供一次效果。 · 施放基础技能可以获得1残暴值（施放残忍无情后需用强化普攻命中目标获得）。 · 当残暴值达到4时，强化下一个基础技能，施放强化技能不改变基础技能的冷却时间。 · 施放强化技能将获得30%移速加成（1/6/11级时提升），持续1.5秒。 · 脱战8秒后将失去所有残暴值。"
+  },
+  "q": {
+    "id": "rengar_q",
+    "name": "残忍无情",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      4.0,
+      4.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          40.0,
+          80.0,
+          120.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.05,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "接下来3秒内的2次普攻将获得40%攻速加成，加成后的首次普攻会被强化，造成44额外物理伤害且必定会暴击。 基于暴击率暴击率，此次普攻还会提升0~80%的伤害，在暴击率100%时达到最大值。 残暴强化：接下来3秒内，获得45%攻速加成，且加成后的首次普攻将造成65额外物理伤害。"
+  },
+  "w": {
+    "id": "rengar_w",
+    "name": "战争咆哮",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      14.0,
+      12.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "大声咆哮，对附近敌人造成60魔法伤害，并为自身回复在前2秒内所受伤害的60%生命值。 残暴强化：对敌人造成的伤害提升至80，回复在前2秒内所受伤害的60%生命值，同时移除身上所有控制效果。 如果伤害自身的是野怪，则回复的生命值相当于所受伤害的100%。"
+  },
+  "e": {
+    "id": "rengar_e",
+    "name": "套索打击",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          130.0,
+          190.0,
+          250.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.7,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "扔出一个套索，对击中的目标造成70物理伤害，降低其30%的移速1.75秒，并显露其周围的视野2秒。 残暴强化：造成65物理伤害并禁锢目标1.75秒，同时暴露目标及其周围的视野2秒。"
+  },
+  "r": {
+    "id": "rengar_r",
+    "name": "狩猎律动",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      75.0,
+      65.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得40%移动速度加成并显露距离最近的敌方英雄，持续12秒。1秒后，进入伪装状态，使下一次普攻即使在不进入草丛的情况下也可以进行跳跃攻击。并且这次普攻将减少目标16护甲。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10006.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

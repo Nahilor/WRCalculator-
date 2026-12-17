@@ -1,0 +1,156 @@
+{
+  "champion_id": "zilean",
+  "patch_version": "7.3h",
+  "archetype": "support",
+  "passive": {
+    "id": "zilean_passive",
+    "name": "瓶中时光",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "存储时间并将其转化为经验值，每过5秒可转化20经验值。当已转化的经验值足以使一名我方英雄升级时，即可通过点击兵键向离自身最近的可升级目标传授经验，同时自身将获得等额的经验值。传授经验期间，自身受到伤害或被控制都会打断传授。  冷却时间：90秒。"
+  },
+  "q": {
+    "id": "zilean_q",
+    "name": "定时炸弹",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          125.0,
+          190.0,
+          255.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.75,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "在指定地点投掷一枚定时炸弹，它会吸附在第一个靠近它周围（小范围）的单位身上，并于3秒后爆炸，对目标及其周围敌人造成60魔法伤害。 炸弹将优先附在英雄目标和已被吸附一枚炸弹的单位上。  提前引爆：对相同目标放置第二枚炸弹时，第一枚炸弹就会立即被引爆，并使范围内所有敌人晕眩1.2秒。  充能：此技能有2层充能。"
+  },
+  "w": {
+    "id": "zilean_w",
+    "name": "曲时涡流",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "加快自身的时间流速并施加流光如箭效果，同时获得一个可吸收45伤害的护盾，离自身最近的一名我方英雄也将享有此效果和护盾，持续3秒。  流光如箭：飞行道具的速度提升60%，移速提升25%。  流光如箭生效期间自身的基础技能冷却回复速度提升80%。"
+  },
+  "e": {
+    "id": "zilean_e",
+    "name": "缓时蜃境",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      25.0,
+      25.0,
+      25.0,
+      25.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "展开一个扭曲时间的力场，持续2.5秒。期间位于力场范围内的敌方英雄会被施加20%的移速降低效果，力场范围内的飞行道具速度将降低80%。"
+  },
+  "r": {
+    "id": "zilean_r",
+    "name": "时光倒流",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      110.0,
+      95.0,
+      80.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对自身或一名我方英雄施放守护时间符文，持续5秒。期间若目标受到致命伤害，符文将回溯其时间线，使其不可被选中3秒，而后将其复活并回复600生命值。 如果目标未能触发符文的复活效果，则会返还此技能10%的冷却时间。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10080.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

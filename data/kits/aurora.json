@@ -1,0 +1,224 @@
+{
+  "champion_id": "aurora",
+  "patch_version": "7.3h",
+  "archetype": "mage",
+  "passive": {
+    "id": "aurora_passive",
+    "name": "驱灵奇术",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          2.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.02,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "使用普攻或技能对同一个目标造成3次伤害即可对其驱灵，基于目标最大生命值，对其造成魔法伤害。  若该目标是英雄，还将从对方身上抽离出一个灵物（上限4个）跟随自身4秒，每个灵物每秒会为自身回复1生命值。"
+  },
+  "q": {
+    "id": "aurora_q",
+    "name": "飞去来咒",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      8.0,
+      7.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          40.0,
+          70.0,
+          100.0,
+          130.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.33,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：朝选定方向发射诅咒能量，对沿途所有敌人造成40魔法伤害和持续3.5秒的诅咒印记。  再次施放：引爆敌人身上的诅咒印记，并对沿途敌人造成最多40魔法伤害，基于目标已损失生命值，最多造成50%额外伤害。 首次命中后的伤害将降至20%。 再次施放时仅对小兵和野怪造成40%伤害。  当诅咒印记的持续时间耗尽，将自动再次施放此技能。"
+  },
+  "w": {
+    "id": "aurora_w",
+    "name": "灵纱洞开",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      21.0,
+      20.0,
+      19.0,
+      18.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝选定方向跳跃，落地时遁入精神领域，隐身1秒并进入双界行者状态。  双界行者：获得25%移速加成效果，持续4秒。  参与击败敌方英雄将重置此技能的冷却时间。"
+  },
+  "e": {
+    "id": "aurora_e",
+    "name": "怪奇喷涌",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.65,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "打开界域之窗，释放一道灵魂魔法洪流，对区域内所有敌人造成80魔法伤害和在1秒内持续衰减的80%移速降低效果。  施放此技能后，自身会向后位移一小段距离。"
+  },
+  "r": {
+    "id": "aurora_r",
+    "name": "双界合一",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      100.0,
+      90.0,
+      80.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "首次施放：朝选定方向跳跃，落地时，双界将合二为一，形成一片存在2.5秒的交界领域，并激发出一道灵魂能量波，对命中的敌人造成150魔法伤害和持续2秒的30%移速降低效果。 交界领域存在期间，自身将进入双界行者状态，且可从领域边界传送至另一侧边界。 任何尝试进入或离开领域的敌人都会被施加持续1.5秒的50%移速降低效果。  再次施放：提前结束领域效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10085.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -5,6 +5,9 @@ import html
 import streamlit as st
 
 from wr_damage_lab.champions import (
+    GenericChampionKitDefinition,
+    GenericEffectiveStats,
+    GenericSkillRanks,
     HweiEffectiveStats,
     HweiKitDefinition,
     HweiSkillRanks,
@@ -13,33 +16,43 @@ from wr_damage_lab.champions import (
     YoneSkillRanks,
 )
 from wr_damage_lab.data_loader import (
+    ChampionKit,
     GameDatabase,
+    load_all_kits,
     load_game_database,
-    load_hwei_kit,
-    load_yone_kit,
 )
 from wr_damage_lab.engine import CritMode
 from wr_damage_lab.models import BuildValidationError, ItemDefinition, RuneDefinition, RuneSlot
-from wr_damage_lab.optimizer import OptimizationObjective, WeightedTarget
+from wr_damage_lab.optimizer import (
+    OptimizationObjective,
+    WeightedTarget,
+    champion_archetype,
+    kit_prefers_ap,
+)
 from wr_damage_lab.simulator import SimulationOptions
 from wr_damage_lab.ui.helpers import (
     CHAMPION_STARTER_LOADOUTS,
     COMBO_PRESETS,
+    GENERIC_COMBO_PRESETS,
     HWEI_COMBO_PRESETS,
     TARGET_PRESETS,
+    SkillRanks,
     action_breakdown_dataframe,
     compute_effective_stats_snapshot,
     compute_ehp_snapshot,
     format_stat_badges,
     get_icon_data_uri,
+    leaderboard_dataframe,
     optimization_results_dataframe,
     pareto_dataframe,
     progression_dataframe,
     resistance_sweep_dataframe,
+    run_ui_leaderboard,
     run_ui_optimization,
     run_ui_progression,
     run_ui_simulation,
     simulation_timeline_dataframe,
+    starter_loadout_for_champion,
 )
 
 _HEXTECH_CSS = """
@@ -141,17 +154,14 @@ def _compact_html(raw: str) -> str:
 
 
 @st.cache_resource
-def _load_resources() -> tuple[GameDatabase, dict[str, YoneKitDefinition | HweiKitDefinition]]:
+def _load_resources() -> tuple[GameDatabase, dict[str, ChampionKit]]:
     db = load_game_database()
-    kits: dict[str, YoneKitDefinition | HweiKitDefinition] = {
-        "yone": load_yone_kit(expected_patch=db.metadata.patch_version),
-        "hwei": load_hwei_kit(expected_patch=db.metadata.patch_version),
-    }
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
     return db, kits
 
 
-def _apply_starter_loadout(champion_id: str) -> None:
-    starter = CHAMPION_STARTER_LOADOUTS[champion_id]
+def _apply_starter_loadout(champion_id: str, kit: ChampionKit) -> None:
+    starter = starter_loadout_for_champion(champion_id, kit)
     st.session_state.boots_id = starter["boots_id"]
     st.session_state.core_item_ids = list(starter["core_item_ids"])  # type: ignore[arg-type]
     st.session_state.keystone_id = starter["keystone_id"]
@@ -179,6 +189,7 @@ def _init_state() -> None:
         "pinned_build_a": None,
         "last_opt_result": None,
         "last_prog_result": None,
+        "last_leaderboard_result": None,
     }
     for key, value in defaults.items():
         if key not in st.session_state:
@@ -256,8 +267,12 @@ def _render_rune_card_html(rune: RuneDefinition) -> str:
 
 def _render_hero_banner(
     db: GameDatabase,
-) -> tuple[str, int, YoneSkillRanks | HweiSkillRanks, CritMode, bool, int, bool, bool, bool]:
-    champ_ids = [cid for cid in ("yone", "hwei") if cid in db.champions]
+    kits: dict[str, ChampionKit],
+) -> tuple[str, int, SkillRanks, CritMode, bool, int, bool, bool, bool]:
+    champ_ids = sorted(
+        (cid for cid in db.champions if cid in kits),
+        key=lambda cid: (0 if cid == "yone" else 1 if cid == "hwei" else 2, db.champions[cid].name),
+    )
     h_left, h_right = st.columns([3.4, 1.3], vertical_alignment="center")
     selected_champ_id = h_right.selectbox(
         "Champion",
@@ -267,10 +282,12 @@ def _render_hero_banner(
     )
     if selected_champ_id != st.session_state.champion_id:
         st.session_state.champion_id = selected_champ_id
-        _apply_starter_loadout(selected_champ_id)
+        _apply_starter_loadout(selected_champ_id, kits[selected_champ_id])
         st.rerun()
 
     champ = db.get_champion(selected_champ_id)
+    kit = kits[selected_champ_id]
+    arch = champion_archetype(kit).capitalize()
     champ_uri = get_icon_data_uri("champions", selected_champ_id)
     avatar_html = (
         f'<img src="{champ_uri}" width="64" height="64" '
@@ -288,10 +305,11 @@ def _render_hero_banner(
             <div>
               <div style="font-size:1.45rem; font-weight:800; color:#F0E6D2; line-height:1.15;">
                 Wild Rift Damage Lab — {html.escape(champ.name)}
+                <span class="wr-badge" style="margin-left:8px; vertical-align:middle;">{html.escape(arch)}</span>
               </div>
               <div style="font-size:0.85rem; color:#9EB0CC; margin-top:3px;">
                 Patch <b style="color:#F0B941;">{html.escape(db.metadata.patch_version)}</b> •
-                {len(db.items)} Items (incl. Tier 3 Boots) • {len(db.runes)} Runes • Base Crit 200% • AS Cap 3.0
+                {len(champ_ids)} Champions • {len(db.items)} Items • {len(db.runes)} Runes • Base Crit 200% • AS Cap 3.0
               </div>
             </div>
           </div>
@@ -329,7 +347,7 @@ def _render_hero_banner(
             help="Assume target is isolated or immobilized when casting QW (Severing Bolt missing-HP bonus).",
         )
         t_c3.caption("Patch 7.3h Hwei: Passive 40-285 + 30% AP · QQ 70% AP + %MaxHP · R Explosion 70% AP.")
-    else:
+    elif selected_champ_id == "yone":
         qw_empowered = True
         e_stores_procs = t_c2.checkbox(
             "E Echoes Item/Rune Procs (Practice Tool)",
@@ -337,12 +355,18 @@ def _render_hero_banner(
             help="Toggle off if Practice Tool testing shows Yone's Soul Unbound only stores champion basic attacks & abilities.",
         )
         t_c3.caption("Patch 7.3b Energized: 7 stacks/AA + movement · Fiendhunter Crit model editable via Practice Tool toggle.")
+    else:
+        e_stores_procs = True
+        qw_empowered = True
+        t_c2.caption(f"Role: **{arch}** | Scaling: **{'AP' if kit_prefers_ap(kit) else 'AD / Physical'}**")
+        t_c3.caption("Official Patch 7.3 Tencent Wild Rift kit & Data Dragon stat scaling.")
 
-    ranks: YoneSkillRanks | HweiSkillRanks = (
-        HweiSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
-        if selected_champ_id == "hwei"
-        else YoneSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
-    )
+    if isinstance(kit, HweiKitDefinition):
+        ranks: SkillRanks = HweiSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
+    elif isinstance(kit, GenericChampionKitDefinition):
+        ranks = GenericSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
+    else:
+        ranks = YoneSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
     return (
         selected_champ_id,
         level,
@@ -358,10 +382,10 @@ def _render_hero_banner(
 
 def _render_live_stats_strip(
     db: GameDatabase,
-    kit: YoneKitDefinition | HweiKitDefinition,
+    kit: ChampionKit,
     *,
     champion_id: str,
-    ranks: YoneSkillRanks | HweiSkillRanks,
+    ranks: SkillRanks,
     level: int,
     item_ids: list[str],
     rune_ids: list[str],
@@ -380,7 +404,9 @@ def _render_live_stats_strip(
     )
     phys_ehp, mag_ehp = compute_ehp_snapshot(eff, item_ids, level)
     s = eff.base_stats
-    if isinstance(eff, HweiEffectiveStats):
+    if isinstance(eff, HweiEffectiveStats) or (
+        isinstance(eff, GenericEffectiveStats) and eff.effective_ap > eff.effective_total_ad
+    ):
         mpen_str = f"{s.flat_magic_pen:g} Flat"
         if s.pct_magic_pen:
             mpen_str += f" + {sum(s.pct_magic_pen) * 100:.0f}%"
@@ -389,10 +415,25 @@ def _render_live_stats_strip(
             ("Mana", f"{s.total_mana:,.0f}"),
             ("Effective AP", f"{eff.effective_ap:,.0f}"),
             ("Ability Haste", f"{s.ability_haste:,.0f} ({s.cooldown_reduction_pct * 100:.0f}% CDR)"),
-            ("Q / E / R CD", f"{eff.q_cooldown:.1f}s / {eff.e_cooldown:.1f}s / {eff.r_cooldown:.0f}s"),
+            ("Q / W / E / R CD", f"{eff.q_cooldown:.1f}s / {eff.w_cooldown:.1f}s / {eff.e_cooldown:.1f}s / {eff.r_cooldown:.0f}s"),
             ("Magic Pen", mpen_str),
             ("Armor / MR", f"{s.total_armor:.0f} / {s.total_magic_resist:.0f}"),
             ("Phys / Mag EHP", f"{phys_ehp:,.0f} / {mag_ehp:,.0f}"),
+            ("Build Gold", f"{s.total_gold_cost:,} g"),
+        ]
+    elif isinstance(eff, GenericEffectiveStats):
+        pen_str = f"{s.flat_armor_pen:g} Flat"
+        if s.pct_armor_pen:
+            pen_str += f" + {sum(s.pct_armor_pen) * 100:.0f}%"
+        stat_boxes = [
+            ("Health", f"{s.total_health:,.0f}"),
+            ("Total AD", f"{eff.effective_total_ad:,.0f}"),
+            ("Attack Speed", f"{s.total_attack_speed:.2f} / s"),
+            ("Crit Chance", f"{min(1.0, s.crit_chance) * 100:.0f}%"),
+            ("Q / W / E / R CD", f"{eff.q_cooldown:.1f}s / {eff.w_cooldown:.1f}s / {eff.e_cooldown:.1f}s / {eff.r_cooldown:.0f}s"),
+            ("Armor / MR", f"{s.total_armor:.0f} / {s.total_magic_resist:.0f}"),
+            ("Phys / Mag EHP", f"{phys_ehp:,.0f} / {mag_ehp:,.0f}"),
+            ("Armor Pen", pen_str),
             ("Build Gold", f"{s.total_gold_cost:,} g"),
         ]
     else:
@@ -428,7 +469,7 @@ def _equip_item(item: ItemDefinition) -> None:
         st.session_state.core_item_ids = core_ids
 
 
-def _render_loadout_and_shop(db: GameDatabase) -> None:
+def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> None:
     left_col, right_col = st.columns([1.05, 1.35], gap="large")
 
     with left_col:
@@ -558,7 +599,7 @@ def _render_loadout_and_shop(db: GameDatabase) -> None:
                     or any(search_q.lower() in p.description.lower() for p in item.passives)
                 )
             ]
-            preferred_cat = "magical" if st.session_state.champion_id == "hwei" else "physical"
+            preferred_cat = "magical" if prefers_ap else "physical"
             filtered.sort(key=lambda i: (i.category != preferred_cat, i.category, i.tier, i.name))
 
             with st.container(height=640):
@@ -634,11 +675,11 @@ def _render_loadout_and_shop(db: GameDatabase) -> None:
 
 def _render_combo_builder_and_results(
     db: GameDatabase,
-    kit: YoneKitDefinition | HweiKitDefinition,
+    kit: ChampionKit,
     *,
     champion_id: str,
     level: int,
-    ranks: YoneSkillRanks | HweiSkillRanks,
+    ranks: SkillRanks,
     item_ids: list[str],
     rune_ids: list[str],
     target: TargetProfile,
@@ -647,8 +688,9 @@ def _render_combo_builder_and_results(
     st.divider()
     st.subheader("Combo / Fight Simulator & Build Comparison")
 
-    is_hwei = champion_id == "hwei"
-    presets = HWEI_COMBO_PRESETS if is_hwei else COMBO_PRESETS
+    is_hwei = isinstance(kit, HweiKitDefinition)
+    is_yone = isinstance(kit, YoneKitDefinition)
+    presets = HWEI_COMBO_PRESETS if is_hwei else (COMBO_PRESETS if is_yone else GENERIC_COMBO_PRESETS)
     m_col1, m_col2, m_col3 = st.columns([1.4, 1.0, 1.0])
     sim_mode = m_col1.radio(
         "Simulation Mode",
@@ -660,11 +702,13 @@ def _render_combo_builder_and_results(
     include_r = True
     if sim_mode == "Timed Fight (AS & CD Aware)":
         fight_duration = float(m_col2.slider("Fight Window (s)", min_value=2.0, max_value=12.0, value=5.0, step=0.5))
-        if not is_hwei:
+        if is_yone:
             include_e = m_col3.checkbox("Use Soul Unbound (E)", value=True)
             include_r = m_col3.checkbox("Use Fate Sealed (R)", value=True)
-        else:
+        elif is_hwei:
             include_r = m_col3.checkbox("Use Spiraling Despair (R)", value=True)
+        else:
+            include_r = m_col3.checkbox("Use Ultimate (R)", value=True)
     else:
         if is_hwei:
             ability_buttons = [
@@ -679,7 +723,7 @@ def _render_combo_builder_and_results(
                 ("AA", "AA", "champions", "hwei_passive"),
             ]
             b_cols = st.columns([1, 1, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 2.3])
-        else:
+        elif is_yone:
             ability_buttons = [
                 ("AA", "AA", "champions", "yone_passive"),
                 ("Q", "Q", "champions", "yone_q"),
@@ -687,6 +731,16 @@ def _render_combo_builder_and_results(
                 ("E", "E Start", "champions", "yone_e"),
                 ("E2", "E Recast", "champions", "yone_e"),
                 ("R", "R", "champions", "yone_r"),
+            ]
+            b_cols = st.columns([1, 1, 1, 1, 1, 1, 0.8, 0.8, 2.2])
+        else:
+            ability_buttons = [
+                ("AA", "AA", "champions", champion_id),
+                ("PASSIVE", "Passive", "champions", champion_id),
+                ("Q", "Q", "champions", champion_id),
+                ("W", "W", "champions", champion_id),
+                ("E", "E", "champions", champion_id),
+                ("R", "R", "champions", champion_id),
             ]
             b_cols = st.columns([1, 1, 1, 1, 1, 1, 0.8, 0.8, 2.2])
 
@@ -824,17 +878,19 @@ def _render_combo_builder_and_results(
 
 def _render_optimizer_tab(
     db: GameDatabase,
-    kit: YoneKitDefinition | HweiKitDefinition,
+    kit: ChampionKit,
     *,
     champion_id: str,
     level: int,
-    ranks: YoneSkillRanks | HweiSkillRanks,
+    ranks: SkillRanks,
     rune_ids: list[str],
     target: TargetProfile,
     sim_options: SimulationOptions,
 ) -> None:
     st.subheader("Auto Build & Keystone Optimizer")
-    is_hwei = champion_id == "hwei"
+    is_hwei = isinstance(kit, HweiKitDefinition)
+    is_yone = isinstance(kit, YoneKitDefinition)
+    prefers_ap = kit_prefers_ap(kit)
 
     f1, f2, f3 = st.columns([1.4, 1.2, 1.1])
     opt_fight_mode = f1.radio(
@@ -846,16 +902,22 @@ def _render_optimizer_tab(
     fight_duration: float | None = None
     include_e = True
     include_r = True
-    default_combo = HWEI_COMBO_PRESETS["Full Mage All-In"] if is_hwei else COMBO_PRESETS["Full E-R All-In"]
+    default_combo = (
+        HWEI_COMBO_PRESETS["Full Mage All-In"]
+        if is_hwei
+        else (COMBO_PRESETS["Full E-R All-In"] if is_yone else GENERIC_COMBO_PRESETS["Full R-Q-E-W-AA"])
+    )
     combo_text = ", ".join(st.session_state.combo_tokens) if st.session_state.combo_tokens else default_combo
 
     if opt_fight_mode == "Timed Fight (AS & CD Aware)":
         fight_duration = float(f2.slider("Fight Window (seconds)", min_value=3.0, max_value=10.0, value=5.0, step=0.5))
-        if is_hwei:
-            include_r = f3.checkbox("Opt: Spiraling Despair (R)", value=True)
-        else:
+        if is_yone:
             include_e = f3.checkbox("Opt: Soul Unbound (E)", value=True)
             include_r = f3.checkbox("Opt: Fate Sealed (R)", value=True)
+        elif is_hwei:
+            include_r = f3.checkbox("Opt: Spiraling Despair (R)", value=True)
+        else:
+            include_r = f3.checkbox("Opt: Ultimate (R)", value=True)
 
     oc1, oc2, oc3, oc4, oc5 = st.columns(5)
     objective_str = oc1.selectbox(
@@ -870,8 +932,8 @@ def _render_optimizer_tab(
     )
     num_core = oc2.slider("Core Items", min_value=1, max_value=5, value=5)
     include_boots = oc3.checkbox("Include Boots", value=True)
-    if is_hwei:
-        oc4.checkbox("Require 100% Crit", value=False, disabled=True, help="Crit constraint applies to Crit carries like Yone.")
+    if prefers_ap:
+        oc4.checkbox("Require 100% Crit", value=False, disabled=True, help="Crit constraint applies to Crit carries.")
         require_100_crit = False
     else:
         require_100_crit = oc4.checkbox("Require 100% Crit", value=False)
@@ -905,18 +967,18 @@ def _render_optimizer_tab(
     with st.expander("Survivability, Item Pool & Search Settings"):
         ec0, ec1, ec2, ec3 = st.columns(4)
         pool_options = (
-            ["hwei_magical", "hwei_bruiser", "all"]
-            if is_hwei
-            else ["yone_physical", "bruiser", "all"]
+            ["ap_magical", "ap_bruiser", "all"]
+            if prefers_ap
+            else ["ad_physical", "bruiser", "all"]
         )
         pool_choice = ec0.selectbox(
             "Item Pool",
             options=pool_options,
             format_func=lambda p: {
-                "yone_physical": "Physical + Boots (Fastest)",
+                "ad_physical": "Physical + Boots (Fastest)",
                 "bruiser": "Physical + Defense + Boots",
-                "hwei_magical": "Mage (AP) + Boots (Fastest)",
-                "hwei_bruiser": "Mage + Defense + Boots",
+                "ap_magical": "Mage (AP) + Boots (Fastest)",
+                "ap_bruiser": "Mage + Defense + Boots",
                 "all": f"All {len(db.items)} Items",
             }[p],
         )
@@ -959,13 +1021,13 @@ def _render_optimizer_tab(
 
     allowed_cats = (
         {"physical", "boots"}
-        if pool_choice == "yone_physical"
+        if pool_choice == "ad_physical"
         else {"physical", "defense", "boots"}
         if pool_choice == "bruiser"
         else {"magical", "boots"}
-        if pool_choice == "hwei_magical"
+        if pool_choice == "ap_magical"
         else {"magical", "defense", "boots"}
-        if pool_choice == "hwei_bruiser"
+        if pool_choice == "ap_bruiser"
         else None
     )
     candidate_ids: list[str] = []
@@ -1065,7 +1127,7 @@ def _render_optimizer_tab(
                     names_str = " • ".join(rec.item_names)
                     stats_line = (
                         f"AP {rec.effective_ap:.0f} | AH {rec.ability_haste:.0f} | M.Pen {rec.flat_magic_pen:.0f}+{rec.pct_magic_pen * 100:.0f}% | EHP {rec.average_ehp:,.0f}"
-                        if rec.simulation.champion_id == "hwei"
+                        if rec.effective_ap > rec.effective_total_ad
                         else f"AD {rec.effective_total_ad:.0f} | Crit {rec.effective_crit_chance * 100:.0f}% | AS {rec.total_attack_speed:.2f} | EHP {rec.average_ehp:,.0f}"
                     )
                     c_rec, c_load = st.columns([5, 1.2])
@@ -1122,6 +1184,126 @@ def _render_optimizer_tab(
         st.line_chart(prog_df.set_index("Total Gold")[["Total Damage", "Phys EHP"]])
 
 
+def _render_leaderboard_tab(
+    db: GameDatabase,
+    kits: dict[str, ChampionKit],
+    *,
+    level: int,
+    target: TargetProfile,
+    sim_options: SimulationOptions,
+) -> None:
+    st.subheader("Strongest Champion Finder (Optimized Full-Build Rankings)")
+    st.caption(
+        "Automatically finds each champion's strongest build for their role & scaling, "
+        "then ranks all champions by Time-to-Kill (TTK), Total Damage, or DPS against the active Target Dummy."
+    )
+
+    c1, c2, c3, c4, c5 = st.columns([1.3, 1.1, 1.0, 1.0, 0.9])
+    lb_obj_str = c1.selectbox(
+        "Rank Champions By",
+        options=[
+            OptimizationObjective.BURST_TTK.value,
+            OptimizationObjective.TOTAL_DAMAGE.value,
+            OptimizationObjective.DPS.value,
+        ],
+        format_func=lambda o: {
+            "burst_ttk": "Fastest Kill (Lowest TTK)",
+            "total_damage": "Highest Total Damage",
+            "dps": "Highest Sustained DPS",
+        }[o],
+        key="lb_objective",
+    )
+    role_filter = c2.selectbox(
+        "Role Filter",
+        options=["all", "marksman", "assassin", "fighter", "mage", "tank", "support"],
+        format_func=lambda r: "All 144 Champions" if r == "all" else r.capitalize(),
+        key="lb_role",
+    )
+    lb_window = float(
+        c3.slider("Fight Window (s)", min_value=2.0, max_value=10.0, value=5.0, step=0.5, key="lb_window")
+    )
+    lb_surv = float(
+        c4.slider("Survivability Weight", min_value=0.0, max_value=1.0, value=0.0, step=0.05, key="lb_surv")
+    )
+    lb_top_n = int(
+        c5.slider("Top Champions", min_value=10, max_value=144, value=25, step=5, key="lb_top_n")
+    )
+
+    if st.button("Rank All Wild Rift Champions", type="primary", use_container_width=True):
+        with st.spinner("Optimizing builds across champions..."):
+            lb_result = run_ui_leaderboard(
+                db,
+                kits,
+                objective=OptimizationObjective(lb_obj_str),
+                archetype_filter=None if role_filter == "all" else role_filter,
+                level=level,
+                fight_duration_seconds=lb_window,
+                survivability_weight=lb_surv,
+                target=target,
+                options=sim_options,
+                top_n=lb_top_n,
+            )
+        st.session_state["last_leaderboard_result"] = lb_result
+
+    lb_result = st.session_state.get("last_leaderboard_result")
+    if lb_result is None:
+        st.info("Click **Rank All Wild Rift Champions** above to optimize and compare all Wild Rift champions.")
+        return
+
+    st.success(
+        f"Ranked {lb_result.evaluated_champions} champions across {lb_result.evaluated_builds:,} optimized builds "
+        f"in {lb_result.elapsed_ms:,.1f} ms"
+    )
+    if not lb_result.rankings:
+        return
+
+    champ_one = lb_result.rankings[0]
+    c_icon = _icon_img_tag("champions", champ_one.champion_id, size=56, radius=28)
+    item_icons = "".join(_icon_img_tag("items", iid, size=36) for iid in champ_one.best_build.item_ids)
+    ttk_txt = f"{champ_one.time_to_kill:.2f}s TTK" if champ_one.time_to_kill is not None else "Did Not Kill"
+
+    sp_left, sp_btn = st.columns([5, 1.3])
+    sp_left.markdown(
+        _compact_html(
+            f"""
+        <div class="wr-hero-banner">
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            {c_icon}
+            <div>
+              <div style="font-size:1.15rem; font-weight:800; color:#F0B941;">
+                #1 Strongest: {html.escape(champ_one.champion_name)} ({html.escape(champ_one.archetype.capitalize())})
+              </div>
+              <div style="font-size:0.88rem; color:#F0E6D2; margin-top:2px;">
+                <b>{ttk_txt}</b> • <b>{champ_one.total_damage:,.1f}</b> Damage • <b>{champ_one.dps:,.1f}</b> DPS •
+                Avg EHP <b>{champ_one.average_ehp:,.0f}</b> • Keystone: <b>{html.escape(champ_one.keystone_name)}</b>
+              </div>
+              <div style="display:flex; gap:5px; margin-top:8px; flex-wrap:wrap;">{item_icons}</div>
+            </div>
+          </div>
+        </div>
+        """
+        ),
+        unsafe_allow_html=True,
+    )
+    with sp_btn:
+        st.write("")
+        if st.button("Load #1 Champion & Build", use_container_width=True):
+            loaded_items = db.get_items(champ_one.best_build.item_ids)
+            st.session_state.champion_id = champ_one.champion_id
+            _apply_starter_loadout(champ_one.champion_id, kits[champ_one.champion_id])
+            st.session_state.boots_id = next((i.id for i in loaded_items if i.is_boots), None)
+            st.session_state.core_item_ids = [i.id for i in loaded_items if not i.is_boots]
+            if champ_one.best_build.keystone_id:
+                st.session_state.keystone_id = champ_one.best_build.keystone_id
+            st.rerun()
+
+    lb_df = leaderboard_dataframe(lb_result)
+    chart_metric = "DPS" if lb_result.objective == OptimizationObjective.DPS else "Total Damage"
+    chart_df = lb_df.head(15).set_index("Champion")[[chart_metric]]
+    st.bar_chart(chart_df)
+    st.dataframe(lb_df, hide_index=True, use_container_width=True)
+
+
 def main() -> None:
     """Render the Wild Rift Damage Lab Streamlit application."""
     st.set_page_config(
@@ -1144,9 +1326,10 @@ def main() -> None:
         assume_stacked,
         e_stores_procs,
         qw_empowered,
-    ) = _render_hero_banner(db)
+    ) = _render_hero_banner(db, kits)
     champ = db.get_champion(champion_id)
     kit = kits[champion_id]
+    prefers_ap = kit_prefers_ap(kit)
 
     active_item_ids = (
         [st.session_state.boots_id] if st.session_state.boots_id else []
@@ -1198,12 +1381,17 @@ def main() -> None:
         base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
     )
 
-    tab_lab, tab_opt, tab_ref = st.tabs(
-        ["Build & Combo Lab", "Auto Build Optimizer", "Damage Curves & Patch Notes"]
+    tab_lab, tab_opt, tab_lb, tab_ref = st.tabs(
+        [
+            "Build & Combo Lab",
+            "Auto Build Optimizer",
+            "Strongest Champion Finder (All 144)",
+            "Damage Curves & Patch Notes",
+        ]
     )
 
     with tab_lab:
-        _render_loadout_and_shop(db)
+        _render_loadout_and_shop(db, prefers_ap=prefers_ap)
         _render_combo_builder_and_results(
             db,
             kit,
@@ -1224,6 +1412,15 @@ def main() -> None:
             level=level,
             ranks=ranks,
             rune_ids=active_rune_ids,
+            target=target,
+            sim_options=sim_options,
+        )
+
+    with tab_lb:
+        _render_leaderboard_tab(
+            db,
+            kits,
+            level=level,
             target=target,
             sim_options=sim_options,
         )

@@ -1,0 +1,224 @@
+{
+  "champion_id": "renekton",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "renekton_passive",
+    "name": "怒之领域",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每次普攻都能产生怒气，若怒气值超过50，将会消耗怒气以强化技能效果。"
+  },
+  "q": {
+    "id": "renekton_q",
+    "name": "霸主狂击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对附近敌人造成80物理伤害。  嗜血回复： · 每命中一个目标，回复4生命值，并获得5怒气； · 命中敌方英雄时，回复效果提升至16，并获得10怒气； · 单次施放最多回复50生命值。  此技能单次施放最多产生30怒气。  怒之领域： · 伤害提升至120物理伤害； · 每命中一个目标，回复12生命值； · 命中敌方英雄时，回复效果提升至48； · 单次施放最多回复200生命值。"
+  },
+  "w": {
+    "id": "renekton_w",
+    "name": "冷酷捕猎",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      12.0,
+      10.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          60.0,
+          100.0,
+          140.0
+        ],
+        "total_ad_ratio": 1.5,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化下次普攻以造成2次连击，击晕目标0.75秒并造成119物理伤害。 命中敌方英雄时，额外获得10怒气。  怒之领域：连击3次，摧毁护盾，同时击晕目标1.5秒并造成179物理伤害。"
+  },
+  "e": {
+    "id": "renekton_e",
+    "name": "横冲直撞",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          40.0,
+          80.0,
+          120.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向前冲刺，对路径上敌人造成40物理伤害。 每穿过一个非英雄单位，获得5怒气； 每穿过一个敌方英雄，获得10怒气。 命中任意敌人后，可在4秒内再次施放此技能。  此技能单次施放最多产生30怒气。  怒之领域： · 第二段冲刺伤害提升至70物理伤害； · 对命中敌方英雄施加25%护甲削减，持续4秒； · 命中敌方英雄时，在2秒内额外获得20怒气。"
+  },
+  "r": {
+    "id": "renekton_r",
+    "name": "终极统治",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      70.0,
+      65.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          120.0,
+          170.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "黑暗能量环绕自身，获得20怒气和300生命值。且每秒获得5怒气，并对附近敌人造成70魔法伤害，持续12秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10121.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

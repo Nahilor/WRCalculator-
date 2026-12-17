@@ -1,0 +1,224 @@
+{
+  "champion_id": "varus",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "varus_passive",
+    "name": "复仇之欲",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "参与击败敌方英雄时，获得： · 55%可突破上限的攻击速度 · 0攻击力 · 0法术强度  击败非英雄单位时，获得： · 20%攻击速度 · 0攻击力 · 0法术强度  以上效果持续5秒。"
+  },
+  "q": {
+    "id": "varus_q",
+    "name": "穿刺之箭",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      15.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          140.0,
+          200.0,
+          260.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "按住技能键：拉弓蓄力，提高弓箭的射程和伤害。  松开技能键：射箭，造成80至120物理伤害。引爆敌方英雄身上的枯萎叠层，会减少该技能4秒冷却时间。"
+  },
+  "w": {
+    "id": "varus_w",
+    "name": "枯萎箭袋",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      25.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          15.0,
+          25.0,
+          35.0,
+          45.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.35,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：普攻命中会造成15额外魔法伤害并对目标施加一层枯萎印记，持续6秒（最多可叠加3次） 。其它技能会引爆枯萎印记，并对目标造成相当于其最大生命值3%的魔法伤害。 引爆时，敌方英雄和史诗级野怪的每层枯萎印记都将返还13%基础技能冷却时间。  主动：下一支穿刺之箭对目标造成相当于其6%至9%（随等级成长）已损失生命值的额外魔法伤害，并基于蓄力时间，额外提升此伤害0% ~ 50%。"
+  },
+  "e": {
+    "id": "varus_e",
+    "name": "恶灵箭雨",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          115.0,
+          160.0,
+          205.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一阵箭雨，造成70物理伤害，并污染地面4秒。被污染的地面会降低敌人25%的移动速度，并对其施加40%重伤效果。"
+  },
+  "r": {
+    "id": "varus_r",
+    "name": "腐败锁链",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "投掷出一段腐败藤蔓，对命中的第一个敌方英雄造成150魔法伤害并禁锢其2秒。随后藤蔓会向附近未被感染的英雄蔓延，对其造成同样的伤害及禁锢。被禁锢的单位，会在1.5秒内被持续叠加3层枯萎效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10093.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

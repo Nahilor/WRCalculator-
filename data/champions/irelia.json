@@ -1,0 +1,36 @@
+{
+  "id": "irelia",
+  "name": "Irelia",
+  "title": "the Blade Dancer",
+  "patch_version": "7.3h",
+  "range_type": "melee",
+  "resource_type": "mana",
+  "base_stats": {
+    "level_1": {
+      "health": 660.0,
+      "mana": 345.0,
+      "attack_damage": 58.0,
+      "armor": 46.0,
+      "magic_resist": 38.0,
+      "move_speed": 350.0,
+      "base_attack_speed": 0.656,
+      "attack_speed_ratio": 0.656,
+      "base_bonus_attack_speed": 0.22
+    },
+    "per_level": {
+      "health": 138.0,
+      "mana": 33.0,
+      "attack_damage": 4.55,
+      "armor": 5.0,
+      "magic_resist": 2.0,
+      "attack_speed": 0.016
+    }
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10094.js (version 7.3)",
+    "Riot Data Dragon 16.24.1 EN metadata & Base Attack Speed"
+  ],
+  "unverified_notes": [
+    "Auto-imported from Tencent Wild Rift API v7.3; verify any Patch 7.3h micro-adjustments and exact base AS ratio in Practice Tool."
+  ]
+}

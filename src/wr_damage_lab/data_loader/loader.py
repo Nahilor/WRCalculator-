@@ -5,8 +5,11 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from wr_damage_lab.champions.generic_kit import GenericChampionKitDefinition
 from wr_damage_lab.champions.hwei_kit import HweiKitDefinition
 from wr_damage_lab.champions.yone_kit import YoneKitDefinition
+
+ChampionKit = YoneKitDefinition | HweiKitDefinition | GenericChampionKitDefinition
 from wr_damage_lab.models.champion import ChampionDefinition
 from wr_damage_lab.models.item import ItemCatalog, ItemDefinition
 from wr_damage_lab.models.rune import RuneCatalog, RuneDefinition
@@ -167,3 +170,50 @@ def load_hwei_kit(
             f"Hwei kit patch {kit.patch_version} != expected {expected_patch}"
         )
     return kit
+
+
+def load_generic_kit(
+    champion_id: str,
+    data_dir: Path | None = None,
+    *,
+    expected_patch: str | None = None,
+) -> GenericChampionKitDefinition:
+    """Load and validate a data-driven champion kit JSON from `data/kits/<champion_id>.json`."""
+    root = data_dir or default_data_dir()
+    kit = GenericChampionKitDefinition.model_validate(_read_json(root / "kits" / f"{champion_id}.json"))
+    if expected_patch is not None and kit.patch_version != expected_patch:
+        raise ValueError(
+            f"Kit '{champion_id}' patch {kit.patch_version} != expected {expected_patch}"
+        )
+    return kit
+
+
+def load_champion_kit(
+    champion_id: str,
+    data_dir: Path | None = None,
+    *,
+    expected_patch: str | None = None,
+) -> ChampionKit:
+    """Load specialized (`yone`/`hwei`) or generic data-driven kit by champion ID."""
+    if champion_id == "yone":
+        return load_yone_kit(data_dir, expected_patch=expected_patch)
+    if champion_id == "hwei":
+        return load_hwei_kit(data_dir, expected_patch=expected_patch)
+    return load_generic_kit(champion_id, data_dir, expected_patch=expected_patch)
+
+
+def load_all_kits(
+    data_dir: Path | None = None,
+    *,
+    expected_patch: str | None = None,
+) -> dict[str, ChampionKit]:
+    """Load every champion kit available in `data/kits/`."""
+    root = data_dir or default_data_dir()
+    kits_dir = root / "kits"
+    kits: dict[str, ChampionKit] = {}
+    if not kits_dir.exists():
+        return kits
+    for kit_file in sorted(kits_dir.glob("*.json")):
+        cid = kit_file.stem
+        kits[cid] = load_champion_kit(cid, root, expected_patch=expected_patch)
+    return kits

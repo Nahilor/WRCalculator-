@@ -15,10 +15,17 @@ def combine_multiplicative_percentages(values: Sequence[float]) -> float:
     """
     if not values:
         return 0.0
-    arr = np.asarray(values, dtype=np.float64)
-    if np.any((arr < 0.0) | (arr > 1.0)):
-        raise ValueError("All percentage values must lie within [0.0, 1.0].")
-    return float(1.0 - np.prod(1.0 - arr))
+    if len(values) == 1:
+        v = values[0]
+        if v < 0.0 or v > 1.0:
+            raise ValueError("All percentage values must lie within [0.0, 1.0].")
+        return float(v)
+    remaining = 1.0
+    for v in values:
+        if v < 0.0 or v > 1.0:
+            raise ValueError("All percentage values must lie within [0.0, 1.0].")
+        remaining *= 1.0 - v
+    return float(1.0 - remaining)
 
 
 def resistance_damage_multiplier(effective_resistance: float) -> float:
@@ -42,6 +49,9 @@ def effective_hp(max_hp: float, effective_resistance: float) -> float:
     return max_hp / resistance_damage_multiplier(effective_resistance)
 
 
+_DEFAULT_PENETRATION = PenetrationProfile()
+
+
 def calculate_effective_resistance(
     base_resistance: float,
     penetration: PenetrationProfile | None = None,
@@ -54,7 +64,7 @@ def calculate_effective_resistance(
         3. Percentage penetration (applied only if remaining resistance > 0)
         4. Flat penetration (applied only if remaining resistance > 0; floored at 0)
     """
-    profile = penetration or PenetrationProfile()
+    profile = penetration if penetration is not None else _DEFAULT_PENETRATION
 
     after_flat_red = base_resistance - profile.flat_reduction
 
@@ -82,7 +92,7 @@ def calculate_effective_resistance(
     multiplier = resistance_damage_multiplier(effective)
     mitigation_percent = (1.0 - multiplier) * 100.0
 
-    return ResistanceCalculation(
+    return ResistanceCalculation.model_construct(
         base_resistance=base_resistance,
         after_flat_reduction=after_flat_red,
         after_pct_reduction=after_pct_red,

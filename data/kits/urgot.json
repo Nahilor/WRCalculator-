@@ -1,0 +1,250 @@
+{
+  "champion_id": "urgot",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "urgot_passive",
+    "name": "回响烈焰",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          6.0
+        ],
+        "total_ad_ratio": 0.6,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.03
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普通攻击和净除会周期性地触发腿部烈焰喷射，造成38加上相当于目标最大生命值3%的物理伤害。（每条腿冷却时间为15）"
+  },
+  "q": {
+    "id": "urgot_q",
+    "name": "腐蚀电荷",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      9.0,
+      8.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          40.0,
+          95.0,
+          150.0,
+          205.0
+        ],
+        "total_ad_ratio": 0.7,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一个炸弹，造成84物理伤害并造成移动速度降低45%，持续1.25秒。"
+  },
+  "w": {
+    "id": "urgot_w",
+    "name": "净除",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      8.0,
+      4.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "total_ad_ratio": 0.2,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "迅速射击最近的敌人4秒，造成23物理伤害并附带70%的攻击特效。在这期间，自身移动速度降低125，并获得40%减速抗性。  再次点击施放：提前结束净除。  对小兵和野怪最低造成50伤害，该技能满级时，净除效果无限持续。"
+  },
+  "e": {
+    "id": "urgot_e",
+    "name": "鄙弃",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          100.0,
+          130.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得一道可吸收70伤害的护盾，持续4秒，同时向前猛冲，造成90物理伤害并击晕敌人，持续1.5秒。  可将撞到的第一名敌方英雄扔过头顶，并击退非英雄单位。"
+  },
+  "r": {
+    "id": "urgot_r",
+    "name": "超越死亡的恐惧",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      60.0,
+      55.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          100.0,
+          225.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.7,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一个炼金钻头，穿透命中的第一个英雄，对其造成100物理伤害，并基于目标已损失生命值，最高降低其75%移动速度，持续4秒。  再次点击施放：若被穿透目标生命值降至25%以下，可引导1.5秒，将其拉近后进行处决。处决后，附近的敌人会受到恐惧，持续1.5秒。  若敌人在持续时间结束时生命值低于界限值，则会自动进入处决。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10102.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

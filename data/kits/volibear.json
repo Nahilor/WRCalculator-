@@ -1,0 +1,253 @@
+{
+  "champion_id": "volibear",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "volibear_passive",
+    "name": "狂雷渐起",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.04,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每次使用普攻或技能造成伤害时，获得5%攻击速度，持续6秒，最多可叠加5层。  叠满5层时，双爪激荡闪电，使普攻对目标和相距最近的4名敌人额外造成12魔法伤害。"
+  },
+  "q": {
+    "id": "volibear_q",
+    "name": "擂首一击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          15.0,
+          40.0,
+          65.0,
+          90.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "获得10%移动速度，向敌方英雄移动时提升至20%，持续4秒。激活时，下次攻击会造成15物理伤害，并击晕目标1秒。  若在击晕目标前被敌人定身，技能持续时间将暂停。"
+  },
+  "w": {
+    "id": "volibear_w",
+    "name": "暴怒撕咬",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0,
+          30.0,
+          55.0,
+          80.0
+        ],
+        "total_ad_ratio": 1.1,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "撕咬一名敌人，造成74物理伤害。若撕咬的目标为英雄或大型野怪，则进入狂乱状态，持续8秒。  在狂乱状态下使用此技能，对英雄或大型野怪的伤害将提升至118物理伤害，同时将回复自身生命值。"
+  },
+  "e": {
+    "id": "volibear_e",
+    "name": "霹天雳地",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      13.0,
+      13.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          80.0,
+          110.0,
+          140.0,
+          170.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [
+          0.11,
+          0.12,
+          0.13,
+          0.14
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤雷云发射闪电箭，造成80魔法伤害，并使敌人移动速度降低40%，持续2秒。  若自己处于闪电落点区域内，将获得吸收97伤害的护盾，持续2.5秒。"
+  },
+  "r": {
+    "id": "volibear_r",
+    "name": "天声震落",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      80.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          300.0,
+          500.0,
+          700.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 2.1,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "转换形态并向前跳跃，在接下来的12秒内，获得175生命值和50攻击距离。  着陆时震裂大地，使附近的防御塔失效3秒，并受到300物理伤害。附近敌人的移速降低50%，效果在1秒间不断衰减。被直接压住的敌人将受到300物理伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10058.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

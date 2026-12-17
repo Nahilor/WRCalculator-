@@ -3,19 +3,37 @@
 import argparse
 from collections.abc import Sequence
 
-from wr_damage_lab.champions import HweiSkillRanks, TargetProfile, YoneSkillRanks
-from wr_damage_lab.data_loader import load_game_database, load_hwei_kit, load_yone_kit
+from wr_damage_lab.champions import (
+    GenericChampionKitDefinition,
+    GenericSkillRanks,
+    HweiKitDefinition,
+    HweiSkillRanks,
+    TargetProfile,
+    YoneSkillRanks,
+)
+from wr_damage_lab.data_loader import (
+    ChampionKit,
+    load_all_kits,
+    load_champion_kit,
+    load_game_database,
+)
 from wr_damage_lab.engine import CritMode
 from wr_damage_lab.optimizer import (
+    ChampionLeaderboardResult,
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
+    champion_archetype,
+    kit_prefers_ap,
     optimize_champion_build,
+    rank_strongest_champions,
 )
 from wr_damage_lab.simulator import (
     ComboSimulationResult,
     SimulationOptions,
     parse_combo_string,
+    simulate_generic_combo,
+    simulate_generic_timed_fight,
     simulate_hwei_combo,
     simulate_timed_hwei_fight,
     simulate_timed_yone_fight,
@@ -92,7 +110,7 @@ def format_optimization_report(result: OptimizationResult) -> str:
             f"Score: {rec.score:.1f} | Total Dmg: {sim.totals.total:.1f} | "
             f"DPS: {sim.dps:.1f} | EHP: {rec.average_ehp:.0f} | Cost: {rec.total_gold_cost}g"
         )
-        if sim.champion_id == "hwei":
+        if rec.effective_ap > rec.effective_total_ad:
             lines.append(
                 f"   Stats: AP {rec.effective_ap:.1f} | AH {rec.ability_haste:.0f} | "
                 f"Magic Pen {rec.flat_magic_pen:.0f} + {rec.pct_magic_pen * 100:.0f}% | Q CD {rec.q_cooldown:.2f}s"
@@ -104,6 +122,67 @@ def format_optimization_report(result: OptimizationResult) -> str:
             )
         lines.append(f"   Items: {', '.join(rec.item_names)}")
     return "\n".join(lines)
+
+
+def format_leaderboard_report(result: ChampionLeaderboardResult) -> str:
+    """Render cross-champion Strongest Champion rankings with each champion's optimal build."""
+    lines: list[str] = [
+        f"=== Wild Rift Strongest Champion Leaderboard ({result.objective.value}) | "
+        f"{result.evaluated_champions} Champions, {result.evaluated_builds} Builds in {result.elapsed_ms:.1f} ms ==="
+    ]
+    for entry in result.rankings:
+        ttk_str = f"{entry.time_to_kill:.2f}s" if entry.time_to_kill is not None else "No Kill"
+        lines.append(
+            f"#{entry.rank:<3} | {entry.champion_name:<16} ({entry.archetype:<8}) | "
+            f"TTK: {ttk_str:<7} | Dmg: {entry.total_damage:7.1f} | DPS: {entry.dps:7.1f} | "
+            f"Keystone: {entry.keystone_name} | {', '.join(entry.best_build.item_names)}"
+        )
+    return "\n".join(lines)
+
+
+def _default_loadout_for_kit(champion_id: str, kit: ChampionKit) -> tuple[str, str, str]:
+    if champion_id == "yone":
+        return (
+            "berserkers_greaves,blade_of_the_ruined_king,infinity_edge,mortal_reminder,immortal_shieldbow",
+            "lethal_tempo,brutal,legend_alacrity,coup_de_grace",
+            "E, AA, Q, AA, W, R, AA, Q, AA, E2",
+        )
+    if champion_id == "hwei":
+        return (
+            "boots_of_mana,ludens_echo,rabadons_deathcap,infinity_orb,void_staff",
+            "electrocute,scorch,transcendence,coup_de_grace",
+            "WE, EE, QQ, R, QW, AA",
+        )
+    arch = champion_archetype(kit)
+    if kit_prefers_ap(kit) or arch in ("mage", "support"):
+        return (
+            "boots_of_mana,ludens_echo,rabadons_deathcap,infinity_orb,void_staff",
+            "electrocute,scorch,transcendence,coup_de_grace",
+            "Q, W, E, R, AA",
+        )
+    if arch == "marksman":
+        return (
+            "berserkers_greaves,yun_tal_wildarrows,infinity_edge,mortal_reminder,blade_of_the_ruined_king",
+            "lethal_tempo,brutal,legend_alacrity,coup_de_grace",
+            "AA, Q, AA, W, AA, E, AA, R",
+        )
+    if arch == "assassin":
+        return (
+            "boots_of_dynamism,youmuus_ghostblade,duskblade_of_draktharr,seryldas_grudge,edge_of_night",
+            "electrocute,sudden_impact,eyeball_collector,coup_de_grace",
+            "E, Q, AA, W, R, AA",
+        )
+    if arch == "tank":
+        return (
+            "plated_steelcaps,sunfire_aegis,heartsteel,amaranth_twinguard,thornmail",
+            "conqueror,brutal,giant_slayer,coup_de_grace",
+            "Q, AA, W, E, AA, R",
+        )
+    return (
+        "berserkers_greaves,trinity_force,steraks_gage,blade_of_the_ruined_king,deaths_dance",
+        "conqueror,brutal,legend_alacrity,coup_de_grace",
+        "Q, AA, E, AA, W, R, AA",
+    )
 
 
 def _split_csv(raw: str) -> list[str]:
@@ -132,9 +211,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument(
         "--champion",
-        choices=["yone", "hwei"],
         default="yone",
-        help="Champion ID to simulate/optimize (default: yone)",
+        help="Champion ID to simulate/optimize (any of all 144 Wild Rift champions, default: yone)",
     )
     parser.add_argument("--level", type=int, default=15, help="Champion level (1-15)")
     parser.add_argument(
@@ -174,8 +252,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=CritMode.EXPECTED.value,
         help="Crit evaluation mode",
     )
+    parser.add_argument("--list-champions", action="store_true", help="List available champions and exit")
     parser.add_argument("--list-items", action="store_true", help="List available items and exit")
     parser.add_argument("--list-runes", action="store_true", help="List available runes and exit")
+
+    # Strongest Champion Leaderboard flags
+    parser.add_argument(
+        "--leaderboard",
+        action="store_true",
+        help="Rank all 144 Wild Rift champions with their optimized best builds",
+    )
+    parser.add_argument(
+        "--role",
+        choices=["marksman", "assassin", "fighter", "mage", "tank", "support"],
+        default=None,
+        help="Optional champion role filter for --leaderboard",
+    )
 
     # Optimizer flags
     parser.add_argument("--optimize", action="store_true", help="Run item build optimizer")
@@ -230,6 +322,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     db = load_game_database()
 
+    if args.list_champions:
+        kits = load_all_kits(expected_patch=db.metadata.patch_version)
+        for cid in sorted(db.champions.keys()):
+            c = db.champions[cid]
+            arch = champion_archetype(kits[cid]) if cid in kits else "-"
+            print(f"{c.id:<18} | {c.name:<18} | {arch:<9} | {c.title}")
+        return 0
+
     if args.list_items:
         for item in db.items.values():
             print(f"{item.id:<26} | {item.name:<26} | {item.cost}g")
@@ -240,28 +340,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"{rune.id:<18} | {rune.name:<18} | {rune.slot.value}")
         return 0
 
-    is_hwei = args.champion == "hwei"
-    champ = db.get_champion(args.champion)
-    kit = (
-        load_hwei_kit(expected_patch=db.metadata.patch_version)
-        if is_hwei
-        else load_yone_kit(expected_patch=db.metadata.patch_version)
-    )
-    default_items = (
-        "boots_of_mana,ludens_echo,rabadons_deathcap,infinity_orb,void_staff"
-        if is_hwei
-        else "berserkers_greaves,blade_of_the_ruined_king,infinity_edge,mortal_reminder,immortal_shieldbow"
-    )
-    default_runes = (
-        "electrocute,scorch,transcendence,coup_de_grace"
-        if is_hwei
-        else "lethal_tempo,brutal,legend_alacrity,coup_de_grace"
-    )
-    default_combo = "WE, EE, QQ, R, QW, AA" if is_hwei else "E, AA, Q, AA, W, R, AA, Q, AA, E2"
-
-    rune_ids = _split_csv(args.runes or default_runes)
-    combo_str = _COMBO_PRESETS[args.preset] if args.preset else (args.combo or default_combo)
-    steps = parse_combo_string(combo_str)
     if args.target:
         hp, armor, mr, bonus_hp = _TARGET_PRESETS[args.target]
         target = TargetProfile(max_hp=hp, armor=armor, magic_resist=mr, bonus_hp=bonus_hp)
@@ -277,11 +355,47 @@ def main(argv: Sequence[str] | None = None) -> int:
         attack_speed_cap=db.metadata.system_constants.attack_speed_cap,
         base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
     )
-    ranks = HweiSkillRanks() if is_hwei else YoneSkillRanks()
+
+    if args.leaderboard:
+        kits = load_all_kits(expected_patch=db.metadata.patch_version)
+        lb = rank_strongest_champions(
+            db.champions,
+            kits,
+            list(db.items.values()),
+            list(db.runes.values()),
+            objective=OptimizationObjective(args.objective),
+            archetype_filter=args.role,
+            level=args.level,
+            fight_duration_seconds=args.timed or 5.0,
+            num_core_items=args.core_items,
+            include_boots=not args.no_boots,
+            survivability_weight=args.surv_weight,
+            target=target,
+            sim_options=sim_options,
+            top_n=args.top_k,
+        )
+        print(format_leaderboard_report(lb))
+        return 0
+
+    champ = db.get_champion(args.champion)
+    kit = load_champion_kit(args.champion, expected_patch=db.metadata.patch_version)
+    default_items, default_runes, default_combo = _default_loadout_for_kit(args.champion, kit)
+
+    rune_ids = _split_csv(args.runes or default_runes)
+    combo_str = _COMBO_PRESETS[args.preset] if args.preset else (args.combo or default_combo)
+    steps = parse_combo_string(combo_str)
+
+    if isinstance(kit, HweiKitDefinition):
+        ranks: YoneSkillRanks | HweiSkillRanks | GenericSkillRanks = HweiSkillRanks()
+    elif isinstance(kit, GenericChampionKitDefinition):
+        ranks = GenericSkillRanks()
+    else:
+        ranks = YoneSkillRanks()
 
     if args.optimize:
         fixed_ids = _split_csv(args.fixed_items)
-        pool_mode = ("magical" if is_hwei else "physical") if args.pool == "auto" else args.pool
+        auto_pool = "magical" if kit_prefers_ap(kit) else "physical"
+        pool_mode = auto_pool if args.pool == "auto" else args.pool
         allowed_cats = (
             {"physical", "boots"}
             if pool_mode == "physical"
@@ -327,12 +441,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     item_ids = _split_csv(args.items or default_items)
-    if is_hwei:
-        assert not isinstance(ranks, YoneSkillRanks)
+    if isinstance(kit, HweiKitDefinition):
+        assert isinstance(ranks, HweiSkillRanks)
         if args.timed is not None:
             result = simulate_timed_hwei_fight(
                 champion=champ,
-                kit=kit,  # type: ignore[arg-type]
+                kit=kit,
                 fight_duration_seconds=args.timed,
                 level=args.level,
                 items=db.get_items(item_ids),
@@ -344,7 +458,33 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             result = simulate_hwei_combo(
                 champion=champ,
-                kit=kit,  # type: ignore[arg-type]
+                kit=kit,
+                steps=steps,
+                level=args.level,
+                items=db.get_items(item_ids),
+                runes=db.get_runes(rune_ids),
+                ranks=ranks,
+                target=target,
+                options=sim_options,
+            )
+    elif isinstance(kit, GenericChampionKitDefinition):
+        assert isinstance(ranks, GenericSkillRanks)
+        if args.timed is not None:
+            result = simulate_generic_timed_fight(
+                champion=champ,
+                kit=kit,
+                fight_duration_seconds=args.timed,
+                level=args.level,
+                items=db.get_items(item_ids),
+                runes=db.get_runes(rune_ids),
+                ranks=ranks,
+                target=target,
+                options=sim_options,
+            )
+        else:
+            result = simulate_generic_combo(
+                champion=champ,
+                kit=kit,
                 steps=steps,
                 level=args.level,
                 items=db.get_items(item_ids),
@@ -354,26 +494,28 @@ def main(argv: Sequence[str] | None = None) -> int:
                 options=sim_options,
             )
     elif args.timed is not None:
+        assert isinstance(ranks, YoneSkillRanks)
         result = simulate_timed_yone_fight(
             champion=champ,
-            kit=kit,  # type: ignore[arg-type]
+            kit=kit,
             fight_duration_seconds=args.timed,
             level=args.level,
             items=db.get_items(item_ids),
             runes=db.get_runes(rune_ids),
-            ranks=ranks,  # type: ignore[arg-type]
+            ranks=ranks,
             target=target,
             options=sim_options,
         )
     else:
+        assert isinstance(ranks, YoneSkillRanks)
         result = simulate_yone_combo(
             champion=champ,
-            kit=kit,  # type: ignore[arg-type]
+            kit=kit,
             steps=steps,
             level=args.level,
             items=db.get_items(item_ids),
             runes=db.get_runes(rune_ids),
-            ranks=ranks,  # type: ignore[arg-type]
+            ranks=ranks,
             target=target,
             options=sim_options,
         )

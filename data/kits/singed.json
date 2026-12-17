@@ -1,0 +1,201 @@
+{
+  "champion_id": "singed",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "singed_passive",
+    "name": "剧毒冲流",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "借助附近英雄进行漂移，在经过他们时，可获得20%移动速度加成，持续2秒。  借助于同一名英雄时，有10秒冷却时间。"
+  },
+  "q": {
+    "id": "singed_q",
+    "name": "剧毒踪迹",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      1.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0,
+          28.0,
+          36.0,
+          44.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "激活：在身后留下剧毒踪迹，对经过的敌人每秒造成20魔法伤害。"
+  },
+  "w": {
+    "id": "singed_w",
+    "name": "强力粘胶",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          70.0,
+          90.0,
+          110.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.25,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "朝目标区域甩下一片持续3秒的强力粘胶，粘胶落地时会爆开，对区域内的敌人造成50魔法伤害，并对其施加35%减速和缚地效果，使其无法施放位移技能。  如果目标被过肩摔甩入强力粘胶的范围内，还会被禁锢。"
+  },
+  "e": {
+    "id": "singed_e",
+    "name": "过肩摔",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      13.0,
+      13.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          40.0,
+          60.0,
+          80.0,
+          100.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "举起盾牌冲向目标，若撞到目标会将其摔至身后，对其造成40外加目标5%最大生命值的魔法伤害，冲刺途中的敌人会被击退到两侧。  如果目标被此技能甩入强力粘胶的范围内，还会被禁锢1.25秒。"
+  },
+  "r": {
+    "id": "singed_r",
+    "name": "疯狂药剂",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "喝下化学药剂，获得增益效果，自身周围最近的一名我方英雄也将享有30%的增益效果，持续20秒：  · 法术强度、护甲、魔法抗性、移动速度提升30； · 获得15生命回复和法力回复。  药剂生效期间，造成的魔法伤害附带持续1秒的40%重伤效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10096.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

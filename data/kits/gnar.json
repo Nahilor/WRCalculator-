@@ -1,0 +1,232 @@
+{
+  "champion_id": "gnar",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "gnar_passive",
+    "name": "狂怒基因",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "造成或受到伤害时会产生怒气。集满怒气后，改变自身技能，在下一次施放技能时使自身进入大大纳尔形态，持续15秒。  迷你纳尔：获得额外0移速加成（上限为20）（随等级成长）、0 攻击距离（上限为150）（随等级成长）和0%攻击速度（上限为90%）（随等级成长）。  大大纳尔：获得100基础生命值（上限为900）（随等级成长）、5基础护甲（上限为60）（随等级成长）、5基础魔抗（上限为70）（随等级成长）和8基础攻击力（上限为50）（随等级成长）加成。"
+  },
+  "q": {
+    "id": "gnar_q",
+    "name": "投掷回力标",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      16.0,
+      16.0,
+      16.0,
+      16.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          5.0,
+          55.0,
+          105.0,
+          155.0
+        ],
+        "total_ad_ratio": 1.25,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "迷你纳尔：投掷一枚回力标，对目标造成83物理伤害和持续2秒的20%减速。命中目标后，回力标将飞回自身，对后续命中的敌人造成50%伤害，每个敌人只会被命中一次。如果接住了折返的回力标，此技能的冷却时间缩短40%。  大大纳尔：扔出一块巨石，对砸中的目标和其周围敌人造成127物理伤害和持续2秒的35%减速效果。在5秒内拾取巨石将缩短此技能70%的冷却时间。"
+  },
+  "w": {
+    "id": "gnar_w",
+    "name": "亢奋",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      19.0,
+      18.0,
+      17.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          10.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [
+          0.07,
+          0.09,
+          0.11,
+          0.13
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "迷你纳尔 - 被动：对相同目标的每第三次普攻或技能造成10外加7%目标最大生命值的魔法伤害，并为自身提供在3秒内持续衰减的20%移速加成（基于 呐啊！等级）。  迷你纳尔 - 主动：获得持续6秒的35%攻击速度。  大大纳尔：猛锤前方区域，对范围内敌人造成107物理伤害和持续1.25秒的眩晕效果。 解除变身时也会获得此技能的被动移速加成效果。"
+  },
+  "e": {
+    "id": "gnar_e",
+    "name": "轻跳",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      21.0,
+      18.0,
+      15.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          95.0,
+          140.0,
+          185.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "迷你纳尔：跃向目标位置，在跳到首名目标身上后，将会向相同方向额外跳跃一段距离。如果该目标是敌人，还将对其造成86物理伤害和80%的短暂减速效果。  大大纳尔：跃向目标位置，落地时对当前位置的敌人造成80%的短暂减速效果并对其和其周围的敌人造成116物理伤害。"
+  },
+  "r": {
+    "id": "gnar_r",
+    "name": "呐啊！",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      60.0,
+      45.0,
+      30.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          300.0,
+          400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.5,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "迷你纳尔 - 被动：亢奋的移速加成效果提升至35%。  大大纳尔：把身边的目标朝技能方向击退，造成200物理伤害和持续1.25秒的45%减速效果。 如果被击退的目标撞到了墙体，此技能对其造成的伤害提升50%，造成300物理伤害，且减速效果将变为眩晕。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10078.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -21,10 +21,18 @@ from wr_damage_lab.engine.types import (
 )
 
 
+_DEFAULT_MODIFIERS = DamageModifiers()
+
+
 def _multiply_factors(factors: Sequence[float]) -> float:
     if not factors:
         return 1.0
-    return float(np.prod(np.asarray(factors, dtype=np.float64)))
+    if len(factors) == 1:
+        return float(factors[0])
+    total = 1.0
+    for f in factors:
+        total *= f
+    return float(total)
 
 
 def calculate_damage(
@@ -48,7 +56,7 @@ def calculate_damage(
     if raw_damage < 0.0:
         raise ValueError(f"raw_damage must be non-negative, got {raw_damage}")
 
-    mods = modifiers or DamageModifiers()
+    mods = modifiers if modifiers is not None else _DEFAULT_MODIFIERS
     crit_damage, crit_mult_used = apply_critical_strike(raw_damage, crit)
 
     apply_mods = damage_type != DamageType.TRUE or mods.apply_modifiers_to_true_damage
@@ -75,7 +83,7 @@ def calculate_damage(
     else:
         final_damage = post_mitigation
 
-    return DamageResult(
+    return DamageResult.model_construct(
         damage_type=damage_type,
         base_raw_damage=raw_damage,
         crit_multiplier_used=crit_mult_used,
@@ -113,7 +121,7 @@ def calculate_mixed_damage(components: Sequence[DamageComponentInput]) -> MixedD
     magical = totals[DamageType.MAGICAL]
     true_dmg = totals[DamageType.TRUE]
 
-    return MixedDamageResult(
+    return MixedDamageResult.model_construct(
         components=results,
         physical_damage=physical,
         magical_damage=magical,

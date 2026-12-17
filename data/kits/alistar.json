@@ -1,0 +1,204 @@
+{
+  "champion_id": "alistar",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "alistar_passive",
+    "name": "凯旋怒吼",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      40.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "当承受伤害时，使用积蓄能量为自身回复27生命值，并对附近的我方英雄进行54的治疗。 使用其他技能击飞或击晕敌方英雄，会减少该技能的冷却时间10秒。"
+  },
+  "q": {
+    "id": "alistar_q",
+    "name": "大地粉碎",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          110.0,
+          160.0,
+          210.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "捶击地面，对附近的敌人造成60魔法伤害，并将其击飞1秒。"
+  },
+  "w": {
+    "id": "alistar_w",
+    "name": "野蛮冲撞",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          50.0,
+          120.0,
+          190.0,
+          260.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "冲向一名敌人，造成50魔法伤害并将其击退。  可对防御塔造成75%伤害。"
+  },
+  "e": {
+    "id": "alistar_e",
+    "name": "践踏",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      11.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          150.0,
+          200.0,
+          250.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.4,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "疯狂践踏地面，每0.5秒对附近的敌人造成10魔法伤害，持续5秒，最多造成100魔法伤害。 若对敌方英雄已造成5段践踏伤害，在5秒内，下一次对敌方英雄发起的普通攻击将得到强化，造成额外40魔法伤害（随等级成长）和1秒眩晕效果。"
+  },
+  "r": {
+    "id": "alistar_r",
+    "name": "坚定意志",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      65.0,
+      55.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发出野性的咆哮，移除身上所有控制效果，并获得55%的伤害减免，持续7秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10081.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

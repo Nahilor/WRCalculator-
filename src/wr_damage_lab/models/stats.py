@@ -108,48 +108,101 @@ class StatBlock(BaseModel):
     @classmethod
     def combine(cls, blocks: Sequence["StatBlock"]) -> "StatBlock":
         """Aggregate multiple StatBlocks into one combined StatBlock."""
-        scalar_fields = (
-            "health",
-            "mana",
-            "attack_damage",
-            "ability_power",
-            "attack_speed",
-            "crit_chance",
-            "bonus_crit_damage",
-            "armor",
-            "magic_resist",
-            "ability_haste",
-            "ultimate_haste",
-            "flat_armor_pen",
-            "flat_magic_pen",
-            "flat_armor_reduction",
-            "flat_magic_reduction",
-            "lifesteal",
-            "omnivamp",
-            "heal_and_shield_power",
-            "mana_regen_pct",
-            "health_regen_pct",
-            "move_speed_flat",
-            "move_speed_pct",
-            "tenacity",
-        )
-        list_fields = (
-            "pct_armor_pen",
-            "pct_magic_pen",
-            "pct_armor_reduction",
-            "pct_magic_reduction",
-        )
+        if not blocks:
+            return cls()
+        if len(blocks) == 1:
+            return blocks[0]
 
-        data: dict[str, float | list[float]] = {
-            field: sum(getattr(b, field) for b in blocks) for field in scalar_fields
-        }
-        for field in list_fields:
-            combined: list[float] = []
-            for block in blocks:
-                combined.extend(getattr(block, field))
-            data[field] = combined
+        health = 0.0
+        mana = 0.0
+        attack_damage = 0.0
+        ability_power = 0.0
+        attack_speed = 0.0
+        crit_chance = 0.0
+        bonus_crit_damage = 0.0
+        armor = 0.0
+        magic_resist = 0.0
+        ability_haste = 0.0
+        ultimate_haste = 0.0
+        flat_armor_pen = 0.0
+        flat_magic_pen = 0.0
+        flat_armor_reduction = 0.0
+        flat_magic_reduction = 0.0
+        lifesteal = 0.0
+        omnivamp = 0.0
+        heal_and_shield_power = 0.0
+        mana_regen_pct = 0.0
+        health_regen_pct = 0.0
+        move_speed_flat = 0.0
+        move_speed_pct = 0.0
+        tenacity = 0.0
+        pct_armor_pen: list[float] = []
+        pct_magic_pen: list[float] = []
+        pct_armor_reduction: list[float] = []
+        pct_magic_reduction: list[float] = []
 
-        return cls(**data)  # type: ignore[arg-type]
+        for b in blocks:
+            health += b.health
+            mana += b.mana
+            attack_damage += b.attack_damage
+            ability_power += b.ability_power
+            attack_speed += b.attack_speed
+            crit_chance += b.crit_chance
+            bonus_crit_damage += b.bonus_crit_damage
+            armor += b.armor
+            magic_resist += b.magic_resist
+            ability_haste += b.ability_haste
+            ultimate_haste += b.ultimate_haste
+            flat_armor_pen += b.flat_armor_pen
+            flat_magic_pen += b.flat_magic_pen
+            flat_armor_reduction += b.flat_armor_reduction
+            flat_magic_reduction += b.flat_magic_reduction
+            lifesteal += b.lifesteal
+            omnivamp += b.omnivamp
+            heal_and_shield_power += b.heal_and_shield_power
+            mana_regen_pct += b.mana_regen_pct
+            health_regen_pct += b.health_regen_pct
+            move_speed_flat += b.move_speed_flat
+            move_speed_pct += b.move_speed_pct
+            tenacity += b.tenacity
+            if b.pct_armor_pen:
+                pct_armor_pen.extend(b.pct_armor_pen)
+            if b.pct_magic_pen:
+                pct_magic_pen.extend(b.pct_magic_pen)
+            if b.pct_armor_reduction:
+                pct_armor_reduction.extend(b.pct_armor_reduction)
+            if b.pct_magic_reduction:
+                pct_magic_reduction.extend(b.pct_magic_reduction)
+
+        return cls.model_construct(
+            health=health,
+            mana=mana,
+            attack_damage=attack_damage,
+            ability_power=ability_power,
+            attack_speed=attack_speed,
+            crit_chance=crit_chance,
+            bonus_crit_damage=bonus_crit_damage,
+            armor=armor,
+            magic_resist=magic_resist,
+            ability_haste=ability_haste,
+            ultimate_haste=ultimate_haste,
+            flat_armor_pen=flat_armor_pen,
+            pct_armor_pen=pct_armor_pen,
+            flat_magic_pen=flat_magic_pen,
+            pct_magic_pen=pct_magic_pen,
+            flat_armor_reduction=flat_armor_reduction,
+            pct_armor_reduction=pct_armor_reduction,
+            flat_magic_reduction=flat_magic_reduction,
+            pct_magic_reduction=pct_magic_reduction,
+            lifesteal=lifesteal,
+            omnivamp=omnivamp,
+            heal_and_shield_power=heal_and_shield_power,
+            mana_regen_pct=mana_regen_pct,
+            health_regen_pct=health_regen_pct,
+            move_speed_flat=move_speed_flat,
+            move_speed_pct=move_speed_pct,
+            tenacity=tenacity,
+        )
 
     def __add__(self, other: "StatBlock") -> "StatBlock":
         return StatBlock.combine([self, other])

@@ -1,0 +1,221 @@
+{
+  "champion_id": "darius",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "darius_passive",
+    "name": "外伤",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          18.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.4,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "普攻会对敌人造成外伤效果，5秒间造成18物理伤害。外伤最多叠加5层。  令一名敌人身上的外伤效果叠至满层，可获得持续5秒的诺克萨斯之力，提升32攻击力，并可对目标直接施加满层外伤效果。  对野怪造成180%伤害。"
+  },
+  "q": {
+    "id": "darius_q",
+    "name": "轮转飞斧",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      6.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          18.0,
+          32.0,
+          46.0,
+          60.0
+        ],
+        "total_ad_ratio": 0.35,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "蓄力后将斧头挥舞成一个大圈，对周围敌人造成43物理伤害。  被斧刃击中的敌人，会受到120物理伤害。每用斧刃命中一位敌方英雄或大型野怪时，将回复自身15%已损失生命值（上限为45%），并对目标施加外伤效果。"
+  },
+  "w": {
+    "id": "darius_w",
+    "name": "致残打击",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "total_ad_ratio": 0.3,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化其下一次普通攻击，对命中目标造成额外21物理伤害并使其移速降低90%，持续1秒。  若此次攻击击败目标，则此技能冷却时间减少50%，并返还100%法力值。"
+  },
+  "e": {
+    "id": "darius_e",
+    "name": "无情铁手",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：获得15%护甲穿透。  主动：将敌人拉至身前，使其移速降低40%，持续1.5秒。"
+  },
+  "r": {
+    "id": "darius_r",
+    "name": "诺克萨斯断头台",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "true",
+        "base_damage": [
+          125.0,
+          250.0,
+          375.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.75,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "跳向目标英雄，对其进行雷霆一击以造成125真实伤害。目标身上的每层外伤效果都会使该伤害增加20%。  若使用该技能击败目标，会重置技能冷却时间和法力消耗，并获得诺克萨斯之力，持续5秒。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10071.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

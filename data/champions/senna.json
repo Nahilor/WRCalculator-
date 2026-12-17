@@ -1,0 +1,36 @@
+{
+  "id": "senna",
+  "name": "Senna",
+  "title": "the Redeemer",
+  "patch_version": "7.3h",
+  "range_type": "ranged",
+  "resource_type": "mana",
+  "base_stats": {
+    "level_1": {
+      "health": 570.0,
+      "mana": 345.0,
+      "attack_damage": 50.0,
+      "armor": 35.0,
+      "magic_resist": 30.0,
+      "move_speed": 340.0,
+      "base_attack_speed": 0.625,
+      "attack_speed_ratio": 0.625,
+      "base_bonus_attack_speed": 1.1
+    },
+    "per_level": {
+      "health": 120.0,
+      "mana": 65.0,
+      "attack_damage": 0.0,
+      "armor": 4.5,
+      "magic_resist": 1.4,
+      "attack_speed": 0.025
+    }
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10123.js (version 7.3)",
+    "Riot Data Dragon 16.24.1 EN metadata & Base Attack Speed"
+  ],
+  "unverified_notes": [
+    "Auto-imported from Tencent Wild Rift API v7.3; verify any Patch 7.3h micro-adjustments and exact base AS ratio in Practice Tool."
+  ]
+}

@@ -9,6 +9,9 @@ import numpy as np
 import pandas as pd
 
 from wr_damage_lab.champions import (
+    GenericChampionKitDefinition,
+    GenericEffectiveStats,
+    GenericSkillRanks,
     HweiEffectiveStats,
     HweiKitDefinition,
     HweiSkillRanks,
@@ -16,10 +19,11 @@ from wr_damage_lab.champions import (
     YoneEffectiveStats,
     YoneKitDefinition,
     YoneSkillRanks,
+    apply_generic_stats,
     apply_hwei_stats,
     apply_way_of_the_hunter,
 )
-from wr_damage_lab.data_loader import GameDatabase
+from wr_damage_lab.data_loader import ChampionKit, GameDatabase
 from wr_damage_lab.engine import CritMode, DamageType, damage_curve_over_resistance
 from wr_damage_lab.models import (
     ChampionDefinition,
@@ -30,24 +34,33 @@ from wr_damage_lab.models import (
 )
 from wr_damage_lab.optimizer import (
     BuildProgressionResult,
+    ChampionLeaderboardResult,
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
     WeightedTarget,
+    champion_archetype,
     compute_build_ehp,
+    kit_prefers_ap,
     optimize_champion_build,
     optimize_champion_build_progression,
+    rank_strongest_champions,
 )
 from wr_damage_lab.simulator import (
     ComboSimulationResult,
     SimulationOptions,
     parse_combo_string,
     prestacked_item_bonus_stats,
+    simulate_generic_combo,
+    simulate_generic_timed_fight,
     simulate_hwei_combo,
     simulate_timed_hwei_fight,
     simulate_timed_yone_fight,
     simulate_yone_combo,
 )
+
+EffectiveStats = YoneEffectiveStats | HweiEffectiveStats | GenericEffectiveStats
+SkillRanks = YoneSkillRanks | HweiSkillRanks | GenericSkillRanks
 
 COMBO_PRESETS: dict[str, str] = {
     "Full E-R All-In": "E, AA, Q, AA, W, R, AA, Q, AA, E2",
@@ -61,6 +74,13 @@ HWEI_COMBO_PRESETS: dict[str, str] = {
     "Long-Range Pick": "EW, QW, R, WE, QQ",
     "Poke & Zone Trade": "WE, EQ, QQ, AA",
     "AOE Teamfight Burn": "WE, EE, QE, R, QW",
+}
+
+GENERIC_COMBO_PRESETS: dict[str, str] = {
+    "Full R-Q-E-W-AA": "R, Q, E, W, AA, AA, Q, AA",
+    "Ability Weave": "Q, AA, W, AA, E, AA, R",
+    "Auto + Q Sustain": "AA, Q, AA, W, AA, E, AA",
+    "Quick Pick Burst": "Q, E, R, AA, W",
 }
 
 CHAMPION_STARTER_LOADOUTS: dict[str, dict[str, object]] = {
@@ -89,6 +109,52 @@ CHAMPION_STARTER_LOADOUTS: dict[str, dict[str, object]] = {
         "combo_tokens": ["WE", "EE", "QQ", "R", "QW", "AA"],
     },
 }
+
+
+def starter_loadout_for_champion(champion_id: str, kit: ChampionKit) -> dict[str, object]:
+    """Return an archetype-matched starter loadout for any Wild Rift champion."""
+    if champion_id in CHAMPION_STARTER_LOADOUTS:
+        return CHAMPION_STARTER_LOADOUTS[champion_id]
+    arch = champion_archetype(kit)
+    if kit_prefers_ap(kit) or arch in ("mage", "support"):
+        return {
+            "boots_id": "boots_of_mana",
+            "core_item_ids": ["ludens_echo", "rabadons_deathcap", "infinity_orb", "void_staff"],
+            "keystone_id": "conqueror" if arch == "fighter" else "electrocute",
+            "minor_rune_ids": ["scorch", "transcendence", "coup_de_grace"],
+            "combo_tokens": ["Q", "W", "E", "R", "AA"],
+        }
+    if arch == "marksman":
+        return {
+            "boots_id": "berserkers_greaves",
+            "core_item_ids": ["yun_tal_wildarrows", "infinity_edge", "mortal_reminder", "blade_of_the_ruined_king"],
+            "keystone_id": "lethal_tempo",
+            "minor_rune_ids": ["brutal", "legend_alacrity", "coup_de_grace"],
+            "combo_tokens": ["AA", "Q", "AA", "W", "AA", "E", "AA", "R"],
+        }
+    if arch == "assassin":
+        return {
+            "boots_id": "boots_of_dynamism",
+            "core_item_ids": ["youmuus_ghostblade", "duskblade_of_draktharr", "seryldas_grudge", "edge_of_night"],
+            "keystone_id": "electrocute",
+            "minor_rune_ids": ["sudden_impact", "eyeball_collector", "coup_de_grace"],
+            "combo_tokens": ["E", "Q", "AA", "W", "R", "AA"],
+        }
+    if arch == "tank":
+        return {
+            "boots_id": "plated_steelcaps",
+            "core_item_ids": ["sunfire_aegis", "heartsteel", "amaranth_twinguard", "thornmail"],
+            "keystone_id": "conqueror",
+            "minor_rune_ids": ["brutal", "giant_slayer", "coup_de_grace"],
+            "combo_tokens": ["Q", "AA", "W", "E", "AA", "R"],
+        }
+    return {
+        "boots_id": "berserkers_greaves",
+        "core_item_ids": ["trinity_force", "steraks_gage", "blade_of_the_ruined_king", "deaths_dance"],
+        "keystone_id": "conqueror",
+        "minor_rune_ids": ["brutal", "legend_alacrity", "coup_de_grace"],
+        "combo_tokens": ["Q", "AA", "E", "AA", "W", "R", "AA"],
+    }
 
 TARGET_PRESETS: dict[str, dict[str, float]] = {
     "Squishy (ADC / Mage)": {"max_hp": 2100.0, "armor": 65.0, "magic_resist": 42.0, "bonus_hp": 150.0},
@@ -169,7 +235,7 @@ def format_stat_badges(stats: StatBlock) -> list[str]:
 
 def compute_effective_stats_snapshot(
     champion: ChampionDefinition,
-    kit: YoneKitDefinition | HweiKitDefinition,
+    kit: ChampionKit,
     *,
     level: int,
     items: Sequence[ItemDefinition],
@@ -177,8 +243,8 @@ def compute_effective_stats_snapshot(
     attack_speed_cap: float,
     base_crit_multiplier: float,
     assume_stacked_items: bool = True,
-    ranks: YoneSkillRanks | HweiSkillRanks | None = None,
-) -> YoneEffectiveStats | HweiEffectiveStats:
+    ranks: SkillRanks | None = None,
+) -> EffectiveStats:
     """Aggregate stats and apply champion passives/item conversions for display cards."""
     item_ids = {item.id for item in items}
     agg = aggregate_champion_stats(
@@ -197,6 +263,14 @@ def compute_effective_stats_snapshot(
             ranks=h_ranks,
             item_ids=item_ids,
         )
+    if isinstance(kit, GenericChampionKitDefinition):
+        g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r) if ranks else GenericSkillRanks()
+        return apply_generic_stats(
+            agg,
+            kit,
+            ranks=g_ranks,
+            item_ids=item_ids,
+        )
     return apply_way_of_the_hunter(
         agg,
         kit,
@@ -206,7 +280,7 @@ def compute_effective_stats_snapshot(
 
 
 def compute_ehp_snapshot(
-    eff_stats: YoneEffectiveStats | HweiEffectiveStats,
+    eff_stats: EffectiveStats,
     item_ids: Sequence[str],
     level: int,
 ) -> tuple[float, float]:
@@ -251,8 +325,12 @@ def action_breakdown_dataframe(result: ComboSimulationResult) -> pd.DataFrame:
 
 def optimization_results_dataframe(opt_result: OptimizationResult) -> pd.DataFrame:
     """Convert ranked optimizer build recommendations into a display DataFrame."""
-    is_hwei = bool(
-        opt_result.recommendations and opt_result.recommendations[0].simulation.champion_id == "hwei"
+    is_ap = bool(
+        opt_result.recommendations
+        and (
+            opt_result.recommendations[0].simulation.champion_id == "hwei"
+            or opt_result.recommendations[0].effective_ap > opt_result.recommendations[0].effective_total_ad
+        )
     )
     rows: list[dict[str, object]] = []
     for rec in opt_result.recommendations:
@@ -267,7 +345,7 @@ def optimization_results_dataframe(opt_result: OptimizationResult) -> pd.DataFra
             "Phys EHP": round(rec.physical_ehp, 0),
             "Mag EHP": round(rec.magical_ehp, 0),
         }
-        if is_hwei:
+        if is_ap:
             row["Effective AP"] = round(rec.effective_ap, 1)
             row["AH"] = round(rec.ability_haste, 0)
             row["Flat M.Pen"] = round(rec.flat_magic_pen, 0)
@@ -315,7 +393,7 @@ def progression_dataframe(prog_result: BuildProgressionResult) -> pd.DataFrame:
 
 
 def resistance_sweep_dataframe(
-    eff_stats: YoneEffectiveStats | HweiEffectiveStats,
+    eff_stats: EffectiveStats,
     *,
     crit_mode: CritMode = CritMode.EXPECTED,
     max_resistance: int = 350,
@@ -323,7 +401,9 @@ def resistance_sweep_dataframe(
 ) -> pd.DataFrame:
     """Generate a resistance curve DataFrame comparing Physical, Magical, and True hit scaling."""
     resistances = np.arange(0, max_resistance + 1, step, dtype=np.float64)
-    if isinstance(eff_stats, HweiEffectiveStats):
+    if isinstance(eff_stats, HweiEffectiveStats) or (
+        isinstance(eff_stats, GenericEffectiveStats) and eff_stats.effective_ap > eff_stats.effective_total_ad
+    ):
         raw_qq = 155.0 + 0.70 * eff_stats.effective_ap
         raw_eq = 220.0 + 0.70 * eff_stats.effective_ap
         mag_qq = damage_curve_over_resistance(
@@ -346,14 +426,18 @@ def resistance_sweep_dataframe(
         return pd.DataFrame(
             {
                 "Resistance": resistances,
-                "QQ Magic Damage (Base+AP)": np.round(mag_qq, 1),
-                "EQ/EW Magic Damage": np.round(mag_eq, 1),
-                "Unmitigated QQ Reference": np.round(true_pass, 1),
+                "Burst Spell Magic Dmg (Base+AP)": np.round(mag_qq, 1),
+                "Heavy Spell Magic Dmg (Base+AP)": np.round(mag_eq, 1),
+                "Unmitigated Reference": np.round(true_pass, 1),
             }
         ).set_index("Resistance")
 
     raw = eff_stats.effective_total_ad
-    crit_cfg = eff_stats.crit_config(crit_mode)
+    crit_cfg = (
+        eff_stats.crit_config(crit_mode)
+        if isinstance(eff_stats, YoneEffectiveStats)
+        else eff_stats.base_stats.to_crit_config(mode=crit_mode)
+    )
 
     phys = damage_curve_over_resistance(
         raw_damage=raw,
@@ -377,8 +461,8 @@ def resistance_sweep_dataframe(
     return pd.DataFrame(
         {
             "Resistance": resistances,
-            "Physical (Yone Crit)": np.round(phys, 1),
-            "Magical (Yone Crit)": np.round(mag, 1),
+            "Physical (Basic Attack Crit)": np.round(phys, 1),
+            "Magical (Mixed Crit)": np.round(mag, 1),
             "True (Unmitigated Base)": np.round(true_dmg, 1),
         }
     ).set_index("Resistance")
@@ -386,20 +470,20 @@ def resistance_sweep_dataframe(
 
 def run_ui_simulation(
     db: GameDatabase,
-    kit: YoneKitDefinition | HweiKitDefinition,
+    kit: ChampionKit,
     *,
     level: int,
     item_ids: Sequence[str],
     rune_ids: Sequence[str],
     combo_text: str,
-    ranks: YoneSkillRanks | HweiSkillRanks,
+    ranks: SkillRanks,
     target: TargetProfile,
     options: SimulationOptions,
     fight_duration_seconds: float | None = None,
     include_e: bool = True,
     include_r: bool = True,
     champion_id: str | None = None,
-) -> tuple[YoneEffectiveStats | HweiEffectiveStats, ComboSimulationResult]:
+) -> tuple[EffectiveStats, ComboSimulationResult]:
     """Validate inputs and execute either a fixed combo or timed AS/CD-aware fight."""
     resolved_id = champion_id or kit.champion_id
     champ = db.get_champion(resolved_id)
@@ -446,6 +530,36 @@ def run_ui_simulation(
             )
         return eff_stats, sim
 
+    if isinstance(kit, GenericChampionKitDefinition):
+        g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
+        if fight_duration_seconds is not None:
+            sim = simulate_generic_timed_fight(
+                champion=champ,
+                kit=kit,
+                fight_duration_seconds=fight_duration_seconds,
+                level=level,
+                items=items,
+                runes=runes,
+                ranks=g_ranks,
+                target=target,
+                options=options,
+                include_r=include_r,
+            )
+        else:
+            steps = parse_combo_string(combo_text)
+            sim = simulate_generic_combo(
+                champion=champ,
+                kit=kit,
+                steps=steps,
+                level=level,
+                items=items,
+                runes=runes,
+                ranks=g_ranks,
+                target=target,
+                options=options,
+            )
+        return eff_stats, sim
+
     y_ranks = YoneSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
     if fight_duration_seconds is not None:
         sim = simulate_timed_yone_fight(
@@ -479,12 +593,12 @@ def run_ui_simulation(
 
 def run_ui_optimization(
     db: GameDatabase,
-    kit: YoneKitDefinition | HweiKitDefinition,
+    kit: ChampionKit,
     *,
     level: int,
     rune_ids: Sequence[str],
     combo_text: str,
-    ranks: YoneSkillRanks | HweiSkillRanks,
+    ranks: SkillRanks,
     target: TargetProfile,
     options: SimulationOptions,
     objective: OptimizationObjective,
@@ -547,11 +661,11 @@ def run_ui_optimization(
 
 def run_ui_progression(
     db: GameDatabase,
-    kit: YoneKitDefinition | HweiKitDefinition,
+    kit: ChampionKit,
     *,
     rune_ids: Sequence[str],
     combo_text: str,
-    ranks: YoneSkillRanks | HweiSkillRanks,
+    ranks: SkillRanks,
     target: TargetProfile,
     options: SimulationOptions,
     objective: OptimizationObjective,
@@ -592,3 +706,54 @@ def run_ui_progression(
             survivability_weight=survivability_weight,
         ),
     )
+
+
+def run_ui_leaderboard(
+    db: GameDatabase,
+    kits: dict[str, ChampionKit],
+    *,
+    objective: OptimizationObjective = OptimizationObjective.TOTAL_DAMAGE,
+    archetype_filter: str | None = None,
+    level: int = 15,
+    fight_duration_seconds: float = 5.0,
+    survivability_weight: float = 0.0,
+    target: TargetProfile,
+    options: SimulationOptions,
+    top_n: int = 30,
+) -> ChampionLeaderboardResult:
+    """Rank all champions (with their optimal builds) for the UI Strongest Champion Leaderboard."""
+    return rank_strongest_champions(
+        db.champions,
+        kits,
+        list(db.items.values()),
+        list(db.runes.values()),
+        objective=objective,
+        archetype_filter=archetype_filter,
+        level=level,
+        fight_duration_seconds=fight_duration_seconds,
+        survivability_weight=survivability_weight,
+        target=target,
+        sim_options=options,
+        top_n=top_n,
+    )
+
+
+def leaderboard_dataframe(result: ChampionLeaderboardResult) -> pd.DataFrame:
+    """Convert ChampionLeaderboardResult rankings into a formatted DataFrame."""
+    rows = [
+        {
+            "Rank": entry.rank,
+            "Champion": entry.champion_name,
+            "Role": entry.archetype.capitalize(),
+            "TTK (s)": round(entry.time_to_kill, 2) if entry.time_to_kill is not None else None,
+            "Total Damage": round(entry.total_damage, 1),
+            "DPS": round(entry.dps, 1),
+            "Avg EHP": round(entry.average_ehp, 0),
+            "Cost (g)": entry.total_gold_cost,
+            "Keystone": entry.keystone_name,
+            "Best Build": ", ".join(entry.best_build.item_names),
+            "Data": entry.verification_status,
+        }
+        for entry in result.rankings
+    ]
+    return pd.DataFrame(rows)

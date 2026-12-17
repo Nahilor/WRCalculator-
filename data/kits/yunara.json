@@ -1,0 +1,174 @@
+{
+  "champion_id": "yunara",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "yunara_passive",
+    "name": "初生之誓",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "暴击额外造成8%魔法伤害。"
+  },
+  "q": {
+    "id": "yunara_q",
+    "name": "灵蕴拳",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0,
+          10.0,
+          15.0,
+          20.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动 - 灵蕴积蓄： · 普通攻击额外造成5魔法伤害； · 当此能力未激活时，每次普攻获得1层灵蕴（攻击英雄获得2层），持续6秒（后续攻击刷新持续时间）； · 灵蕴最多叠加6层，持续时间结束后每0.5秒衰减1层。  主动 - 灵蕴解放： 激活后，将消耗全部灵蕴，在5秒内获得25%攻击速度，并强化普攻： · 额外造成5魔法伤害攻击特效； · 普攻会扩散至目标附近的每个敌人，造成18物理伤害。  超凡形态：此技能自动激活并持续至形态结束。"
+  },
+  "w": {
+    "id": "yunara_w",
+    "name": "善恶轮",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          110.0,
+          160.0,
+          210.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.85,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "善恶轮： 向目标方向投掷一颗念珠，飞行途中短暂提供周围区域视野。念珠对敌人施加99%减速效果，并在移动过程中持续停留、重置其剩余时间；抵达最大距离后（无论是否命中），念珠会展开并原地停留1秒。 · 首次命中：造成60魔法伤害，并施加在1.5秒内持续衰减的99%减速效果； · 停留伤害：停留期间，每0.25秒对附近敌人额外造成9魔法伤害。  此技能在定圣诀的超凡形态期间将被替换为寂灭掌。  超凡形态 - 寂灭掌：向目标方向发射一道灵能射线，对命中的敌人造成160魔法伤害，并施加在1.5秒内持续衰减的99%减速 效果。"
+  },
+  "e": {
+    "id": "yunara_e",
+    "name": "明踪步",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "明踪步：获得额外30%移动速度，持续1.5秒。朝附近可见敌方英雄移动时，移速加成提升至45%。  此技能在定圣诀的超凡形态期间被替换为夜影翻。  超凡形态 - 夜影翻：朝目标方向进行一次冲刺，冲刺过程中可施放寂灭掌。"
+  },
+  "r": {
+    "id": "yunara_r",
+    "name": "定圣诀",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      65.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "被动： 寂灭掌的基础伤害与夜影翻的冲刺速度，均随此技能等级提升而提高。  主动 - 超凡形态： 进入超凡形态，持续15秒。在此期间，自身的基础技能获得强化，且不消耗法力值。 · 灵蕴拳：自动激活，持续至超凡形态结束； · 善恶轮：升级为寂灭掌，超凡形态开始或结束时，均使其当前冷却时间缩短80%； · 明踪步：升级为夜影翻，超凡形态开始或结束时，均刷新其冷却时间。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10148.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

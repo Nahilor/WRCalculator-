@@ -1,0 +1,203 @@
+{
+  "champion_id": "thresh",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "thresh_passive",
+    "name": "地狱诅咒",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "可以收割在自己身边倒下的敌人灵魂，每个灵魂可为其提供2护甲与2法术强度。"
+  },
+  "q": {
+    "id": "thresh_q",
+    "name": "死亡判决",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      15.0,
+      12.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          160.0,
+          220.0,
+          280.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "掷出一柄镰刀，击晕其命中的第一个单位，并将其拉近，持续1.5秒。镰刀可造成100魔法伤害，并在持续期间获得目标视野。  再次施放：将自己拉向被困住的敌人。  若命中敌人，则冷却时间减少2秒。"
+  },
+  "w": {
+    "id": "thresh_w",
+    "name": "魂引之灯",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      21.0,
+      19.0,
+      17.0,
+      15.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "向目标位置投出一个灯笼，我方英雄点击兵键即可冲刺至锤石身边。  灯笼会为锤石及第一个靠近它的我方英雄，提供一个最多可吸收50伤害的护盾，持续4秒。"
+  },
+  "e": {
+    "id": "thresh_e",
+    "name": "厄运钟摆",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      11.0,
+      10.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          65.0,
+          105.0,
+          145.0,
+          185.0
+        ],
+        "total_ad_ratio": 0.8,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：基于上一次普攻后的间隔时长，下一次普攻将造成0到47的额外魔法伤害。   主动：甩出链条，将敌人拉近或推远。使被命中的敌人移速降低20%，持续1秒，并对其造成75魔法伤害。"
+  },
+  "r": {
+    "id": "thresh_r",
+    "name": "幽冥监牢",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      85.0,
+      80.0,
+      75.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          250.0,
+          400.0,
+          550.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "以幽魂之墙圈出一个牢笼，使进入其中的敌方英雄移速降低99%，持续2秒，并对其造成250魔法伤害。被撞击一次后，幽魂之墙便会崩塌。当有一面墙崩塌后，剩余的墙面将不能造成伤害，移速降低效果的持续时长也会减半。  一名敌人无法同时受到多面墙的效果影响。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10130.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

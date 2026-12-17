@@ -1,0 +1,248 @@
+{
+  "champion_id": "jhin",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "jhin_passive",
+    "name": "低语",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          1.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "烬的手枪名为低语，每次可装填4枚子弹，且射速固定。额外攻击速度会转化为攻击力。  普通攻击触发暴击时，仅造成85%暴击伤害。最后一发子弹必定暴击，并额外造成相当于目标12%已损失生命值的物理伤害。  低语的攻击触发暴击时，获得14%移动速度，持续2秒。"
+  },
+  "q": {
+    "id": "jhin_q",
+    "name": "曼舞手雷",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      6.0,
+      6.0,
+      5.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          45.0,
+          80.0,
+          115.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.35,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "朝目标敌人扔出一颗手雷，手雷在命中目标后会造成66物理伤害，然后再弹跳至附近尚未被命中的目标。最多可命中4个目标，每击败一个目标，后续弹跳伤害提升44%。"
+  },
+  "w": {
+    "id": "jhin_w",
+    "name": "致命华彩",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.4,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "进行一次远程射击，子弹可穿透小兵和野怪，但会在命中敌方英雄后停下，并造成84物理伤害。若目标最近承受过来自烬、烬的队友的伤害或受到莲花陷阱的影响，还会受到禁锢效果，并为烬提供移动速度加成。"
+  },
+  "e": {
+    "id": "jhin_e",
+    "name": "万众倾倒",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          20.0,
+          100.0,
+          180.0,
+          260.0
+        ],
+        "total_ad_ratio": 1.2,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "放置一个隐形的莲花陷阱。陷阱会在敌人经过时显露附近的敌人，并使其移速降低30%，然后造成92魔法伤害。  当烬击败一名敌方英雄，一个莲花陷阱会在敌方被击败的位置自动生成并爆炸。"
+  },
+  "r": {
+    "id": "jhin_r",
+    "name": "完美谢幕",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          75.0,
+          150.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.25,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "架起武器并开始引导，可向前方锥形范围内发射4次射程极远的超级射击。  超级射击命中首个敌方英雄时停止，造成90物理伤害，并使其减速80%，持续1秒。目标每损失1%生命值，超级射击的伤害提高3%。  第4发超级射击必定暴击，造成200%伤害，且该伤害会随暴击伤害提高。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10022.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ornn",
+  "name": "Ornn",
+  "title": "The Fire below the Mountain",
+  "patch_version": "7.3h",
+  "range_type": "melee",
+  "resource_type": "mana",
+  "base_stats": {
+    "level_1": {
+      "health": 690.0,
+      "mana": 380.0,
+      "attack_damage": 62.0,
+      "armor": 46.0,
+      "magic_resist": 40.0,
+      "move_speed": 345.0,
+      "base_attack_speed": 0.625,
+      "attack_speed_ratio": 0.625,
+      "base_bonus_attack_speed": 0.17
+    },
+    "per_level": {
+      "health": 132.0,
+      "mana": 60.0,
+      "attack_damage": 4.0,
+      "armor": 5.0,
+      "magic_resist": 2.0,
+      "attack_speed": 0.012
+    }
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10136.js (version 7.3)",
+    "Riot Data Dragon 16.24.1 EN metadata & Base Attack Speed"
+  ],
+  "unverified_notes": [
+    "Auto-imported from Tencent Wild Rift API v7.3; verify any Patch 7.3h micro-adjustments and exact base AS ratio in Practice Tool."
+  ]
+}

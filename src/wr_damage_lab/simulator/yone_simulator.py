@@ -348,6 +348,7 @@ class _YoneComboExecutor:
         ranks: YoneSkillRanks,
         target: TargetProfile,
         options: SimulationOptions,
+        collect_events: bool = True,
     ) -> None:
         self.champion = champion
         self.kit = kit
@@ -357,6 +358,7 @@ class _YoneComboExecutor:
         self.ranks = ranks
         self.base_target = target
         self.options = options
+        self.collect_events = collect_events
 
         self.item_ids = {item.id for item in items}
         self.rune_ids = {rune.id for rune in runes}
@@ -422,31 +424,31 @@ class _YoneComboExecutor:
         if hp_before > 0.0 and hp_after == 0.0 and self.time_to_kill is None:
             self.time_to_kill = timestamp
 
-        include_procs = (
-            self.kit.e.stores_item_and_rune_damage
-            if self.options.include_e_item_rune_damage is None
-            else self.options.include_e_item_rune_damage
-        )
-        stored = self.state.e_stored_attack_ability + (
-            self.state.e_stored_procs if include_procs else 0.0
-        )
-
-        self.events.append(
-            DamageEvent(
-                step_index=len(self.events),
-                timestamp=round(timestamp, 4),
-                action=action,
-                description=description,
-                physical_damage=phys,
-                magical_damage=mag,
-                true_damage=true_dmg,
-                total_damage=total,
-                target_hp_before=hp_before,
-                target_hp_after=hp_after,
-                e_active=self.state.e_active,
-                e_stored_damage=stored,
+        if self.collect_events:
+            include_procs = (
+                self.kit.e.stores_item_and_rune_damage
+                if self.options.include_e_item_rune_damage is None
+                else self.options.include_e_item_rune_damage
             )
-        )
+            stored = self.state.e_stored_attack_ability + (
+                self.state.e_stored_procs if include_procs else 0.0
+            )
+            self.events.append(
+                DamageEvent(
+                    step_index=len(self.events),
+                    timestamp=round(timestamp, 4),
+                    action=action,
+                    description=description,
+                    physical_damage=phys,
+                    magical_damage=mag,
+                    true_damage=true_dmg,
+                    total_damage=total,
+                    target_hp_before=hp_before,
+                    target_hp_after=hp_after,
+                    e_active=self.state.e_active,
+                    e_stored_damage=stored,
+                )
+            )
 
         self.totals.physical += phys
         self.totals.magical += mag
@@ -968,7 +970,7 @@ class _YoneComboExecutor:
             self.trigger_e_detonation(det_time, "Soul Unbound (E) end-of-combo detonation")
             self.elapsed = det_time
 
-        duration = max(self.elapsed, 1e-9) if self.events else 0.0
+        duration = max(self.elapsed, 1e-9) if (self.events or self.totals.count > 0) else 0.0
         dps = self.totals.total / duration if duration > 0.0 else 0.0
         shares = {
             "physical": (self.totals.physical / self.totals.total * 100.0) if self.totals.total > 0.0 else 0.0,
@@ -1004,6 +1006,7 @@ def simulate_yone_combo(
     ranks: YoneSkillRanks | None = None,
     target: TargetProfile | None = None,
     options: SimulationOptions | None = None,
+    collect_events: bool = True,
 ) -> ComboSimulationResult:
     """Simulate a chronological Yone combo and return timeline + breakdowns."""
     executor = _YoneComboExecutor(
@@ -1015,6 +1018,7 @@ def simulate_yone_combo(
         ranks=ranks or YoneSkillRanks(),
         target=target or TargetProfile(),
         options=options or SimulationOptions(),
+        collect_events=collect_events,
     )
     for step in steps:
         executor.execute_step(step)
@@ -1034,6 +1038,7 @@ def simulate_timed_yone_fight(
     options: SimulationOptions | None = None,
     include_e: bool = True,
     include_r: bool = True,
+    collect_events: bool = True,
 ) -> ComboSimulationResult:
     """Simulate an AS- and cooldown-aware fight with realistic AA timer separation.
 
@@ -1054,6 +1059,7 @@ def simulate_timed_yone_fight(
         ranks=ranks or YoneSkillRanks(),
         target=target or TargetProfile(),
         options=opts,
+        collect_events=collect_events,
     )
 
     next_aa_at = 0.0

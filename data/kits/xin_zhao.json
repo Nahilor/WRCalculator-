@@ -1,0 +1,253 @@
+{
+  "champion_id": "xin_zhao",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "xin_zhao_passive",
+    "name": "果决",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          2.0
+        ],
+        "total_ad_ratio": 0.22,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每第三次普通攻击，会造成额外14物理伤害并给自身回复13生命值。"
+  },
+  "q": {
+    "id": "xin_zhao_q",
+    "name": "三重爪击",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      7.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          20.0,
+          28.0,
+          36.0,
+          44.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.4,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化接下来三次普通攻击，以造成额外20物理伤害，并减少其他技能的1秒冷却时间。  第三次普通攻击会击飞该目标0.75秒。"
+  },
+  "w": {
+    "id": "xin_zhao_w",
+    "name": "风斩电刺",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      9.0,
+      8.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          40.0,
+          50.0,
+          60.0,
+          70.0
+        ],
+        "total_ad_ratio": 0.5,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "挥击长枪，对目标造成71物理伤害并使其移动速度降低50%，持续1.5秒。随即猛刺，再次造成87物理伤害并降低目标50%的移动速度，持续1.5秒。  被命中的敌方英雄或大型野怪中，距离最远的一个会受到挑战，持续3.5秒，并扩大无畏冲锋对其施放的范围。  攻击速度会减少施放时间。 可对小兵造成50%伤害。"
+  },
+  "e": {
+    "id": "xin_zhao_e",
+    "name": "无畏冲锋",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      11.0,
+      11.0,
+      11.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          55.0,
+          90.0,
+          125.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [
+      0.45,
+      0.525,
+      0.6,
+      0.675
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向目标发起冲锋，并对目标及附近的敌人造成55魔法伤害和30%移速降低效果，持续0.5秒。同时提升自身45%攻击速度，持续5秒。  对受到挑战的目标施放时，施放范围会提升。"
+  },
+  "r": {
+    "id": "xin_zhao_r",
+    "name": "新月护卫",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          75.0,
+          150.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动:被普攻或无畏冲锋攻击的最后一名英雄将受到挑战。  主动：横扫长枪，对目标造成相当于75加上其最大生命值15%的物理伤害，然后击退他们，受到挑战的英雄除外。在接下来的5秒内格挡来自远处敌人的一切伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10016.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "champion_id": "ksante",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "ksante_passive",
+    "name": "血性本能",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.01
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0001,
+        "magic_resist_ratio": 0.0001,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "自身的伤害型技能会为命中目标施加血性本能标记。攻击被标记的目标将造成12外加1%目标最大生命值的物理伤害并消耗该标记。  全盛姿态：自身的普通攻击、主动与被动技能造成额外1%目标最大生命值的物理伤害。"
+  },
+  "q": {
+    "id": "ksante_q",
+    "name": "无双陀斧",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          120.0,
+          160.0,
+          200.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.35,
+        "magic_resist_ratio": 0.35,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "砸击巨斧，对敌人造成80物理伤害和持续0.5秒的80%移速降低效果。  无双陀斧： 若成功命中目标，获得一层无双陀斧效果，持续6秒。 当叠加至2层时，此技能将变为发射一道冲击波，将目标拉向自身并晕眩其0.75秒。  全盛姿态：此技能冷却时间缩减30%。"
+  },
+  "w": {
+    "id": "ksante_w",
+    "name": "辟路先锋",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "true",
+        "base_damage": [
+          50.0,
+          80.0,
+          110.0,
+          140.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0002,
+        "magic_resist_ratio": 0.0002,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "架起武器，引导0.3 ~ 0.75秒： 期间进入不可阻挡状态，并使即将到来的伤害降低30%。  再次施放或引导结束后，向前冲撞，对命中目标造成： · 50+8%目标最大生命值的物理伤害； · 击退目标； · 造成持续0.5 ~ 1.65秒晕眩效果（时长随蓄力时间增加）。  全盛姿态： · 刷新此技能冷却时间； · 造成额外10% ~ 80%真实伤害（伤害随蓄力时间增加）； · 伤害减免提升至75%，冲撞速度提升； · 不再施加击退和晕眩效果。"
+  },
+  "e": {
+    "id": "ksante_e",
+    "name": "大步驰援",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      10.0,
+      9.0,
+      8.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "进行冲刺，获得可抵挡0伤害的护盾，持续2秒。  朝我方英雄冲刺时： · 冲刺距离大幅增加； · 该我方英雄获得等量护盾。  全盛姿态： · 此技能冷却时间缩减50%； · 冲刺速度提升。"
+  },
+  "r": {
+    "id": "ksante_r",
+    "name": "傲岸雄姿",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      80.0,
+      70.0,
+      60.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          115.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "猛力分开双斧，击退一名敌方英雄，对其造成80物理伤害，并冲刺至其身后，进入持续15秒的全盛姿态。  破壁猛击： 若被击退的目标即将撞击墙体，则会将其击退至墙体后方，并对其再次造成80物理伤害。  全盛姿态： · 强化自身所有基础技能； · 获得40%攻速加成； · 获得50%额外护甲穿透（仅作用于目标的额外护甲）； · 获得20%全能吸血； · 失去30%最大生命值； · 失去75%额外护甲； · 失去75%额外魔法抗性。  施放此技能时，自身处于不可阻挡状态，且会禁锢命中目标。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10152.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

@@ -1,6 +1,6 @@
 # Wild Rift Damage Lab
 
-An accurate damage calculator, chronological combo simulator, and item build optimizer for **League of Legends: Wild Rift**, initially focused on **Yone** (Wild Rift **Patch 7.3h**).
+An accurate damage calculator, chronological combo simulator, automatic build optimizer, and **Strongest Champion Leaderboard** covering all **144 League of Legends: Wild Rift** champions (targeted at **Patch 7.3h**).
 
 ## Architecture
 
@@ -9,19 +9,19 @@ The project separates game data, math formulas, champion logic, simulation, opti
 ```text
 data/                      Pure JSON game data (patch-versioned)
   ├── metadata.json        Global system constants & patch tracking (7.3h)
-  ├── champions/           Champion base stats & linear level 1-15 growth
-  ├── kits/                Champion ability & passive ratios/cooldowns
-  ├── items/               Item catalog & exclusive groups
-  └── runes/               Keystone & minor rune catalog
+  ├── champions/           All 144 champion base stats & linear level 1-15 growth
+  ├── kits/                Hand-verified (Yone, Hwei) & imported (142) ability/passive kits
+  ├── items/               Item catalog (95 items incl. Tier 2/3 boots) & exclusive groups
+  └── runes/               53 Keystone & minor runes
 src/wr_damage_lab/
   ├── engine/              Phase 1: Pure mathematical damage engine
   ├── models/              Phase 2: Champion, item, and rune Pydantic models & stat aggregation
   ├── data_loader/         Phase 2: JSON database loader and patch metadata validation
-  ├── champions/           Phase 3: Champion-specific abilities & passives (Yone)
-  ├── simulator/           Phase 4: Chronological combo & DPS simulation engine
-  ├── optimizer/           Phase 5: Automatic item build optimizer
-  ├── cli.py               Terminal interface for combo simulation & build optimization
-  └── ui/                  Phase 6: Streamlit web interface
+  ├── champions/           Phase 3: Yone, Hwei, and GenericChampionCalculator (all 144 kits)
+  ├── simulator/           Phase 4: Chronological combo & timed AS/CD fight simulators
+  ├── optimizer/           Phase 5: Build optimizer (beam + 1-swap) & 144-champ Leaderboard
+  ├── cli.py               Terminal interface for simulation, optimization & leaderboard
+  └── ui/                  Phase 6: Streamlit web interface with Strongest Champion tab
 ```
 
 ### Design Principles
@@ -57,11 +57,13 @@ uv run streamlit run streamlit_app.py
 # Default Level 15 Yone combo simulation
 uv run wr-lab
 
-# Custom combo and target
-uv run wr-lab --level 12 --items "berserkers_greaves,blade_of_the_ruined_king,infinity_edge,phantom_dancer" --combo "E, AA, Q, AA, W, R, AA, E2" --target-hp 3000 --target-armor 140
+# Any Wild Rift champion in a timed AS & CD-aware fight
+uv run wr-lab --champion aatrox --timed 5.0
+uv run wr-lab --champion jinx --optimize --objective dps --top-k 3
 
-# Build optimizer (DPS, Total Damage, Gold Efficiency, or Burst TTK)
-uv run wr-lab --optimize --objective total_damage --beam-width 10 --top-k 5
+# Strongest Champion Leaderboard across all 144 champions (TTK, Total Damage, or DPS)
+uv run wr-lab --leaderboard --objective burst_ttk --top-k 15
+uv run wr-lab --leaderboard --role mage --objective total_damage --top-k 10
 ```
 
 ### 5. Run Tests

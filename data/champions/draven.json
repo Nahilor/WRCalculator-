@@ -1,0 +1,36 @@
+{
+  "id": "draven",
+  "name": "Draven",
+  "title": "the Glorious Executioner",
+  "patch_version": "7.3h",
+  "range_type": "ranged",
+  "resource_type": "mana",
+  "base_stats": {
+    "level_1": {
+      "health": 650.0,
+      "mana": 480.0,
+      "attack_damage": 66.0,
+      "armor": 35.0,
+      "magic_resist": 30.0,
+      "move_speed": 340.0,
+      "base_attack_speed": 0.679,
+      "attack_speed_ratio": 0.679,
+      "base_bonus_attack_speed": 0.11
+    },
+    "per_level": {
+      "health": 132.0,
+      "mana": 65.0,
+      "attack_damage": 3.8,
+      "armor": 5.0,
+      "magic_resist": 1.4,
+      "attack_speed": 0.03
+    }
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10077.js (version 7.3)",
+    "Riot Data Dragon 16.24.1 EN metadata & Base Attack Speed"
+  ],
+  "unverified_notes": [
+    "Auto-imported from Tencent Wild Rift API v7.3; verify any Patch 7.3h micro-adjustments and exact base AS ratio in Practice Tool."
+  ]
+}

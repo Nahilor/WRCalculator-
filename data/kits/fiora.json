@@ -1,0 +1,242 @@
+{
+  "champion_id": "fiora",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "fiora_passive",
+    "name": "决斗之舞",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [
+      {
+        "label": "passive_primary",
+        "damage_type": "true",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0006,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "察觉一名附近敌方英雄并于2秒（基于无双挑战等级）后标记其破绽。若击破破绽，会对目标造成相当于其最大生命值4%的真实伤害，同时为自身回复45生命值（随等级成长），并获得30%移动速度加成（基于无双挑战等级）。移速加成效果会在1.75秒内持续衰减。"
+  },
+  "q": {
+    "id": "fiora_q",
+    "name": "破空斩",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      12.0,
+      10.0,
+      8.0,
+      6.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          75.0,
+          85.0,
+          95.0,
+          105.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": true
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向一个方向进行突刺并斩击一个附近的敌人，造成75物理伤害（75+110%额外攻击力）。成功命中敌人，将返还50%的技能冷却时间。  此技能会优先攻击带有破绽且能够被此技能击败的敌人，并对主要目标施加攻击特效。"
+  },
+  "w": {
+    "id": "fiora_w",
+    "name": "劳伦特心眼刀",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      18.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          120.0,
+          170.0,
+          220.0,
+          270.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "抵挡所有即将到来的伤害和控制效果0.75秒，然后朝目标方向突刺，以造成120魔法伤害，并使第一个被命中的敌方英雄速度下降（移速和攻速）。若挡掉的是定身效果，则会使敌人晕眩。"
+  },
+  "e": {
+    "id": "fiora_e",
+    "name": "夺命连刺",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      9.0,
+      7.0,
+      5.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 1.7,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "强化随后的2次普通攻击，并提升自身60%攻击速度。第一次被强化的普攻无法产生暴击，但会附带30%移速降低效果，持续1秒。第二次普攻必定会产生暴击，并造成170%的物理伤害。"
+  },
+  "r": {
+    "id": "fiora_r",
+    "name": "无双挑战",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      70.0,
+      60.0,
+      50.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "true",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.6,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：标记破绽的时间缩短0.25秒。  主动： 察觉一名敌方英雄并标记其全部4处破绽8秒，且在接近目标时获得决斗之舞的移速加成效果。 若在8秒击破全部4处破绽，或在目标战败前至少击破一处，即可每秒为自身及附近我方英雄回复80生命值，持续2至5秒。回复时间取决于击破破绽的数量。 若击破全部4处破绽，将造成相当于目标16%最大生命值的真实伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10032.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

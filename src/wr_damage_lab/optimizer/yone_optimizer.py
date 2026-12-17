@@ -4,11 +4,14 @@ from collections.abc import Sequence
 import time
 
 from wr_damage_lab.champions import (
+    GenericChampionKitDefinition,
+    GenericSkillRanks,
     HweiKitDefinition,
     HweiSkillRanks,
     TargetProfile,
     YoneKitDefinition,
     YoneSkillRanks,
+    apply_generic_stats,
     apply_hwei_stats,
     apply_way_of_the_hunter,
 )
@@ -37,14 +40,16 @@ from wr_damage_lab.simulator import (
     ComboStep,
     SimulationOptions,
     prestacked_item_bonus_stats,
+    simulate_generic_combo,
+    simulate_generic_timed_fight,
     simulate_hwei_combo,
     simulate_timed_hwei_fight,
     simulate_timed_yone_fight,
     simulate_yone_combo,
 )
 
-ChampionKit = YoneKitDefinition | HweiKitDefinition
-ChampionSkillRanks = YoneSkillRanks | HweiSkillRanks
+ChampionKit = YoneKitDefinition | HweiKitDefinition | GenericChampionKitDefinition
+ChampionSkillRanks = YoneSkillRanks | HweiSkillRanks | GenericSkillRanks
 
 
 def score_simulation(
@@ -252,6 +257,7 @@ def _run_simulation(
     target: TargetProfile,
     sim_options: SimulationOptions,
     config: OptimizerConfig,
+    collect_events: bool = False,
 ) -> ComboSimulationResult:
     if isinstance(kit, HweiKitDefinition):
         h_ranks = HweiSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
@@ -267,6 +273,7 @@ def _run_simulation(
                 target=target,
                 options=sim_options,
                 include_r=config.include_r,
+                collect_events=collect_events,
             )
         return simulate_hwei_combo(
             champion=champion,
@@ -278,6 +285,36 @@ def _run_simulation(
             ranks=h_ranks,
             target=target,
             options=sim_options,
+            collect_events=collect_events,
+        )
+
+    if isinstance(kit, GenericChampionKitDefinition):
+        g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
+        if config.fight_duration_seconds is not None:
+            return simulate_generic_timed_fight(
+                champion=champion,
+                kit=kit,
+                fight_duration_seconds=config.fight_duration_seconds,
+                level=level,
+                items=loadout,
+                runes=runes,
+                ranks=g_ranks,
+                target=target,
+                options=sim_options,
+                include_r=config.include_r,
+                collect_events=collect_events,
+            )
+        return simulate_generic_combo(
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=level,
+            items=loadout,
+            runes=runes,
+            ranks=g_ranks,
+            target=target,
+            options=sim_options,
+            collect_events=collect_events,
         )
 
     y_ranks = YoneSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
@@ -294,6 +331,7 @@ def _run_simulation(
             options=sim_options,
             include_e=config.include_e,
             include_r=config.include_r,
+            collect_events=collect_events,
         )
     return simulate_yone_combo(
         champion=champion,
@@ -305,6 +343,7 @@ def _run_simulation(
         ranks=y_ranks,
         target=target,
         options=sim_options,
+        collect_events=collect_events,
     )
 
 
@@ -321,6 +360,7 @@ def _evaluate_loadout(
     sim_options: SimulationOptions,
     config: OptimizerConfig,
     keystone: RuneDefinition | None = None,
+    collect_events: bool = False,
 ) -> BuildRecommendation:
     item_ids = {item.id for item in loadout}
     extra_stats = prestacked_item_bonus_stats(
@@ -343,6 +383,13 @@ def _evaluate_loadout(
         eff_ad = agg.total_ad
         eff_ap = h_eff.effective_ap
         q_cd = h_eff.q_cooldown
+    elif isinstance(kit, GenericChampionKitDefinition):
+        g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
+        g_eff = apply_generic_stats(agg, kit, ranks=g_ranks, item_ids=item_ids)
+        eff_crit = agg.crit_chance
+        eff_ad = g_eff.effective_total_ad
+        eff_ap = g_eff.effective_ap
+        q_cd = g_eff.q_cooldown
     else:
         y_eff = apply_way_of_the_hunter(
             agg,
@@ -378,6 +425,7 @@ def _evaluate_loadout(
                 target=wt.target,
                 sim_options=sim_options,
                 config=config,
+                collect_events=collect_events,
             )
             if primary_sim is None:
                 primary_sim = sim_t
@@ -429,6 +477,7 @@ def _evaluate_loadout(
             target=target,
             sim_options=sim_options,
             config=config,
+            collect_events=collect_events,
         )
         base_score = score_simulation(sim, config.objective)
 
@@ -506,6 +555,7 @@ def _select_synergy_beam(
             break
         _try_add(rec)
 
+    is_mage = champion_id == "hwei" or (champion_id not in ("yone",) and any(b in {"ludens_echo", "rabadons_deathcap"} for b in catalog_map))
     if champion_id == "hwei":
         burst_ap_ids = {"rabadons_deathcap", "ludens_echo", "infinity_orb", "horizon_focus", "seraphs_embrace"}
         pen_burn_ids = {"void_staff", "cryptbloom", "liandrys_torment", "cosmic_drive", "malignance", "spellslingers_shoes"}
@@ -516,17 +566,18 @@ def _select_synergy_beam(
             if any(iid in pen_burn_ids or catalog_map[iid].stats.flat_magic_pen > 0.0 for iid in rec.item_ids)
         ]
     else:
+        _ = is_mage
         as_onhit_ids = {"blade_of_the_ruined_king", "wits_end", "terminus", "nashors_tooth"}
         bucket_a = [
             rec
             for rec in candidates
-            if any(_item_raw_crit(catalog_map[iid], assume_stacked) > 0.0 for iid in rec.item_ids)
+            if any(_item_raw_crit(catalog_map[iid], assume_stacked) > 0.0 or iid in {"rabadons_deathcap", "infinity_orb"} for iid in rec.item_ids)
         ]
         bucket_b = [
             rec
             for rec in candidates
             if any(
-                catalog_map[iid].stats.attack_speed > 0.0 or iid in as_onhit_ids
+                catalog_map[iid].stats.attack_speed > 0.0 or iid in as_onhit_ids or iid in {"void_staff", "mortal_reminder", "seryldas_grudge"}
                 for iid in rec.item_ids
             )
         ]
@@ -546,6 +597,120 @@ def _select_synergy_beam(
         _try_add(rec)
 
     return [[catalog_map[item_id] for item_id in rec.item_ids] for rec in selected]
+
+
+def _shortlist_beam_pools(
+    fixed_items: Sequence[ItemDefinition],
+    boots_pool: Sequence[ItemDefinition],
+    core_pool: Sequence[ItemDefinition],
+    *,
+    champion: ChampionDefinition,
+    kit: ChampionKit,
+    steps: Sequence[ComboStep],
+    level: int,
+    runes: Sequence[RuneDefinition],
+    ranks: ChampionSkillRanks,
+    target: TargetProfile,
+    sim_options: SimulationOptions,
+    cfg: OptimizerConfig,
+    keystone: RuneDefinition | None,
+    max_core: int = 20,
+    max_boots: int = 3,
+) -> tuple[list[ItemDefinition], list[ItemDefinition], int]:
+    """Pre-rank large item pools via 1-item solo evaluations + key synergy multipliers."""
+    evals = 0
+    has_fixed_boots = any(i.is_boots for i in fixed_items)
+    fixed_groups = {i.exclusive_group for i in fixed_items if i.exclusive_group}
+    eligible_core = [
+        i for i in core_pool if not (i.exclusive_group and i.exclusive_group in fixed_groups)
+    ]
+
+    if has_fixed_boots or not cfg.include_boots:
+        short_boots: list[ItemDefinition] = []
+    elif len(boots_pool) > max_boots:
+        boot_recs: list[tuple[float, ItemDefinition]] = []
+        for b in boots_pool:
+            evals += 1
+            rec = _evaluate_loadout(
+                [*fixed_items, b],
+                champion=champion,
+                kit=kit,
+                steps=steps,
+                level=level,
+                runes=runes,
+                ranks=ranks,
+                target=target,
+                sim_options=sim_options,
+                config=cfg,
+                keystone=keystone,
+                collect_events=False,
+            )
+            boot_recs.append((rec.score, b))
+        boot_recs.sort(key=lambda pair: pair[0], reverse=True)
+        short_boots = [b for _, b in boot_recs[:max_boots]]
+    else:
+        short_boots = list(boots_pool)
+
+    if len(eligible_core) <= max_core:
+        return short_boots, eligible_core, evals
+
+    core_recs: list[tuple[float, ItemDefinition]] = []
+    for item in eligible_core:
+        evals += 1
+        rec = _evaluate_loadout(
+            [*fixed_items, item],
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=level,
+            runes=runes,
+            ranks=ranks,
+            target=target,
+            sim_options=sim_options,
+            config=cfg,
+            keystone=keystone,
+            collect_events=False,
+        )
+        core_recs.append((rec.score, item))
+    core_recs.sort(key=lambda pair: pair[0], reverse=True)
+
+    # Guarantee multiplicative synergy staples (Crit, Pen, Deathcap) remain eligible
+    synergy_ids = {
+        "infinity_edge",
+        "yun_tal_wildarrows",
+        "mortal_reminder",
+        "seryldas_grudge",
+        "terminus",
+        "black_cleaver",
+        "rabadons_deathcap",
+        "void_staff",
+        "cryptbloom",
+        "infinity_orb",
+        "seraphs_embrace",
+    }
+    selected: list[ItemDefinition] = []
+    seen: set[str] = set()
+    for _, item in core_recs[:14]:
+        seen.add(item.id)
+        selected.append(item)
+    for _, item in core_recs:
+        if len(selected) >= max_core:
+            break
+        if item.id not in seen and (
+            item.id in synergy_ids
+            or _item_raw_crit(item, sim_options.assume_stacked_items) > 0.0
+            or bool(item.stats.pct_armor_pen or item.stats.pct_magic_pen)
+        ):
+            seen.add(item.id)
+            selected.append(item)
+    for _, item in core_recs:
+        if len(selected) >= max_core:
+            break
+        if item.id not in seen:
+            seen.add(item.id)
+            selected.append(item)
+
+    return short_boots, selected, evals
 
 
 def _optimize_single_rune_page(
@@ -581,8 +746,33 @@ def _optimize_single_rune_page(
 
     recommendations: list[BuildRecommendation] = []
     evaluated = 0
+    eval_cache: dict[tuple[str, ...], BuildRecommendation] = {}
     keystone = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
     crit_mult = kit.passive.crit_chance_multiplier if isinstance(kit, YoneKitDefinition) else 1.0
+
+    def _cached_eval(trial: Sequence[ItemDefinition]) -> BuildRecommendation:
+        nonlocal evaluated
+        ckey = tuple(sorted(i.id for i in trial))
+        cached = eval_cache.get(ckey)
+        if cached is not None:
+            return cached
+        evaluated += 1
+        rec = _evaluate_loadout(
+            trial,
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=level,
+            runes=runes,
+            ranks=ranks,
+            target=target,
+            sim_options=sim_options,
+            config=cfg,
+            keystone=keystone,
+            collect_events=False,
+        )
+        eval_cache[ckey] = rec
+        return rec
 
     if cfg.beam_width is None:
         loadouts = _generate_valid_loadouts(fixed_items, boots_pool, core_pool, cfg)
@@ -590,25 +780,12 @@ def _optimize_single_rune_page(
             raw_crit = sum(_item_raw_crit(item, sim_options.assume_stacked_items) for item in loadout)
             if min(1.0, raw_crit * crit_mult) + 1e-9 < cfg.min_effective_crit_chance:
                 continue
-            evaluated += 1
-            rec = _evaluate_loadout(
-                loadout,
-                champion=champion,
-                kit=kit,
-                steps=steps,
-                level=level,
-                runes=runes,
-                ranks=ranks,
-                target=target,
-                sim_options=sim_options,
-                config=cfg,
-                keystone=keystone,
-            )
+            rec = _cached_eval(loadout)
             if _passes_final_constraints(rec, cfg):
                 recommendations.append(rec)
         return recommendations, evaluated
 
-    # Staged beam search with crit-feasibility pruning
+    # Staged beam search with solo-item shortlisting on large pools + crit-feasibility pruning
     fixed_boots = [item for item in fixed_items if item.is_boots]
     fixed_core = [item for item in fixed_items if not item.is_boots]
     if len(fixed_core) > cfg.num_core_items:
@@ -618,18 +795,37 @@ def _optimize_single_rune_page(
     if not cfg.include_boots and fixed_boots:
         raise BuildValidationError("Fixed items include boots while include_boots=False.")
 
+    beam_boots, beam_core, shortlist_evals = _shortlist_beam_pools(
+        fixed_items,
+        boots_pool,
+        core_pool,
+        champion=champion,
+        kit=kit,
+        steps=steps,
+        level=level,
+        runes=runes,
+        ranks=ranks,
+        target=target,
+        sim_options=sim_options,
+        cfg=cfg,
+        keystone=keystone,
+        max_core=cfg.beam_shortlist_core,
+        max_boots=cfg.beam_shortlist_boots,
+    )
+    evaluated += shortlist_evals
+
     beam: list[list[ItemDefinition]]
-    if cfg.include_boots and not fixed_boots and boots_pool:
+    if cfg.include_boots and not fixed_boots and beam_boots:
         beam = [
             [*fixed_items, b]
-            for b in boots_pool
+            for b in beam_boots
             if cfg.max_gold is None or (sum(i.cost for i in fixed_items) + b.cost) <= cfg.max_gold
         ]
     else:
         beam = [list(fixed_items)]
 
     sorted_crit_desc = sorted(
-        (_item_raw_crit(i, sim_options.assume_stacked_items) for i in core_pool),
+        (_item_raw_crit(i, sim_options.assume_stacked_items) for i in beam_core),
         reverse=True,
     )
     remaining_core = cfg.num_core_items - len(fixed_core)
@@ -644,7 +840,7 @@ def _optimize_single_rune_page(
             used_ids = {i.id for i in partial}
             used_groups = {i.exclusive_group for i in partial if i.exclusive_group}
             gold = sum(i.cost for i in partial)
-            for item in core_pool:
+            for item in beam_core:
                 if not _can_add_item(item, used_ids, used_groups, gold, cfg.max_gold):
                     continue
                 candidate = [*partial, item]
@@ -661,22 +857,7 @@ def _optimize_single_rune_page(
                 if key in seen_keys:
                     continue
                 seen_keys.add(key)
-                evaluated += 1
-                next_candidates.append(
-                    _evaluate_loadout(
-                        candidate,
-                        champion=champion,
-                        kit=kit,
-                        steps=steps,
-                        level=level,
-                        runes=runes,
-                        ranks=ranks,
-                        target=target,
-                        sim_options=sim_options,
-                        config=cfg,
-                        keystone=keystone,
-                    )
-                )
+                next_candidates.append(_cached_eval(candidate))
         next_candidates.sort(key=lambda r: r.score, reverse=True)
         beam = _select_synergy_beam(
             next_candidates,
@@ -692,20 +873,7 @@ def _optimize_single_rune_page(
 
     if remaining_core == 0:
         for loadout in beam:
-            evaluated += 1
-            rec = _evaluate_loadout(
-                loadout,
-                champion=champion,
-                kit=kit,
-                steps=steps,
-                level=level,
-                runes=runes,
-                ranks=ranks,
-                target=target,
-                sim_options=sim_options,
-                config=cfg,
-                keystone=keystone,
-            )
+            rec = _cached_eval(loadout)
             if _passes_final_constraints(rec, cfg):
                 recommendations.append(rec)
     else:
@@ -713,7 +881,7 @@ def _optimize_single_rune_page(
             if _passes_final_constraints(rec, cfg):
                 recommendations.append(rec)
 
-    # 1-swap local refinement on top beam candidates to capture late item synergies
+    # 1-swap local refinement searches the FULL catalog pools around top seeds
     if cfg.refine_by_1_swap and recommendations:
         recommendations.sort(key=lambda r: r.score, reverse=True)
         seen_full = {tuple(sorted(r.item_ids)) for r in recommendations}
@@ -743,20 +911,7 @@ def _optimize_single_rune_page(
                     raw_crit = sum(_item_raw_crit(i, sim_options.assume_stacked_items) for i in trial)
                     if min(1.0, raw_crit * crit_mult) + 1e-9 < cfg.min_effective_crit_chance:
                         continue
-                    evaluated += 1
-                    rec = _evaluate_loadout(
-                        trial,
-                        champion=champion,
-                        kit=kit,
-                        steps=steps,
-                        level=level,
-                        runes=runes,
-                        ranks=ranks,
-                        target=target,
-                        sim_options=sim_options,
-                        config=cfg,
-                        keystone=keystone,
-                    )
+                    rec = _cached_eval(trial)
                     if _passes_final_constraints(rec, cfg):
                         recommendations.append(rec)
 
@@ -781,7 +936,14 @@ def optimize_champion_build(
     started = time.perf_counter()
     cfg = config or OptimizerConfig()
     opts = sim_options or SimulationOptions()
-    skill_ranks = ranks or (HweiSkillRanks() if isinstance(kit, HweiKitDefinition) else YoneSkillRanks())
+    if ranks is not None:
+        skill_ranks = ranks
+    elif isinstance(kit, HweiKitDefinition):
+        skill_ranks = HweiSkillRanks()
+    elif isinstance(kit, GenericChampionKitDefinition):
+        skill_ranks = GenericSkillRanks()
+    else:
+        skill_ranks = YoneSkillRanks()
     target_profile = target or TargetProfile()
 
     rune_pages: list[list[RuneDefinition]]
@@ -794,8 +956,9 @@ def optimize_champion_build(
             allowed_ks = set(cfg.candidate_keystone_ids)
             all_keystones = [k for k in all_keystones if k.id in allowed_ks]
         else:
-            # Focus on combat/damage keystones tailored to champion archetype
-            if isinstance(kit, HweiKitDefinition):
+            if isinstance(kit, HweiKitDefinition) or (
+                isinstance(kit, GenericChampionKitDefinition) and kit.archetype in ("mage", "support")
+            ):
                 combat_ks = {"electrocute", "arcane_comet", "first_strike", "conqueror", "dark_harvest", "summon_aery"}
             else:
                 combat_ks = {"lethal_tempo", "conqueror", "empowerment", "electrocute", "first_strike", "dark_harvest"}
@@ -825,10 +988,31 @@ def optimize_champion_build(
         total_evaluated += count
 
     all_recs.sort(key=lambda r: r.score, reverse=True)
-    top_recs = [
-        rec.model_copy(update={"rank": idx})
-        for idx, rec in enumerate(all_recs[: cfg.top_k], start=1)
-    ]
+
+    # Hydrate full DamageEvent timelines only for the top_k winners
+    catalog_map = {item.id: item for item in item_catalog}
+    ks_map = {r.id: r for r in (rune_catalog or runes) if r.slot == RuneSlot.KEYSTONE}
+    minor_base = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
+    top_recs: list[BuildRecommendation] = []
+    for idx, rec in enumerate(all_recs[: cfg.top_k], start=1):
+        winner_items = [catalog_map[iid] for iid in rec.item_ids]
+        ks_obj = ks_map.get(rec.keystone_id) if rec.keystone_id else None
+        winner_runes = ([ks_obj] if ks_obj else []) + minor_base
+        hydrated = _evaluate_loadout(
+            winner_items,
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=level,
+            runes=winner_runes,
+            ranks=skill_ranks,
+            target=target_profile,
+            sim_options=opts,
+            config=cfg,
+            keystone=ks_obj,
+            collect_events=True,
+        )
+        top_recs.append(hydrated.model_copy(update={"rank": idx}))
 
     # Sample up to 60 top diverse builds for Damage vs. Survivability Pareto visualization
     pareto_points = [
@@ -931,7 +1115,14 @@ def optimize_champion_build_progression(
     """Find the optimal 1-by-1 purchase order (boots + up to 5 core items) across game levels."""
     cfg = config or OptimizerConfig()
     opts = sim_options or SimulationOptions()
-    skill_ranks = ranks or (HweiSkillRanks() if isinstance(kit, HweiKitDefinition) else YoneSkillRanks())
+    if ranks is not None:
+        skill_ranks = ranks
+    elif isinstance(kit, HweiKitDefinition):
+        skill_ranks = HweiSkillRanks()
+    elif isinstance(kit, GenericChampionKitDefinition):
+        skill_ranks = GenericSkillRanks()
+    else:
+        skill_ranks = YoneSkillRanks()
     target_profile = target or TargetProfile()
 
     excluded = set(cfg.excluded_item_ids)

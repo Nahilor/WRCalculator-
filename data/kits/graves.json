@@ -1,0 +1,203 @@
+{
+  "champion_id": "graves",
+  "patch_version": "7.3h",
+  "archetype": "fighter",
+  "passive": {
+    "id": "graves_passive",
+    "name": "新命运",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "每次普攻会发射4发子弹（产生暴击则发射6发子弹），弹药耗尽须重新上弹。子弹命中越多，对敌人造成伤害越高，但子弹无法穿透他们。 被多发子弹击中的非英雄单位会被击退。"
+  },
+  "q": {
+    "id": "graves_q",
+    "name": "穷途末路",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      10.0,
+      9.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          90.0,
+          110.0,
+          130.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.8,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一颗火药弹，对直线上的敌人造成70物理伤害，火药弹引爆后还会造成额外80物理伤害。  若火药弹击中地形，会加速引爆。对野怪造成110%伤害。"
+  },
+  "w": {
+    "id": "graves_w",
+    "name": "烟幕弹",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      20.0,
+      18.0,
+      16.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          125.0,
+          190.0,
+          255.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一枚烟幕弹，来制造一团持续4秒的烟幕。在黑色烟幕中的敌人无法看到烟幕之外。  被烟幕弹初始冲击所命中的敌人会受到60魔法伤害，且移动速度会短暂降低。"
+  },
+  "e": {
+    "id": "graves_e",
+    "name": "快速拔枪",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      13.0,
+      13.0,
+      13.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": true,
+    "cooldown_scales_with_as": false,
+    "description": "朝一个方向冲刺，重装一发弹药并获得纯爷们效果，持续4秒。纯爷们效果会提供13护甲加成（最多可叠加6次），伤害非小兵单位会刷新纯爷们效果的持续时间。  若朝敌方英雄冲刺，可以获得2层纯爷们效果。若普攻命中目标，每命中一颗子弹还能使该技能的冷却时间缩短0.5秒。"
+  },
+  "r": {
+    "id": "graves_r",
+    "name": "终极爆弹",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      75.0,
+      60.0,
+      45.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          300.0,
+          450.0,
+          600.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.5,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "发射一枚爆破弹对直线上的敌人造成300物理伤害，同时自身受到反冲力的作用。爆破弹在命中敌方英雄或到达其射程终点时将会爆炸，对锥形区域内的敌人造成200物理伤害。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10072.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

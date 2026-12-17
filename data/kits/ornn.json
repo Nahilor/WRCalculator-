@@ -1,0 +1,227 @@
+{
+  "champion_id": "ornn",
+  "patch_version": "7.3h",
+  "archetype": "tank",
+  "passive": {
+    "id": "ornn_passive",
+    "name": "活体锻炉",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "奥恩可在地图的任意位置花费金钱锻造装备。  奥恩可以从所有来源处获得7%随等级成长额外生命值、护甲护甲和魔抗魔法抗性。  达到7级时，使用活体锻炉打造装备将为一名附近队友提供5层增益，使其可在地图的任意位置购买装备。此增益最多可叠加15层，每升3级（7级、10级、13级）可触发一次效果。"
+  },
+  "q": {
+    "id": "ornn_q",
+    "name": "火山突堑",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      8.0,
+      8.0,
+      7.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          25.0,
+          60.0,
+          95.0,
+          130.0
+        ],
+        "total_ad_ratio": 1.1,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "猛击地面砸出一条沟壑，造成94物理伤害并使敌人减速55%，持续2秒。在沟壑的终点或第一个命中的敌方英雄身后会生成一道阻碍地形的熔岩柱，持续4秒。"
+  },
+  "w": {
+    "id": "ornn_w",
+    "name": "风箱炎息",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      11.0,
+      11.0,
+      10.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          90.0,
+          140.0,
+          190.0,
+          240.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "以不可阻挡的状态向前重踏，喷吐炎息，0.75秒间造成相当于10%最大生命值的魔法伤害。被最后一道炎息命中的敌人将进入易碎状态，持续3秒。  对易碎状态目标施加定身类效果的持续时间将提升30%，并额外造成相当于7%最大生命值的魔法伤害。普攻会击退处于易碎状态的目标，并对其造成额外伤害。"
+  },
+  "e": {
+    "id": "ornn_e",
+    "name": "炽烈冲锋",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          140.0,
+          200.0,
+          260.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.4,
+        "magic_resist_ratio": 0.4,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "进行冲锋，造成80物理伤害。如果撞到地形，则击飞敌人1.25秒，并对区域内的敌人造成相同伤害。"
+  },
+  "r": {
+    "id": "ornn_r",
+    "name": "熔铸之神的召唤",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      90.0,
+      80.0,
+      70.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "r_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          125.0,
+          175.0,
+          225.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": true,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "召唤一个岩浆巨羊向自己疾奔而来，造成125魔法伤害，施加易碎效果，并造成40%的减速效果，持续2秒。  再次施放：可进行迎头猛冲。若猛冲时与巨羊相遇，则可重新为巨羊指定方向并进行强化，使其可以击飞敌方英雄。巨羊也将造成125魔法伤害，并施加易碎效果。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10136.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}

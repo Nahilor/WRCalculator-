@@ -1,0 +1,36 @@
+{
+  "id": "malphite",
+  "name": "Malphite",
+  "title": "Shard of the Monolith",
+  "patch_version": "7.3h",
+  "range_type": "melee",
+  "resource_type": "mana",
+  "base_stats": {
+    "level_1": {
+      "health": 690.0,
+      "mana": 345.0,
+      "attack_damage": 58.0,
+      "armor": 49.0,
+      "magic_resist": 38.0,
+      "move_speed": 340.0,
+      "base_attack_speed": 0.736,
+      "attack_speed_ratio": 0.736,
+      "base_bonus_attack_speed": 0.25
+    },
+    "per_level": {
+      "health": 130.0,
+      "mana": 41.0,
+      "attack_damage": 3.6,
+      "armor": 5.0,
+      "magic_resist": 2.0,
+      "attack_speed": 0.04
+    }
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10083.js (version 7.3)",
+    "Riot Data Dragon 16.24.1 EN metadata & Base Attack Speed"
+  ],
+  "unverified_notes": [
+    "Auto-imported from Tencent Wild Rift API v7.3; verify any Patch 7.3h micro-adjustments and exact base AS ratio in Practice Tool."
+  ]
+}

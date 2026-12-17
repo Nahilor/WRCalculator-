@@ -1,0 +1,211 @@
+{
+  "champion_id": "kindred",
+  "patch_version": "7.3h",
+  "archetype": "marksman",
+  "passive": {
+    "id": "kindred_passive",
+    "name": "千珏之印",
+    "slot": "passive",
+    "max_rank": 1,
+    "cooldown": [
+      0.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.0,
+    "components": [],
+    "buff_attack_speed": [
+      0.0
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "带有千珏之印的生物将成为千珏的猎物。 印记生成方式包括： 1. 自动刷新。小地图上每25秒自动刷新一次施加在野怪身上的印记； 2. 主动施加。点击召唤师技能上方的印记按钮，可对一名敌方英雄施加印记并短暂获得其视野。 每次参与击败猎物将获得一层可强化自身的印记。 获得3层印记后，攻击距离将提升75，之后的每3层印记都将为自身提供25攻击距离。 技能获得的印记强化效果： 乱箭之舞额外提升0%攻击速度； 狼灵狂热造成0%当前生命值的额外伤害； 横生惧意造成0%已损失生命值的额外伤害。"
+  },
+  "q": {
+    "id": "kindred_q",
+    "name": "乱箭之舞",
+    "slot": "q",
+    "max_rank": 4,
+    "cooldown": [
+      9.0,
+      9.0,
+      9.0,
+      9.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "q_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          75.0,
+          100.0,
+          125.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.7,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "向任意方向翻滚，对最多3名敌人发射箭矢，造成50物理伤害，并提升25%攻击速度，持续4秒。"
+  },
+  "w": {
+    "id": "kindred_w",
+    "name": "狼灵狂热",
+    "slot": "w",
+    "max_rank": 4,
+    "cooldown": [
+      17.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "w_primary",
+        "damage_type": "magical",
+        "base_damage": [
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.2,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "被动：  在移动和攻击时将获得猎手英姿层数，达到100层时，基于已损失生命值和自身等级，下一次攻击会回复25生命值（随等级成长）。 主动：  圈出一块领地，命令狼灵撕咬被羊灵攻击过的最后一个目标。 狼灵的撕咬将对目标造成魔法伤害。"
+  },
+  "e": {
+    "id": "kindred_e",
+    "name": "横生惧意",
+    "slot": "e",
+    "max_rank": 4,
+    "cooldown": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [
+      {
+        "label": "e_primary",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.05,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": true,
+        "applies_on_hit": false
+      }
+    ],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "对一名敌人施加50%移速降低效果，持续1秒。 对目标进行攻击后的4秒内，第三次攻击会引导狼灵扑击目标，造成物理伤害。 狼灵的攻击还将对生命值低于25%的敌人造成额外物理伤害。"
+  },
+  "r": {
+    "id": "kindred_r",
+    "name": "羊灵生息",
+    "slot": "r",
+    "max_rank": 3,
+    "cooldown": [
+      105.0,
+      90.0,
+      75.0
+    ],
+    "mana_cost": [
+      0.0
+    ],
+    "cast_time": 0.25,
+    "components": [],
+    "buff_attack_speed": [],
+    "buff_ad_pct": [],
+    "buff_ap_pct": [],
+    "aa_reset": false,
+    "applies_cc": false,
+    "is_dash": false,
+    "cooldown_scales_with_as": false,
+    "description": "羊灵对脚下的土地赐下持续3秒的祝福，使位于其中的任何单位都不会阵亡。在生命值降至10%时，仍留在赐福范围内的单位将不会受到任何伤害及治疗效果。 当赐福结束时，所有位于其中的单位都会回复150生命值，自身将额外回复50生命值。"
+  },
+  "sources": [
+    "Tencent Official Wild Rift API hero/10073.js (version 7.3)"
+  ],
+  "unverified_notes": [
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+  ]
+}
