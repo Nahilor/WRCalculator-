@@ -1,6 +1,7 @@
 """Phase 6: Streamlit user interface."""
 
 from wr_damage_lab.ui.helpers import (
+    BULK_EXCLUDE_GROUPS,
     COMBO_PRESETS,
     GENERIC_COMBO_PRESETS,
     OBJECTIVE_LABELS,
@@ -18,6 +19,7 @@ from wr_damage_lab.ui.helpers import (
     optimization_results_dataframe,
     parse_query_params_build,
     resistance_sweep_dataframe,
+    resolve_bulk_excluded_item_ids,
     run_practice_tool_benchmarks,
     run_ui_leaderboard,
     run_ui_optimization,
@@ -28,6 +30,7 @@ from wr_damage_lab.ui.helpers import (
 )
 
 __all__ = [
+    "BULK_EXCLUDE_GROUPS",
     "COMBO_PRESETS",
     "GENERIC_COMBO_PRESETS",
     "OBJECTIVE_LABELS",
@@ -45,6 +48,7 @@ __all__ = [
     "optimization_results_dataframe",
     "parse_query_params_build",
     "resistance_sweep_dataframe",
+    "resolve_bulk_excluded_item_ids",
     "run_practice_tool_benchmarks",
     "run_ui_leaderboard",
     "run_ui_optimization",

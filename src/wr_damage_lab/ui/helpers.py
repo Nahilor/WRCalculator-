@@ -1088,3 +1088,64 @@ def run_practice_tool_benchmarks(db: GameDatabase, kits: dict[str, ChampionKit])
             }
         )
     return pd.DataFrame(rows)
+
+
+BULK_EXCLUDE_GROUPS: dict[str, str] = {
+    "no_crit": "Crit Items",
+    "no_lethality": "Lethality / Flat Armor Pen",
+    "no_as_onhit": "Attack Speed / On-Hit",
+    "no_stacking": "Stacking / Tear / Scaling (RoA, Manamune, Heartsteel, Mejai's)",
+    "no_defense": "Defense / Tank Items",
+    "no_support": "Support Utility Items",
+    "no_physical": "All Physical Items",
+    "no_magical": "All Magical / AP Items",
+    "no_anti_heal": "Anti-Heal Items",
+    "no_anti_shield": "Anti-Shield Items",
+    "no_expensive": "High-Cost Items (> 3100g)",
+}
+
+_STACKING_ITEM_IDS = frozenset(
+    {"manamune", "rod_of_ages", "mejais_soulstealer", "heartsteel", "hubris", "seraphs_embrace", "archangels_staff"}
+)
+_ONHIT_EXTRA_IDS = frozenset({"blade_of_the_ruined_king", "wits_end", "terminus", "nashors_tooth"})
+_ANTI_HEAL_IDS = frozenset({"mortal_reminder", "morellonomicon", "chempunk_chainsword", "thornmail"})
+_ANTI_SHIELD_IDS = frozenset({"serpents_fang", "oceanids_trident"})
+
+
+def resolve_bulk_excluded_item_ids(
+    items: Sequence[ItemDefinition],
+    group_keys: Sequence[str],
+    *,
+    fixed_ids: set[str] | frozenset[str] = frozenset(),
+) -> set[str]:
+    """Return item IDs matching selected bulk-exclude filter groups (respecting Must-Include)."""
+    keys = set(group_keys)
+    if not keys:
+        return set()
+    excluded: set[str] = set()
+    for item in items:
+        if item.id in fixed_ids or item.is_enchantment:
+            continue
+        if "no_crit" in keys and (item.stats.crit_chance > 0.0 or item.id == "yun_tal_wildarrows"):
+            excluded.add(item.id)
+        if "no_lethality" in keys and item.stats.flat_armor_pen > 0.0:
+            excluded.add(item.id)
+        if "no_as_onhit" in keys and (item.stats.attack_speed > 0.0 or item.id in _ONHIT_EXTRA_IDS):
+            excluded.add(item.id)
+        if "no_stacking" in keys and item.id in _STACKING_ITEM_IDS:
+            excluded.add(item.id)
+        if "no_defense" in keys and item.category == "defense":
+            excluded.add(item.id)
+        if "no_support" in keys and item.category == "support":
+            excluded.add(item.id)
+        if "no_physical" in keys and item.category == "physical":
+            excluded.add(item.id)
+        if "no_magical" in keys and item.category == "magical":
+            excluded.add(item.id)
+        if "no_anti_heal" in keys and item.id in _ANTI_HEAL_IDS:
+            excluded.add(item.id)
+        if "no_anti_shield" in keys and item.id in _ANTI_SHIELD_IDS:
+            excluded.add(item.id)
+        if "no_expensive" in keys and not item.is_boots and item.cost > 3100:
+            excluded.add(item.id)
+    return excluded

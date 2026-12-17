@@ -30,9 +30,11 @@ from wr_damage_lab.simulator import (
     simulate_generic_timed_fight,
 )
 from wr_damage_lab.ui import (
+    BULK_EXCLUDE_GROUPS,
     build_to_query_params,
     deserialize_build_payload,
     parse_query_params_build,
+    resolve_bulk_excluded_item_ids,
     run_practice_tool_benchmarks,
     serialize_build_payload,
 )
@@ -322,3 +324,21 @@ def test_exhaustive_search_auto_narrows_on_full_catalog_without_error() -> None:
     assert len(res.recommendations) == 3
     assert res.narrowed_note is not None
     assert all(rec.effective_crit_chance >= 1.0 - 1e-9 for rec in res.recommendations)
+
+
+def test_bulk_exclude_groups_filter_items_cleanly() -> None:
+    db = load_game_database()
+    all_items = list(db.items.values())
+    assert "no_stacking" in BULK_EXCLUDE_GROUPS
+    assert "no_lethality" in BULK_EXCLUDE_GROUPS
+
+    excluded = resolve_bulk_excluded_item_ids(
+        all_items,
+        ["no_stacking", "no_crit", "no_defense"],
+        fixed_ids={"infinity_edge"},
+    )
+    assert "manamune" in excluded
+    assert "rod_of_ages" in excluded
+    assert "mortal_reminder" in excluded
+    assert "thornmail" in excluded
+    assert "infinity_edge" not in excluded  # Must-Include overrides bulk exclude

@@ -44,6 +44,7 @@ from wr_damage_lab.optimizer import (
 )
 from wr_damage_lab.simulator import ComboSimulationResult, SimulationOptions
 from wr_damage_lab.ui.helpers import (
+    BULK_EXCLUDE_GROUPS,
     CHAMPION_STARTER_LOADOUTS,
     COMBO_PRESETS,
     GENERIC_COMBO_PRESETS,
@@ -66,6 +67,7 @@ from wr_damage_lab.ui.helpers import (
     parse_query_params_build,
     progression_dataframe,
     resistance_sweep_dataframe,
+    resolve_bulk_excluded_item_ids,
     run_practice_tool_benchmarks,
     run_ui_leaderboard,
     run_ui_optimization,
@@ -1310,13 +1312,25 @@ def _render_optimizer_tab(
         all_item_map = {
             f"{i.name} ({i.cost}g)": i.id
             for i in sorted(db.items.values(), key=lambda x: (x.category, x.name))
+            if not i.is_enchantment
         }
-        f_col, e_col = st.columns(2)
+        f_col, b_exc_col, e_col = st.columns([1.0, 1.15, 1.15])
         fixed_labels = f_col.multiselect("Must Include Items", options=list(all_item_map.keys()))
-        excluded_labels = e_col.multiselect("Exclude Items", options=list(all_item_map.keys()))
+        bulk_exclude_keys = b_exc_col.multiselect(
+            "Quick Bulk Exclude Groups",
+            options=list(BULK_EXCLUDE_GROUPS.keys()),
+            format_func=lambda k: BULK_EXCLUDE_GROUPS[k],
+            help="Exclude entire item categories or archetypes in one click instead of picking individual items.",
+        )
+        excluded_labels = e_col.multiselect("Exclude Specific Items", options=list(all_item_map.keys()))
 
     fixed_ids = [all_item_map[lbl] for lbl in fixed_labels]
-    excluded_ids = [all_item_map[lbl] for lbl in excluded_labels]
+    bulk_excluded_ids = resolve_bulk_excluded_item_ids(
+        list(db.items.values()),
+        bulk_exclude_keys,
+        fixed_ids=set(fixed_ids),
+    )
+    excluded_ids = sorted({*(all_item_map[lbl] for lbl in excluded_labels), *bulk_excluded_ids})
 
     allowed_cats = (
         {"physical", "boots"}
@@ -1331,8 +1345,12 @@ def _render_optimizer_tab(
     )
     candidate_ids: list[str] = []
     for item in db.items.values():
+        if item.is_enchantment:
+            continue
         if item.id in fixed_ids:
             candidate_ids.append(item.id)
+            continue
+        if item.id in excluded_ids:
             continue
         if allowed_cats is not None and item.category not in allowed_cats:
             continue
@@ -1340,6 +1358,13 @@ def _render_optimizer_tab(
             if (boot_tier == "tier2" and item.tier != 2) or (boot_tier == "tier3" and item.tier != 3):
                 continue
         candidate_ids.append(item.id)
+
+    active_core_count = sum(1 for iid in candidate_ids if not db.get_item(iid).is_boots and iid not in fixed_ids)
+    active_boots_count = sum(1 for iid in candidate_ids if db.get_item(iid).is_boots)
+    st.caption(
+        f"Active Pool: **{active_core_count}** core items + **{active_boots_count}** boots "
+        f"({len(excluded_ids)} excluded via filters)"
+    )
 
     b1, b2 = st.columns([2, 1])
     if b1.button("Find Best Builds", type="primary", use_container_width=True):
