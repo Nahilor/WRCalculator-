@@ -1,12 +1,14 @@
 """Integration and accuracy tests for all 144 Wild Rift champions and Leaderboard."""
 
 from wr_damage_lab.champions import (
+    CombatStyle,
     GenericChampionCalculator,
     GenericChampionKitDefinition,
     GenericSkillRanks,
     HweiKitDefinition,
     TargetProfile,
     YoneKitDefinition,
+    classify_combat_style,
 )
 from wr_damage_lab.cli import main as cli_main
 from wr_damage_lab.data_loader import load_all_kits, load_champion_kit, load_game_database
@@ -215,3 +217,59 @@ def test_cross_place_stat_and_ehp_consistency_and_kog_maw_fix() -> None:
     assert bonus.ability_haste == 5.0
     assert bonus.ability_power == 28.0
     _ = hwei_kit
+
+
+def test_combat_style_prevents_nashors_on_hwei_and_keeps_it_on_kayle() -> None:
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+
+    assert classify_combat_style(kits["hwei"]) == CombatStyle.ARTILLERY_MAGE
+    assert classify_combat_style(kits["ahri"]) == CombatStyle.ARTILLERY_MAGE
+    assert classify_combat_style(kits["zed"]) == CombatStyle.ABILITY_ASSASSIN
+    assert classify_combat_style(kits["aatrox"]) == CombatStyle.ABILITY_FIGHTER
+    assert classify_combat_style(kits["kayle"]) == CombatStyle.AUTO_DPS_CARRY
+    assert classify_combat_style(kits["yone"]) == CombatStyle.AUTO_DPS_CARRY
+    assert classify_combat_style(kits["alistar"]) == CombatStyle.TANK_VANGUARD
+
+    mag_pool = [i.id for i in db.items.values() if i.category in ("magical", "boots")]
+    target = TargetProfile(max_hp=2500.0, armor=100.0, magic_resist=60.0, bonus_hp=500.0)
+
+    hwei_opt = optimize_champion_build(
+        champion=db.get_champion("hwei"),
+        kit=kits["hwei"],
+        item_catalog=list(db.items.values()),
+        steps=[],
+        level=15,
+        runes=db.get_runes(["electrocute", "scorch", "transcendence", "coup_de_grace"]),
+        target=target,
+        config=OptimizerConfig(
+            objective=OptimizationObjective.TOTAL_DAMAGE,
+            num_core_items=5,
+            include_boots=True,
+            candidate_item_ids=mag_pool,
+            fight_duration_seconds=5.0,
+            beam_width=6,
+            top_k=1,
+        ),
+    )
+    assert "nashors_tooth" not in hwei_opt.recommendations[0].item_ids
+
+    kayle_opt = optimize_champion_build(
+        champion=db.get_champion("kayle"),
+        kit=kits["kayle"],
+        item_catalog=list(db.items.values()),
+        steps=[],
+        level=15,
+        runes=db.get_runes(["lethal_tempo", "brutal", "legend_alacrity", "coup_de_grace"]),
+        target=target,
+        config=OptimizerConfig(
+            objective=OptimizationObjective.TOTAL_DAMAGE,
+            num_core_items=5,
+            include_boots=True,
+            candidate_item_ids=mag_pool,
+            fight_duration_seconds=5.0,
+            beam_width=6,
+            top_k=1,
+        ),
+    )
+    assert "nashors_tooth" in kayle_opt.recommendations[0].item_ids

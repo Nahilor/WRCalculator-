@@ -4,6 +4,7 @@ from collections.abc import Sequence
 import time
 
 from wr_damage_lab.champions import (
+    CombatStyle,
     GenericChampionKitDefinition,
     GenericSkillRanks,
     HweiKitDefinition,
@@ -14,6 +15,7 @@ from wr_damage_lab.champions import (
     apply_generic_stats,
     apply_hwei_stats,
     apply_way_of_the_hunter,
+    classify_combat_style,
 )
 from wr_damage_lab.engine import combine_multiplicative_percentages, effective_hp
 from wr_damage_lab.models import (
@@ -549,14 +551,31 @@ def _item_raw_crit(item: ItemDefinition, assume_stacked: bool) -> float:
     return crit
 
 
+def _kit_is_ap_primary(kit: ChampionKit) -> bool:
+    if isinstance(kit, HweiKitDefinition):
+        return True
+    if isinstance(kit, YoneKitDefinition):
+        return False
+    ap_sum = sum(c.ap_ratio for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r) for c in ab.components)
+    ad_sum = sum(
+        c.total_ad_ratio + c.bonus_ad_ratio
+        for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r)
+        for c in ab.components
+    )
+    if ap_sum == 0.0 and ad_sum == 0.0:
+        return kit.archetype in ("mage", "support")
+    return ap_sum > ad_sum * 1.1
+
+
 def _select_synergy_beam(
     candidates: Sequence[BuildRecommendation],
     catalog_map: dict[str, ItemDefinition],
     beam_width: int,
     assume_stacked: bool,
-    champion_id: str = "yone",
+    combat_style: CombatStyle = CombatStyle.AUTO_DPS_CARRY,
+    prefers_ap: bool = False,
 ) -> list[list[ItemDefinition]]:
-    """Keep diverse archetype buckets and top Overall seeds at each beam stage."""
+    """Keep diverse playstyle-matched archetype buckets and top Overall seeds at each beam stage."""
     selected: list[BuildRecommendation] = []
     seen: set[tuple[str, ...]] = set()
 
@@ -574,29 +593,43 @@ def _select_synergy_beam(
             break
         _try_add(rec)
 
-    is_mage = champion_id == "hwei" or (champion_id not in ("yone",) and any(b in {"ludens_echo", "rabadons_deathcap"} for b in catalog_map))
-    if champion_id == "hwei":
-        burst_ap_ids = {"rabadons_deathcap", "ludens_echo", "infinity_orb", "horizon_focus", "seraphs_embrace"}
-        pen_burn_ids = {"void_staff", "cryptbloom", "liandrys_torment", "cosmic_drive", "malignance", "spellslingers_shoes"}
-        bucket_a = [rec for rec in candidates if any(iid in burst_ap_ids for iid in rec.item_ids)]
-        bucket_b = [
-            rec
-            for rec in candidates
-            if any(iid in pen_burn_ids or catalog_map[iid].stats.flat_magic_pen > 0.0 for iid in rec.item_ids)
-        ]
+    if prefers_ap:
+        if combat_style == CombatStyle.AUTO_DPS_CARRY:
+            ap_onhit_a = {"rabadons_deathcap", "riftmaker", "infinity_orb", "lich_bane"}
+            ap_onhit_b = {"nashors_tooth", "terminus", "wits_end", "void_staff"}
+            bucket_a = [rec for rec in candidates if any(iid in ap_onhit_a for iid in rec.item_ids)]
+            bucket_b = [rec for rec in candidates if any(iid in ap_onhit_b for iid in rec.item_ids)]
+        else:
+            burst_ap_ids = {"rabadons_deathcap", "ludens_echo", "infinity_orb", "horizon_focus", "seraphs_embrace"}
+            pen_burn_ids = {"void_staff", "cryptbloom", "liandrys_torment", "cosmic_drive", "malignance", "spellslingers_shoes"}
+            bucket_a = [rec for rec in candidates if any(iid in burst_ap_ids for iid in rec.item_ids)]
+            bucket_b = [
+                rec
+                for rec in candidates
+                if any(iid in pen_burn_ids or catalog_map[iid].stats.flat_magic_pen > 0.0 for iid in rec.item_ids)
+            ]
+    elif combat_style == CombatStyle.ABILITY_ASSASSIN:
+        lethality_ids = {"duskblade_of_draktharr", "youmuus_ghostblade", "edge_of_night", "the_collector", "boots_of_dynamism"}
+        caster_pen_ids = {"seryldas_grudge", "mortal_reminder", "eclipse", "spear_of_shojin", "manamune", "black_cleaver"}
+        bucket_a = [rec for rec in candidates if any(iid in lethality_ids for iid in rec.item_ids)]
+        bucket_b = [rec for rec in candidates if any(iid in caster_pen_ids for iid in rec.item_ids)]
+    elif combat_style in (CombatStyle.ABILITY_FIGHTER, CombatStyle.TANK_VANGUARD):
+        bruiser_a = {"trinity_force", "sundered_sky", "spear_of_shojin", "eclipse", "steraks_gage", "sunfire_aegis"}
+        bruiser_b = {"black_cleaver", "seryldas_grudge", "mortal_reminder", "blade_of_the_ruined_king", "deaths_dance", "heartsteel"}
+        bucket_a = [rec for rec in candidates if any(iid in bruiser_a for iid in rec.item_ids)]
+        bucket_b = [rec for rec in candidates if any(iid in bruiser_b for iid in rec.item_ids)]
     else:
-        _ = is_mage
         as_onhit_ids = {"blade_of_the_ruined_king", "wits_end", "terminus", "nashors_tooth"}
         bucket_a = [
             rec
             for rec in candidates
-            if any(_item_raw_crit(catalog_map[iid], assume_stacked) > 0.0 or iid in {"rabadons_deathcap", "infinity_orb"} for iid in rec.item_ids)
+            if any(_item_raw_crit(catalog_map[iid], assume_stacked) > 0.0 or iid in {"infinity_edge", "rabadons_deathcap"} for iid in rec.item_ids)
         ]
         bucket_b = [
             rec
             for rec in candidates
             if any(
-                catalog_map[iid].stats.attack_speed > 0.0 or iid in as_onhit_ids or iid in {"void_staff", "mortal_reminder", "seryldas_grudge"}
+                catalog_map[iid].stats.attack_speed > 0.0 or iid in as_onhit_ids or iid in {"mortal_reminder", "seryldas_grudge"}
                 for iid in rec.item_ids
             )
         ]
@@ -693,7 +726,7 @@ def _shortlist_beam_pools(
         core_recs.append((rec.score, item))
     core_recs.sort(key=lambda pair: pair[0], reverse=True)
 
-    # Guarantee multiplicative synergy staples (Crit, Pen, Deathcap) remain eligible
+    # Guarantee multiplicative synergy staples (Crit, Pen, Deathcap, Lethality, Spellblade) remain eligible
     synergy_ids = {
         "infinity_edge",
         "yun_tal_wildarrows",
@@ -701,11 +734,19 @@ def _shortlist_beam_pools(
         "seryldas_grudge",
         "terminus",
         "black_cleaver",
+        "duskblade_of_draktharr",
+        "youmuus_ghostblade",
+        "trinity_force",
+        "sundered_sky",
+        "spear_of_shojin",
         "rabadons_deathcap",
         "void_staff",
         "cryptbloom",
         "infinity_orb",
         "seraphs_embrace",
+        "ludens_echo",
+        "horizon_focus",
+        "malignance",
     }
     selected: list[ItemDefinition] = []
     seen: set[str] = set()
@@ -878,12 +919,15 @@ def _optimize_single_rune_page(
                 seen_keys.add(key)
                 next_candidates.append(_cached_eval(candidate))
         next_candidates.sort(key=lambda r: r.score, reverse=True)
+        combat_style = classify_combat_style(kit)
+        prefers_ap = _kit_is_ap_primary(kit)
         beam = _select_synergy_beam(
             next_candidates,
             catalog_map,
             cfg.beam_width,
             sim_options.assume_stacked_items,
-            champion.id,
+            combat_style=combat_style,
+            prefers_ap=prefers_ap,
         )
         if stage == remaining_core - 1:
             final_stage_recs = next_candidates

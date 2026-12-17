@@ -783,6 +783,7 @@ def leaderboard_dataframe(result: ChampionLeaderboardResult) -> pd.DataFrame:
             "Rank": entry.rank,
             "Champion": entry.champion_name,
             "Role": entry.archetype.capitalize(),
+            "Style": entry.combat_style or entry.archetype.capitalize(),
             "TTK (s)": round(entry.time_to_kill, 2) if entry.time_to_kill is not None else None,
             "Total Damage": round(entry.total_damage, 1),
             "DPS": round(entry.dps, 1),

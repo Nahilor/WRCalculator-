@@ -3,11 +3,13 @@
 from collections.abc import Sequence
 
 from wr_damage_lab.champions import (
+    CombatStyle,
     GenericChampionCalculator,
     GenericChampionKitDefinition,
     GenericSkillRanks,
     TargetProfile,
     apply_generic_stats,
+    classify_combat_style,
 )
 from wr_damage_lab.engine import CritMode, DamageModifiers, DamageType, calculate_damage
 from wr_damage_lab.models import (
@@ -914,6 +916,25 @@ def simulate_generic_combo(
     return executor.finalize()
 
 
+def _ability_has_payload(ab) -> bool:
+    return bool(ab.components or ab.buff_attack_speed or ab.buff_ad_pct or ab.buff_ap_pct)
+
+
+def _ability_is_execute(ab) -> bool:
+    return any(
+        comp.target_missing_hp_ratio > 0.0 or comp.max_missing_hp_multiplier > 1.0
+        for comp in ab.components
+    )
+
+
+def _ability_priority_key(ab) -> tuple[int, int, int, int]:
+    """Order Q/W/E cleanly: AS/AD buffs first, then Dash/CC setup, then highest burst."""
+    has_buff = 1 if (ab.buff_attack_speed or ab.buff_ad_pct or ab.buff_ap_pct) else 0
+    is_setup = 1 if (ab.is_dash or ab.applies_cc) else 0
+    slot_bias = {"q": 3, "e": 2, "w": 1}.get(ab.slot, 0)
+    return (-has_buff, -is_setup, -len(ab.components), -slot_bias)
+
+
 def simulate_generic_timed_fight(
     champion: ChampionDefinition,
     kit: GenericChampionKitDefinition,
@@ -928,10 +949,11 @@ def simulate_generic_timed_fight(
     include_r: bool = True,
     collect_events: bool = True,
 ) -> ComboSimulationResult:
-    """Simulate a cooldown- and attack-speed-aware fight over a fixed time window."""
+    """Simulate a fighting-style and ability-aware fight over a fixed time window."""
     if fight_duration_seconds <= 0.0:
         raise ValueError(f"fight_duration_seconds must be positive, got {fight_duration_seconds}")
 
+    style = classify_combat_style(kit)
     executor = _GenericComboExecutor(
         champion=champion,
         kit=kit,
@@ -944,53 +966,129 @@ def simulate_generic_timed_fight(
         collect_events=collect_events,
     )
 
-    q_ready_at = 0.0
-    w_ready_at = 0.0
-    e_ready_at = 0.0
+    ready_at: dict[str, float] = {"q": 0.0, "w": 0.0, "e": 0.0}
     r_ready_at = 0.0 if include_r else 1e9
     next_aa_at = 0.0
     passive_used = False
+    basic_casts = 0
+    aa_casts = 0
+    weave_aa_pending = False
+
+    basic_order = sorted(
+        (ab for ab in (kit.q, kit.w, kit.e) if _ability_has_payload(ab)),
+        key=_ability_priority_key,
+    )
+    step_by_slot = {"q": _STEP_Q, "w": _STEP_W, "e": _STEP_E_START}
+    r_has_payload = _ability_has_payload(kit.r)
+    r_is_execute = _ability_is_execute(kit.r)
+    r_is_steroid = bool(kit.r.buff_attack_speed or kit.r.buff_ad_pct or kit.r.buff_ap_pct)
+    has_spellblade = bool({"trinity_force", "lich_bane", "essence_reaver", "iceborn_gauntlet"} & executor.item_ids)
+    # Continuous basic-attack budget per fighting style
+    # - AUTO_DPS_CARRY: unlimited continuous AA uptime
+    # - ABILITY_FIGHTER: 1 AA weave per ability cast (continuous AA belongs to AUTO_DPS_CARRY)
+    # - ABILITY_ASSASSIN: 1-2 burst AA weaves (dash/combo -> weave -> execute), no ADC AA duels
+    # - ARTILLERY_MAGE: 1 AA weave per 5s window (or 2 weaves if building Spellblade), no AS turret spam
+    # - TANK_VANGUARD: 1 AA weave per ability cast (up to 3 per 5s window)
+    if style == CombatStyle.AUTO_DPS_CARRY:
+        max_aas = 999
+    elif style == CombatStyle.ARTILLERY_MAGE:
+        max_aas = 1
+    elif style == CombatStyle.ABILITY_ASSASSIN:
+        max_aas = max(2, int(round(0.4 * fight_duration_seconds)))
+    elif style == CombatStyle.TANK_VANGUARD:
+        max_aas = max(3, int(round(0.6 * fight_duration_seconds)))
+    else:  # ABILITY_FIGHTER
+        max_aas = max(4, int(round(0.8 * fight_duration_seconds)))
 
     while executor.elapsed < fight_duration_seconds:
         eff = executor.calculator().effective_stats
         now = executor.elapsed
 
-        # Cast damaging/buffing abilities off cooldown, keeping passive proc early if damaging
         if not passive_used and kit.passive.components:
             passive_used = True
             executor.execute_step(_STEP_PASSIVE)
             continue
 
-        if include_r and now >= r_ready_at and (kit.r.components or kit.r.buff_ad_pct or kit.r.buff_attack_speed):
-            dt = executor.execute_step(_STEP_R)
-            r_ready_at = now + (eff.r_cooldown or 50.0)
-            next_aa_at = max(next_aa_at, now + dt) if not kit.r.aa_reset else now + dt
-            continue
+        # 1. Steroid Ultimates (Yi R, Vayne R, Aatrox R, Nasus R) open immediately;
+        #    Execute Ultimates (Garen R, Jinx R, Veigar R, Pyke R) wait until target < 55% HP or combo primed.
+        r_ready = include_r and r_has_payload and now >= r_ready_at
+        if r_ready:
+            hp_frac = executor.current_hp / executor.initial_hp if executor.initial_hp > 0.0 else 1.0
+            should_fire_r = (
+                r_is_steroid
+                or not r_is_execute
+                or hp_frac <= 0.55
+                or basic_casts >= 2
+                or now >= max(0.5, fight_duration_seconds - 1.0)
+            )
+            if should_fire_r:
+                dt = executor.execute_step(_STEP_R)
+                r_ready_at = now + (eff.r_cooldown or 50.0)
+                next_aa_at = max(next_aa_at, now + dt) if not kit.r.aa_reset else now + dt
+                if not r_is_steroid and style != CombatStyle.AUTO_DPS_CARRY:
+                    weave_aa_pending = True
+                continue
 
-        if now >= q_ready_at and (kit.q.components or kit.q.buff_attack_speed):
-            dt = executor.execute_step(_STEP_Q)
-            q_ready_at = now + (eff.q_cooldown or 5.0)
-            next_aa_at = max(next_aa_at, now + dt) if not kit.q.aa_reset else now + dt
-            continue
-
-        if now >= e_ready_at and (kit.e.components or kit.e.buff_attack_speed):
-            dt = executor.execute_step(_STEP_E_START)
-            e_ready_at = now + (eff.e_cooldown or 8.0)
-            next_aa_at = max(next_aa_at, now + dt) if not kit.e.aa_reset else now + dt
-            continue
-
-        if now >= w_ready_at and (kit.w.components or kit.w.buff_attack_speed or kit.w.buff_ad_pct):
-            dt = executor.execute_step(_STEP_W)
-            w_ready_at = now + (eff.w_cooldown or 10.0)
-            next_aa_at = max(next_aa_at, now + dt) if not kit.w.aa_reset else now + dt
-            continue
-
-        if now >= next_aa_at:
+        # 2. If Spellblade or assassin/fighter weave AA is queued and ready, weave before next non-buff spell
+        if (
+            style in (CombatStyle.ABILITY_ASSASSIN, CombatStyle.ABILITY_FIGHTER, CombatStyle.TANK_VANGUARD)
+            and weave_aa_pending
+            and now >= next_aa_at
+            and aa_casts < max_aas
+            and (has_spellblade or basic_casts > 0)
+        ):
             dt = executor.execute_step(_STEP_AA)
             next_aa_at = now + dt
+            weave_aa_pending = False
+            aa_casts += 1
             continue
 
-        next_ready = min(q_ready_at, w_ready_at, e_ready_at, r_ready_at, next_aa_at, fight_duration_seconds)
+        # 3. Priority-ordered basic abilities (Buffs -> Dash/CC setup -> Primary damage)
+        casted_basic = False
+        for ab in basic_order:
+            slot = ab.slot
+            if now >= ready_at[slot]:
+                dt = executor.execute_step(step_by_slot[slot])
+                base_cd = (
+                    eff.q_cooldown if slot == "q" else (eff.w_cooldown if slot == "w" else eff.e_cooldown)
+                )
+                ready_at[slot] = now + (base_cd or 6.0)
+                next_aa_at = max(next_aa_at, now + dt) if not ab.aa_reset else now + dt
+                basic_casts += 1
+                weave_aa_pending = True
+                casted_basic = True
+                break
+        if casted_basic:
+            continue
+
+        # 4. Auto-attack cadence governed cleanly by CombatStyle
+        allow_aa = False
+        if aa_casts < max_aas:
+            if style == CombatStyle.AUTO_DPS_CARRY:
+                allow_aa = True
+            elif style == CombatStyle.ARTILLERY_MAGE:
+                allow_aa = weave_aa_pending and (
+                    (has_spellblade and executor.state.spellblade_armed and now >= executor.state.spellblade_ready_at)
+                    or aa_casts == 0
+                )
+            else:
+                allow_aa = weave_aa_pending
+
+        if allow_aa and now >= next_aa_at:
+            dt = executor.execute_step(_STEP_AA)
+            next_aa_at = now + dt
+            weave_aa_pending = False
+            aa_casts += 1
+            continue
+
+        wait_targets = [
+            ready_at[ab.slot] for ab in basic_order
+        ] + [fight_duration_seconds]
+        if include_r and r_has_payload:
+            wait_targets.append(r_ready_at)
+        if allow_aa:
+            wait_targets.append(next_aa_at)
+        next_ready = min(wait_targets)
         if next_ready <= now:
             break
         executor.elapsed = next_ready

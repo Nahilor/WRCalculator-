@@ -5,6 +5,7 @@ import html
 import streamlit as st
 
 from wr_damage_lab.champions import (
+    CombatStyle,
     GenericChampionKitDefinition,
     GenericEffectiveStats,
     GenericSkillRanks,
@@ -14,6 +15,9 @@ from wr_damage_lab.champions import (
     TargetProfile,
     YoneKitDefinition,
     YoneSkillRanks,
+    classify_combat_style,
+    combat_style_description,
+    combat_style_label,
 )
 from wr_damage_lab.data_loader import (
     ChampionKit,
@@ -303,6 +307,9 @@ def _render_hero_banner(
     champ = db.get_champion(selected_champ_id)
     kit = kits[selected_champ_id]
     arch = champion_archetype(kit).capitalize()
+    c_style = classify_combat_style(kit)
+    style_lbl = combat_style_label(c_style)
+    style_desc = combat_style_description(c_style)
     champ_uri = get_icon_data_uri("champions", selected_champ_id)
     avatar_html = (
         f'<img src="{champ_uri}" width="64" height="64" '
@@ -321,6 +328,7 @@ def _render_hero_banner(
               <div style="font-size:1.45rem; font-weight:800; color:#F0E6D2; line-height:1.15;">
                 Wild Rift Damage Lab — {html.escape(champ.name)}
                 <span class="wr-badge" style="margin-left:8px; vertical-align:middle;">{html.escape(arch)}</span>
+                <span class="wr-badge" style="vertical-align:middle;">{html.escape(style_lbl)}</span>
               </div>
               <div style="font-size:0.85rem; color:#9EB0CC; margin-top:3px;">
                 Patch <b style="color:#F0B941;">{html.escape(db.metadata.patch_version)}</b> •
@@ -373,8 +381,8 @@ def _render_hero_banner(
     else:
         e_stores_procs = True
         qw_empowered = True
-        t_c2.caption(f"Role: **{arch}** | Scaling: **{'AP' if kit_prefers_ap(kit) else 'AD / Physical'}**")
-        t_c3.caption("Official Patch 7.3 Tencent Wild Rift kit & Data Dragon stat scaling.")
+        t_c2.caption(f"Role: **{arch}** | Style: **{style_lbl}** | Scaling: **{'AP' if kit_prefers_ap(kit) else 'AD / Physical'}**")
+        t_c3.caption(style_desc)
 
     if isinstance(kit, HweiKitDefinition):
         ranks: SkillRanks = HweiSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)

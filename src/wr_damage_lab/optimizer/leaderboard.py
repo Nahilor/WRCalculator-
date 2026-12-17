@@ -6,10 +6,13 @@ import time
 from pydantic import BaseModel, Field
 
 from wr_damage_lab.champions import (
+    CombatStyle,
     GenericChampionKitDefinition,
     HweiKitDefinition,
     TargetProfile,
     YoneKitDefinition,
+    classify_combat_style,
+    combat_style_label,
 )
 from wr_damage_lab.data_loader import ChampionKit
 from wr_damage_lab.models import ChampionDefinition, ItemDefinition, RuneDefinition
@@ -30,6 +33,7 @@ class ChampionLeaderboardEntry(BaseModel):
     champion_name: str
     title: str
     archetype: str
+    combat_style: str = ""
     verification_status: str
     keystone_name: str
     total_damage: float
@@ -86,6 +90,7 @@ def _verification_label(kit: ChampionKit) -> str:
 def _archetype_defaults(
     archetype: str,
     prefers_ap: bool,
+    style: CombatStyle,
     item_catalog: Sequence[ItemDefinition],
     rune_catalog: Sequence[RuneDefinition],
 ) -> tuple[list[str], list[RuneDefinition]]:
@@ -105,29 +110,34 @@ def _archetype_defaults(
     }
     if prefers_ap or archetype in ("mage", "support"):
         cats = {"magical"}
-        allowed_boots = mage_boots
-        ks_id = "conqueror" if archetype == "fighter" else "electrocute"
-        minors = ["scorch", "transcendence", "coup_de_grace"]
-    elif archetype == "assassin":
+        if style == CombatStyle.AUTO_DPS_CARRY:
+            allowed_boots = {"berserkers_greaves", "boots_of_mana", "ionian_boots_of_lucidity"}
+            ks_id = "lethal_tempo"
+            minors = ["brutal", "legend_alacrity", "coup_de_grace"]
+        else:
+            allowed_boots = mage_boots
+            ks_id = "conqueror" if archetype == "fighter" else "electrocute"
+            minors = ["scorch", "transcendence", "coup_de_grace"]
+    elif style == CombatStyle.ABILITY_ASSASSIN or archetype == "assassin":
         cats = {"physical"}
         allowed_boots = {"boots_of_dynamism", "ionian_boots_of_lucidity", "plated_steelcaps"}
         ks_id = "electrocute"
         minors = ["sudden_impact", "eyeball_collector", "coup_de_grace"]
-    elif archetype == "marksman":
+    elif style == CombatStyle.AUTO_DPS_CARRY or archetype == "marksman":
         cats = {"physical"}
         allowed_boots = physical_boots
         ks_id = "lethal_tempo"
         minors = ["brutal", "legend_alacrity", "coup_de_grace"]
-    elif archetype == "tank":
+    elif style == CombatStyle.TANK_VANGUARD or archetype == "tank":
         cats = {"physical", "magical", "defense"}
         allowed_boots = {"plated_steelcaps", "mercurys_treads", "boots_of_mana"}
         ks_id = "conqueror"
         minors = ["brutal", "giant_slayer", "coup_de_grace"]
-    else:  # fighter
+    else:  # ABILITY_FIGHTER
         cats = {"physical"}
-        allowed_boots = physical_boots
+        allowed_boots = {"plated_steelcaps", "mercurys_treads", "gluttonous_greaves", "boots_of_dynamism", "ionian_boots_of_lucidity"}
         ks_id = "conqueror"
-        minors = ["brutal", "legend_alacrity", "coup_de_grace"]
+        minors = ["brutal", "transcendence", "coup_de_grace"]
 
     cand_ids = [
         i.id
@@ -164,7 +174,7 @@ def rank_strongest_champions(
     target_profile = target or TargetProfile(max_hp=2500.0, armor=100.0, magic_resist=60.0, bonus_hp=500.0)
     opts = sim_options or SimulationOptions()
 
-    pool_cache: dict[tuple[str, bool], tuple[list[str], list[RuneDefinition]]] = {}
+    pool_cache: dict[tuple[str, bool, CombatStyle], tuple[list[str], list[RuneDefinition]]] = {}
     entries: list[ChampionLeaderboardEntry] = []
     total_builds_evaluated = 0
 
@@ -179,9 +189,10 @@ def rank_strongest_champions(
             continue
 
         prefers_ap = kit_prefers_ap(kit)
-        cache_key = (arch, prefers_ap)
+        style = classify_combat_style(kit)
+        cache_key = (arch, prefers_ap, style)
         if cache_key not in pool_cache:
-            pool_cache[cache_key] = _archetype_defaults(arch, prefers_ap, item_catalog, rune_catalog)
+            pool_cache[cache_key] = _archetype_defaults(arch, prefers_ap, style, item_catalog, rune_catalog)
         cand_ids, default_runes = pool_cache[cache_key]
 
         res = optimize_champion_build(
@@ -221,6 +232,7 @@ def rank_strongest_champions(
                 champion_name=champ.name,
                 title=champ.title,
                 archetype=arch,
+                combat_style=combat_style_label(style),
                 verification_status=_verification_label(kit),
                 keystone_name=best.keystone_name or "-",
                 total_damage=round(sim.totals.total, 1),

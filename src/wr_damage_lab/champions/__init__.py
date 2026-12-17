@@ -1,5 +1,11 @@
 """Phase 3: Champion-specific abilities and passive mechanics."""
 
+from wr_damage_lab.champions.combat_style import (
+    CombatStyle,
+    classify_combat_style,
+    combat_style_description,
+    combat_style_label,
+)
 from wr_damage_lab.champions.generic import (
     GenericChampionCalculator,
     GenericEffectiveStats,
@@ -50,6 +56,7 @@ from wr_damage_lab.champions.yone_kit import (
 
 __all__ = [
     "ChampionArchetype",
+    "CombatStyle",
     "DamageComponentSpec",
     "DevastatingFireData",
     "FateSealedData",
@@ -84,4 +91,7 @@ __all__ = [
     "apply_generic_stats",
     "apply_hwei_stats",
     "apply_way_of_the_hunter",
+    "classify_combat_style",
+    "combat_style_description",
+    "combat_style_label",
 ]

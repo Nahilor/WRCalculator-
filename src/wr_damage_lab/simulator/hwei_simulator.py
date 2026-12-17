@@ -703,19 +703,29 @@ def simulate_timed_hwei_fight(
             next_aa_at = max(next_aa_at, now + dt)
             continue
 
-        if now >= next_aa_at:
+        can_weave_aa = (
+            (
+                "lich_bane" in executor.item_ids
+                and executor.state.spellblade_armed
+                and now >= executor.state.spellblade_ready_at
+            )
+            or (executor.state.we_charges > 0)
+        )
+        if can_weave_aa and now >= next_aa_at:
             dt = executor.execute_step(ComboStep(action=ComboActionType.AA))
             next_aa_at = now + dt
             continue
 
-        next_ready = min(
+        ready_candidates = [
             w_ready_at,
             e_ready_at,
             q_ready_at,
-            next_aa_at,
             r_ready_at if include_r else fight_duration_seconds,
             fight_duration_seconds,
-        )
+        ]
+        if can_weave_aa:
+            ready_candidates.append(next_aa_at)
+        next_ready = min(ready_candidates)
         if next_ready <= now:
             break
         executor.elapsed = next_ready
