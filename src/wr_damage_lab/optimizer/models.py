@@ -19,6 +19,8 @@ class OptimizationObjective(str, Enum):
     ANTI_TANK = "anti_tank"
     ABILITY_HASTE = "ability_haste"
     SUSTAIN_DUELIST = "sustain_duelist"
+    DUEL_SURVIVAL = "duel_survival"
+    ENCHANTER_UTILITY = "enchanter_utility"
 
 
 class WeightedTarget(BaseModel):
@@ -85,7 +87,12 @@ class OptimizerConfig(BaseModel):
     include_r: bool = True
     target_weights: list[WeightedTarget] | None = None
     optimize_keystones: bool = False
+    optimize_minor_runes: bool = False
+    include_enchantment: bool = True
     candidate_keystone_ids: list[str] | None = None
+    enemy_incoming_dps: float = Field(default=0.0, ge=0.0)
+    enemy_damage_phys_share: float = Field(default=0.5, ge=0.0, le=1.0)
+    track_mana_budget: bool = False
     refine_by_1_swap: bool = True
     top_k: int = Field(default=5, ge=1, le=50)
     beam_width: int | None = Field(default=None, ge=1)
@@ -114,6 +121,10 @@ class BuildRecommendation(BaseModel):
     item_names: list[str]
     keystone_id: str | None = None
     keystone_name: str | None = None
+    minor_rune_ids: list[str] = Field(default_factory=list)
+    minor_rune_names: list[str] = Field(default_factory=list)
+    enchantment_id: str | None = None
+    enchantment_name: str | None = None
     total_gold_cost: int
     score: float
     effective_crit_chance: float
@@ -127,6 +138,8 @@ class BuildRecommendation(BaseModel):
     physical_ehp: float = 0.0
     magical_ehp: float = 0.0
     average_ehp: float = 0.0
+    support_utility_score: float = 0.0
+    duel_win_margin_seconds: float | None = None
     simulation: ComboSimulationResult
 
 
@@ -138,6 +151,8 @@ class OptimizationResult(BaseModel):
     elapsed_ms: float
     recommendations: list[BuildRecommendation]
     pareto_points: list[ParetoPoint] = Field(default_factory=list)
+    recommended_enchant_id: str | None = None
+    recommended_enchant_name: str | None = None
 
 
 class ProgressionStep(BaseModel):

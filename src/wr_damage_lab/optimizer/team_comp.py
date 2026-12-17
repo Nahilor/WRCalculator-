@@ -11,9 +11,10 @@ from wr_damage_lab.champions import (
 )
 from wr_damage_lab.data_loader import ChampionKit
 from wr_damage_lab.engine import DamageType
-from wr_damage_lab.models import ChampionDefinition, champion_base_stats_at_level
+from wr_damage_lab.models import ChampionDefinition, ItemDefinition, champion_base_stats_at_level
 from wr_damage_lab.optimizer.models import (
     EnemyChampionAnalysis,
+    OptimizationObjective,
     OptimizerConfig,
     TeamCompAnalysis,
     WeightedTarget,
@@ -272,3 +273,113 @@ def enemy_counter_bonus_score(item_ids: set[str], config: OptimizerConfig) -> fl
     if config.enemy_shield_threat_count > 0 and (item_ids & ANTI_SHIELD_ITEMS):
         bonus += 290.0 * min(3, config.enemy_shield_threat_count)
     return bonus
+
+
+def recommend_boot_enchantment(
+    style: CombatStyle,
+    *,
+    prefers_ap: bool,
+    cc_threat_count: int = 0,
+    phys_threat_share: float = 0.5,
+    objective: OptimizationObjective | None = None,
+) -> tuple[str, str]:
+    """Recommend the highest-value Wild Rift boot enchantment for champion style and enemy comp."""
+    if objective == OptimizationObjective.ENCHANTER_UTILITY:
+        return ("locket_enchant", "Locket Enchant")
+    if style == CombatStyle.TANK_VANGUARD:
+        return ("gargoyle_enchant", "Gargoyle Enchant")
+    if cc_threat_count >= 2 and style in (CombatStyle.AUTO_DPS_CARRY, CombatStyle.ABILITY_FIGHTER):
+        return ("quicksilver_enchant", "Quicksilver Enchant")
+    if prefers_ap and style == CombatStyle.ARTILLERY_MAGE:
+        if phys_threat_share >= 0.62 or cc_threat_count >= 2:
+            return ("stasis_enchant", "Stasis Enchant")
+        return ("protobelt_enchant", "Protobelt Enchant")
+    if style == CombatStyle.ABILITY_ASSASSIN:
+        return ("stasis_enchant", "Stasis Enchant")
+    if cc_threat_count >= 1:
+        return ("quicksilver_enchant", "Quicksilver Enchant")
+    return ("stasis_enchant", "Stasis Enchant")
+
+
+def estimate_enemy_incoming_dps(
+    champion: ChampionDefinition,
+    kit: ChampionKit,
+    item_catalog: Sequence[ItemDefinition],
+    *,
+    level: int = 15,
+    target_armor: float = 100.0,
+    target_mr: float = 60.0,
+) -> float:
+    """Estimate incoming enemy raw DPS using a standard 4-item archetype baseline over 5s.
+
+    Returns effective DPS scaled back to unmitigated/pre-EHP threat so ``threat_ehp / dps``
+    cleanly yields realistic survival seconds for two-sided 1v1 duel modeling.
+    """
+    from wr_damage_lab.champions import GenericSkillRanks, HweiSkillRanks, YoneSkillRanks
+    from wr_damage_lab.simulator import (
+        SimulationOptions,
+        simulate_generic_timed_fight,
+        simulate_timed_hwei_fight,
+        simulate_timed_yone_fight,
+    )
+
+    by_id = {i.id: i for i in item_catalog}
+    style = classify_combat_style(kit)
+    if is_yone_kit(kit):
+        ids = ["berserkers_greaves", "blade_of_the_ruined_king", "infinity_edge", "mortal_reminder", "immortal_shieldbow"]
+    elif is_hwei_kit(kit):
+        ids = ["boots_of_mana", "ludens_echo", "rabadons_deathcap", "infinity_orb", "void_staff"]
+    elif kit.archetype == "tank":
+        ids = ["plated_steelcaps", "sunfire_aegis", "heartsteel", "amaranth_twinguard", "thornmail"]
+    elif style == CombatStyle.ARTILLERY_MAGE:
+        ids = ["boots_of_mana", "ludens_echo", "rabadons_deathcap", "infinity_orb", "void_staff"]
+    elif style == CombatStyle.ABILITY_ASSASSIN:
+        ids = ["boots_of_dynamism", "youmuus_ghostblade", "duskblade_of_draktharr", "seryldas_grudge", "edge_of_night"]
+    elif style == CombatStyle.AUTO_DPS_CARRY:
+        ids = ["berserkers_greaves", "yun_tal_wildarrows", "infinity_edge", "mortal_reminder", "blade_of_the_ruined_king"]
+    else:
+        ids = ["plated_steelcaps", "trinity_force", "steraks_gage", "deaths_dance", "sundered_sky"]
+
+    scale = max(1, min(5, 1 + (level // 3)))
+    loadout = [by_id[iid] for iid in ids[:scale] if iid in by_id]
+    neutral_target = TargetProfile(max_hp=3000.0, armor=target_armor, magic_resist=target_mr, bonus_hp=600.0)
+    opts = SimulationOptions()
+    if is_yone_kit(kit):
+        sim = simulate_timed_yone_fight(
+            champion=champion,
+            kit=kit,
+            fight_duration_seconds=5.0,
+            level=level,
+            items=loadout,
+            ranks=YoneSkillRanks(),
+            target=neutral_target,
+            options=opts,
+            collect_events=False,
+        )
+    elif is_hwei_kit(kit):
+        sim = simulate_timed_hwei_fight(
+            champion=champion,
+            kit=kit,
+            fight_duration_seconds=5.0,
+            level=level,
+            items=loadout,
+            ranks=HweiSkillRanks(),
+            target=neutral_target,
+            options=opts,
+            collect_events=False,
+        )
+    else:
+        sim = simulate_generic_timed_fight(
+            champion=champion,
+            kit=kit,
+            fight_duration_seconds=5.0,
+            level=level,
+            items=loadout,
+            ranks=GenericSkillRanks(),
+            target=neutral_target,
+            options=opts,
+            collect_events=False,
+        )
+    # Approximate equivalent pre-mitigation DPS relative to neutral benchmark resistance (~80 avg).
+    mit_factor = 100.0 / (100.0 + 0.5 * (target_armor + target_mr))
+    return max(50.0, sim.dps / max(0.25, mit_factor))

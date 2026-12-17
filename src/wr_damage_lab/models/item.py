@@ -23,6 +23,7 @@ class ItemDefinition(BaseModel):
     patch_version: str
     cost: int = Field(ge=0)
     is_boots: bool = False
+    is_enchantment: bool = False
     tier: int = Field(default=2, ge=1, le=3)
     category: str = "physical"
     exclusive_group: str | None = None

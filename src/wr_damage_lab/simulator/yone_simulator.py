@@ -54,6 +54,9 @@ class SimulationOptions(BaseModel):
     hwei_qw_empowered: bool = True
     hwei_qe_lava_seconds: float = Field(default=1.5, ge=0.0, le=2.5)
     spell_cast_time: float = Field(default=0.25, ge=0.0)
+    champion_stacks: int | None = Field(default=None, ge=0)
+    enemy_attack_dps: float = Field(default=0.0, ge=0.0)
+    track_mana_budget: bool = False
 
 
 _COMBO_ALIASES: dict[str, ComboActionType] = {
@@ -107,6 +110,37 @@ def _gathering_storm_ad(game_minutes: float) -> float:
         return 0.0
     tiers = int(game_minutes // 3.0)
     return float(sum(t + 1 for t in range(1, tiers + 1)))
+
+
+def enchantment_active_burst_damage(
+    item_ids: set[str],
+    *,
+    level: int,
+    effective_ap: float,
+    target_max_hp: float,
+    target_mr: float,
+    mag_pen: object,
+    modifiers: DamageModifiers,
+) -> float:
+    """Return single-use active magic damage from offensive boot enchantments."""
+    dmg = 0.0
+    if "protobelt_enchant" in item_ids:
+        dmg += calculate_damage(
+            raw_damage=_level_scale(75.0, 145.0, level) + 0.25 * effective_ap,
+            damage_type=DamageType.MAGICAL,
+            target_resistance=target_mr,
+            penetration=mag_pen,  # type: ignore[arg-type]
+            modifiers=modifiers,
+        ).final_damage
+    if "meteor_enchant" in item_ids:
+        dmg += calculate_damage(
+            raw_damage=0.25 * target_max_hp,
+            damage_type=DamageType.MAGICAL,
+            target_resistance=target_mr,
+            penetration=mag_pen,  # type: ignore[arg-type]
+            modifiers=modifiers,
+        ).final_damage
+    return dmg
 
 
 def prestacked_item_bonus_stats(
@@ -247,6 +281,7 @@ class _CombatState:
 
         self.duskblade_used = False
         self.eclipse_triggered = False
+        self.enchant_triggered = False
         self.empowerment_active = False
 
         self.spellblade_armed = False
@@ -720,6 +755,20 @@ class _YoneComboExecutor:
                 penetration=phys_pen,
                 modifiers=mods,
             ).final_damage
+
+        if not self.state.enchant_triggered and (
+            "protobelt_enchant" in self.item_ids or "meteor_enchant" in self.item_ids
+        ):
+            self.state.enchant_triggered = True
+            extra_m += enchantment_active_burst_damage(
+                self.item_ids,
+                level=self.level,
+                effective_ap=agg.ability_power,
+                target_max_hp=step_target.max_hp,
+                target_mr=step_target.magic_resist,
+                mag_pen=mag_pen,
+                modifiers=mods,
+            )
 
         if (
             "tyrant" in self.rune_ids

@@ -1,5 +1,10 @@
 """Phase 3: Champion-specific abilities and passive mechanics."""
 
+from wr_damage_lab.champions.bespoke_mechanics import (
+    GenericStatOverride,
+    compute_generic_stat_override,
+    resolve_champion_stacks,
+)
 from wr_damage_lab.champions.combat_style import (
     CombatStyle,
     classify_combat_style,
@@ -73,6 +78,9 @@ __all__ = [
     "GenericChampionKitDefinition",
     "GenericEffectiveStats",
     "GenericSkillRanks",
+    "GenericStatOverride",
+    "compute_generic_stat_override",
+    "resolve_champion_stacks",
     "HweiCalculator",
     "HweiEData",
     "HweiEffectiveStats",

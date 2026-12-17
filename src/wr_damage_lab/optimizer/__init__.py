@@ -25,6 +25,8 @@ from wr_damage_lab.optimizer.team_comp import (
     PRESET_ENEMY_COMPS,
     analyze_enemy_champion,
     analyze_enemy_team,
+    estimate_enemy_incoming_dps,
+    recommend_boot_enchantment,
 )
 from wr_damage_lab.optimizer.yone_optimizer import (
     compute_build_ehp,
@@ -57,7 +59,9 @@ __all__ = [
     "analyze_enemy_team",
     "champion_archetype",
     "compute_build_ehp",
+    "estimate_enemy_incoming_dps",
     "kit_prefers_ap",
+    "recommend_boot_enchantment",
     "optimize_champion_build",
     "optimize_champion_build_progression",
     "optimize_hwei_build",

@@ -21,6 +21,7 @@ from wr_damage_lab.champions import (
     is_hwei_kit,
     is_hwei_stats,
     is_yone_kit,
+    resolve_champion_stacks,
 )
 from wr_damage_lab.data_loader import (
     ChampionKit,
@@ -38,6 +39,7 @@ from wr_damage_lab.optimizer import (
     OptimizationResult,
     WeightedTarget,
     champion_archetype,
+    estimate_enemy_incoming_dps,
     kit_prefers_ap,
 )
 from wr_damage_lab.simulator import ComboSimulationResult, SimulationOptions
@@ -52,19 +54,24 @@ from wr_damage_lab.ui.helpers import (
     action_breakdown_dataframe,
     analyze_ui_enemy_champion,
     analyze_ui_enemy_team,
+    build_to_query_params,
     compute_effective_stats_snapshot,
     compute_ehp_snapshot,
+    deserialize_build_payload,
     format_stat_badges,
     get_icon_data_uri,
     leaderboard_dataframe,
     optimization_results_dataframe,
     pareto_dataframe,
+    parse_query_params_build,
     progression_dataframe,
     resistance_sweep_dataframe,
+    run_practice_tool_benchmarks,
     run_ui_leaderboard,
     run_ui_optimization,
     run_ui_progression,
     run_ui_simulation,
+    serialize_build_payload,
     simulation_timeline_dataframe,
     starter_loadout_for_champion,
 )
@@ -167,7 +174,7 @@ def _compact_html(raw: str) -> str:
     return "\n".join(line.strip() for line in raw.splitlines() if line.strip())
 
 
-_CACHE_SCHEMA_VERSION = "7.3h-kit-guard-1"
+_CACHE_SCHEMA_VERSION = "7.3h-kit-guard-2"
 
 
 @st.cache_resource
@@ -226,10 +233,12 @@ def _apply_starter_loadout(champion_id: str, kit: ChampionKit) -> None:
     starter = starter_loadout_for_champion(champion_id, kit)
     st.session_state.champion_id = champion_id
     st.session_state.boots_id = starter["boots_id"]
+    st.session_state.enchantment_id = None
     st.session_state.core_item_ids = list(starter["core_item_ids"])  # type: ignore[arg-type]
     st.session_state.keystone_id = starter["keystone_id"]
     st.session_state.minor_rune_ids = list(starter["minor_rune_ids"])  # type: ignore[arg-type]
     st.session_state.combo_tokens = list(starter["combo_tokens"])  # type: ignore[arg-type]
+    st.session_state.champion_stacks_override = None
     st.session_state.last_opt_result = None
     st.session_state.last_prog_result = None
     st.session_state.pinned_build_a = None
@@ -240,11 +249,16 @@ def _init_state() -> None:
     defaults: dict[str, object] = {
         "champion_id": "yone",
         "hero_champ_select": "yone",
+        "hero_level": 15,
         "boots_id": yone_starter["boots_id"],
+        "enchantment_id": None,
         "core_item_ids": list(yone_starter["core_item_ids"]),  # type: ignore[arg-type]
         "keystone_id": yone_starter["keystone_id"],
         "minor_rune_ids": list(yone_starter["minor_rune_ids"]),  # type: ignore[arg-type]
         "combo_tokens": list(yone_starter["combo_tokens"]),  # type: ignore[arg-type]
+        "champion_stacks_override": None,
+        "track_mana_budget": False,
+        "query_params_loaded": False,
         "target_preset": "Practice Dummy",
         "target_max_hp": 2500.0,
         "target_armor": 100.0,
@@ -344,7 +358,7 @@ def _render_rune_card_html(rune: RuneDefinition) -> str:
 def _render_hero_banner(
     db: GameDatabase,
     kits: dict[str, ChampionKit],
-) -> tuple[str, int, SkillRanks, CritMode, bool, int, bool, bool, bool]:
+) -> tuple[str, int, SkillRanks, CritMode, bool, int, bool, bool, bool, bool, int | None]:
     champ_ids = sorted(
         (cid for cid in db.champions if cid in kits),
         key=lambda cid: (0 if cid == "yone" else 1 if cid == "hwei" else 2, db.champions[cid].name),
@@ -401,7 +415,7 @@ def _render_hero_banner(
     )
 
     c_lvl, c_q, c_w, c_e, c_r, c_crit, c_stack, c_alac = st.columns([1.8, 0.7, 0.7, 0.7, 0.7, 1.3, 1.1, 1.2])
-    level = c_lvl.slider("Level", min_value=1, max_value=15, value=15)
+    level = int(c_lvl.slider("Level", min_value=1, max_value=15, key="hero_level"))
     q_rank = int(c_q.number_input("Q Rank", min_value=1, max_value=4, value=4))
     w_rank = int(c_w.number_input("W Rank", min_value=1, max_value=4, value=4))
     e_rank = int(c_e.number_input("E Rank", min_value=1, max_value=4, value=4))
@@ -414,12 +428,19 @@ def _render_hero_banner(
     dynamic_stacking = c_stack.checkbox("In-Combat Stacks", value=True)
     alacrity_stacks = c_alac.slider("Alacrity Stacks", min_value=0, max_value=10, value=10)
 
-    t_c1, t_c2, t_c3 = st.columns([1.4, 1.6, 2.0])
+    t_c1, t_c2, t_c3, t_c4 = st.columns([1.3, 1.5, 1.8, 1.1])
     assume_stacked = t_c1.checkbox(
         "Pre-Stacked Items (Yun Tal / Muramana)",
         value=True,
         help="Assume completed Yun Tal Wildarrows (+25% Crit), Muramana (+700 Mana), and RoA are fully stacked.",
     )
+    track_mana = t_c4.checkbox(
+        "Track Mana (OOM)",
+        key="track_mana_budget",
+        help="Track mana pool depletion & regen in extended generic-kit fights.",
+    )
+    champion_stacks: int | None = None
+    stackable_champs = {"veigar", "nasus", "senna", "smolder", "aurelion_sol", "kindred"}
     if selected_champ_id == "hwei":
         e_stores_procs = True
         qw_empowered = t_c2.checkbox(
@@ -436,6 +457,21 @@ def _render_hero_banner(
             help="Toggle off if Practice Tool testing shows Yone's Soul Unbound only stores champion basic attacks & abilities.",
         )
         t_c3.caption("Patch 7.3b Energized: 7 stacks/AA + movement · Fiendhunter Crit model editable via Practice Tool toggle.")
+    elif selected_champ_id in stackable_champs:
+        e_stores_procs = True
+        qw_empowered = True
+        default_st = resolve_champion_stacks(selected_champ_id, level=level, assume_stacked=assume_stacked)
+        champion_stacks = int(
+            t_c2.number_input(
+                "Passive Stacks",
+                min_value=0,
+                max_value=2000,
+                value=default_st,
+                step=10,
+                help=f"Configure infinite passive stacks for {champ.name}.",
+            )
+        )
+        t_c3.caption(f"Role: **{arch}** | Style: **{style_lbl}** | Scaling: **{'AP' if kit_prefers_ap(kit) else 'AD / Physical'}**")
     else:
         e_stores_procs = True
         qw_empowered = True
@@ -458,6 +494,8 @@ def _render_hero_banner(
         assume_stacked,
         e_stores_procs,
         qw_empowered,
+        track_mana,
+        champion_stacks,
     )
 
 
@@ -511,8 +549,8 @@ def _render_live_stats_strip(
         stat_boxes = [
             ("Health", f"{s.total_health:,.0f}"),
             ("Total AD", f"{eff.effective_total_ad:,.0f}"),
-            ("Attack Speed", f"{s.total_attack_speed:.2f} / s"),
-            ("Crit Chance", f"{min(1.0, s.crit_chance) * 100:.0f}%"),
+            ("Attack Speed", f"{(eff.effective_attack_speed or s.total_attack_speed):.2f} / s"),
+            ("Crit Chance", f"{min(1.0, eff.effective_crit_chance) * 100:.0f}%"),
             ("Q / W / E / R CD", f"{eff.q_cooldown:.1f}s / {eff.w_cooldown:.1f}s / {eff.e_cooldown:.1f}s / {eff.r_cooldown:.0f}s"),
             ("Armor / MR", f"{s.total_armor:.0f} / {s.total_magic_resist:.0f}"),
             ("Phys / Mag EHP", f"{phys_ehp:,.0f} / {mag_ehp:,.0f}"),
@@ -546,6 +584,9 @@ def _equip_item(item: ItemDefinition) -> None:
     if item.is_boots:
         st.session_state.boots_id = item.id
         return
+    if item.is_enchantment:
+        st.session_state.enchantment_id = item.id
+        return
     core_ids: list[str] = list(st.session_state.core_item_ids)
     if item.id not in core_ids and len(core_ids) < 5:
         core_ids.append(item.id)
@@ -557,9 +598,10 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
 
     with left_col:
         h1, h2 = st.columns([2, 1])
-        h1.subheader("Equipped Loadout (6 Slots)")
+        h1.subheader("Equipped Loadout (6 + Enchant)")
         if h2.button("Clear Items", use_container_width=True):
             st.session_state.boots_id = None
+            st.session_state.enchantment_id = None
             st.session_state.core_item_ids = []
             st.rerun()
 
@@ -570,9 +612,21 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
             b_card.markdown(_render_item_card_html(boots_item, compact=True), unsafe_allow_html=True)
             if b_btn.button("✕", key="rm_boots", help="Remove boots"):
                 st.session_state.boots_id = None
+                st.session_state.enchantment_id = None
                 st.rerun()
         else:
             st.markdown('<div class="wr-slot-empty">Boots Slot (Empty)</div>', unsafe_allow_html=True)
+
+        ench_id = st.session_state.get("enchantment_id")
+        if ench_id and ench_id in db.items:
+            ench_item = db.get_item(ench_id)
+            e_card, e_btn = st.columns([5, 1])
+            e_card.markdown(_render_item_card_html(ench_item, compact=True), unsafe_allow_html=True)
+            if e_btn.button("✕", key="rm_enchant", help="Remove boot enchantment"):
+                st.session_state.enchantment_id = None
+                st.rerun()
+        else:
+            st.markdown('<div class="wr-slot-empty">Boot Enchantment Slot (Optional +500g)</div>', unsafe_allow_html=True)
 
         core_ids: list[str] = list(st.session_state.core_item_ids)
         for slot_idx in range(5):
@@ -647,7 +701,7 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
             search_q = f1.text_input("Search items", placeholder="Infinity Edge, Spellblade, Crit...")
             cat_filter = f2.selectbox(
                 "Category",
-                options=["all", "physical", "boots", "magical", "defense", "support"],
+                options=["all", "physical", "boots", "enchantment", "magical", "defense", "support"],
                 format_func=lambda c: c.capitalize(),
             )
             boot_tier_filter = f3.selectbox(
@@ -656,8 +710,10 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
                 format_func=lambda t: {"all": "All Tiers", "tier2": "Tier 2 Boots", "tier3": "Tier 3 (10:00+)"}[t],
             )
 
-            equipped_ids = ({st.session_state.boots_id} if st.session_state.boots_id else set()) | set(
-                st.session_state.core_item_ids
+            equipped_ids = (
+                ({st.session_state.boots_id} if st.session_state.boots_id else set())
+                | ({st.session_state.enchantment_id} if st.session_state.get("enchantment_id") else set())
+                | set(st.session_state.core_item_ids)
             )
             used_groups = {
                 db.get_item(iid).exclusive_group
@@ -693,25 +749,38 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
                         is_equipped = item.id in equipped_ids
                         has_conflict = bool(
                             not item.is_boots
+                            and not item.is_enchantment
                             and item.exclusive_group
                             and item.exclusive_group in used_groups
                             and not is_equipped
                         )
-                        is_full = bool(not item.is_boots and len(st.session_state.core_item_ids) >= 5 and not is_equipped)
+                        needs_boots = item.is_enchantment and not st.session_state.boots_id
+                        is_full = bool(
+                            not item.is_boots
+                            and not item.is_enchantment
+                            and len(st.session_state.core_item_ids) >= 5
+                            and not is_equipped
+                        )
 
                         btn_label = (
                             "Equipped"
                             if is_equipped
+                            else "Equip Boots First"
+                            if needs_boots
                             else f"Conflict ({item.exclusive_group})"
                             if has_conflict
                             else "Slots Full"
                             if is_full
-                            else ("Equip Boots" if item.is_boots else "+ Equip")
+                            else (
+                                "Equip Boots"
+                                if item.is_boots
+                                else ("Equip Enchant" if item.is_enchantment else "+ Equip")
+                            )
                         )
                         if st.button(
                             btn_label,
                             key=f"shop_add_{item.id}",
-                            disabled=is_equipped or has_conflict or is_full,
+                            disabled=is_equipped or has_conflict or is_full or needs_boots,
                             use_container_width=True,
                         ):
                             _equip_item(item)
@@ -1019,6 +1088,7 @@ def _render_optimizer_tab(
     else:
         require_100_crit = oc4.checkbox("Require 100% Crit", value=False)
     optimize_keystones = oc5.checkbox("Co-Optimize Keystones", value=False)
+    optimize_minor_runes = oc5.checkbox("Co-Optimize Minor Runes (3+1)", value=False)
 
     # Enemy Mode: Single Dummy, Specific Enemy Champion, 5-Champ Enemy Team Comp, or Role Weights
     target_mode = st.radio(
@@ -1042,6 +1112,7 @@ def _render_optimizer_tab(
     heal_threat_count = 0
     shield_threat_count = 0
     champion_focus_id: str | None = None
+    enemy_incoming_dps = 0.0
 
     if target_mode == "Specific Enemy Champion (1v1)":
         e_col1, e_col2 = st.columns([1.4, 2.6])
@@ -1054,6 +1125,12 @@ def _render_optimizer_tab(
         )
         enemy_lvl = int(e_col1.slider("Enemy Level", min_value=1, max_value=15, value=level, key="opt_enemy_1v1_lvl"))
         ec = analyze_ui_enemy_champion(db, kits, focus_id, enemy_level=enemy_lvl)
+        enemy_incoming_dps = estimate_enemy_incoming_dps(
+            db.get_champion(focus_id),
+            kits[focus_id],
+            list(db.items.values()),
+            level=enemy_lvl,
+        )
         opt_target = ec.target_profile
         phys_threat = ec.physical_share
         mag_threat = ec.magical_share
@@ -1081,7 +1158,7 @@ def _render_optimizer_tab(
                   <div style="font-size:0.84rem; color:#F0E6D2; margin-top:2px;">
                     Est. Stats (Lvl {enemy_lvl}): <b>{ec.target_profile.max_hp:,.0f} HP</b> •
                     <b>{ec.target_profile.armor:.0f} Armor</b> • <b>{ec.target_profile.magic_resist:.0f} MR</b> •
-                    Deals <b>{ec.physical_share * 100:.0f}% AD / {ec.magical_share * 100:.0f}% AP</b>
+                    Est. Threat DPS: <b>{enemy_incoming_dps:,.0f}/s ({ec.physical_share * 100:.0f}% AD / {ec.magical_share * 100:.0f}% AP)</b>
                   </div>
                   <div style="font-size:0.78rem; color:#9EB0CC; margin-top:2px;">
                     Threats: {', '.join(tags) if tags else 'Standard Damage'}
@@ -1298,6 +1375,10 @@ def _render_optimizer_tab(
                     include_r=include_r,
                     target_weights=target_weights,
                     optimize_keystones=optimize_keystones,
+                    optimize_minor_runes=optimize_minor_runes,
+                    include_enchantment=True,
+                    enemy_incoming_dps=enemy_incoming_dps,
+                    enemy_damage_phys_share=phys_threat,
                     top_k=top_k,
                     beam_width=beam_width,
                 )
@@ -1349,6 +1430,10 @@ def _render_optimizer_tab(
                 ["Top Builds", "Damage vs. Survivability (Pareto)", "Comparison Table"]
             )
             with res_tab1:
+                if opt_result.recommended_enchant_name:
+                    st.info(
+                        f"Recommended Boot Enchantment: **{opt_result.recommended_enchant_name}** (+500g upgrade)"
+                    )
                 for rec in opt_result.recommendations:
                     icons_html = "".join(_icon_img_tag("items", iid, size=38) for iid in rec.item_ids)
                     ks_badge = (
@@ -1356,7 +1441,23 @@ def _render_optimizer_tab(
                         if rec.keystone_name
                         else ""
                     )
+                    ench_badge = (
+                        f'<span class="wr-badge">+ {html.escape(rec.enchantment_name)}</span>'
+                        if rec.enchantment_name
+                        else ""
+                    )
+                    duel_badge = ""
+                    if rec.duel_win_margin_seconds is not None:
+                        won = rec.duel_win_margin_seconds >= 0.0
+                        duel_col = "#36B37E" if won else "#E06C4A"
+                        duel_txt = f"{'WIN' if won else 'LOSS'} {rec.duel_win_margin_seconds:+.2f}s 1v1"
+                        duel_badge = f'<span class="wr-badge" style="border-color:{duel_col}; color:{duel_col};">{duel_txt}</span>'
                     names_str = " • ".join(rec.item_names)
+                    minor_str = (
+                        f"<br/>Minor Runes: {' • '.join(rec.minor_rune_names)}"
+                        if rec.minor_rune_names
+                        else ""
+                    )
                     stats_line = (
                         f"AP {rec.effective_ap:.0f} | AH {rec.ability_haste:.0f} | M.Pen {rec.flat_magic_pen:.0f}+{rec.pct_magic_pen * 100:.0f}% | EHP {rec.average_ehp:,.0f}"
                         if rec.effective_ap > rec.effective_total_ad
@@ -1371,6 +1472,8 @@ def _render_optimizer_tab(
                             <div>
                               <span style="font-size:1rem; font-weight:800; color:#F0B941;">#{rec.rank}</span>
                               {ks_badge}
+                              {ench_badge}
+                              {duel_badge}
                               <span style="font-weight:700; color:#F0E6D2; margin-left:6px;">
                                 {rec.simulation.totals.total:,.1f} Damage ({rec.simulation.dps:,.1f} DPS)
                               </span>
@@ -1381,7 +1484,7 @@ def _render_optimizer_tab(
                             </div>
                           </div>
                           <div style="display:flex; gap:6px; margin:8px 0 4px 0; flex-wrap:wrap;">{icons_html}</div>
-                          <div style="font-size:0.8rem; color:#C8D4E6;">{html.escape(names_str)}</div>
+                          <div style="font-size:0.8rem; color:#C8D4E6;">{html.escape(names_str)}{minor_str}</div>
                         </div>
                         """
                         ),
@@ -1392,14 +1495,17 @@ def _render_optimizer_tab(
                         if st.button("Load Build", key=f"load_opt_{rec.rank}", use_container_width=True):
                             loaded_items = db.get_items(rec.item_ids)
                             boots = [i.id for i in loaded_items if i.is_boots]
-                            cores = [i.id for i in loaded_items if not i.is_boots]
+                            cores = [i.id for i in loaded_items if not i.is_boots and not i.is_enchantment]
                             updates: dict[str, object] = {
                                 "boots_id": boots[0] if boots else None,
+                                "enchantment_id": rec.enchantment_id if boots else None,
                                 "core_item_ids": cores,
                                 "lab_sim_mode": opt_fight_mode,
                             }
                             if rec.keystone_id:
                                 updates["keystone_id"] = rec.keystone_id
+                            if rec.minor_rune_ids:
+                                updates["minor_rune_ids"] = list(rec.minor_rune_ids)
                             if fight_duration is not None:
                                 updates["lab_fight_window"] = fight_duration
                                 updates["lab_include_e"] = include_e
@@ -1567,6 +1673,12 @@ def main() -> None:
     _sanitize_session_state()
 
     db, kits = _load_fresh_resources()
+    if not st.session_state.get("query_params_loaded"):
+        st.session_state.query_params_loaded = True
+        qp_updates = parse_query_params_build({k: str(v) for k, v in st.query_params.items()}, db)
+        if qp_updates:
+            for k, v in qp_updates.items():
+                st.session_state[k] = v
 
     (
         champion_id,
@@ -1578,14 +1690,22 @@ def main() -> None:
         assume_stacked,
         e_stores_procs,
         qw_empowered,
+        track_mana,
+        champion_stacks,
     ) = _render_hero_banner(db, kits)
     champ = db.get_champion(champion_id)
     kit = kits[champion_id]
     prefers_ap = kit_prefers_ap(kit)
 
     active_item_ids = (
-        [st.session_state.boots_id] if st.session_state.boots_id else []
-    ) + list(st.session_state.core_item_ids)
+        ([st.session_state.boots_id] if st.session_state.boots_id else [])
+        + (
+            [st.session_state.enchantment_id]
+            if st.session_state.boots_id and st.session_state.get("enchantment_id")
+            else []
+        )
+        + list(st.session_state.core_item_ids)
+    )
     active_rune_ids = (
         [st.session_state.keystone_id] if st.session_state.keystone_id else []
     ) + list(st.session_state.minor_rune_ids)
@@ -1605,6 +1725,8 @@ def main() -> None:
         hwei_qw_empowered=qw_empowered,
         attack_speed_cap=db.metadata.system_constants.attack_speed_cap,
         base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
+        champion_stacks=champion_stacks,
+        track_mana_budget=track_mana,
     )
 
     try:
@@ -1667,6 +1789,47 @@ def main() -> None:
 
     with tab_lab:
         _render_loadout_and_shop(db, prefers_ap=prefers_ap)
+        with st.expander("Share Link / Export & Import Build JSON", expanded=False):
+            sh1, sh2 = st.columns([1.1, 1.4])
+            build_json = serialize_build_payload(
+                champion_id=champion_id,
+                level=level,
+                boots_id=st.session_state.boots_id,
+                enchantment_id=st.session_state.get("enchantment_id"),
+                core_item_ids=st.session_state.core_item_ids,
+                keystone_id=st.session_state.keystone_id,
+                minor_rune_ids=st.session_state.minor_rune_ids,
+                combo_tokens=st.session_state.combo_tokens,
+            )
+            if sh1.button("Sync Build to Shareable URL", use_container_width=True):
+                qp = build_to_query_params(
+                    champion_id=champion_id,
+                    level=level,
+                    boots_id=st.session_state.boots_id,
+                    enchantment_id=st.session_state.get("enchantment_id"),
+                    core_item_ids=st.session_state.core_item_ids,
+                    keystone_id=st.session_state.keystone_id,
+                    minor_rune_ids=st.session_state.minor_rune_ids,
+                )
+                st.query_params.clear()
+                for qk, qv in qp.items():
+                    st.query_params[qk] = qv
+                st.success("URL query parameters updated! Copy the browser URL to share this build.")
+            sh1.download_button(
+                "Download Build JSON",
+                data=build_json,
+                file_name=f"{champion_id}_build.json",
+                mime="application/json",
+                use_container_width=True,
+            )
+            imported_txt = sh2.text_area("Paste Build JSON to Import", height=110, key="build_json_import_box")
+            if sh2.button("Import Build JSON", use_container_width=True) and imported_txt.strip():
+                try:
+                    parsed_updates = deserialize_build_payload(imported_txt, db)
+                    st.session_state["_pending_updates"] = parsed_updates
+                    st.rerun()
+                except Exception as exc:
+                    st.error(f"Invalid Build JSON: {exc}")
         _render_combo_builder_and_results(
             db,
             kit,
@@ -1706,6 +1869,10 @@ def main() -> None:
             st.subheader("Single-Hit Damage vs. Target Resistance")
             curve_df = resistance_sweep_dataframe(eff_snapshot, crit_mode=crit_mode)
             st.line_chart(curve_df)
+
+        st.subheader("Practice Tool & Formula Calibration Bench")
+        bench_df = run_practice_tool_benchmarks(db, kits)
+        st.dataframe(bench_df, hide_index=True, use_container_width=True)
 
         st.subheader(f"Patch {db.metadata.patch_version} Verification & Notes")
         for note in [*db.metadata.unverified_mechanics, *champ.unverified_notes, *kit.unverified_notes]:

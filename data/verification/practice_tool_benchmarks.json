@@ -1,0 +1,64 @@
+{
+  "patch_version": "7.3h",
+  "notes": "Deterministic Wild Rift Patch 7.3h formula & Practice Tool calibration benchmarks.",
+  "benchmarks": [
+    {
+      "id": "armor_100_half_damage",
+      "label": "Armor 100 reduces 1000 raw physical damage to 500.0 (no penetration)",
+      "status": "verified_formula",
+      "champion_id": "yone",
+      "level": 1,
+      "kind": "mitigation_physical",
+      "raw_damage": 1000.0,
+      "armor": 100.0,
+      "expected_damage": 500.0,
+      "tolerance": 0.01
+    },
+    {
+      "id": "yone_way_of_hunter_crit_doubling",
+      "label": "Yone doubles Infinity Edge + Immortal Shieldbow crit (50% -> 100%) with 0 excess AD",
+      "status": "verified_formula",
+      "champion_id": "yone",
+      "level": 15,
+      "items": ["infinity_edge", "immortal_shieldbow"],
+      "kind": "yone_crit_cap",
+      "expected_crit_chance": 1.0,
+      "expected_excess_ad": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "id": "hwei_qe_rank4_ratio",
+      "label": "Hwei Rank 4 QE (0 AP, 0 MR dummy) eruption + 2.5s lava deals 265.0 magic damage",
+      "status": "verified_formula",
+      "champion_id": "hwei",
+      "level": 15,
+      "kind": "hwei_qe",
+      "mr": 0.0,
+      "expected_damage": 265.0,
+      "tolerance": 0.01
+    },
+    {
+      "id": "yasuo_passive_crit_doubling",
+      "label": "Yasuo doubles 25% item crit to 50% and uses 0.95x tooltip crit damage modifier",
+      "status": "verified_formula",
+      "champion_id": "yasuo",
+      "level": 15,
+      "items": ["infinity_edge"],
+      "kind": "generic_crit_override",
+      "expected_crit_chance": 0.50,
+      "expected_crit_modifier": 0.95,
+      "tolerance": 0.001
+    },
+    {
+      "id": "zeri_attack_speed_cap",
+      "label": "Zeri caps effective basic-attack speed at 1.50/s and converts excess AS at 60% into Bonus AD",
+      "status": "verified_formula",
+      "champion_id": "zeri",
+      "level": 15,
+      "items": ["berserkers_greaves", "phantom_dancer", "wits_end", "runaans_hurricane"],
+      "kind": "zeri_cap",
+      "expected_max_as": 1.50,
+      "tolerance": 0.001
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 import base64
 from collections.abc import Sequence
 from functools import lru_cache
+import json
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +36,7 @@ from wr_damage_lab.models import (
     ChampionDefinition,
     ItemDefinition,
     RuneDefinition,
+    RuneSlot,
     StatBlock,
     aggregate_champion_stats,
 )
@@ -51,6 +53,7 @@ from wr_damage_lab.optimizer import (
     analyze_enemy_team,
     champion_archetype,
     compute_build_ehp,
+    estimate_enemy_incoming_dps,
     kit_prefers_ap,
     optimize_champion_build,
     optimize_champion_build_progression,
@@ -250,9 +253,9 @@ def compute_effective_stats_snapshot(
     *,
     level: int,
     items: Sequence[ItemDefinition],
-    runes: Sequence[RuneDefinition],
-    attack_speed_cap: float,
-    base_crit_multiplier: float,
+    runes: Sequence[RuneDefinition] = (),
+    attack_speed_cap: float = 3.0,
+    base_crit_multiplier: float = 2.0,
     assume_stacked_items: bool = True,
     ranks: SkillRanks | None = None,
     options: SimulationOptions | None = None,
@@ -308,6 +311,8 @@ def compute_effective_stats_snapshot(
             kit,
             ranks=g_ranks,
             item_ids=item_ids,
+            champion_stacks=opts.champion_stacks,
+            assume_stacked=opts.assume_stacked_items,
         )
     return apply_way_of_the_hunter(
         agg,
@@ -648,6 +653,8 @@ OBJECTIVE_LABELS: dict[str, str] = {
     OptimizationObjective.ANTI_TANK.value: "Anti-Tank / Tank Shred",
     OptimizationObjective.ABILITY_HASTE.value: "Ability Haste / Spell Rotation",
     OptimizationObjective.SUSTAIN_DUELIST.value: "Sustain Duelist (DPS + Healing)",
+    OptimizationObjective.DUEL_SURVIVAL.value: "1v1 Duel Survival (Beat Enemy TTK vs EHP)",
+    OptimizationObjective.ENCHANTER_UTILITY.value: "Enchanter Heal / Shield Utility",
 }
 
 
@@ -704,6 +711,10 @@ def run_ui_optimization(
     include_r: bool = True,
     target_weights: list[WeightedTarget] | None = None,
     optimize_keystones: bool = False,
+    optimize_minor_runes: bool = False,
+    include_enchantment: bool = True,
+    enemy_incoming_dps: float = 0.0,
+    enemy_damage_phys_share: float = 0.5,
     top_k: int = 5,
     beam_width: int | None = 10,
     champion_id: str | None = None,
@@ -745,6 +756,10 @@ def run_ui_optimization(
             include_r=include_r,
             target_weights=target_weights,
             optimize_keystones=optimize_keystones,
+            optimize_minor_runes=optimize_minor_runes,
+            include_enchantment=include_enchantment,
+            enemy_incoming_dps=enemy_incoming_dps,
+            enemy_damage_phys_share=enemy_damage_phys_share,
             top_k=top_k,
             beam_width=beam_width,
         ),
@@ -859,4 +874,215 @@ def leaderboard_dataframe(result: ChampionLeaderboardResult) -> pd.DataFrame:
         }
         for entry in result.rankings
     ]
+    return pd.DataFrame(rows)
+
+
+def serialize_build_payload(
+    *,
+    champion_id: str,
+    level: int,
+    boots_id: str | None,
+    enchantment_id: str | None,
+    core_item_ids: Sequence[str],
+    keystone_id: str | None,
+    minor_rune_ids: Sequence[str],
+    combo_tokens: Sequence[str],
+) -> str:
+    """Serialize an active Wild Rift build & combo into portable JSON."""
+    payload = {
+        "champion_id": champion_id,
+        "level": int(level),
+        "boots_id": boots_id,
+        "enchantment_id": enchantment_id,
+        "core_item_ids": list(core_item_ids),
+        "keystone_id": keystone_id,
+        "minor_rune_ids": list(minor_rune_ids),
+        "combo_tokens": list(combo_tokens),
+    }
+    return json.dumps(payload, indent=2)
+
+
+def deserialize_build_payload(raw_json: str, db: GameDatabase) -> dict[str, object]:
+    """Validate and parse an imported JSON build payload against the database."""
+    raw = json.loads(raw_json)
+    if not isinstance(raw, dict):
+        raise ValueError("Build JSON must be a JSON object.")
+    cid = str(raw.get("champion_id", "yone"))
+    db.get_champion(cid)
+    lvl = max(1, min(15, int(raw.get("level", 15))))
+    boots_id = raw.get("boots_id")
+    if boots_id is not None:
+        item = db.get_item(str(boots_id))
+        if not item.is_boots:
+            raise ValueError(f"Item '{boots_id}' is not boots.")
+    enchant_id = raw.get("enchantment_id")
+    if enchant_id is not None:
+        ench = db.get_item(str(enchant_id))
+        if not ench.is_enchantment:
+            raise ValueError(f"Item '{enchant_id}' is not a boot enchantment.")
+    cores = [str(x) for x in raw.get("core_item_ids", [])][:5]
+    for iid in cores:
+        db.get_item(iid)
+    ks_id = raw.get("keystone_id")
+    if ks_id is not None:
+        db.get_rune(str(ks_id))
+    minors = [str(x) for x in raw.get("minor_rune_ids", [])][:4]
+    for rid in minors:
+        db.get_rune(rid)
+    combo = [str(x) for x in raw.get("combo_tokens", []) if str(x).strip()]
+    return {
+        "champion_id": cid,
+        "hero_champ_select": cid,
+        "hero_level": lvl,
+        "boots_id": str(boots_id) if boots_id else None,
+        "enchantment_id": str(enchant_id) if enchant_id else None,
+        "core_item_ids": cores,
+        "keystone_id": str(ks_id) if ks_id else None,
+        "minor_rune_ids": minors,
+        "combo_tokens": combo,
+    }
+
+
+def build_to_query_params(
+    *,
+    champion_id: str,
+    level: int,
+    boots_id: str | None,
+    enchantment_id: str | None,
+    core_item_ids: Sequence[str],
+    keystone_id: str | None,
+    minor_rune_ids: Sequence[str],
+) -> dict[str, str]:
+    """Encode an active loadout into compact URL query parameters."""
+    params: dict[str, str] = {
+        "champ": champion_id,
+        "lvl": str(level),
+    }
+    if boots_id:
+        params["boots"] = boots_id
+    if enchantment_id:
+        params["enchant"] = enchantment_id
+    if core_item_ids:
+        params["items"] = ",".join(core_item_ids)
+    if keystone_id:
+        params["ks"] = keystone_id
+    if minor_rune_ids:
+        params["runes"] = ",".join(minor_rune_ids)
+    return params
+
+
+def parse_query_params_build(params: dict[str, str], db: GameDatabase) -> dict[str, object] | None:
+    """Parse URL query parameters into validated session-state updates if valid."""
+    cid = params.get("champ")
+    if not cid or cid not in db.champions:
+        return None
+    updates: dict[str, object] = {
+        "champion_id": cid,
+        "hero_champ_select": cid,
+    }
+    if "lvl" in params:
+        try:
+            updates["hero_level"] = max(1, min(15, int(params["lvl"])))
+        except ValueError:
+            pass
+    if "boots" in params and params["boots"] in db.items and db.items[params["boots"]].is_boots:
+        updates["boots_id"] = params["boots"]
+    if "enchant" in params and params["enchant"] in db.items and db.items[params["enchant"]].is_enchantment:
+        updates["enchantment_id"] = params["enchant"]
+    if "items" in params:
+        cores = [i.strip() for i in params["items"].split(",") if i.strip() in db.items][:5]
+        if cores:
+            updates["core_item_ids"] = cores
+    if "ks" in params and params["ks"] in db.runes and db.runes[params["ks"]].slot == RuneSlot.KEYSTONE:
+        updates["keystone_id"] = params["ks"]
+    if "runes" in params:
+        minors = [r.strip() for r in params["runes"].split(",") if r.strip() in db.runes][:4]
+        if minors:
+            updates["minor_rune_ids"] = minors
+    return updates
+
+
+def run_practice_tool_benchmarks(db: GameDatabase, kits: dict[str, ChampionKit]) -> pd.DataFrame:
+    """Execute Patch 7.3h verification benchmarks and return a summary DataFrame."""
+    from wr_damage_lab.engine import DamageType, calculate_damage
+
+    bench_path = Path(__file__).resolve().parents[3] / "data" / "verification" / "practice_tool_benchmarks.json"
+    raw = json.loads(bench_path.read_text(encoding="utf-8"))
+    rows: list[dict[str, object]] = []
+    as_cap = db.metadata.system_constants.attack_speed_cap
+    crit_mult = db.metadata.system_constants.base_crit_multiplier
+    for case in raw.get("benchmarks", []):
+        cid = str(case["champion_id"])
+        kind = str(case["kind"])
+        tol = float(case.get("tolerance", 0.01))
+        actual_val = 0.0
+        expected_val = 0.0
+        if kind == "mitigation_physical":
+            res = calculate_damage(
+                raw_damage=float(case["raw_damage"]),
+                damage_type=DamageType.PHYSICAL,
+                target_resistance=float(case["armor"]),
+            )
+            actual_val = round(res.final_damage, 4)
+            expected_val = float(case["expected_damage"])
+        elif kind == "yone_crit_cap":
+            eff = compute_effective_stats_snapshot(
+                db.get_champion(cid),
+                kits[cid],
+                level=int(case["level"]),
+                items=db.get_items(list(case["items"])),
+                runes=(),
+                attack_speed_cap=as_cap,
+                base_crit_multiplier=crit_mult,
+            )
+            actual_val = round(eff.effective_crit_chance, 4)  # type: ignore[union-attr]
+            expected_val = float(case["expected_crit_chance"])
+        elif kind == "hwei_qe":
+            sim = simulate_hwei_combo(
+                champion=db.get_champion(cid),
+                kit=kits[cid],  # type: ignore[arg-type]
+                steps=parse_combo_string("QE"),
+                level=int(case["level"]),
+                ranks=HweiSkillRanks(q=4, w=4, e=4, r=3),
+                target=TargetProfile(max_hp=2500.0, armor=0.0, magic_resist=float(case.get("mr", 0.0))),
+                options=SimulationOptions(hwei_qe_lava_seconds=2.5),
+            )
+            actual_val = round(sim.totals.total, 4)
+            expected_val = float(case["expected_damage"])
+        elif kind == "generic_crit_override":
+            eff = compute_effective_stats_snapshot(
+                db.get_champion(cid),
+                kits[cid],
+                level=int(case["level"]),
+                items=db.get_items(list(case["items"])),
+                runes=(),
+                attack_speed_cap=as_cap,
+                base_crit_multiplier=crit_mult,
+            )
+            actual_val = round(eff.effective_crit_chance, 4)  # type: ignore[union-attr]
+            expected_val = float(case["expected_crit_chance"])
+        elif kind == "zeri_cap":
+            eff = compute_effective_stats_snapshot(
+                db.get_champion(cid),
+                kits[cid],
+                level=int(case["level"]),
+                items=db.get_items(list(case["items"])),
+                runes=(),
+                attack_speed_cap=as_cap,
+                base_crit_multiplier=crit_mult,
+            )
+            actual_val = round(eff.effective_attack_speed, 4)  # type: ignore[union-attr]
+            expected_val = float(case["expected_max_as"])
+
+        passed = abs(actual_val - expected_val) <= tol
+        rows.append(
+            {
+                "Benchmark": case["id"],
+                "Description": case["label"],
+                "Expected": expected_val,
+                "Measured": actual_val,
+                "Status": "PASS" if passed else "DRIFT",
+                "Source": case.get("status", "verified_formula"),
+            }
+        )
     return pd.DataFrame(rows)

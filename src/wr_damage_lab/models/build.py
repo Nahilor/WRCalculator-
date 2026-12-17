@@ -13,8 +13,11 @@ from wr_damage_lab.models.stats import StatBlock
 MAX_TOTAL_ITEMS = 6
 MAX_BOOTS_ITEMS = 1
 MAX_NON_BOOTS_ITEMS = 5
+MAX_ENCHANTMENT_ITEMS = 1
 MAX_KEYSTONE_RUNES = 1
 MAX_TOTAL_RUNES = 5
+MAX_PRIMARY_MINOR_RUNES = 3
+MAX_SECONDARY_MINOR_RUNES = 1
 
 
 class BuildValidationError(ValueError):
@@ -22,19 +25,31 @@ class BuildValidationError(ValueError):
 
 
 def validate_build_items(items: Sequence[ItemDefinition]) -> None:
-    """Enforce Wild Rift item slot, uniqueness, and exclusive-group constraints."""
-    if len(items) > MAX_TOTAL_ITEMS:
+    """Enforce Wild Rift item slot, enchantment, uniqueness, and exclusive-group constraints."""
+    boots = [item for item in items if item.is_boots]
+    enchants = [item for item in items if item.is_enchantment]
+    non_boots = [item for item in items if not item.is_boots and not item.is_enchantment]
+
+    if len(boots) + len(non_boots) > MAX_TOTAL_ITEMS:
         raise BuildValidationError(
-            f"A Wild Rift build can have at most {MAX_TOTAL_ITEMS} items, got {len(items)}."
+            f"A Wild Rift build can have at most {MAX_TOTAL_ITEMS} base items (plus 1 boot enchantment), got {len(boots) + len(non_boots)}."
         )
 
-    boots = [item for item in items if item.is_boots]
     if len(boots) > MAX_BOOTS_ITEMS:
         raise BuildValidationError(
             f"A build can include at most {MAX_BOOTS_ITEMS} boots item, got {[b.id for b in boots]}."
         )
 
-    non_boots = [item for item in items if not item.is_boots]
+    if len(enchants) > MAX_ENCHANTMENT_ITEMS:
+        raise BuildValidationError(
+            f"A build can include at most {MAX_ENCHANTMENT_ITEMS} boot enchantment, got {[e.id for e in enchants]}."
+        )
+
+    if enchants and not boots:
+        raise BuildValidationError(
+            f"Boot enchantment {[e.id for e in enchants]} requires equipped boots."
+        )
+
     if len(non_boots) > MAX_NON_BOOTS_ITEMS:
         raise BuildValidationError(
             f"A build can include at most {MAX_NON_BOOTS_ITEMS} non-boots items, got {len(non_boots)}."
@@ -57,7 +72,7 @@ def validate_build_items(items: Sequence[ItemDefinition]) -> None:
 
 
 def validate_build_runes(runes: Sequence[RuneDefinition]) -> None:
-    """Enforce Wild Rift rune uniqueness and keystone limits."""
+    """Enforce Wild Rift rune uniqueness, keystone limit, and 3-primary + 1-secondary tree rules."""
     if len(runes) > MAX_TOTAL_RUNES:
         raise BuildValidationError(
             f"A Wild Rift rune page can have at most {MAX_TOTAL_RUNES} runes, got {len(runes)}."
@@ -65,17 +80,36 @@ def validate_build_runes(runes: Sequence[RuneDefinition]) -> None:
 
     seen_ids: set[str] = set()
     keystones: list[str] = []
+    tree_counts: dict[RuneSlot, int] = {}
     for rune in runes:
         if rune.id in seen_ids:
             raise BuildValidationError(f"Duplicate rune '{rune.id}' is not allowed.")
         seen_ids.add(rune.id)
         if rune.slot == RuneSlot.KEYSTONE:
             keystones.append(rune.id)
+        else:
+            tree_counts[rune.slot] = tree_counts.get(rune.slot, 0) + 1
 
     if len(keystones) > MAX_KEYSTONE_RUNES:
         raise BuildValidationError(
             f"At most {MAX_KEYSTONE_RUNES} keystone rune is allowed, got {keystones}."
         )
+
+    if len(tree_counts) > 2:
+        trees_str = [slot.value for slot in tree_counts]
+        raise BuildValidationError(
+            f"Minor runes can use at most 2 trees (3 primary + 1 secondary), got {trees_str}."
+        )
+    if tree_counts:
+        counts = sorted(tree_counts.values(), reverse=True)
+        if counts[0] > MAX_PRIMARY_MINOR_RUNES:
+            raise BuildValidationError(
+                f"At most {MAX_PRIMARY_MINOR_RUNES} minor runes are allowed in the primary tree."
+            )
+        if len(counts) > 1 and counts[1] > MAX_SECONDARY_MINOR_RUNES:
+            raise BuildValidationError(
+                f"At most {MAX_SECONDARY_MINOR_RUNES} minor rune is allowed in the secondary tree (3+1 rule)."
+            )
 
 
 class AggregatedStats(BaseModel):

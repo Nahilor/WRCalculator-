@@ -10,7 +10,7 @@
       "category": "boots",
       "exclusive_group": "boots",
       "stats": {
-        "attack_speed": 0.30,
+        "attack_speed": 0.3,
         "move_speed_flat": 45.0
       },
       "passives": [
@@ -125,7 +125,7 @@
       "exclusive_group": "boots",
       "stats": {
         "magic_resist": 20.0,
-        "tenacity": 0.30,
+        "tenacity": 0.3,
         "move_speed_flat": 45.0
       },
       "passives": [
@@ -192,7 +192,9 @@
       "stats": {
         "attack_damage": 25.0,
         "flat_armor_pen": 12.0,
-        "pct_armor_pen": [0.06],
+        "pct_armor_pen": [
+          0.06
+        ],
         "move_speed_flat": 45.0
       },
       "passives": [
@@ -216,7 +218,9 @@
         "ability_power": 35.0,
         "mana_regen_pct": 1.0,
         "flat_magic_pen": 18.0,
-        "pct_magic_pen": [0.08],
+        "pct_magic_pen": [
+          0.08
+        ],
         "move_speed_flat": 45.0
       },
       "passives": [
@@ -283,7 +287,7 @@
       "stats": {
         "health": 150.0,
         "magic_resist": 30.0,
-        "tenacity": 0.30,
+        "tenacity": 0.3,
         "move_speed_flat": 45.0
       },
       "passives": [
@@ -304,7 +308,7 @@
       "exclusive_group": null,
       "stats": {
         "attack_damage": 40.0,
-        "attack_speed": 0.30,
+        "attack_speed": 0.3,
         "lifesteal": 0.12
       },
       "passives": [
@@ -334,7 +338,7 @@
       "stats": {
         "attack_damage": 75.0,
         "crit_chance": 0.25,
-        "bonus_crit_damage": 0.30
+        "bonus_crit_damage": 0.3
       },
       "passives": [
         {
@@ -353,7 +357,7 @@
       "category": "physical",
       "exclusive_group": null,
       "stats": {
-        "attack_speed": 0.40,
+        "attack_speed": 0.4,
         "crit_chance": 0.25,
         "move_speed_pct": 0.07
       },
@@ -401,7 +405,9 @@
       "stats": {
         "attack_damage": 35.0,
         "crit_chance": 0.25,
-        "pct_armor_pen": [0.30]
+        "pct_armor_pen": [
+          0.3
+        ]
       },
       "passives": [
         {
@@ -421,7 +427,9 @@
       "exclusive_group": "armor_pen",
       "stats": {
         "attack_damage": 50.0,
-        "pct_armor_pen": [0.35],
+        "pct_armor_pen": [
+          0.35
+        ],
         "ability_haste": 15.0
       },
       "passives": [
@@ -456,8 +464,12 @@
           "description": "Alternating hits grant Light (5-8 Armor & MR, max 3) and Dark (10% Armor & Magic Pen, max 3).",
           "max_stacks": 3,
           "stats_per_stack": {
-            "pct_armor_pen": [0.10],
-            "pct_magic_pen": [0.10]
+            "pct_armor_pen": [
+              0.1
+            ],
+            "pct_magic_pen": [
+              0.1
+            ]
           }
         }
       ],
@@ -496,7 +508,7 @@
       "category": "physical",
       "exclusive_group": null,
       "stats": {
-        "attack_speed": 0.40,
+        "attack_speed": 0.4,
         "crit_chance": 0.25,
         "move_speed_pct": 0.04
       },
@@ -545,9 +557,9 @@
       "category": "physical",
       "exclusive_group": null,
       "stats": {
-        "attack_speed": 0.50,
+        "attack_speed": 0.5,
         "magic_resist": 45.0,
-        "tenacity": 0.20
+        "tenacity": 0.2
       },
       "passives": [
         {
@@ -567,7 +579,7 @@
       "exclusive_group": null,
       "stats": {
         "attack_damage": 50.0,
-        "attack_speed": 0.20,
+        "attack_speed": 0.2,
         "crit_chance": 0.25
       },
       "passives": [
@@ -587,7 +599,7 @@
       "category": "physical",
       "exclusive_group": null,
       "stats": {
-        "attack_speed": 0.40,
+        "attack_speed": 0.4,
         "crit_chance": 0.25,
         "move_speed_pct": 0.04
       },
@@ -610,7 +622,7 @@
       "stats": {
         "attack_damage": 40.0,
         "ability_power": 40.0,
-        "attack_speed": 0.30,
+        "attack_speed": 0.3,
         "move_speed_pct": 0.04
       },
       "passives": [
@@ -726,7 +738,7 @@
       "category": "physical",
       "exclusive_group": null,
       "stats": {
-        "attack_speed": 0.40,
+        "attack_speed": 0.4,
         "crit_chance": 0.25,
         "move_speed_pct": 0.04
       },
@@ -875,7 +887,7 @@
       "stats": {
         "attack_damage": 36.0,
         "health": 333.0,
-        "attack_speed": 0.30,
+        "attack_speed": 0.3,
         "ability_haste": 15.0
       },
       "passives": [
@@ -1027,7 +1039,7 @@
       "exclusive_group": "lifeline",
       "stats": {
         "health": 400.0,
-        "tenacity": 0.20
+        "tenacity": 0.2
       },
       "passives": [
         {
@@ -1121,7 +1133,7 @@
       "stats": {
         "attack_damage": 35.0,
         "health": 400.0,
-        "attack_speed": 0.20,
+        "attack_speed": 0.2,
         "ultimate_haste": 20.0
       },
       "passives": [
@@ -1307,7 +1319,7 @@
       "exclusive_group": null,
       "stats": {
         "ability_power": 80.0,
-        "attack_speed": 0.50,
+        "attack_speed": 0.5,
         "ability_haste": 15.0
       },
       "passives": [
@@ -1509,7 +1521,9 @@
         "ability_power": 80.0,
         "health": 200.0,
         "ability_haste": 10.0,
-        "pct_magic_pen": [0.07]
+        "pct_magic_pen": [
+          0.07
+        ]
       },
       "passives": [
         {
@@ -1569,7 +1583,9 @@
       "exclusive_group": "magic_pen",
       "stats": {
         "ability_power": 95.0,
-        "pct_magic_pen": [0.40]
+        "pct_magic_pen": [
+          0.4
+        ]
       }
     },
     {
@@ -1582,7 +1598,9 @@
       "exclusive_group": "magic_pen",
       "stats": {
         "ability_power": 75.0,
-        "pct_magic_pen": [0.30],
+        "pct_magic_pen": [
+          0.3
+        ],
         "ability_haste": 20.0
       },
       "passives": [
@@ -1604,7 +1622,9 @@
       "stats": {
         "health": 70.0,
         "ability_power": 25.0,
-        "pct_magic_pen": [0.07]
+        "pct_magic_pen": [
+          0.07
+        ]
       },
       "passives": [
         {
@@ -1691,7 +1711,7 @@
       "stats": {
         "ability_power": 60.0,
         "ability_haste": 20.0,
-        "mana_regen_pct": 0.50
+        "mana_regen_pct": 0.5
       },
       "passives": [
         {
@@ -1987,7 +2007,7 @@
       "stats": {
         "health": 700.0,
         "ability_haste": 20.0,
-        "health_regen_pct": 1.50
+        "health_regen_pct": 1.5
       },
       "passives": [
         {
@@ -2059,6 +2079,186 @@
           "name": "Dawnbringer",
           "description": "Immobilizing or being immobilized deals nearby magic damage and reveals champions."
         }
+      ]
+    },
+    {
+      "id": "stasis_enchant",
+      "name": "Stasis Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {},
+      "passives": [
+        {
+          "id": "stasis_active",
+          "name": "Stasis",
+          "description": "Become invulnerable and untargetable for 2.5 seconds (90s CD). Blocks lethal burst combos."
+        }
+      ],
+      "unverified_notes": [
+        "Active cooldown / burst immunity modeled as +25% effective burst mitigation EHP in optimizer."
+      ]
+    },
+    {
+      "id": "quicksilver_enchant",
+      "name": "Quicksilver Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {
+        "tenacity": 0.2
+      },
+      "passives": [
+        {
+          "id": "quicksilver_active",
+          "name": "Quicksilver",
+          "description": "Removes all crowd control and grants CC immunity briefly (60s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Provides cleanse safety against heavy-CC enemy comps."
+      ]
+    },
+    {
+      "id": "gargoyle_enchant",
+      "name": "Gargoyle Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {},
+      "passives": [
+        {
+          "id": "stoneplate_active",
+          "name": "Stoneplate Shield",
+          "description": "Grants a shield equal to 30% max HP (doubled when 3+ enemies are nearby) for 4s (75s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Modeled with base 30% max HP shield in EHP calculations."
+      ]
+    },
+    {
+      "id": "protobelt_enchant",
+      "name": "Protobelt Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {},
+      "passives": [
+        {
+          "id": "protobelt_active",
+          "name": "Fire Bolt Dash",
+          "description": "Dashes forward and fires bolts dealing 75-145 (+0.25 AP) magic damage (60s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Active bolt damage triggers once per fight in simulator."
+      ]
+    },
+    {
+      "id": "locket_enchant",
+      "name": "Locket Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {},
+      "passives": [
+        {
+          "id": "locket_active",
+          "name": "Shield Pulse",
+          "description": "Shields self and nearby allies for 120-400 damage for 2.5s (60s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Boosts EHP and support utility score cleanly."
+      ]
+    },
+    {
+      "id": "meteor_enchant",
+      "name": "Meteor Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {},
+      "passives": [
+        {
+          "id": "meteor_active",
+          "name": "Meteor Impact",
+          "description": "Calls down a meteor after 2.5s dealing 25% target max HP magic damage in a zone (90s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Active zone damage triggers once per fight when equipped."
+      ]
+    },
+    {
+      "id": "repulsor_enchant",
+      "name": "Repulsor Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {},
+      "passives": [
+        {
+          "id": "repulsor_active",
+          "name": "Repulse",
+          "description": "Knocks nearby enemies back and interrupts channels, improving survivability vs divers (60s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Peel safety modeled as +10% survivability EHP against melee dive."
+      ]
+    },
+    {
+      "id": "glorious_enchant",
+      "name": "Glorious Enchant",
+      "patch_version": "7.3h",
+      "cost": 500,
+      "is_boots": false,
+      "is_enchantment": true,
+      "tier": 3,
+      "category": "enchantment",
+      "exclusive_group": "boot_enchantment",
+      "stats": {
+        "move_speed_pct": 0.15
+      },
+      "passives": [
+        {
+          "id": "glorious_active",
+          "name": "Glory Sprint",
+          "description": "Surges forward with +75% movement speed and emits an engage shockwave slow (45s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Active engage speed bonus approximated in Mobility/Gap-close utility."
       ]
     }
   ]

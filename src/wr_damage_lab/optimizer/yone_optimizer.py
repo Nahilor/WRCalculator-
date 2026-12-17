@@ -45,6 +45,7 @@ from wr_damage_lab.optimizer.team_comp import (
     ANTI_HEAL_ITEMS,
     ANTI_SHIELD_ITEMS,
     enemy_counter_bonus_score,
+    recommend_boot_enchantment,
 )
 from wr_damage_lab.simulator import (
     ComboSimulationResult,
@@ -89,7 +90,96 @@ def score_simulation(
         return result.totals.total
     if objective == OptimizationObjective.SUSTAIN_DUELIST:
         return result.dps * 1.25
+    if objective == OptimizationObjective.DUEL_SURVIVAL:
+        return result.dps
+    if objective == OptimizationObjective.ENCHANTER_UTILITY:
+        return result.totals.total * 0.45
     raise ValueError(f"Unsupported objective: {objective}")
+
+
+def _compute_support_utility_score(
+    agg: AggregatedStats,
+    item_ids: set[str],
+    eff_ap: float,
+    avg_ehp: float,
+) -> float:
+    """Estimate enchanter shield/heal utility output for support optimization."""
+    hsp_mult = 1.0 + max(0.0, agg.heal_and_shield_power)
+    base_kit_utility = 320.0 + 0.65 * eff_ap + 0.12 * agg.bonus_health
+    item_utility = 0.0
+    if "ardent_censer" in item_ids:
+        item_utility += 250.0
+    if "staff_of_flowing_water" in item_ids:
+        item_utility += 250.0
+    if "harmonic_echo" in item_ids:
+        item_utility += 290.0 + 0.10 * eff_ap
+    if "redemption" in item_ids:
+        item_utility += 310.0
+    if "imperial_mandate" in item_ids:
+        item_utility += 220.0
+    if "locket_enchant" in item_ids:
+        item_utility += 260.0
+    return (base_kit_utility * hsp_mult) + item_utility + agg.ability_haste * 6.0 + 0.05 * avg_ehp
+
+
+def _candidate_minor_rune_pages(
+    prefers_ap: bool,
+    style: CombatStyle,
+    rune_catalog: Sequence[RuneDefinition],
+) -> list[list[RuneDefinition]]:
+    """Build curated legal Wild Rift 3-primary + 1-secondary minor rune pages."""
+    by_id = {r.id: r for r in rune_catalog if r.slot != RuneSlot.KEYSTONE}
+    if not by_id:
+        return []
+
+    if prefers_ap:
+        prim_sets = [
+            ["scorch", "transcendence", "gathering_storm"],
+            ["scorch", "absolute_focus", "gathering_storm"],
+            ["cheap_shot", "eyeball_collector", "tyrant"],
+            ["brutal", "giant_slayer", "coup_de_grace"],
+        ]
+        sec_pool = ["coup_de_grace", "giant_slayer", "sudden_impact", "eyeball_collector", "manaflow_band", "overgrowth"]
+    elif style == CombatStyle.TANK_VANGUARD:
+        prim_sets = [
+            ["courage_of_the_colossus", "bone_plating", "overgrowth"],
+            ["font_of_life", "second_wind", "overgrowth"],
+            ["brutal", "giant_slayer", "coup_de_grace"],
+        ]
+        sec_pool = ["transcendence", "triumph", "giant_slayer", "perseverance"]
+    elif style == CombatStyle.ABILITY_ASSASSIN:
+        prim_sets = [
+            ["sudden_impact", "eyeball_collector", "tyrant"],
+            ["sudden_impact", "hubris", "eyeball_collector"],
+            ["brutal", "giant_slayer", "coup_de_grace"],
+        ]
+        sec_pool = ["coup_de_grace", "transcendence", "scorch", "bone_plating"]
+    else:
+        prim_sets = [
+            ["brutal", "legend_alacrity", "coup_de_grace"],
+            ["brutal", "giant_slayer", "coup_de_grace"],
+            ["brutal", "legend_bloodline", "last_stand"],
+            ["sudden_impact", "eyeball_collector", "tyrant"],
+        ]
+        sec_pool = ["sudden_impact", "eyeball_collector", "transcendence", "gathering_storm", "bone_plating", "overgrowth"]
+
+    pages: list[list[RuneDefinition]] = []
+    seen_keys: set[tuple[str, ...]] = set()
+    for p_ids in prim_sets:
+        prim = [by_id[rid] for rid in p_ids if rid in by_id]
+        if len(prim) != 3:
+            continue
+        prim_slots = {r.slot for r in prim}
+        for s_id in sec_pool:
+            sec = by_id.get(s_id)
+            if sec is None or sec.slot in prim_slots:
+                continue
+            page = [*prim, sec]
+            key = tuple(sorted(r.id for r in page))
+            if key not in seen_keys:
+                seen_keys.add(key)
+                pages.append(page)
+    return pages[:14]
 
 
 def compute_build_ehp(
@@ -131,6 +221,14 @@ def compute_build_ehp(
         mag_shield += 10.0 + (110.0 / 14.0) * (level - 1) + 0.05 * hp_pool
     if "kaenic_rookern" in item_ids:
         mag_shield += 50.0 + (100.0 / 14.0) * (level - 1) + 0.14 * hp_pool
+    if "gargoyle_enchant" in item_ids:
+        gargoyle = 0.30 * hp_pool
+        phys_shield += gargoyle
+        mag_shield += gargoyle
+    if "locket_enchant" in item_ids:
+        locket = 120.0 + (280.0 / 14.0) * (level - 1)
+        phys_shield += locket
+        mag_shield += locket
 
     sustain_heal = 0.0
     if sim is not None:
@@ -155,6 +253,15 @@ def compute_build_ehp(
         # Cauterize stores 30% of post-mitigation burst as a bleed cleared on takedowns.
         phys_ehp *= 1.15
         mag_ehp *= 1.15
+    if "stasis_enchant" in item_ids:
+        phys_ehp *= 1.25
+        mag_ehp *= 1.25
+    elif "quicksilver_enchant" in item_ids:
+        phys_ehp *= 1.12
+        mag_ehp *= 1.12
+    elif "repulsor_enchant" in item_ids:
+        phys_ehp *= 1.10
+        mag_ehp *= 1.10
 
     return phys_ehp, mag_ehp
 
@@ -183,7 +290,7 @@ def _generate_valid_loadouts(
 ) -> list[list[ItemDefinition]]:
     """Enumerate all valid Wild Rift loadouts via constraint-pruned backtracking."""
     fixed_boots = [item for item in fixed_items if item.is_boots]
-    fixed_core = [item for item in fixed_items if not item.is_boots]
+    fixed_core = [item for item in fixed_items if not item.is_boots and not item.is_enchantment]
 
     if len(fixed_core) > config.num_core_items:
         raise BuildValidationError(
@@ -423,8 +530,15 @@ def _evaluate_loadout(
         q_cd = h_eff.q_cooldown
     elif is_generic_kit(kit):
         g_ranks = GenericSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
-        g_eff = apply_generic_stats(agg, kit, ranks=g_ranks, item_ids=item_ids)
-        eff_crit = agg.crit_chance
+        g_eff = apply_generic_stats(
+            agg,
+            kit,
+            ranks=g_ranks,
+            item_ids=item_ids,
+            champion_stacks=sim_options.champion_stacks,
+            assume_stacked=sim_options.assume_stacked_items,
+        )
+        eff_crit = g_eff.effective_crit_chance
         eff_ad = g_eff.effective_total_ad
         eff_ap = g_eff.effective_ap
         q_cd = g_eff.q_cooldown
@@ -533,6 +647,23 @@ def _evaluate_loadout(
     capped_ehp = min(threat_ehp, 11000.0) + 0.25 * max(0.0, threat_ehp - 11000.0)
 
     goal_bonus = 0.0
+    duel_margin: float | None = None
+    support_util = _compute_support_utility_score(agg, item_ids, eff_ap, avg_ehp)
+
+    if config.enemy_incoming_dps > 0.0:
+        enemy_p = config.enemy_damage_phys_share
+        enemy_m = max(0.0, 1.0 - enemy_p)
+        duel_denom = enemy_p + enemy_m
+        duel_ehp = (enemy_p * phys_ehp + enemy_m * mag_ehp) / duel_denom if duel_denom > 0.0 else avg_ehp
+        # incoming_dps is benchmarked at ~100 avg resistance baseline (0.50 mit factor -> divide EHP by ~2*dps or use pre-mitigation incoming DPS directly)
+        survive_time_s = duel_ehp / max(1.0, config.enemy_incoming_dps)
+        kill_time_s = (
+            sim.time_to_kill
+            if (sim.target_killed and sim.time_to_kill is not None)
+            else (target.resolved_current_hp() / max(1.0, sim.dps))
+        )
+        duel_margin = round(survive_time_s - kill_time_s, 3)
+
     if config.objective == OptimizationObjective.BALANCED_BRUISER:
         goal_bonus += 0.24 * capped_ehp
     elif config.objective == OptimizationObjective.ANTI_TANK and len(loadout) >= 2:
@@ -543,10 +674,19 @@ def _evaluate_loadout(
         goal_bonus += agg.ability_haste * 18.0
     elif config.objective == OptimizationObjective.SUSTAIN_DUELIST:
         goal_bonus += 0.14 * capped_ehp + agg.lifesteal * 2500.0 + agg.omnivamp * 3000.0
+    elif config.objective == OptimizationObjective.DUEL_SURVIVAL:
+        if duel_margin is not None:
+            goal_bonus += duel_margin * 500.0 + 0.12 * capped_ehp
+        else:
+            goal_bonus += 0.20 * capped_ehp + sim.dps * 1.15
+    elif config.objective == OptimizationObjective.ENCHANTER_UTILITY:
+        goal_bonus += support_util * 3.0
 
     counter_bonus = enemy_counter_bonus_score(item_ids, config) if len(loadout) >= 2 else 0.0
     final_score = base_score + goal_bonus + config.survivability_weight * threat_ehp + counter_bonus
     resolved_keystone = keystone or next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
+    minor_runes_used = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
+    enchant_item = next((i for i in loadout if i.is_enchantment), None)
 
     return BuildRecommendation(
         rank=0,
@@ -554,6 +694,10 @@ def _evaluate_loadout(
         item_names=[item.name for item in loadout],
         keystone_id=resolved_keystone.id if resolved_keystone else None,
         keystone_name=resolved_keystone.name if resolved_keystone else None,
+        minor_rune_ids=[r.id for r in minor_runes_used],
+        minor_rune_names=[r.name for r in minor_runes_used],
+        enchantment_id=enchant_item.id if enchant_item else None,
+        enchantment_name=enchant_item.name if enchant_item else None,
         total_gold_cost=sim.total_gold_cost,
         score=final_score,
         effective_crit_chance=eff_crit,
@@ -567,6 +711,8 @@ def _evaluate_loadout(
         physical_ehp=phys_ehp,
         magical_ehp=mag_ehp,
         average_ehp=avg_ehp,
+        support_utility_score=round(support_util, 1),
+        duel_win_margin_seconds=duel_margin,
         simulation=sim,
     )
 
@@ -878,7 +1024,10 @@ def _optimize_single_rune_page(
         if item.id not in excluded and (allowed_ids is None or item.id in allowed_ids)
     ]
     boots_pool = [item for item in candidates if item.is_boots]
-    core_pool = sorted((item for item in candidates if not item.is_boots), key=lambda i: i.id)
+    core_pool = sorted(
+        (item for item in candidates if not item.is_boots and not item.is_enchantment),
+        key=lambda i: i.id,
+    )
 
     recommendations: list[BuildRecommendation] = []
     evaluated = 0
@@ -886,7 +1035,11 @@ def _optimize_single_rune_page(
     search_cfg = _search_proxy_config(cfg) if cfg.beam_width is not None else cfg
     use_proxy = search_cfg is not cfg
     keystone = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
-    crit_mult = kit.passive.crit_chance_multiplier if is_yone_kit(kit) else 1.0
+    crit_mult = (
+        kit.passive.crit_chance_multiplier
+        if is_yone_kit(kit)
+        else (2.0 if kit.champion_id == "yasuo" else 1.0)
+    )
 
     def _cached_eval(trial: Sequence[ItemDefinition], active_cfg: OptimizerConfig | None = None) -> BuildRecommendation:
         nonlocal evaluated
@@ -928,7 +1081,7 @@ def _optimize_single_rune_page(
 
     # Staged beam search with solo-item shortlisting on large pools + crit-feasibility pruning
     fixed_boots = [item for item in fixed_items if item.is_boots]
-    fixed_core = [item for item in fixed_items if not item.is_boots]
+    fixed_core = [item for item in fixed_items if not item.is_boots and not item.is_enchantment]
     if len(fixed_core) > cfg.num_core_items:
         raise BuildValidationError(
             f"Fixed non-boots items ({len(fixed_core)}) exceed num_core_items ({cfg.num_core_items})."
@@ -1146,15 +1299,64 @@ def optimize_champion_build(
 
     all_recs.sort(key=lambda r: r.score, reverse=True)
 
-    # Hydrate full DamageEvent timelines only for the top_k winners
+    # Hydrate full DamageEvent timelines only for the top_k winners (and optimize minor runes if enabled)
     catalog_map = {item.id: item for item in item_catalog}
     ks_map = {r.id: r for r in (rune_catalog or runes) if r.slot == RuneSlot.KEYSTONE}
     minor_base = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
+
+    best_minor_by_ks: dict[str | None, list[RuneDefinition]] = {}
+    if cfg.optimize_minor_runes and rune_catalog and all_recs:
+        prefers_ap_opt = _kit_is_ap_primary(kit)
+        style_opt = classify_combat_style(kit)
+        minor_pages = _candidate_minor_rune_pages(prefers_ap_opt, style_opt, rune_catalog)
+        if minor_base and minor_base not in minor_pages:
+            minor_pages = [minor_base, *minor_pages]
+        for rec in all_recs[: min(3, len(all_recs))]:
+            ks_key = rec.keystone_id
+            if ks_key in best_minor_by_ks:
+                continue
+            ks_obj = ks_map.get(ks_key) if ks_key else None
+            probe_items = [catalog_map[iid] for iid in rec.item_ids]
+            best_score = -1e18
+            best_page = minor_base
+            for m_page in minor_pages:
+                total_evaluated += 1
+                trial_runes = ([ks_obj] if ks_obj else []) + m_page
+                probe = _evaluate_loadout(
+                    probe_items,
+                    champion=champion,
+                    kit=kit,
+                    steps=steps,
+                    level=level,
+                    runes=trial_runes,
+                    ranks=skill_ranks,
+                    target=target_profile,
+                    sim_options=opts,
+                    config=cfg,
+                    keystone=ks_obj,
+                    collect_events=False,
+                )
+                if probe.score > best_score:
+                    best_score = probe.score
+                    best_page = m_page
+            best_minor_by_ks[ks_key] = best_page
+
+    rec_enchant_id: str | None = None
+    rec_enchant_name: str | None = None
+    if cfg.include_enchantment:
+        rec_enchant_id, rec_enchant_name = recommend_boot_enchantment(
+            classify_combat_style(kit),
+            prefers_ap=_kit_is_ap_primary(kit),
+            phys_threat_share=cfg.physical_threat_share,
+            objective=cfg.objective,
+        )
+
     top_recs: list[BuildRecommendation] = []
     for idx, rec in enumerate(all_recs[: cfg.top_k], start=1):
         winner_items = [catalog_map[iid] for iid in rec.item_ids]
         ks_obj = ks_map.get(rec.keystone_id) if rec.keystone_id else None
-        winner_runes = ([ks_obj] if ks_obj else []) + minor_base
+        chosen_minor = best_minor_by_ks.get(rec.keystone_id, minor_base)
+        winner_runes = ([ks_obj] if ks_obj else []) + chosen_minor
         hydrated = _evaluate_loadout(
             winner_items,
             champion=champion,
@@ -1169,7 +1371,13 @@ def optimize_champion_build(
             keystone=ks_obj,
             collect_events=True,
         )
-        top_recs.append(hydrated.model_copy(update={"rank": idx}))
+        update_fields: dict[str, object] = {"rank": idx}
+        if not hydrated.enchantment_id and rec_enchant_id:
+            update_fields["enchantment_id"] = rec_enchant_id
+            update_fields["enchantment_name"] = rec_enchant_name
+        top_recs.append(hydrated.model_copy(update=update_fields))
+    top_recs.sort(key=lambda r: r.score, reverse=True)
+    top_recs = [r.model_copy(update={"rank": i}) for i, r in enumerate(top_recs, start=1)]
 
     # Sample up to 60 top diverse builds for Damage vs. Survivability Pareto visualization
     pareto_points = [
@@ -1192,6 +1400,8 @@ def optimize_champion_build(
         elapsed_ms=round(elapsed_ms, 2),
         recommendations=top_recs,
         pareto_points=pareto_points,
+        recommended_enchant_id=rec_enchant_id,
+        recommended_enchant_name=rec_enchant_name,
     )
 
 
@@ -1287,7 +1497,9 @@ def optimize_champion_build_progression(
     pool = [
         item
         for item in item_catalog
-        if item.id not in excluded and (allowed_ids is None or item.id in allowed_ids)
+        if not item.is_enchantment
+        and item.id not in excluded
+        and (allowed_ids is None or item.id in allowed_ids)
     ]
 
     chosen: list[ItemDefinition] = []

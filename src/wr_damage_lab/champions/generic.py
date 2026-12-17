@@ -4,6 +4,10 @@ from collections.abc import Sequence
 
 from pydantic import BaseModel, Field
 
+from wr_damage_lab.champions.bespoke_mechanics import (
+    compute_generic_stat_override,
+    resolve_champion_stacks,
+)
 from wr_damage_lab.champions.generic_kit import (
     DamageComponentSpec,
     GenericAbilitySpec,
@@ -11,6 +15,7 @@ from wr_damage_lab.champions.generic_kit import (
 )
 from wr_damage_lab.champions.yone import TargetProfile
 from wr_damage_lab.engine import (
+    CritConfig,
     CritMode,
     DamageComponentInput,
     DamageModifiers,
@@ -42,6 +47,12 @@ class GenericEffectiveStats(BaseModel):
     w_cooldown: float
     e_cooldown: float
     r_cooldown: float
+    effective_crit_chance: float = 0.0
+    crit_damage_modifier: float = 1.0
+    effective_attack_speed: float = 0.0
+    frost_shot_efficiency: float = 0.0
+    effective_lifesteal: float = 0.0
+    champion_stacks_used: int = 0
 
 
 def _pick_rank(values: Sequence[float], rank: int, *, level: int = 15, scale_by_level: bool = False) -> float:
@@ -79,12 +90,31 @@ def apply_generic_stats(
     item_ids: set[str] | None = None,
     ad_pct_buff: float = 0.0,
     ap_pct_buff: float = 0.0,
+    champion_stacks: int | None = None,
+    assume_stacked: bool = True,
+    extra_bonus_ad: float = 0.0,
 ) -> GenericEffectiveStats:
-    """Apply universal Wild Rift item AD/AP conversions and cooldown reductions."""
+    """Apply universal Wild Rift item AD/AP conversions and champion passive overrides."""
     r = ranks or GenericSkillRanks()
     equipped = item_ids or set()
+    override = compute_generic_stat_override(
+        kit.champion_id,
+        stats,
+        champion_stacks=champion_stacks,
+        assume_stacked=assume_stacked,
+    )
+    stacks_used = resolve_champion_stacks(
+        kit.champion_id,
+        level=stats.level,
+        override_stacks=champion_stacks,
+        assume_stacked=assume_stacked,
+    )
 
-    extra_ad = 0.0
+    raw_crit = (stats.crit_chance + override.extra_crit_chance) * override.crit_chance_multiplier
+    eff_crit = min(1.0, max(0.0, raw_crit))
+    excess_crit_ad = max(0.0, raw_crit - 1.0) * 100.0 * override.excess_crit_ad_per_pct
+
+    extra_ad = override.extra_ad + excess_crit_ad + extra_bonus_ad
     if "steraks_gage" in equipped:
         extra_ad += stats.base_ad * 0.50
     if "overlords_bloodmail" in equipped:
@@ -92,17 +122,23 @@ def apply_generic_stats(
     if "manamune" in equipped:
         extra_ad += stats.bonus_mana * 0.02
 
-    extra_ap = 0.0
+    extra_ap = override.extra_ap
     if "seraphs_embrace" in equipped:
         extra_ap += 0.03 * stats.total_mana
     if "riftmaker" in equipped:
         extra_ap += 0.02 * stats.bonus_health
 
-    raw_total_ad = (stats.base_ad + stats.bonus_ad + extra_ad) * (1.0 + ad_pct_buff)
+    raw_total_ad = (stats.base_ad + stats.bonus_ad + extra_ad) * (1.0 + ad_pct_buff + override.ad_pct_mult)
     eff_bonus_ad = max(0.0, raw_total_ad - stats.base_ad)
 
     raw_ap = (stats.ability_power + extra_ap) * (1.0 + ap_pct_buff)
     eff_ap = raw_ap * 1.30 if "rabadons_deathcap" in equipped else raw_ap
+
+    eff_as = (
+        override.override_total_attack_speed
+        if override.override_total_attack_speed is not None
+        else stats.total_attack_speed
+    )
 
     ah = stats.ability_haste
     ult_ah = stats.ability_haste + stats.ultimate_haste
@@ -127,6 +163,12 @@ def apply_generic_stats(
         w_cooldown=w_cd,
         e_cooldown=e_cd,
         r_cooldown=r_cd,
+        effective_crit_chance=eff_crit,
+        crit_damage_modifier=override.crit_damage_modifier,
+        effective_attack_speed=eff_as,
+        frost_shot_efficiency=override.frost_shot_efficiency,
+        effective_lifesteal=stats.lifesteal + override.override_lifesteal_bonus,
+        champion_stacks_used=stacks_used,
     )
 
 
@@ -144,6 +186,9 @@ class GenericChampionCalculator:
         base_crit_multiplier: float = 2.0,
         ad_pct_buff: float = 0.0,
         ap_pct_buff: float = 0.0,
+        champion_stacks: int | None = None,
+        assume_stacked: bool = True,
+        extra_bonus_ad: float = 0.0,
     ) -> None:
         self.kit = kit
         self.ranks = ranks or GenericSkillRanks()
@@ -157,6 +202,9 @@ class GenericChampionCalculator:
             item_ids=self.item_ids,
             ad_pct_buff=ad_pct_buff,
             ap_pct_buff=ap_pct_buff,
+            champion_stacks=champion_stacks,
+            assume_stacked=assume_stacked,
+            extra_bonus_ad=extra_bonus_ad,
         )
 
     def _on_hit_components(
@@ -238,7 +286,31 @@ class GenericChampionCalculator:
                     modifiers=mods,
                 )
             )
+
+        if self.kit.champion_id == "kindred" and self.effective_stats.champion_stacks_used > 0:
+            kindred_pct = 0.01 * min(15, self.effective_stats.champion_stacks_used)
+            comps.append(
+                DamageComponentInput.model_construct(
+                    label="onhit_mark_of_the_kindred",
+                    raw_damage=kindred_pct * target.resolved_current_hp(),
+                    damage_type=DamageType.PHYSICAL,
+                    target_resistance=target.armor,
+                    penetration=s.to_penetration_profile(DamageType.PHYSICAL),
+                    crit=None,
+                    modifiers=mods,
+                )
+            )
         return comps
+
+    def _effective_crit_config(self, mode: CritMode) -> CritConfig:
+        s = self.effective_stats.base_stats
+        return CritConfig.model_construct(
+            crit_chance=self.effective_stats.effective_crit_chance,
+            base_crit_multiplier=self.base_crit_multiplier,
+            bonus_crit_damage=s.bonus_crit_damage,
+            crit_damage_modifier=self.effective_stats.crit_damage_modifier,
+            mode=mode,
+        )
 
     def basic_attack(
         self,
@@ -247,14 +319,22 @@ class GenericChampionCalculator:
         crit_mode: CritMode = CritMode.EXPECTED,
         modifiers: DamageModifiers | None = None,
     ) -> MixedDamageResult:
-        """Compute basic attack damage including crit and deterministic on-hits."""
+        """Compute basic attack damage including crit, champion overrides, and on-hits."""
         mods = modifiers if modifiers is not None else _DEFAULT_MODIFIERS
         s = self.effective_stats.base_stats
-        crit_cfg = s.to_crit_config(base_crit_multiplier=self.base_crit_multiplier, mode=crit_mode)
+        eff = self.effective_stats
+        raw_aa = eff.effective_total_ad
+        if eff.frost_shot_efficiency > 0.0:
+            if crit_mode != CritMode.NONE:
+                bonus_crit_ratio = max(0.0, self.base_crit_multiplier + s.bonus_crit_damage - 1.0)
+                raw_aa *= 1.0 + eff.frost_shot_efficiency * eff.effective_crit_chance * bonus_crit_ratio
+            crit_cfg = self._effective_crit_config(CritMode.NONE)
+        else:
+            crit_cfg = self._effective_crit_config(crit_mode)
         components = [
             DamageComponentInput.model_construct(
                 label="basic_attack",
-                raw_damage=self.effective_stats.effective_total_ad,
+                raw_damage=raw_aa,
                 damage_type=DamageType.PHYSICAL,
                 target_resistance=target.armor,
                 penetration=s.to_penetration_profile(DamageType.PHYSICAL),
@@ -298,11 +378,7 @@ class GenericChampionCalculator:
         if spec.max_missing_hp_multiplier > 1.0:
             raw *= 1.0 + (spec.max_missing_hp_multiplier - 1.0) * missing_pct
 
-        crit_cfg = (
-            s.to_crit_config(base_crit_multiplier=self.base_crit_multiplier, mode=crit_mode)
-            if spec.can_crit
-            else None
-        )
+        crit_cfg = self._effective_crit_config(crit_mode) if spec.can_crit else None
         return DamageComponentInput.model_construct(
             label=spec.label or "ability",
             raw_damage=max(0.0, raw),
@@ -340,6 +416,44 @@ class GenericChampionCalculator:
             )
             if spec.applies_on_hit:
                 apply_on_hit = True
+        stacks = self.effective_stats.champion_stacks_used
+        if stacks > 0:
+            if self.kit.champion_id == "nasus" and ability.slot == "q":
+                comps.append(
+                    DamageComponentInput.model_construct(
+                        label="siphoning_strike_stacks",
+                        raw_damage=float(stacks),
+                        damage_type=DamageType.PHYSICAL,
+                        target_resistance=target.armor,
+                        penetration=self.effective_stats.base_stats.to_penetration_profile(DamageType.PHYSICAL),
+                        crit=None,
+                        modifiers=mods,
+                    )
+                )
+            elif self.kit.champion_id == "smolder" and ability.slot == "q":
+                comps.append(
+                    DamageComponentInput.model_construct(
+                        label="dragon_practice_q",
+                        raw_damage=0.40 * stacks,
+                        damage_type=DamageType.MAGICAL,
+                        target_resistance=target.magic_resist,
+                        penetration=self.effective_stats.base_stats.to_penetration_profile(DamageType.MAGICAL),
+                        crit=None,
+                        modifiers=mods,
+                    )
+                )
+            elif self.kit.champion_id == "aurelion_sol" and ability.slot == "r":
+                comps.append(
+                    DamageComponentInput.model_construct(
+                        label="stardust_r_scaling",
+                        raw_damage=0.50 * stacks,
+                        damage_type=DamageType.MAGICAL,
+                        target_resistance=target.magic_resist,
+                        penetration=self.effective_stats.base_stats.to_penetration_profile(DamageType.MAGICAL),
+                        crit=None,
+                        modifiers=mods,
+                    )
+                )
         if apply_on_hit:
             comps.extend(self._on_hit_components(target, mods))
         if not comps:

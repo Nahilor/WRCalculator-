@@ -26,6 +26,7 @@ from wr_damage_lab.simulator.models import (
 from wr_damage_lab.simulator.yone_simulator import (
     SimulationOptions,
     _level_scale,
+    enchantment_active_burst_damage,
     prestacked_item_bonus_stats,
     static_build_bonus_stats,
 )
@@ -71,6 +72,7 @@ class _HweiCombatState:
         self.malignance_shred_until = -1.0
         self.liandrys_first_hit_at: float | None = None
         self.riftmaker_first_hit_at: float | None = None
+        self.enchant_triggered = False
 
         self.comet_ready_at = 0.0
         self.electrocute_hits: list[float] = []
@@ -353,6 +355,20 @@ class _HweiComboExecutor:
 
             if "riftmaker" in self.item_ids and self.state.riftmaker_first_hit_at is None:
                 self.state.riftmaker_first_hit_at = self.elapsed
+
+        if not self.state.enchant_triggered and (
+            "protobelt_enchant" in self.item_ids or "meteor_enchant" in self.item_ids
+        ):
+            self.state.enchant_triggered = True
+            extra_m += enchantment_active_burst_damage(
+                self.item_ids,
+                level=self.level,
+                effective_ap=ap,
+                target_max_hp=target.max_hp,
+                target_mr=target.magic_resist,
+                mag_pen=mag_pen,
+                modifiers=mods,
+            )
 
             if is_ability and "horizon_focus" in self.item_ids:
                 self.state.horizon_active = True
