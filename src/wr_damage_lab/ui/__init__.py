@@ -3,8 +3,11 @@
 from wr_damage_lab.ui.helpers import (
     COMBO_PRESETS,
     GENERIC_COMBO_PRESETS,
+    OBJECTIVE_LABELS,
     TARGET_PRESETS,
     action_breakdown_dataframe,
+    analyze_ui_enemy_champion,
+    analyze_ui_enemy_team,
     compute_effective_stats_snapshot,
     format_stat_badges,
     get_icon_data_uri,
@@ -22,8 +25,11 @@ from wr_damage_lab.ui.helpers import (
 __all__ = [
     "COMBO_PRESETS",
     "GENERIC_COMBO_PRESETS",
+    "OBJECTIVE_LABELS",
     "TARGET_PRESETS",
     "action_breakdown_dataframe",
+    "analyze_ui_enemy_champion",
+    "analyze_ui_enemy_team",
     "compute_effective_stats_snapshot",
     "format_stat_badges",
     "get_icon_data_uri",

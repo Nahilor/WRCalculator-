@@ -35,10 +35,14 @@ from wr_damage_lab.models import (
 from wr_damage_lab.optimizer import (
     BuildProgressionResult,
     ChampionLeaderboardResult,
+    EnemyChampionAnalysis,
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
+    TeamCompAnalysis,
     WeightedTarget,
+    analyze_enemy_champion,
+    analyze_enemy_team,
     champion_archetype,
     compute_build_ehp,
     kit_prefers_ap,
@@ -629,6 +633,40 @@ def run_ui_simulation(
     return eff_stats, sim
 
 
+OBJECTIVE_LABELS: dict[str, str] = {
+    OptimizationObjective.TOTAL_DAMAGE.value: "Max Total Damage",
+    OptimizationObjective.DPS.value: "Max DPS",
+    OptimizationObjective.GOLD_EFFICIENCY.value: "Best Damage / 1000g",
+    OptimizationObjective.BURST_TTK.value: "Fastest Kill (TTK)",
+    OptimizationObjective.BALANCED_BRUISER.value: "Balanced Bruiser (Damage + EHP)",
+    OptimizationObjective.ANTI_TANK.value: "Anti-Tank / Tank Shred",
+    OptimizationObjective.ABILITY_HASTE.value: "Ability Haste / Spell Rotation",
+    OptimizationObjective.SUSTAIN_DUELIST.value: "Sustain Duelist (DPS + Healing)",
+}
+
+
+def analyze_ui_enemy_champion(
+    db: GameDatabase,
+    kits: dict[str, ChampionKit],
+    enemy_id: str,
+    *,
+    enemy_level: int = 15,
+) -> EnemyChampionAnalysis:
+    """Return champion-specific target & threat profile for UI 1v1 matchup optimization."""
+    return analyze_enemy_champion(db.get_champion(enemy_id), kits[enemy_id], enemy_level=enemy_level)
+
+
+def analyze_ui_enemy_team(
+    db: GameDatabase,
+    kits: dict[str, ChampionKit],
+    enemy_ids: Sequence[str],
+    *,
+    enemy_level: int = 15,
+) -> TeamCompAnalysis:
+    """Return aggregated threat breakdown & per-champion targets for UI enemy comp optimization."""
+    return analyze_enemy_team(enemy_ids, db.champions, kits, enemy_level=enemy_level)
+
+
 def run_ui_optimization(
     db: GameDatabase,
     kit: ChampionKit,
@@ -650,6 +688,11 @@ def run_ui_optimization(
     min_physical_ehp: float = 0.0,
     min_magical_ehp: float = 0.0,
     survivability_weight: float = 0.0,
+    physical_threat_share: float = 0.5,
+    magical_threat_share: float = 0.5,
+    enemy_heal_threat_count: int = 0,
+    enemy_shield_threat_count: int = 0,
+    champion_focus_id: str | None = None,
     fight_duration_seconds: float | None = None,
     include_e: bool = True,
     include_r: bool = True,
@@ -686,6 +729,11 @@ def run_ui_optimization(
             min_physical_ehp=min_physical_ehp,
             min_magical_ehp=min_magical_ehp,
             survivability_weight=survivability_weight,
+            physical_threat_share=physical_threat_share,
+            magical_threat_share=magical_threat_share,
+            enemy_heal_threat_count=enemy_heal_threat_count,
+            enemy_shield_threat_count=enemy_shield_threat_count,
+            champion_focus_id=champion_focus_id,
             fight_duration_seconds=fight_duration_seconds,
             include_e=include_e,
             include_r=include_r,
@@ -715,6 +763,11 @@ def run_ui_progression(
     include_e: bool = True,
     include_r: bool = True,
     survivability_weight: float = 0.0,
+    physical_threat_share: float = 0.5,
+    magical_threat_share: float = 0.5,
+    enemy_heal_threat_count: int = 0,
+    enemy_shield_threat_count: int = 0,
+    target_weights: list[WeightedTarget] | None = None,
     scale_target_by_level: bool = True,
     champion_id: str | None = None,
 ) -> BuildProgressionResult:
@@ -742,6 +795,11 @@ def run_ui_progression(
             include_e=include_e,
             include_r=include_r,
             survivability_weight=survivability_weight,
+            physical_threat_share=physical_threat_share,
+            magical_threat_share=magical_threat_share,
+            enemy_heal_threat_count=enemy_heal_threat_count,
+            enemy_shield_threat_count=enemy_shield_threat_count,
+            target_weights=target_weights,
         ),
     )
 

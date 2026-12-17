@@ -23,9 +23,12 @@ from wr_damage_lab.optimizer import (
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
+    analyze_enemy_champion,
+    analyze_enemy_team,
     champion_archetype,
     kit_prefers_ap,
     optimize_champion_build,
+    optimize_champion_build_progression,
     rank_strongest_champions,
 )
 from wr_damage_lab.simulator import (
@@ -314,9 +317,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument(
         "--pool",
-        choices=["auto", "physical", "magical", "bruiser", "all"],
+        choices=["auto", "physical", "magical", "bruiser", "ap_bruiser", "all"],
         default="auto",
         help="Item pool for optimizer (default: auto by champion)",
+    )
+    parser.add_argument(
+        "--enemy-team",
+        default="",
+        help="Comma-separated enemy champion IDs (1-5) for team-composition build optimization",
+    )
+    parser.add_argument(
+        "--enemy-champ",
+        default="",
+        help="Single enemy champion ID for 1v1 matchup optimization",
+    )
+    parser.add_argument(
+        "--buy-order",
+        action="store_true",
+        help="Also output the 1->5 item buy-order path in --optimize mode",
     )
 
     args = parser.parse_args(argv)
@@ -394,7 +412,51 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.optimize:
         fixed_ids = _split_csv(args.fixed_items)
-        auto_pool = "magical" if kit_prefers_ap(kit) else "physical"
+        enemy_team_ids = _split_csv(args.enemy_team)
+        enemy_champ_id = args.enemy_champ.strip()
+        target_weights = None
+        phys_threat = 0.5
+        mag_threat = 0.5
+        heal_threats = 0
+        shield_threats = 0
+        opt_target = target
+
+        if enemy_team_ids or enemy_champ_id:
+            kits_all = load_all_kits(expected_patch=db.metadata.patch_version)
+            if enemy_team_ids:
+                comp = analyze_enemy_team(enemy_team_ids, db.champions, kits_all, enemy_level=args.level)
+                target_weights = comp.weighted_targets
+                phys_threat = comp.physical_threat_share
+                mag_threat = comp.magical_threat_share
+                heal_threats = len(comp.healing_threats)
+                shield_threats = len(comp.shield_threats)
+                print(
+                    f"Enemy Team Analysis: {', '.join(e.champion_name for e in comp.enemies)} | "
+                    f"Threat: {phys_threat * 100:.0f}% AD / {mag_threat * 100:.0f}% AP | "
+                    f"Heals: {comp.healing_threats or 'None'} | Shields: {comp.shield_threats or 'None'}"
+                )
+            else:
+                ec = analyze_enemy_champion(
+                    db.get_champion(enemy_champ_id),
+                    kits_all[enemy_champ_id],
+                    enemy_level=args.level,
+                )
+                opt_target = ec.target_profile
+                phys_threat = ec.physical_share
+                mag_threat = ec.magical_share
+                heal_threats = 1 if ec.has_heavy_healing else 0
+                shield_threats = 1 if ec.has_heavy_shields else 0
+                print(
+                    f"Matchup Target: {ec.champion_name} ({ec.archetype}) | "
+                    f"HP {opt_target.max_hp:.0f} Armor {opt_target.armor:.0f} MR {opt_target.magic_resist:.0f} | "
+                    f"Threat {phys_threat * 100:.0f}% AD / {mag_threat * 100:.0f}% AP"
+                )
+
+        auto_pool = (
+            ("ap_bruiser" if (enemy_team_ids and args.surv_weight > 0) else "magical")
+            if kit_prefers_ap(kit)
+            else ("bruiser" if (enemy_team_ids and args.surv_weight > 0) else "physical")
+        )
         pool_mode = auto_pool if args.pool == "auto" else args.pool
         allowed_cats = (
             {"physical", "boots"}
@@ -403,12 +465,35 @@ def main(argv: Sequence[str] | None = None) -> int:
             if pool_mode == "magical"
             else {"physical", "defense", "boots"}
             if pool_mode == "bruiser"
+            else {"magical", "defense", "boots"}
+            if pool_mode == "ap_bruiser"
             else None
         )
         candidate_ids = (
             [i.id for i in db.items.values() if i.category in allowed_cats or i.id in fixed_ids]
             if allowed_cats is not None
             else None
+        )
+        opt_cfg = OptimizerConfig(
+            objective=OptimizationObjective(args.objective),
+            num_core_items=args.core_items,
+            include_boots=not args.no_boots,
+            fixed_item_ids=fixed_ids,
+            excluded_item_ids=_split_csv(args.exclude_items),
+            candidate_item_ids=candidate_ids,
+            max_gold=args.max_gold,
+            min_effective_crit_chance=args.min_crit,
+            fight_duration_seconds=args.timed,
+            optimize_keystones=args.optimize_keystones,
+            survivability_weight=args.surv_weight,
+            target_weights=target_weights,
+            physical_threat_share=phys_threat,
+            magical_threat_share=mag_threat,
+            enemy_heal_threat_count=heal_threats,
+            enemy_shield_threat_count=shield_threats,
+            champion_focus_id=enemy_champ_id or None,
+            top_k=args.top_k,
+            beam_width=None if args.exact else args.beam_width,
         )
         opt_result = optimize_champion_build(
             champion=champ,
@@ -418,26 +503,30 @@ def main(argv: Sequence[str] | None = None) -> int:
             level=args.level,
             runes=db.get_runes(rune_ids),
             ranks=ranks,
-            target=target,
+            target=opt_target,
             sim_options=sim_options,
             rune_catalog=list(db.runes.values()),
-            config=OptimizerConfig(
-                objective=OptimizationObjective(args.objective),
-                num_core_items=args.core_items,
-                include_boots=not args.no_boots,
-                fixed_item_ids=fixed_ids,
-                excluded_item_ids=_split_csv(args.exclude_items),
-                candidate_item_ids=candidate_ids,
-                max_gold=args.max_gold,
-                min_effective_crit_chance=args.min_crit,
-                fight_duration_seconds=args.timed,
-                optimize_keystones=args.optimize_keystones,
-                survivability_weight=args.surv_weight,
-                top_k=args.top_k,
-                beam_width=None if args.exact else args.beam_width,
-            ),
+            config=opt_cfg,
         )
         print(format_optimization_report(opt_result))
+        if args.buy_order:
+            prog = optimize_champion_build_progression(
+                champion=champ,
+                kit=kit,
+                item_catalog=list(db.items.values()),
+                steps=steps,
+                runes=db.get_runes(rune_ids),
+                ranks=ranks,
+                target=opt_target,
+                sim_options=sim_options,
+                config=opt_cfg,
+            )
+            print("\nRecommended 1->5 Buy Path:")
+            for st_step in prog.steps:
+                print(
+                    f"  Buy #{st_step.stage} (Lvl {st_step.level:2d}): {st_step.added_item_name:<24} | "
+                    f"{st_step.total_gold_cost:5d}g | Dmg {st_step.total_damage:7.1f} | DPS {st_step.dps:6.1f}"
+                )
         return 0
 
     item_ids = _split_csv(args.items or default_items)

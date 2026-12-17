@@ -174,6 +174,15 @@ def test_streamlit_app_renders_and_handles_interactions() -> None:
     dmg_metric = next(m for m in at.metric if "Total Combo Damage" in m.label)
     assert dmg_metric.value == f"{top_rec.simulation.totals.total:,.1f}"
 
+    # Switch Optimizer Target Evaluation to Enemy Team Composition (5 Champions) and verify Threat Card renders cleanly
+    target_radio = next(r for r in at.radio if r.label == "Target Evaluation")
+    target_radio.set_value("Enemy Team Composition (5 Champions)").run()
+    assert not at.exception
+
+    target_radio = next(r for r in at.radio if r.label == "Target Evaluation")
+    target_radio.set_value("Specific Enemy Champion (1v1)").run()
+    assert not at.exception
+
     # Switch champion to Hwei and verify Mage UI, simulator & optimizer render cleanly
     champ_sb = next(sb for sb in at.selectbox if sb.label == "Champion")
     champ_sb.select("hwei").run()

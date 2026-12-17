@@ -61,6 +61,10 @@ uv run wr-lab
 uv run wr-lab --champion aatrox --timed 5.0
 uv run wr-lab --champion jinx --optimize --objective dps --top-k 3
 
+# Enemy-team & 1v1 matchup optimization with 1->5 buy path
+uv run wr-lab --champion yone --optimize --timed 5.0 --enemy-team "aatrox,lee_sin,zed,jinx,soraka" --objective balanced_bruiser --pool bruiser --buy-order
+uv run wr-lab --champion hwei --optimize --timed 5.0 --enemy-champ aatrox --objective ability_haste
+
 # Strongest Champion Leaderboard across all 144 champions (TTK, Total Damage, or DPS)
 uv run wr-lab --leaderboard --objective burst_ttk --top-k 15
 uv run wr-lab --leaderboard --role mage --objective total_damage --top-k 10

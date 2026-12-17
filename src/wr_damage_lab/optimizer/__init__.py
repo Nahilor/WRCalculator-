@@ -10,12 +10,21 @@ from wr_damage_lab.optimizer.leaderboard import (
 from wr_damage_lab.optimizer.models import (
     BuildProgressionResult,
     BuildRecommendation,
+    EnemyChampionAnalysis,
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
     ParetoPoint,
     ProgressionStep,
+    TeamCompAnalysis,
     WeightedTarget,
+)
+from wr_damage_lab.optimizer.team_comp import (
+    ANTI_HEAL_ITEMS,
+    ANTI_SHIELD_ITEMS,
+    PRESET_ENEMY_COMPS,
+    analyze_enemy_champion,
+    analyze_enemy_team,
 )
 from wr_damage_lab.optimizer.yone_optimizer import (
     compute_build_ehp,
@@ -29,16 +38,23 @@ from wr_damage_lab.optimizer.yone_optimizer import (
 )
 
 __all__ = [
+    "ANTI_HEAL_ITEMS",
+    "ANTI_SHIELD_ITEMS",
     "BuildProgressionResult",
     "BuildRecommendation",
     "ChampionLeaderboardEntry",
     "ChampionLeaderboardResult",
+    "EnemyChampionAnalysis",
     "OptimizationObjective",
     "OptimizationResult",
     "OptimizerConfig",
+    "PRESET_ENEMY_COMPS",
     "ParetoPoint",
     "ProgressionStep",
+    "TeamCompAnalysis",
     "WeightedTarget",
+    "analyze_enemy_champion",
+    "analyze_enemy_team",
     "champion_archetype",
     "compute_build_ehp",
     "kit_prefers_ap",

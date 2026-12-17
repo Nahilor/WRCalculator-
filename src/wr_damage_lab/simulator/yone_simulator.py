@@ -445,8 +445,12 @@ class _YoneComboExecutor:
         self.total_gold_cost = sum(item.cost for item in items)
 
         self.events: list[DamageEvent] = []
-        self.by_action: dict[str, DamageBreakdownTotals] = {}
-        self.totals = DamageBreakdownTotals()
+        self._tot_phys = 0.0
+        self._tot_mag = 0.0
+        self._tot_true = 0.0
+        self._tot_total = 0.0
+        self._tot_cnt = 0
+        self._action_acc: dict[str, list[float]] = {}
         self._calc_cache: dict[tuple[int, ...], YoneCalculator] = {}
         self._validated_once = False
 
@@ -519,18 +523,21 @@ class _YoneComboExecutor:
                 )
             )
 
-        self.totals.physical += phys
-        self.totals.magical += mag
-        self.totals.true += true_dmg
-        self.totals.total += total
-        self.totals.count += 1
+        self._tot_phys += phys
+        self._tot_mag += mag
+        self._tot_true += true_dmg
+        self._tot_total += total
+        self._tot_cnt += 1
 
-        bucket = self.by_action.setdefault(action.value, DamageBreakdownTotals())
-        bucket.physical += phys
-        bucket.magical += mag
-        bucket.true += true_dmg
-        bucket.total += total
-        bucket.count += 1
+        bucket = self._action_acc.get(action.value)
+        if bucket is None:
+            self._action_acc[action.value] = [phys, mag, true_dmg, total, 1.0]
+        else:
+            bucket[0] += phys
+            bucket[1] += mag
+            bucket[2] += true_dmg
+            bucket[3] += total
+            bucket[4] += 1.0
 
     def trigger_e_detonation(self, at_time: float, description: str) -> None:
         calc = self.calculator()
@@ -1039,15 +1046,33 @@ class _YoneComboExecutor:
             self.trigger_e_detonation(det_time, "Soul Unbound (E) end-of-combo detonation")
             self.elapsed = det_time
 
-        duration = max(self.elapsed, 1e-9) if (self.events or self.totals.count > 0) else 0.0
-        dps = self.totals.total / duration if duration > 0.0 else 0.0
+        duration = max(self.elapsed, 1e-9) if (self.events or self._tot_cnt > 0) else 0.0
+        tot = self._tot_total
+        dps = tot / duration if duration > 0.0 else 0.0
         shares = {
-            "physical": (self.totals.physical / self.totals.total * 100.0) if self.totals.total > 0.0 else 0.0,
-            "magical": (self.totals.magical / self.totals.total * 100.0) if self.totals.total > 0.0 else 0.0,
-            "true": (self.totals.true / self.totals.total * 100.0) if self.totals.total > 0.0 else 0.0,
+            "physical": (self._tot_phys / tot * 100.0) if tot > 0.0 else 0.0,
+            "magical": (self._tot_mag / tot * 100.0) if tot > 0.0 else 0.0,
+            "true": (self._tot_true / tot * 100.0) if tot > 0.0 else 0.0,
+        }
+        totals = DamageBreakdownTotals.model_construct(
+            physical=self._tot_phys,
+            magical=self._tot_mag,
+            true=self._tot_true,
+            total=tot,
+            count=self._tot_cnt,
+        )
+        by_action = {
+            k: DamageBreakdownTotals.model_construct(
+                physical=v[0],
+                magical=v[1],
+                true=v[2],
+                total=v[3],
+                count=int(v[4]),
+            )
+            for k, v in self._action_acc.items()
         }
 
-        return ComboSimulationResult(
+        return ComboSimulationResult.model_construct(
             champion_id=self.champion.id,
             level=self.level,
             total_gold_cost=self.total_gold_cost,
@@ -1057,9 +1082,9 @@ class _YoneComboExecutor:
             target_remaining_hp=self.current_hp,
             target_killed=(self.current_hp == 0.0),
             time_to_kill=round(self.time_to_kill, 4) if self.time_to_kill is not None else None,
-            totals=self.totals,
+            totals=totals,
             damage_type_shares=shares,
-            breakdown_by_action=self.by_action,
+            breakdown_by_action=by_action,
             events=self.events,
         )
 
@@ -1092,6 +1117,13 @@ def simulate_yone_combo(
     for step in steps:
         executor.execute_step(step)
     return executor.finalize()
+
+
+_YONE_STEP_E = ComboStep(action=ComboActionType.E_START)
+_YONE_STEP_Q = ComboStep(action=ComboActionType.Q)
+_YONE_STEP_W = ComboStep(action=ComboActionType.W)
+_YONE_STEP_R = ComboStep(action=ComboActionType.R)
+_YONE_STEP_AA = ComboStep(action=ComboActionType.AA)
 
 
 def simulate_timed_yone_fight(
@@ -1138,7 +1170,7 @@ def simulate_timed_yone_fight(
     e_snap_at = min(fight_duration_seconds, kit.e.duration_seconds)
 
     if include_e:
-        executor.execute_step(ComboStep(action=ComboActionType.E_START))
+        executor.execute_step(_YONE_STEP_E)
         next_aa_at = max(next_aa_at, executor.elapsed)
 
     while executor.elapsed < fight_duration_seconds - 1e-6:
@@ -1154,19 +1186,19 @@ def simulate_timed_yone_fight(
         w_cd = kit.w.base_cooldown * (100.0 / (100.0 + base_ah)) if base_ah > 0 else kit.w.base_cooldown
 
         if executor.elapsed >= q_ready_at - 1e-6:
-            dt = executor.execute_step(ComboStep(action=ComboActionType.Q))
+            dt = executor.execute_step(_YONE_STEP_Q)
             q_ready_at = executor.elapsed + calc.effective_stats.q_cooldown - dt
             next_aa_at = max(next_aa_at, executor.elapsed)
         elif executor.elapsed >= w_ready_at - 1e-6:
-            dt = executor.execute_step(ComboStep(action=ComboActionType.W))
+            dt = executor.execute_step(_YONE_STEP_W)
             w_ready_at = executor.elapsed + w_cd - dt
             next_aa_at = max(next_aa_at, executor.elapsed)
         elif not r_used and executor.elapsed >= 0.5:
             r_used = True
-            executor.execute_step(ComboStep(action=ComboActionType.R))
+            executor.execute_step(_YONE_STEP_R)
             next_aa_at = max(next_aa_at, executor.elapsed)
         elif executor.elapsed >= next_aa_at - 1e-6:
-            dt = executor.execute_step(ComboStep(action=ComboActionType.AA))
+            dt = executor.execute_step(_YONE_STEP_AA)
             next_aa_at = executor.elapsed
             # Note: AA already advanced executor.elapsed by `1 / TotalAS`; keep next_aa_at at that timestamp.
             if "navori_quickblades" in executor.item_ids:

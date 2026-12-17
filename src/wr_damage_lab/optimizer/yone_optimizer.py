@@ -36,6 +36,12 @@ from wr_damage_lab.optimizer.models import (
     OptimizerConfig,
     ParetoPoint,
     ProgressionStep,
+    WeightedTarget,
+)
+from wr_damage_lab.optimizer.team_comp import (
+    ANTI_HEAL_ITEMS,
+    ANTI_SHIELD_ITEMS,
+    enemy_counter_bonus_score,
 )
 from wr_damage_lab.simulator import (
     ComboSimulationResult,
@@ -72,6 +78,14 @@ def score_simulation(
         if result.target_killed and result.time_to_kill is not None:
             return 1_000_000.0 - result.time_to_kill * 1_000.0 + result.totals.total * 1e-3
         return result.totals.total
+    if objective == OptimizationObjective.BALANCED_BRUISER:
+        return result.totals.total * 0.80
+    if objective == OptimizationObjective.ANTI_TANK:
+        return result.totals.total + result.dps * 1.5
+    if objective == OptimizationObjective.ABILITY_HASTE:
+        return result.totals.total
+    if objective == OptimizationObjective.SUSTAIN_DUELIST:
+        return result.dps * 1.25
     raise ValueError(f"Unsupported objective: {objective}")
 
 
@@ -505,7 +519,30 @@ def _evaluate_loadout(
     rune_ids = {r.id for r in runes}
     phys_ehp, mag_ehp = compute_build_ehp(agg, item_ids, level, sim=sim, rune_ids=rune_ids)
     avg_ehp = 0.5 * (phys_ehp + mag_ehp)
-    final_score = base_score + config.survivability_weight * avg_ehp
+    threat_denom = config.physical_threat_share + config.magical_threat_share
+    threat_ehp = (
+        (config.physical_threat_share * phys_ehp + config.magical_threat_share * mag_ehp) / threat_denom
+        if threat_denom > 0.0
+        else avg_ehp
+    )
+
+    # Diminishing returns cap on survivability bonus so pure tank stacking doesn't erase damage carries
+    capped_ehp = min(threat_ehp, 11000.0) + 0.25 * max(0.0, threat_ehp - 11000.0)
+
+    goal_bonus = 0.0
+    if config.objective == OptimizationObjective.BALANCED_BRUISER:
+        goal_bonus += 0.24 * capped_ehp
+    elif config.objective == OptimizationObjective.ANTI_TANK and len(loadout) >= 2:
+        pct_apen = combine_multiplicative_percentages(agg.pct_armor_pen)
+        pct_mpen = combine_multiplicative_percentages(agg.pct_magic_pen)
+        goal_bonus += 900.0 * max(pct_apen, pct_mpen)
+    elif config.objective == OptimizationObjective.ABILITY_HASTE:
+        goal_bonus += agg.ability_haste * 18.0
+    elif config.objective == OptimizationObjective.SUSTAIN_DUELIST:
+        goal_bonus += 0.14 * capped_ehp + agg.lifesteal * 2500.0 + agg.omnivamp * 3000.0
+
+    counter_bonus = enemy_counter_bonus_score(item_ids, config) if len(loadout) >= 2 else 0.0
+    final_score = base_score + goal_bonus + config.survivability_weight * threat_ehp + counter_bonus
     resolved_keystone = keystone or next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
 
     return BuildRecommendation(
@@ -736,6 +773,7 @@ def _shortlist_beam_pools(
         "black_cleaver",
         "duskblade_of_draktharr",
         "youmuus_ghostblade",
+        "serpents_fang",
         "trinity_force",
         "sundered_sky",
         "spear_of_shojin",
@@ -747,6 +785,12 @@ def _shortlist_beam_pools(
         "ludens_echo",
         "horizon_focus",
         "malignance",
+        "morellonomicon",
+        "oceanids_trident",
+        "kaenic_rookern",
+        "maw_of_malmortius",
+        "deaths_dance",
+        "thornmail",
     }
     selected: list[ItemDefinition] = []
     seen: set[str] = set()
@@ -771,6 +815,35 @@ def _shortlist_beam_pools(
             selected.append(item)
 
     return short_boots, selected, evals
+
+
+def _search_proxy_config(cfg: OptimizerConfig) -> OptimizerConfig:
+    """Summarize 3+ enemy targets into <=2 weighted clusters (Carry vs Frontline) for fast beam search."""
+    if not cfg.target_weights or len(cfg.target_weights) <= 2:
+        return cfg
+
+    carries = [wt for wt in cfg.target_weights if wt.target.max_hp <= 2750.0]
+    bruisers = [wt for wt in cfg.target_weights if wt.target.max_hp > 2750.0]
+
+    def _cluster(label: str, group: list[WeightedTarget]) -> WeightedTarget | None:
+        if not group:
+            return None
+        tot_w = sum(g.weight for g in group) or 1.0
+        return WeightedTarget(
+            label=label,
+            weight=tot_w,
+            target=TargetProfile(
+                max_hp=sum(g.target.max_hp * g.weight for g in group) / tot_w,
+                armor=sum(g.target.armor * g.weight for g in group) / tot_w,
+                magic_resist=sum(g.target.magic_resist * g.weight for g in group) / tot_w,
+                bonus_hp=sum(g.target.bonus_hp * g.weight for g in group) / tot_w,
+            ),
+        )
+
+    clusters = [c for c in (_cluster("Carries", carries), _cluster("Frontline", bruisers)) if c is not None]
+    if not clusters or len(clusters) >= len(cfg.target_weights):
+        return cfg
+    return cfg.model_copy(update={"target_weights": clusters})
 
 
 def _optimize_single_rune_page(
@@ -807,15 +880,19 @@ def _optimize_single_rune_page(
     recommendations: list[BuildRecommendation] = []
     evaluated = 0
     eval_cache: dict[tuple[str, ...], BuildRecommendation] = {}
+    search_cfg = _search_proxy_config(cfg) if cfg.beam_width is not None else cfg
+    use_proxy = search_cfg is not cfg
     keystone = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
     crit_mult = kit.passive.crit_chance_multiplier if isinstance(kit, YoneKitDefinition) else 1.0
 
-    def _cached_eval(trial: Sequence[ItemDefinition]) -> BuildRecommendation:
+    def _cached_eval(trial: Sequence[ItemDefinition], active_cfg: OptimizerConfig | None = None) -> BuildRecommendation:
         nonlocal evaluated
+        eff_cfg = active_cfg or search_cfg
         ckey = tuple(sorted(i.id for i in trial))
-        cached = eval_cache.get(ckey)
-        if cached is not None:
-            return cached
+        if eff_cfg is search_cfg:
+            cached = eval_cache.get(ckey)
+            if cached is not None:
+                return cached
         evaluated += 1
         rec = _evaluate_loadout(
             trial,
@@ -827,11 +904,12 @@ def _optimize_single_rune_page(
             ranks=ranks,
             target=target,
             sim_options=sim_options,
-            config=cfg,
+            config=eff_cfg,
             keystone=keystone,
             collect_events=False,
         )
-        eval_cache[ckey] = rec
+        if eff_cfg is search_cfg:
+            eval_cache[ckey] = rec
         return rec
 
     if cfg.beam_width is None:
@@ -867,7 +945,7 @@ def _optimize_single_rune_page(
         ranks=ranks,
         target=target,
         sim_options=sim_options,
-        cfg=cfg,
+        cfg=search_cfg,
         keystone=keystone,
         max_core=cfg.beam_shortlist_core,
         max_boots=cfg.beam_shortlist_boots,
@@ -977,6 +1055,19 @@ def _optimize_single_rune_page(
                     rec = _cached_eval(trial)
                     if _passes_final_constraints(rec, cfg):
                         recommendations.append(rec)
+
+    # Re-evaluate top proxy candidates against ALL exact enemy targets when a proxy was used during beam search
+    if use_proxy and recommendations:
+        recommendations.sort(key=lambda r: r.score, reverse=True)
+        exact_top: list[BuildRecommendation] = []
+        exact_n = min(len(recommendations), max(12, cfg.top_k * 3))
+        for rec in recommendations[:exact_n]:
+            trial = [catalog_map[iid] for iid in rec.item_ids]
+            exact_rec = _cached_eval(trial, active_cfg=cfg)
+            if _passes_final_constraints(exact_rec, cfg):
+                exact_top.append(exact_rec)
+        if exact_top:
+            recommendations = exact_top
 
     return recommendations, evaluated
 
@@ -1214,8 +1305,36 @@ def optimize_champion_build_progression(
                 magic_resist=target_profile.magic_resist * scale,
                 bonus_hp=target_profile.bonus_hp * bonus_scale,
             )
+            stage_weights = (
+                [
+                    WeightedTarget(
+                        label=wt.label,
+                        weight=wt.weight,
+                        target=TargetProfile(
+                            max_hp=wt.target.max_hp * scale,
+                            armor=wt.target.armor * scale,
+                            magic_resist=wt.target.magic_resist * scale,
+                            bonus_hp=wt.target.bonus_hp * bonus_scale,
+                        ),
+                    )
+                    for wt in cfg.target_weights
+                ]
+                if cfg.target_weights
+                else None
+            )
         else:
             stage_target = target_profile
+            stage_weights = cfg.target_weights
+
+        # Hold counter items (Anti-Heal / Anti-Shield) until after Boots/1st core spike so build curve stays strong
+        stage_cfg = cfg.model_copy(
+            update={
+                "target_weights": stage_weights,
+                "enemy_heal_threat_count": cfg.enemy_heal_threat_count if stage_idx >= 2 else 0,
+                "enemy_shield_threat_count": cfg.enemy_shield_threat_count if stage_idx >= 2 else 0,
+            }
+        )
+        screen_cfg = _search_proxy_config(stage_cfg)
 
         best_rec: BuildRecommendation | None = None
         best_item: ItemDefinition | None = None
@@ -1239,7 +1358,7 @@ def optimize_champion_build_progression(
                 ranks=skill_ranks,
                 target=stage_target,
                 sim_options=opts,
-                config=cfg,
+                config=screen_cfg,
             )
             if best_rec is None or rec.score > best_rec.score:
                 best_rec = rec
@@ -1247,6 +1366,20 @@ def optimize_champion_build_progression(
 
         if best_rec is None or best_item is None:
             break
+
+        if screen_cfg is not stage_cfg:
+            best_rec = _evaluate_loadout(
+                [*chosen, best_item],
+                champion=champion,
+                kit=kit,
+                steps=steps,
+                level=lvl,
+                runes=runes,
+                ranks=skill_ranks,
+                target=stage_target,
+                sim_options=opts,
+                config=stage_cfg,
+            )
 
         chosen.append(best_item)
         used_ids.add(best_item.id)

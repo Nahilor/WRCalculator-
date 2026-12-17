@@ -28,6 +28,7 @@ from wr_damage_lab.data_loader import (
 from wr_damage_lab.engine import CritMode
 from wr_damage_lab.models import BuildValidationError, ItemDefinition, RuneDefinition, RuneSlot
 from wr_damage_lab.optimizer import (
+    PRESET_ENEMY_COMPS,
     OptimizationObjective,
     WeightedTarget,
     champion_archetype,
@@ -39,9 +40,12 @@ from wr_damage_lab.ui.helpers import (
     COMBO_PRESETS,
     GENERIC_COMBO_PRESETS,
     HWEI_COMBO_PRESETS,
+    OBJECTIVE_LABELS,
     TARGET_PRESETS,
     SkillRanks,
     action_breakdown_dataframe,
+    analyze_ui_enemy_champion,
+    analyze_ui_enemy_team,
     compute_effective_stats_snapshot,
     compute_ehp_snapshot,
     format_stat_badges,
@@ -904,6 +908,7 @@ def _render_combo_builder_and_results(
 
 def _render_optimizer_tab(
     db: GameDatabase,
+    kits: dict[str, ChampionKit],
     kit: ChampionKit,
     *,
     champion_id: str,
@@ -950,12 +955,7 @@ def _render_optimizer_tab(
     objective_str = oc1.selectbox(
         "Goal",
         options=[o.value for o in OptimizationObjective],
-        format_func=lambda o: {
-            "total_damage": "Max Total Damage",
-            "dps": "Max DPS",
-            "gold_efficiency": "Best Damage / 1000g",
-            "burst_ttk": "Fastest Kill (TTK)",
-        }[o],
+        format_func=lambda o: OBJECTIVE_LABELS.get(o, o),
     )
     num_core = oc2.slider("Core Items", min_value=1, max_value=5, value=5)
     include_boots = oc3.checkbox("Include Boots", value=True)
@@ -966,14 +966,143 @@ def _render_optimizer_tab(
         require_100_crit = oc4.checkbox("Require 100% Crit", value=False)
     optimize_keystones = oc5.checkbox("Co-Optimize Keystones", value=False)
 
-    # Enemy Mode: Single Target vs Weighted Team Comp
+    # Enemy Mode: Single Dummy, Specific Enemy Champion, 5-Champ Enemy Team Comp, or Role Weights
     target_mode = st.radio(
         "Target Evaluation",
-        options=["Current Target Dummy", "Weighted Enemy Team Comp"],
+        options=[
+            "Current Target Dummy",
+            "Specific Enemy Champion (1v1)",
+            "Enemy Team Composition (5 Champions)",
+            "Weighted Enemy Team Comp",
+        ],
         horizontal=True,
     )
+    all_enemy_ids = sorted(
+        (cid for cid in db.champions if cid in kits),
+        key=lambda cid: db.champions[cid].name,
+    )
+    opt_target = target
     target_weights: list[WeightedTarget] | None = None
-    if target_mode == "Weighted Enemy Team Comp":
+    phys_threat = 0.5
+    mag_threat = 0.5
+    heal_threat_count = 0
+    shield_threat_count = 0
+    champion_focus_id: str | None = None
+
+    if target_mode == "Specific Enemy Champion (1v1)":
+        e_col1, e_col2 = st.columns([1.4, 2.6])
+        default_enemy = "aatrox" if champion_id != "aatrox" else "yone"
+        focus_id = e_col1.selectbox(
+            "Enemy Champion",
+            options=all_enemy_ids,
+            index=all_enemy_ids.index(default_enemy) if default_enemy in all_enemy_ids else 0,
+            format_func=lambda cid: f"{db.get_champion(cid).name} ({db.get_champion(cid).title})",
+        )
+        enemy_lvl = int(e_col1.slider("Enemy Level", min_value=1, max_value=15, value=level, key="opt_enemy_1v1_lvl"))
+        ec = analyze_ui_enemy_champion(db, kits, focus_id, enemy_level=enemy_lvl)
+        opt_target = ec.target_profile
+        phys_threat = ec.physical_share
+        mag_threat = ec.magical_share
+        heal_threat_count = 1 if ec.has_heavy_healing else 0
+        shield_threat_count = 1 if ec.has_heavy_shields else 0
+        champion_focus_id = focus_id
+        tags = []
+        if ec.has_heavy_healing:
+            tags.append("Heavy Healing")
+        if ec.has_heavy_shields:
+            tags.append("Heavy Shields")
+        if ec.has_heavy_cc:
+            tags.append("Crowd Control")
+        e_icon = _icon_img_tag("champions", focus_id, size=48, radius=24)
+        e_col2.markdown(
+            _compact_html(
+                f"""
+            <div class="wr-card">
+              <div style="display:flex; gap:12px; align-items:center;">
+                {e_icon}
+                <div>
+                  <div style="font-weight:800; color:#F0B941;">
+                    1v1 Matchup: {html.escape(ec.champion_name)} ({html.escape(ec.archetype.capitalize())})
+                  </div>
+                  <div style="font-size:0.84rem; color:#F0E6D2; margin-top:2px;">
+                    Est. Stats (Lvl {enemy_lvl}): <b>{ec.target_profile.max_hp:,.0f} HP</b> •
+                    <b>{ec.target_profile.armor:.0f} Armor</b> • <b>{ec.target_profile.magic_resist:.0f} MR</b> •
+                    Deals <b>{ec.physical_share * 100:.0f}% AD / {ec.magical_share * 100:.0f}% AP</b>
+                  </div>
+                  <div style="font-size:0.78rem; color:#9EB0CC; margin-top:2px;">
+                    Threats: {', '.join(tags) if tags else 'Standard Damage'}
+                  </div>
+                </div>
+              </div>
+            </div>
+            """
+            ),
+            unsafe_allow_html=True,
+        )
+
+    elif target_mode == "Enemy Team Composition (5 Champions)":
+        pc1, pc2, pc3 = st.columns([1.4, 0.9, 1.0])
+        comp_preset = pc1.selectbox(
+            "Quick Enemy Comp Preset",
+            options=["(Custom Team)", *PRESET_ENEMY_COMPS.keys()],
+            key="opt_comp_preset_pick",
+        )
+        if pc2.button("Apply Preset Team", use_container_width=True) and comp_preset in PRESET_ENEMY_COMPS:
+            st.session_state["_pending_updates"] = {
+                "opt_enemy_team_select": [cid for cid in PRESET_ENEMY_COMPS[comp_preset] if cid in db.champions]
+            }
+            st.rerun()
+        enemy_team_lvl = int(pc3.slider("Enemy Team Level", min_value=1, max_value=15, value=level, key="opt_enemy_team_lvl"))
+
+        if "opt_enemy_team_select" not in st.session_state:
+            st.session_state["opt_enemy_team_select"] = [
+                cid for cid in PRESET_ENEMY_COMPS["Heavy AD + Healers"] if cid in db.champions
+            ]
+        chosen_enemies = st.multiselect(
+            "Select Enemy Champions (1 to 5)",
+            options=all_enemy_ids,
+            max_selections=5,
+            key="opt_enemy_team_select",
+            format_func=lambda cid: f"{db.get_champion(cid).name} ({champion_archetype(kits[cid]).capitalize()})",
+        )
+        if chosen_enemies:
+            comp = analyze_ui_enemy_team(db, kits, chosen_enemies, enemy_level=enemy_team_lvl)
+            target_weights = comp.weighted_targets
+            phys_threat = comp.physical_threat_share
+            mag_threat = comp.magical_threat_share
+            heal_threat_count = len(comp.healing_threats)
+            shield_threat_count = len(comp.shield_threats)
+
+            portraits_html = "".join(_icon_img_tag("champions", e.champion_id, size=38, radius=19) for e in comp.enemies)
+            ad_w = comp.physical_threat_share * 100.0
+            ap_w = comp.magical_threat_share * 100.0
+            counter_html = "".join(f"<li>{html.escape(line)}</li>" for line in comp.recommended_counters)
+            st.markdown(
+                _compact_html(
+                    f"""
+                <div class="wr-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:6px; align-items:center;">{portraits_html}</div>
+                    <div style="font-size:0.84rem; color:#F0E6D2;">
+                      Incoming Threat: <b style="color:#E06C4A;">{ad_w:.0f}% Physical</b> /
+                      <b style="color:#4AA3E0;">{ap_w:.0f}% Magical</b> •
+                      Frontline: <b>{comp.frontline_count}</b> • Squishies: <b>{comp.squishy_count}</b>
+                    </div>
+                  </div>
+                  <div class="wr-dmg-bar" style="height:10px; margin:8px 0 6px 0;">
+                    <div style="width:{ad_w:.1f}%; background:#E06C4A;"></div>
+                    <div style="width:{ap_w:.1f}%; background:#4AA3E0;"></div>
+                  </div>
+                  <ul style="margin:4px 0 0 18px; padding:0; font-size:0.8rem; color:#C8D4E6;">{counter_html}</ul>
+                </div>
+                """
+                ),
+                unsafe_allow_html=True,
+            )
+        else:
+            st.warning("Select at least 1 enemy champion above to analyze the enemy composition.")
+
+    elif target_mode == "Weighted Enemy Team Comp":
         w1, w2, w3 = st.columns(3)
         w_sq = w1.slider("Squishy Weight %", 0, 100, 50)
         w_br = w2.slider("Bruiser Weight %", 0, 100, 30)
@@ -998,9 +1127,21 @@ def _render_optimizer_tab(
             if prefers_ap
             else ["ad_physical", "bruiser", "all"]
         )
+        default_pool_idx = (
+            1
+            if (
+                target_mode in ("Enemy Team Composition (5 Champions)", "Specific Enemy Champion (1v1)")
+                or objective_str in (
+                    OptimizationObjective.BALANCED_BRUISER.value,
+                    OptimizationObjective.SUSTAIN_DUELIST.value,
+                )
+            )
+            else 0
+        )
         pool_choice = ec0.selectbox(
             "Item Pool",
             options=pool_options,
+            index=default_pool_idx,
             format_func=lambda p: {
                 "ad_physical": "Physical + Boots (Fastest)",
                 "bruiser": "Physical + Defense + Boots",
@@ -1081,7 +1222,7 @@ def _render_optimizer_tab(
                     rune_ids=rune_ids,
                     combo_text=combo_text,
                     ranks=ranks,
-                    target=target,
+                    target=opt_target,
                     options=sim_options,
                     objective=OptimizationObjective(objective_str),
                     num_core_items=num_core,
@@ -1093,6 +1234,11 @@ def _render_optimizer_tab(
                     min_effective_crit_chance=1.0 if require_100_crit else 0.0,
                     min_physical_ehp=min_phys_ehp,
                     survivability_weight=surv_weight,
+                    physical_threat_share=phys_threat,
+                    magical_threat_share=mag_threat,
+                    enemy_heal_threat_count=heal_threat_count,
+                    enemy_shield_threat_count=shield_threat_count,
+                    champion_focus_id=champion_focus_id,
                     fight_duration_seconds=fight_duration,
                     include_e=include_e,
                     include_r=include_r,
@@ -1115,7 +1261,7 @@ def _render_optimizer_tab(
                     rune_ids=rune_ids,
                     combo_text=combo_text,
                     ranks=ranks,
-                    target=target,
+                    target=opt_target,
                     options=sim_options,
                     objective=OptimizationObjective(objective_str),
                     num_core_items=num_core,
@@ -1126,6 +1272,11 @@ def _render_optimizer_tab(
                     include_e=include_e,
                     include_r=include_r,
                     survivability_weight=surv_weight,
+                    physical_threat_share=phys_threat,
+                    magical_threat_share=mag_threat,
+                    enemy_heal_threat_count=heal_threat_count,
+                    enemy_shield_threat_count=shield_threat_count,
+                    target_weights=target_weights,
                     scale_target_by_level=scale_prog_target,
                 )
             st.session_state["last_prog_result"] = prog_result
@@ -1476,6 +1627,7 @@ def main() -> None:
     with tab_opt:
         _render_optimizer_tab(
             db,
+            kits,
             kit,
             champion_id=champion_id,
             level=level,

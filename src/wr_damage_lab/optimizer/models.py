@@ -15,6 +15,10 @@ class OptimizationObjective(str, Enum):
     DPS = "dps"
     GOLD_EFFICIENCY = "gold_efficiency"
     BURST_TTK = "burst_ttk"
+    BALANCED_BRUISER = "balanced_bruiser"
+    ANTI_TANK = "anti_tank"
+    ABILITY_HASTE = "ability_haste"
+    SUSTAIN_DUELIST = "sustain_duelist"
 
 
 class WeightedTarget(BaseModel):
@@ -23,6 +27,38 @@ class WeightedTarget(BaseModel):
     label: str = "Target"
     target: TargetProfile
     weight: float = Field(gt=0.0)
+
+
+class EnemyChampionAnalysis(BaseModel):
+    """Realistic enemy champion target profile and threat classification."""
+
+    champion_id: str
+    champion_name: str
+    archetype: str
+    damage_bias: str
+    physical_share: float
+    magical_share: float
+    is_tank: bool = False
+    has_heavy_healing: bool = False
+    has_heavy_shields: bool = False
+    has_heavy_cc: bool = False
+    priority_weight: float = 1.0
+    target_profile: TargetProfile
+
+
+class TeamCompAnalysis(BaseModel):
+    """Aggregated threat profile and per-champion weighted targets for an enemy team."""
+
+    enemies: list[EnemyChampionAnalysis] = Field(default_factory=list)
+    physical_threat_share: float = 0.5
+    magical_threat_share: float = 0.5
+    frontline_count: int = 0
+    squishy_count: int = 0
+    healing_threats: list[str] = Field(default_factory=list)
+    shield_threats: list[str] = Field(default_factory=list)
+    cc_threats: list[str] = Field(default_factory=list)
+    recommended_counters: list[str] = Field(default_factory=list)
+    weighted_targets: list[WeightedTarget] = Field(default_factory=list)
 
 
 class OptimizerConfig(BaseModel):
@@ -39,6 +75,11 @@ class OptimizerConfig(BaseModel):
     min_physical_ehp: float = Field(default=0.0, ge=0.0)
     min_magical_ehp: float = Field(default=0.0, ge=0.0)
     survivability_weight: float = Field(default=0.0, ge=0.0)
+    physical_threat_share: float = Field(default=0.5, ge=0.0, le=1.0)
+    magical_threat_share: float = Field(default=0.5, ge=0.0, le=1.0)
+    enemy_heal_threat_count: int = Field(default=0, ge=0)
+    enemy_shield_threat_count: int = Field(default=0, ge=0)
+    champion_focus_id: str | None = None
     fight_duration_seconds: float | None = Field(default=None, gt=0.0)
     include_e: bool = True
     include_r: bool = True
