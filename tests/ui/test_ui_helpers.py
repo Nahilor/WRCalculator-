@@ -1,0 +1,179 @@
+"""Unit and Streamlit AppTest tests for Phase 6 visual UI helpers and app."""
+
+from pathlib import Path
+
+from streamlit.testing.v1 import AppTest
+
+from wr_damage_lab.champions import TargetProfile, YoneSkillRanks
+from wr_damage_lab.data_loader import load_game_database, load_yone_kit
+from wr_damage_lab.engine import CritMode
+from wr_damage_lab.models import StatBlock
+from wr_damage_lab.optimizer import OptimizationObjective
+from wr_damage_lab.simulator import SimulationOptions
+from wr_damage_lab.ui import (
+    COMBO_PRESETS,
+    action_breakdown_dataframe,
+    format_stat_badges,
+    get_icon_data_uri,
+    get_icon_path,
+    optimization_results_dataframe,
+    resistance_sweep_dataframe,
+    run_ui_optimization,
+    run_ui_simulation,
+    simulation_timeline_dataframe,
+)
+
+
+def test_all_items_runes_and_yone_have_local_icons() -> None:
+    db = load_game_database()
+    for champ_id in ("yone", "hwei"):
+        assert get_icon_path("champions", champ_id) is not None
+        for suffix in ("passive", "q", "w", "e", "r"):
+            assert get_icon_path("champions", f"{champ_id}_{suffix}") is not None
+
+    for item_id in db.items:
+        assert get_icon_path("items", item_id) is not None, f"Missing icon for item {item_id}"
+    for rune_id in db.runes:
+        assert get_icon_path("runes", rune_id) is not None, f"Missing icon for rune {rune_id}"
+
+    uri = get_icon_data_uri("items", "infinity_edge")
+    assert uri is not None and uri.startswith("data:image/png;base64,")
+
+
+def test_format_stat_badges() -> None:
+    badges = format_stat_badges(
+        StatBlock(attack_damage=75.0, crit_chance=0.25, bonus_crit_damage=0.30, pct_armor_pen=[0.30])
+    )
+    assert badges == ["+75 AD", "+25% Crit", "+30% Crit Dmg", "+30% Armor Pen"]
+
+
+def test_rendered_item_and_rune_cards_have_no_markdown_breaking_indents() -> None:
+    from wr_damage_lab.ui.app import _render_item_card_html, _render_rune_card_html
+
+    db = load_game_database()
+    for item in db.items.values():
+        for compact in (False, True):
+            card = _render_item_card_html(item, compact=compact)
+            lines = card.splitlines()
+            assert all(line and not line.startswith(" ") for line in lines), f"Bad HTML lines in item {item.id}"
+            assert card.count("<div") == card.count("</div>")
+
+    for rune in db.runes.values():
+        card = _render_rune_card_html(rune)
+        lines = card.splitlines()
+        assert all(line and not line.startswith(" ") for line in lines), f"Bad HTML lines in rune {rune.id}"
+        assert card.count("<div") == card.count("</div>")
+
+
+def test_ui_simulation_and_dataframes() -> None:
+    db = load_game_database()
+    kit = load_yone_kit()
+    eff_stats, sim = run_ui_simulation(
+        db,
+        kit,
+        level=15,
+        item_ids=["berserkers_greaves", "infinity_edge", "blade_of_the_ruined_king"],
+        rune_ids=["lethal_tempo", "brutal"],
+        combo_text=next(iter(COMBO_PRESETS.values())),
+        ranks=YoneSkillRanks(),
+        target=TargetProfile(max_hp=2500.0, armor=100.0, magic_resist=60.0),
+        options=SimulationOptions(crit_mode=CritMode.EXPECTED),
+    )
+
+    assert eff_stats.effective_total_ad > 0.0
+    timeline_df = simulation_timeline_dataframe(sim)
+    assert not timeline_df.empty
+    assert list(timeline_df.columns) == [
+        "Time (s)",
+        "Action",
+        "Event",
+        "Physical",
+        "Magical",
+        "True",
+        "Total",
+        "Target HP",
+        "E Active",
+    ]
+
+    action_df = action_breakdown_dataframe(sim)
+    assert not action_df.empty
+
+    curve_df = resistance_sweep_dataframe(eff_stats)
+    assert curve_df.shape[0] > 5
+
+
+def test_ui_optimization_dataframe() -> None:
+    db = load_game_database()
+    kit = load_yone_kit()
+    opt = run_ui_optimization(
+        db,
+        kit,
+        level=15,
+        rune_ids=["lethal_tempo"],
+        combo_text="E, AA, Q, AA, W, E2",
+        ranks=YoneSkillRanks(),
+        target=TargetProfile(max_hp=2500.0, armor=100.0, magic_resist=60.0),
+        options=SimulationOptions(),
+        objective=OptimizationObjective.TOTAL_DAMAGE,
+        num_core_items=3,
+        include_boots=True,
+        fixed_item_ids=["berserkers_greaves"],
+        excluded_item_ids=[],
+        max_gold=None,
+        min_effective_crit_chance=0.0,
+        top_k=3,
+        beam_width=5,
+    )
+    df = optimization_results_dataframe(opt)
+    assert len(df) == 3
+    assert df.iloc[0]["Rank"] == 1
+
+
+def test_streamlit_app_renders_and_handles_interactions() -> None:
+    app_path = Path(__file__).resolve().parents[2] / "src" / "wr_damage_lab" / "ui" / "app.py"
+    at = AppTest.from_file(str(app_path), default_timeout=60)
+    at.run()
+    assert not at.exception
+    assert any("Total Combo Damage" in m.label for m in at.metric)
+
+    # Click "+ Q" combo button and re-run to verify stateful interaction works cleanly
+    q_btn = next(b for b in at.button if b.label == "+ Q")
+    q_btn.click().run()
+    assert not at.exception
+    assert len(at.session_state["combo_tokens"]) == 11
+
+    # Enable "Require 100% Crit" and click "Find Best Builds" to verify build cards render
+    crit_cb = next(c for c in at.checkbox if c.label == "Require 100% Crit")
+    crit_cb.check().run()
+    opt_btn = next(b for b in at.button if b.label == "Find Best Builds")
+    opt_btn.click().run()
+    assert not at.exception
+    opt_res = at.session_state["last_opt_result"]
+    assert opt_res is not None
+    assert len(opt_res.recommendations) >= 1
+    # Also click "Compute 1→5 Buy Order" and "Pin Current as Build A"
+    pin_btn = next(b for b in at.button if b.label == "Pin Current as Build A")
+    pin_btn.click().run()
+    assert not at.exception
+    assert at.session_state["pinned_build_a"] is not None
+
+    prog_btn = next(b for b in at.button if b.label == "Compute 1→5 Buy Order")
+    prog_btn.click().run()
+    assert not at.exception
+    assert at.session_state["last_prog_result"] is not None
+    assert len(at.session_state["last_prog_result"].steps) >= 1
+
+    # Switch champion to Hwei and verify Mage UI, simulator & optimizer render cleanly
+    champ_sb = next(sb for sb in at.selectbox if sb.label == "Champion")
+    champ_sb.select("hwei").run()
+    assert not at.exception
+    assert at.session_state["champion_id"] == "hwei"
+    assert any("Total Combo Damage" in m.label for m in at.metric)
+
+
+def test_root_streamlit_entrypoint_boots() -> None:
+    entrypoint = Path(__file__).resolve().parents[2] / "streamlit_app.py"
+    at = AppTest.from_file(str(entrypoint), default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert any("Total Combo Damage" in m.label for m in at.metric)

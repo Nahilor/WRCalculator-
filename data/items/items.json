@@ -1,0 +1,2065 @@
+{
+  "patch_version": "7.3h",
+  "items": [
+    {
+      "id": "berserkers_greaves",
+      "name": "Berserker's Greaves",
+      "patch_version": "7.3h",
+      "cost": 1200,
+      "is_boots": true,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "attack_speed": 0.30,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "blessed_blade",
+          "name": "Blessed Blade",
+          "description": "Basic attacks restore 5 Health on hit (Patch 7.3g)."
+        }
+      ]
+    },
+    {
+      "id": "gluttonous_greaves",
+      "name": "Gluttonous Greaves",
+      "patch_version": "7.3h",
+      "cost": 1000,
+      "is_boots": true,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "attack_damage": 12.0,
+        "omnivamp": 0.05,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "balance_of_power",
+          "name": "Balance of Power",
+          "description": "Grants 12 AD or 20 AP (adaptive)."
+        },
+        {
+          "id": "conversion",
+          "name": "Conversion",
+          "description": "Grants 5% Omnivamp, plus 0.5% per takedown up to 10% total."
+        }
+      ]
+    },
+    {
+      "id": "boots_of_dynamism",
+      "name": "Boots of Dynamism",
+      "patch_version": "7.3h",
+      "cost": 1200,
+      "is_boots": true,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "attack_damage": 15.0,
+        "flat_armor_pen": 10.0,
+        "move_speed_flat": 45.0
+      }
+    },
+    {
+      "id": "boots_of_mana",
+      "name": "Boots of Mana",
+      "patch_version": "7.3h",
+      "cost": 1200,
+      "is_boots": true,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "ability_power": 25.0,
+        "mana_regen_pct": 0.75,
+        "move_speed_flat": 45.0
+      }
+    },
+    {
+      "id": "ionian_boots_of_lucidity",
+      "name": "Ionian Boots of Lucidity",
+      "patch_version": "7.3h",
+      "cost": 1000,
+      "is_boots": true,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "ability_haste": 10.0,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "ionian_insight",
+          "name": "Ionian Insight",
+          "description": "Grants +10 Summoner Spell Haste."
+        }
+      ]
+    },
+    {
+      "id": "plated_steelcaps",
+      "name": "Plated Steelcaps",
+      "patch_version": "7.3h",
+      "cost": 1200,
+      "is_boots": true,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "armor": 25.0,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "block",
+          "name": "Block",
+          "description": "Reduces incoming champion basic attack damage by up to 10%."
+        }
+      ]
+    },
+    {
+      "id": "mercurys_treads",
+      "name": "Mercury's Treads",
+      "patch_version": "7.3h",
+      "cost": 1200,
+      "is_boots": true,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "magic_resist": 20.0,
+        "tenacity": 0.30,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "dissolve",
+          "name": "Dissolve",
+          "description": "Reduces incoming champion magic damage by up to 12%."
+        }
+      ]
+    },
+    {
+      "id": "gunmetal_greaves",
+      "name": "Gunmetal Greaves",
+      "patch_version": "7.3h",
+      "cost": 2200,
+      "is_boots": true,
+      "tier": 3,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "attack_speed": 0.45,
+        "lifesteal": 0.05,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "noxian_gait",
+          "name": "Noxian Gait",
+          "description": "Tier 3 upgrade of Berserker's Greaves (10:00+): attacks grant 10% (melee) / 7% (ranged) MS for 2s."
+        }
+      ]
+    },
+    {
+      "id": "immortal_treads",
+      "name": "Immortal Treads",
+      "patch_version": "7.3h",
+      "cost": 2000,
+      "is_boots": true,
+      "tier": 3,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "attack_damage": 12.0,
+        "omnivamp": 0.05,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "now_and_forever",
+          "name": "Now and Forever",
+          "description": "Tier 3 upgrade of Gluttonous Greaves (10:00+): deal +5% bonus damage above 50% HP; +12% heal/shield below 50% HP."
+        }
+      ]
+    },
+    {
+      "id": "armorcrusher_boots",
+      "name": "Armorcrusher Boots",
+      "patch_version": "7.3h",
+      "cost": 2200,
+      "is_boots": true,
+      "tier": 3,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "attack_damage": 25.0,
+        "flat_armor_pen": 12.0,
+        "pct_armor_pen": [0.06],
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "cloudwalker",
+          "name": "Cloudwalker",
+          "description": "Tier 3 upgrade of Boots of Dynamism (10:00+): +20 out-of-combat Movement Speed."
+        }
+      ]
+    },
+    {
+      "id": "spellslingers_shoes",
+      "name": "Spellslinger's Shoes",
+      "patch_version": "7.3h",
+      "cost": 2200,
+      "is_boots": true,
+      "tier": 3,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "ability_power": 35.0,
+        "mana_regen_pct": 1.0,
+        "flat_magic_pen": 18.0,
+        "pct_magic_pen": [0.08],
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "big_bully",
+          "name": "Big Bully",
+          "description": "Tier 3 upgrade of Boots of Mana (10:00+): bonus true damage vs minions."
+        }
+      ]
+    },
+    {
+      "id": "crimson_lucidity",
+      "name": "Crimson Lucidity",
+      "patch_version": "7.3h",
+      "cost": 2000,
+      "is_boots": true,
+      "tier": 3,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "ability_haste": 25.0,
+        "mana_regen_pct": 0.75,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "noxian_haste",
+          "name": "Noxian Haste",
+          "description": "Tier 3 upgrade of Ionian Boots (10:00+): +20% Summoner Haste and +10% MS on ability/heal."
+        }
+      ]
+    },
+    {
+      "id": "armored_advance",
+      "name": "Armored Advance",
+      "patch_version": "7.3h",
+      "cost": 2200,
+      "is_boots": true,
+      "tier": 3,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "health": 150.0,
+        "armor": 30.0,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "noxian_endurance",
+          "name": "Noxian Endurance",
+          "description": "Tier 3 upgrade of Plated Steelcaps (10:00+): -10% AA damage and 20-140 + 5% max HP physical shield."
+        }
+      ]
+    },
+    {
+      "id": "chainlaced_crushers",
+      "name": "Chainlaced Crushers",
+      "patch_version": "7.3h",
+      "cost": 2200,
+      "is_boots": true,
+      "tier": 3,
+      "category": "boots",
+      "exclusive_group": "boots",
+      "stats": {
+        "health": 150.0,
+        "magic_resist": 30.0,
+        "tenacity": 0.30,
+        "move_speed_flat": 45.0
+      },
+      "passives": [
+        {
+          "id": "noxian_persistence",
+          "name": "Noxian Persistence",
+          "description": "Tier 3 upgrade of Mercury's Treads (10:00+): 10-120 + 5% max HP magic shield (12s CD)."
+        }
+      ]
+    },
+    {
+      "id": "blade_of_the_ruined_king",
+      "name": "Blade of the Ruined King",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 40.0,
+        "attack_speed": 0.30,
+        "lifesteal": 0.12
+      },
+      "passives": [
+        {
+          "id": "ruined_strike",
+          "name": "Ruined Strike",
+          "description": "On-hit physical damage equal to 9% (melee, Patch 7.3h) or 7% (ranged) of target's current Health (min 15)."
+        },
+        {
+          "id": "drain",
+          "name": "Drain",
+          "description": "3 hits slow target by 30% for 1.5s (30s CD)."
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact Patch 7.3h gold cost of BotRK in-game (3000-3200g)."
+      ]
+    },
+    {
+      "id": "infinity_edge",
+      "name": "Infinity Edge",
+      "patch_version": "7.3h",
+      "cost": 3500,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 75.0,
+        "crit_chance": 0.25,
+        "bonus_crit_damage": 0.30
+      },
+      "passives": [
+        {
+          "id": "crit_damage_amp",
+          "name": "Critical Strike Damage",
+          "description": "Increases ordinary critical strike damage from 200% to 230% (Patch 7.3)."
+        }
+      ]
+    },
+    {
+      "id": "phantom_dancer",
+      "name": "Phantom Dancer",
+      "patch_version": "7.3h",
+      "cost": 2650,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_speed": 0.40,
+        "crit_chance": 0.25,
+        "move_speed_pct": 0.07
+      },
+      "passives": [
+        {
+          "id": "spectral_waltz",
+          "name": "Spectral Waltz",
+          "description": "Basic attacks on champions grant 6% AS and 1% MS for 6s, stacking up to 5 times.",
+          "max_stacks": 5,
+          "stats_per_stack": {
+            "attack_speed": 0.06,
+            "move_speed_pct": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "immortal_shieldbow",
+      "name": "Immortal Shieldbow",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "lifeline",
+      "stats": {
+        "attack_damage": 55.0,
+        "crit_chance": 0.25
+      },
+      "passives": [
+        {
+          "id": "lifeline",
+          "name": "Lifeline",
+          "description": "Below 35% HP, grants a 380-700 (melee) / 320-550 (ranged) shield for 3s (Patch 7.3g)."
+        }
+      ]
+    },
+    {
+      "id": "mortal_reminder",
+      "name": "Mortal Reminder",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "armor_pen",
+      "stats": {
+        "attack_damage": 35.0,
+        "crit_chance": 0.25,
+        "pct_armor_pen": [0.30]
+      },
+      "passives": [
+        {
+          "id": "sepsis",
+          "name": "Sepsis",
+          "description": "Physical damage applies 50% Grievous Wounds to enemy champions for 3s."
+        }
+      ]
+    },
+    {
+      "id": "seryldas_grudge",
+      "name": "Serylda's Grudge",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "armor_pen",
+      "stats": {
+        "attack_damage": 50.0,
+        "pct_armor_pen": [0.35],
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "icy",
+          "name": "Icy",
+          "description": "Damaging abilities slow enemies below 60% HP by 30% for 1s."
+        }
+      ]
+    },
+    {
+      "id": "terminus",
+      "name": "Terminus",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "armor_pen",
+      "stats": {
+        "attack_damage": 35.0,
+        "attack_speed": 0.35
+      },
+      "passives": [
+        {
+          "id": "shadow",
+          "name": "Shadow",
+          "description": "Basic attacks deal 30 bonus magic damage on-hit."
+        },
+        {
+          "id": "juxtaposition",
+          "name": "Juxtaposition",
+          "description": "Alternating hits grant Light (5-8 Armor & MR, max 3) and Dark (10% Armor & Magic Pen, max 3).",
+          "max_stacks": 3,
+          "stats_per_stack": {
+            "pct_armor_pen": [0.10],
+            "pct_magic_pen": [0.10]
+          }
+        }
+      ],
+      "unverified_notes": [
+        "Verify whether Terminus Dark stacks (3x10%) combine additively (30%) or multiplicatively in Wild Rift Patch 7.3h."
+      ]
+    },
+    {
+      "id": "black_cleaver",
+      "name": "Black Cleaver",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "armor_pen",
+      "stats": {
+        "attack_damage": 40.0,
+        "health": 400.0,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "sunder",
+          "name": "Sunder",
+          "description": "Physical damage reduces target Armor by 6% for 6s, stacking up to 5 times (30% max).",
+          "max_stacks": 5
+        }
+      ]
+    },
+    {
+      "id": "navori_quickblades",
+      "name": "Navori Quickblades",
+      "patch_version": "7.3h",
+      "cost": 2650,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_speed": 0.40,
+        "crit_chance": 0.25,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "deft_strikes",
+          "name": "Deft Strikes",
+          "description": "Basic attacks reduce remaining basic ability cooldowns by 15%."
+        },
+        {
+          "id": "impermanence",
+          "name": "Impermanence",
+          "description": "Abilities deal up to +9% increased damage scaling with Critical Rate."
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact Impermanence % ability damage ratio per 1% crit chance in Patch 7.3h."
+      ]
+    },
+    {
+      "id": "bloodthirster",
+      "name": "Bloodthirster",
+      "patch_version": "7.3h",
+      "cost": 3200,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 75.0,
+        "lifesteal": 0.15
+      },
+      "passives": [
+        {
+          "id": "ichorshield",
+          "name": "Ichorshield",
+          "description": "Overheal from Lifesteal converts into a shield (165-345 by level)."
+        }
+      ]
+    },
+    {
+      "id": "wits_end",
+      "name": "Wit's End",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_speed": 0.50,
+        "magic_resist": 45.0,
+        "tenacity": 0.20
+      },
+      "passives": [
+        {
+          "id": "at_wits_end",
+          "name": "At Wit's End",
+          "description": "Basic attacks deal 40 bonus magic damage on-hit; heals below 50% HP."
+        }
+      ]
+    },
+    {
+      "id": "stormrazor",
+      "name": "Stormrazor",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 50.0,
+        "attack_speed": 0.20,
+        "crit_chance": 0.25
+      },
+      "passives": [
+        {
+          "id": "bolt",
+          "name": "Bolt",
+          "description": "Energized attack deals 120 bonus magic damage and grants 45% MS for 1.5s."
+        }
+      ]
+    },
+    {
+      "id": "rapid_firecannon",
+      "name": "Rapid Firecannon",
+      "patch_version": "7.3h",
+      "cost": 2650,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_speed": 0.40,
+        "crit_chance": 0.25,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "sharpshooter",
+          "name": "Sharpshooter",
+          "description": "Energized attack deals 80 bonus magic damage and grants +35% Attack Range (max +150)."
+        }
+      ]
+    },
+    {
+      "id": "statikk_shiv",
+      "name": "Statikk Shiv",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 40.0,
+        "ability_power": 40.0,
+        "attack_speed": 0.30,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "electrospark",
+          "name": "Electrospark",
+          "description": "Energized attack chains lightning to 3-6 targets for 60 magic damage and applies on-hit effects."
+        }
+      ]
+    },
+    {
+      "id": "yun_tal_wildarrows",
+      "name": "Yun Tal Wildarrows",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 50.0,
+        "attack_speed": 0.35
+      },
+      "passives": [
+        {
+          "id": "practice_makes_perfect",
+          "name": "Practice Makes Perfect",
+          "description": "Basic attacks permanently grant 0.4% (melee) / 0.2% (ranged) Crit Chance up to 25%."
+        },
+        {
+          "id": "flurry",
+          "name": "Flurry",
+          "description": "Attacking an enemy champion grants +35% Attack Speed for 6s (25s CD)."
+        }
+      ]
+    },
+    {
+      "id": "hexoptics_c44",
+      "name": "Hexoptics C44",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 55.0,
+        "crit_chance": 0.25
+      },
+      "passives": [
+        {
+          "id": "magnification",
+          "name": "Magnification",
+          "description": "Basic attacks deal 0% to 10% bonus damage based on distance (max at 550 units)."
+        },
+        {
+          "id": "arcane_aim",
+          "name": "Arcane Aim",
+          "description": "Takedowns grant +100 bonus Attack Range for 8s."
+        }
+      ]
+    },
+    {
+      "id": "fiendhunter_bolts",
+      "name": "Fiendhunter Bolts",
+      "patch_version": "7.3h",
+      "cost": 2650,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_speed": 0.45,
+        "crit_chance": 0.25,
+        "move_speed_pct": 0.04,
+        "ultimate_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "opening_barrage",
+          "name": "Opening Barrage",
+          "description": "Casting Ultimate empowers next basic attacks with 85% normal crit scaling and 17.5% bonus True Damage (Patch 7.3d)."
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact hit count and interaction between Fiendhunter Bolts and Yone passive in Practice Tool."
+      ]
+    },
+    {
+      "id": "essence_reaver",
+      "name": "Essence Reaver",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 50.0,
+        "crit_chance": 0.25,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "spellblade",
+          "name": "Spellblade",
+          "description": "After an ability cast, next attack deals 135% base AD (+ Crit Rate scaling) bonus physical damage."
+        }
+      ]
+    },
+    {
+      "id": "runaans_hurricane",
+      "name": "Runaan's Hurricane",
+      "patch_version": "7.3h",
+      "cost": 2650,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_speed": 0.40,
+        "crit_chance": 0.25,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "winds_fury",
+          "name": "Wind's Fury",
+          "description": "Basic attacks fire bolts at up to 2 nearby enemies for 55% physical damage (ranged-focused)."
+        }
+      ]
+    },
+    {
+      "id": "youmuus_ghostblade",
+      "name": "Youmuu's Ghostblade",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 55.0,
+        "flat_armor_pen": 15.0,
+        "ability_haste": 15.0,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "momentum",
+          "name": "Momentum",
+          "description": "Grants +30 MS (melee) / +20 MS (ranged) out of champion combat (Patch 7.3)."
+        }
+      ]
+    },
+    {
+      "id": "the_collector",
+      "name": "The Collector",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 50.0,
+        "crit_chance": 0.25,
+        "flat_armor_pen": 10.0
+      },
+      "passives": [
+        {
+          "id": "death_and_taxes",
+          "name": "Death and Taxes",
+          "description": "Executes champions below 5% max HP (+0.1% per execute)."
+        }
+      ]
+    },
+    {
+      "id": "duskblade_of_draktharr",
+      "name": "Duskblade of Draktharr",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 55.0,
+        "flat_armor_pen": 18.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "nightstalker",
+          "name": "Nightstalker",
+          "description": "First attack vs a champion deals 60-160 bonus physical damage and slows by 99% for 0.35s (10s CD)."
+        }
+      ]
+    },
+    {
+      "id": "edge_of_night",
+      "name": "Edge of Night",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 50.0,
+        "health": 250.0,
+        "flat_armor_pen": 12.0
+      },
+      "passives": [
+        {
+          "id": "annul",
+          "name": "Annul",
+          "description": "Grants a spell shield blocking the next hostile ability (35s CD)."
+        }
+      ]
+    },
+    {
+      "id": "serpents_fang",
+      "name": "Serpent's Fang",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 50.0,
+        "flat_armor_pen": 15.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "shield_reaver",
+          "name": "Shield Reaver",
+          "description": "Reduces enemy shields on hit for 3s."
+        }
+      ]
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 60.0,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "ever_rising_moon",
+          "name": "Ever Rising Moon",
+          "description": "Hitting a champion with 2 separate hits within 1.8s deals 7% (melee) / 3% (ranged) max HP physical damage and grants a shield."
+        }
+      ]
+    },
+    {
+      "id": "trinity_force",
+      "name": "Trinity Force",
+      "patch_version": "7.3h",
+      "cost": 3333,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 36.0,
+        "health": 333.0,
+        "attack_speed": 0.30,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "spellblade",
+          "name": "Spellblade",
+          "description": "Next attack after an ability cast deals 130% base AD bonus physical damage (1.5s CD)."
+        }
+      ]
+    },
+    {
+      "id": "divine_sunderer",
+      "name": "Divine Sunderer",
+      "patch_version": "7.3h",
+      "cost": 3300,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 25.0,
+        "health": 425.0,
+        "ability_haste": 25.0
+      },
+      "passives": [
+        {
+          "id": "spellblade",
+          "name": "Spellblade",
+          "description": "After an ability cast, next attack deals 10% (melee) / 7% (ranged) target max HP physical damage and heals 6% max HP."
+        }
+      ]
+    },
+    {
+      "id": "sundered_sky",
+      "name": "Sundered Sky",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 40.0,
+        "health": 350.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "lightshield_strike",
+          "name": "Lightshield Strike",
+          "description": "First attack against a champion crits for 160% damage and heals 125% base AD + 6% missing HP (6s CD per target)."
+        }
+      ]
+    },
+    {
+      "id": "spear_of_shojin",
+      "name": "Spear of Shojin",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 40.0,
+        "health": 450.0
+      },
+      "passives": [
+        {
+          "id": "dragonforce",
+          "name": "Dragonforce",
+          "description": "Grants +20 Basic Ability Haste."
+        },
+        {
+          "id": "focused_will",
+          "name": "Focused Will",
+          "description": "Ability hits increase ability and passive damage by 3% for 6s, stacking up to 4 times (12% max).",
+          "max_stacks": 4
+        }
+      ]
+    },
+    {
+      "id": "chempunk_chainsword",
+      "name": "Chempunk Chainsword",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 45.0,
+        "health": 400.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "punishment",
+          "name": "Punishment",
+          "description": "Physical damage applies 50% Grievous Wounds for 3s."
+        }
+      ]
+    },
+    {
+      "id": "manamune",
+      "name": "Manamune",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "tear",
+      "stats": {
+        "attack_damage": 40.0,
+        "mana": 500.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "awe",
+          "name": "Awe",
+          "description": "Grants AD equal to 2% of max Mana and refunds 15% Mana spent; stacks up to +700 Mana into Muramana."
+        }
+      ]
+    },
+    {
+      "id": "maw_of_malmortius",
+      "name": "Maw of Malmortius",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "lifeline",
+      "stats": {
+        "attack_damage": 55.0,
+        "magic_resist": 45.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "lifeline",
+          "name": "Lifeline",
+          "description": "Grants a magic-damage absorption shield when magic damage drops you below threshold."
+        }
+      ]
+    },
+    {
+      "id": "steraks_gage",
+      "name": "Sterak's Gage",
+      "patch_version": "7.3h",
+      "cost": 3200,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": "lifeline",
+      "stats": {
+        "health": 400.0,
+        "tenacity": 0.20
+      },
+      "passives": [
+        {
+          "id": "heavy_handed",
+          "name": "Heavy Handed",
+          "description": "Grants bonus AD equal to 50% of base AD."
+        },
+        {
+          "id": "lifeline",
+          "name": "Lifeline",
+          "description": "Below 35% HP, grants a shield equal to 75% bonus HP (90s CD)."
+        }
+      ]
+    },
+    {
+      "id": "hullbreaker",
+      "name": "Hullbreaker",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 45.0,
+        "health": 400.0
+      },
+      "passives": [
+        {
+          "id": "boarding_party",
+          "name": "Boarding Party",
+          "description": "Grants bonus resistances and tower damage while split-pushing."
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact Hullbreaker AD (45 vs 50) in Patch 7.3h in-game shop."
+      ]
+    },
+    {
+      "id": "titanic_hydra",
+      "name": "Titanic Hydra",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 40.0,
+        "health": 450.0
+      },
+      "passives": [
+        {
+          "id": "cleave",
+          "name": "Cleave",
+          "description": "Every 1.75s, next attack deals 25 + 3% bonus HP physical damage on-hit (80 + 10% bonus HP shockwave)."
+        }
+      ]
+    },
+    {
+      "id": "overlords_bloodmail",
+      "name": "Overlord's Bloodmail",
+      "patch_version": "7.3h",
+      "cost": 3200,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 30.0,
+        "health": 450.0
+      },
+      "passives": [
+        {
+          "id": "tyranny",
+          "name": "Tyranny",
+          "description": "Grants bonus AD equal to 2.5% of bonus Health."
+        },
+        {
+          "id": "retribution",
+          "name": "Retribution",
+          "description": "Grants up to +9% increased AD based on missing Health (max below 30% HP)."
+        }
+      ]
+    },
+    {
+      "id": "experimental_hexplate",
+      "name": "Experimental Hexplate",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 35.0,
+        "health": 400.0,
+        "attack_speed": 0.20,
+        "ultimate_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "overdrive",
+          "name": "Overdrive",
+          "description": "Casting Ultimate grants +40% AS (+20% ranged) and +20% MS for 8s (30s CD)."
+        }
+      ]
+    },
+    {
+      "id": "stridebreaker",
+      "name": "Stridebreaker",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 40.0,
+        "health": 400.0,
+        "attack_speed": 0.25
+      },
+      "passives": [
+        {
+          "id": "breaking_shockwave",
+          "name": "Breaking Shockwave",
+          "description": "Active dash dealing 100% AD physical damage and slowing by 40% for 3s (Fighter-only)."
+        }
+      ]
+    },
+    {
+      "id": "goredrinker",
+      "name": "Goredrinker",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 45.0,
+        "health": 400.0,
+        "ability_haste": 15.0,
+        "omnivamp": 0.08
+      },
+      "passives": [
+        {
+          "id": "thirsting_slash",
+          "name": "Thirsting Slash",
+          "description": "Active slash dealing physical damage and healing per champion hit (Fighter-only, Patch 7.3f)."
+        }
+      ]
+    },
+    {
+      "id": "deaths_dance",
+      "name": "Death's Dance",
+      "patch_version": "7.3h",
+      "cost": 3300,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 50.0,
+        "armor": 45.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "cauterize",
+          "name": "Cauterize",
+          "description": "Stores 30% (melee) / 12% (ranged) of physical and magic damage taken as true damage over 3s."
+        }
+      ]
+    },
+    {
+      "id": "guardian_angel",
+      "name": "Guardian Angel",
+      "patch_version": "7.3h",
+      "cost": 3200,
+      "is_boots": false,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 45.0,
+        "armor": 40.0
+      },
+      "passives": [
+        {
+          "id": "resurrect",
+          "name": "Resurrect",
+          "description": "Revives with 50% base HP and 30% max Mana after 4s stasis (180s CD)."
+        }
+      ]
+    },
+    {
+      "id": "rabadons_deathcap",
+      "name": "Rabadon's Deathcap",
+      "patch_version": "7.3h",
+      "cost": 3400,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 130.0
+      },
+      "passives": [
+        {
+          "id": "overkill",
+          "name": "Overkill",
+          "description": "Increases total Ability Power by 30%."
+        }
+      ]
+    },
+    {
+      "id": "ludens_echo",
+      "name": "Luden's Echo",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 100.0,
+        "mana": 500.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "discordic_echo",
+          "name": "Discordic Echo",
+          "description": "Next ability or empowered attack deals 80 + 9% AP magic damage splash (9s CD)."
+        }
+      ]
+    },
+    {
+      "id": "infinity_orb",
+      "name": "Infinity Orb",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 110.0,
+        "flat_magic_pen": 15.0
+      },
+      "passives": [
+        {
+          "id": "inevitable_demise",
+          "name": "Inevitable Demise",
+          "description": "Abilities and empowered attacks critically strike enemies below 40% HP for +20% bonus damage."
+        }
+      ]
+    },
+    {
+      "id": "lich_bane",
+      "name": "Lich Bane",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 100.0,
+        "ability_haste": 10.0,
+        "move_speed_pct": 0.06
+      },
+      "passives": [
+        {
+          "id": "spellblade",
+          "name": "Spellblade",
+          "description": "Next attack after an ability deals 75% base AD + 50% AP bonus magic damage (Patch 7.3f)."
+        }
+      ]
+    },
+    {
+      "id": "nashors_tooth",
+      "name": "Nashor's Tooth",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 80.0,
+        "attack_speed": 0.50,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "gnaw",
+          "name": "Gnaw",
+          "description": "Basic attacks deal 15 + 20% AP bonus magic damage on-hit."
+        }
+      ]
+    },
+    {
+      "id": "riftmaker",
+      "name": "Riftmaker",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 70.0,
+        "health": 350.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "void_corruption",
+          "name": "Void Corruption",
+          "description": "In combat, gain +2% bonus damage per second up to 8%, then gain 10% (melee) / 6% (ranged) Omnivamp."
+        },
+        {
+          "id": "void_infusion",
+          "name": "Void Infusion",
+          "description": "Gain Ability Power equal to 2% of bonus Health."
+        }
+      ]
+    },
+    {
+      "id": "liandrys_torment",
+      "name": "Liandry's Torment",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 60.0,
+        "health": 300.0
+      },
+      "passives": [
+        {
+          "id": "torment_and_madness",
+          "name": "Torment & Madness",
+          "description": "Abilities burn for 2% target max HP magic damage; combat ramps up to +6% bonus damage."
+        }
+      ]
+    },
+    {
+      "id": "morellonomicon",
+      "name": "Morellonomicon",
+      "patch_version": "7.3h",
+      "cost": 2550,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 75.0,
+        "health": 300.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "affliction",
+          "name": "Affliction",
+          "description": "Magic damage applies 50% Grievous Wounds for 3s (Patch 7.3f)."
+        }
+      ]
+    },
+    {
+      "id": "cosmic_drive",
+      "name": "Cosmic Drive",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 70.0,
+        "health": 300.0,
+        "ability_haste": 25.0,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "spellweaving",
+          "name": "Spellweaving",
+          "description": "Magic or true damage grants bonus Movement Speed for 4s."
+        }
+      ]
+    },
+    {
+      "id": "rod_of_ages",
+      "name": "Rod of Ages",
+      "patch_version": "7.3h",
+      "cost": 2600,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 60.0,
+        "health": 250.0,
+        "mana": 300.0
+      },
+      "passives": [
+        {
+          "id": "veteran",
+          "name": "Veteran",
+          "description": "Gains +20 HP, +40 Mana, +6 AP per minute up to 10 stacks (+200 HP, +400 Mana, +60 AP).",
+          "max_stacks": 10,
+          "stats_per_stack": {
+            "health": 20.0,
+            "mana": 40.0,
+            "ability_power": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "seraphs_embrace",
+      "name": "Seraph's Embrace",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": "tear",
+      "stats": {
+        "ability_power": 60.0,
+        "mana": 1200.0,
+        "ability_haste": 25.0
+      },
+      "passives": [
+        {
+          "id": "awe_seraphs",
+          "name": "Awe & Lifeline",
+          "description": "Converts max Mana to AP and provides a Lifeline shield scaling with current Mana."
+        }
+      ]
+    },
+    {
+      "id": "horizon_focus",
+      "name": "Horizon Focus",
+      "patch_version": "7.3h",
+      "cost": 2700,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 80.0,
+        "ability_haste": 25.0
+      },
+      "passives": [
+        {
+          "id": "hypershot",
+          "name": "Hypershot",
+          "description": "Ability hits from 600+ range reveal targets and increase damage taken by 10%."
+        }
+      ]
+    },
+    {
+      "id": "malignance",
+      "name": "Malignance",
+      "patch_version": "7.3h",
+      "cost": 2700,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 90.0,
+        "mana": 500.0,
+        "ability_haste": 15.0,
+        "ultimate_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "hatefog",
+          "name": "Hatefog",
+          "description": "Ultimate damage burns ground for 60 + 5% AP magic DPS and reduces MR by 10."
+        }
+      ]
+    },
+    {
+      "id": "oceanids_trident",
+      "name": "Oceanid's Trident",
+      "patch_version": "7.3h",
+      "cost": 2600,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 80.0,
+        "health": 200.0,
+        "ability_haste": 10.0,
+        "pct_magic_pen": [0.07]
+      },
+      "passives": [
+        {
+          "id": "lethal_weapon",
+          "name": "Lethal Weapon",
+          "description": "Ability damage reduces enemy shields for 3s."
+        }
+      ]
+    },
+    {
+      "id": "rylais_crystal_scepter",
+      "name": "Rylai's Crystal Scepter",
+      "patch_version": "7.3h",
+      "cost": 2700,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 65.0,
+        "health": 350.0
+      },
+      "passives": [
+        {
+          "id": "icy",
+          "name": "Icy",
+          "description": "Damaging abilities slow targets by 30% for 1s."
+        }
+      ]
+    },
+    {
+      "id": "banshees_veil",
+      "name": "Banshee's Veil",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 105.0,
+        "magic_resist": 40.0
+      },
+      "passives": [
+        {
+          "id": "annul",
+          "name": "Annul",
+          "description": "Grants a spell shield blocking the next hostile ability."
+        }
+      ]
+    },
+    {
+      "id": "void_staff",
+      "name": "Void Staff",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": "magic_pen",
+      "stats": {
+        "ability_power": 95.0,
+        "pct_magic_pen": [0.40]
+      }
+    },
+    {
+      "id": "cryptbloom",
+      "name": "Cryptbloom",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": "magic_pen",
+      "stats": {
+        "ability_power": 75.0,
+        "pct_magic_pen": [0.30],
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "life_from_death",
+          "name": "Life from Death",
+          "description": "Takedowns create a healing nova (100 + 20% AP, 60s CD)."
+        }
+      ]
+    },
+    {
+      "id": "mejais_soulstealer",
+      "name": "Mejai's Soulstealer",
+      "patch_version": "7.3h",
+      "cost": 1800,
+      "is_boots": false,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "health": 70.0,
+        "ability_power": 25.0,
+        "pct_magic_pen": [0.07]
+      },
+      "passives": [
+        {
+          "id": "glory",
+          "name": "Glory",
+          "description": "Stacks +5 AP per Glory stack up to 30 stacks (+150 AP) and +10% MS at 10+ stacks.",
+          "max_stacks": 30,
+          "stats_per_stack": {
+            "ability_power": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ardent_censer",
+      "name": "Ardent Censer",
+      "patch_version": "7.3h",
+      "cost": 2400,
+      "is_boots": false,
+      "category": "support",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 50.0,
+        "heal_and_shield_power": 0.08,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "censer",
+          "name": "Censer",
+          "description": "Healing or shielding an ally grants +30% AS and 25 magic on-hit for 6s."
+        }
+      ]
+    },
+    {
+      "id": "staff_of_flowing_waters",
+      "name": "Staff of Flowing Waters",
+      "patch_version": "7.3h",
+      "cost": 2400,
+      "is_boots": false,
+      "category": "support",
+      "exclusive_group": null,
+      "stats": {
+        "heal_and_shield_power": 0.08,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "rapids",
+          "name": "Rapids",
+          "description": "Healing or shielding an ally grants +40 AP and +15 AH for 6s."
+        }
+      ]
+    },
+    {
+      "id": "harmonic_echo",
+      "name": "Harmonic Echo",
+      "patch_version": "7.3h",
+      "cost": 2500,
+      "is_boots": false,
+      "category": "support",
+      "exclusive_group": null,
+      "stats": {
+        "health": 200.0,
+        "ability_power": 25.0,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "harmonic_echo_passive",
+          "name": "Harmonic Echo",
+          "description": "Healing/shielding allies bounces 30% heal / 35% shield to the lowest-HP nearby ally."
+        }
+      ]
+    },
+    {
+      "id": "imperial_mandate",
+      "name": "Imperial Mandate",
+      "patch_version": "7.3h",
+      "cost": 2600,
+      "is_boots": false,
+      "category": "support",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 60.0,
+        "ability_haste": 20.0,
+        "mana_regen_pct": 0.50
+      },
+      "passives": [
+        {
+          "id": "coordinated_fire",
+          "name": "Coordinated Fire",
+          "description": "Slowing or immobilizing marks champions for 4s to take +7% increased damage."
+        }
+      ]
+    },
+    {
+      "id": "redemption",
+      "name": "Redemption",
+      "patch_version": "7.3h",
+      "cost": 2450,
+      "is_boots": false,
+      "category": "support",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 40.0,
+        "heal_and_shield_power": 0.08,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "salvation",
+          "name": "Salvation",
+          "description": "Active beam heals allies for 150-350 and deals 10% target max HP true damage to enemies."
+        }
+      ]
+    },
+    {
+      "id": "thornmail",
+      "name": "Thornmail",
+      "patch_version": "7.3h",
+      "cost": 2850,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 200.0,
+        "armor": 75.0
+      },
+      "passives": [
+        {
+          "id": "thorns",
+          "name": "Thorns",
+          "description": "Reflects magic damage when hit and applies 50% Grievous Wounds for 3s (Patch 7.3b)."
+        }
+      ]
+    },
+    {
+      "id": "warmogs_armor",
+      "name": "Warmog's Armor",
+      "patch_version": "7.3h",
+      "cost": 2850,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 700.0,
+        "health_regen_pct": 1.0
+      },
+      "passives": [
+        {
+          "id": "warmogs_heart",
+          "name": "Warmog's Heart",
+          "description": "Rapidly regenerates health out of combat above the bonus health threshold (Patch 7.3b)."
+        }
+      ]
+    },
+    {
+      "id": "sunfire_aegis",
+      "name": "Sunfire Aegis",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 350.0,
+        "armor": 40.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "immolate",
+          "name": "Immolate",
+          "description": "Burns nearby enemies for magic damage per second scaling with bonus Health."
+        }
+      ]
+    },
+    {
+      "id": "amaranths_twinguard",
+      "name": "Amaranth's Twinguard",
+      "patch_version": "7.3h",
+      "cost": 3200,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 300.0,
+        "armor": 50.0,
+        "magic_resist": 50.0
+      },
+      "passives": [
+        {
+          "id": "endurance",
+          "name": "Endurance",
+          "description": "At 5 combat stacks, grants +20% Tenacity and +30% bonus Armor and Magic Resist."
+        }
+      ]
+    },
+    {
+      "id": "abyssal_mask",
+      "name": "Abyssal Mask",
+      "patch_version": "7.3h",
+      "cost": 2400,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 350.0,
+        "magic_resist": 45.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "unmake",
+          "name": "Unmake",
+          "description": "Nearby enemy champions take +12% increased magic damage (Patch 7.3)."
+        }
+      ]
+    },
+    {
+      "id": "frozen_heart",
+      "name": "Frozen Heart",
+      "patch_version": "7.3h",
+      "cost": 2550,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "armor": 80.0,
+        "mana": 400.0,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "winters_caress",
+          "name": "Winter's Caress",
+          "description": "Reduces nearby enemy Attack Speed by 25% within 650 units (Patch 7.3)."
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact Patch 7.3h gold cost (2500 vs 2550g)."
+      ]
+    },
+    {
+      "id": "randuins_omen",
+      "name": "Randuin's Omen",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 400.0,
+        "armor": 75.0
+      },
+      "passives": [
+        {
+          "id": "resilience",
+          "name": "Resilience",
+          "description": "Reduces incoming critical strike physical damage by 30%."
+        }
+      ]
+    },
+    {
+      "id": "force_of_nature",
+      "name": "Force of Nature",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 400.0,
+        "magic_resist": 60.0,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "absorb",
+          "name": "Absorb",
+          "description": "At 4 Steadfast stacks, grants +6% MS and +70 bonus MR (Patch 7.3)."
+        }
+      ]
+    },
+    {
+      "id": "dead_mans_plate",
+      "name": "Dead Man's Plate",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 250.0,
+        "armor": 50.0,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "shipwrecker",
+          "name": "Shipwrecker",
+          "description": "Builds up to +20 MS and discharges bonus physical damage on attack."
+        }
+      ]
+    },
+    {
+      "id": "unending_despair",
+      "name": "Unending Despair",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 300.0,
+        "armor": 40.0,
+        "magic_resist": 40.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "anguish",
+          "name": "Anguish",
+          "description": "Every 4s in combat, deals 3% max HP magic damage to nearby enemies and heals for 250%."
+        }
+      ]
+    },
+    {
+      "id": "iceborn_gauntlet",
+      "name": "Iceborn Gauntlet",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 300.0,
+        "armor": 50.0,
+        "mana": 250.0,
+        "ability_haste": 30.0
+      },
+      "passives": [
+        {
+          "id": "spellblade",
+          "name": "Spellblade",
+          "description": "Next attack after an ability deals 100% base AD + 25% bonus HP AoE physical damage and slows by 30%."
+        }
+      ]
+    },
+    {
+      "id": "fimbulwinter",
+      "name": "Fimbulwinter",
+      "patch_version": "7.3h",
+      "cost": 2600,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": "tear",
+      "stats": {
+        "health": 500.0,
+        "mana": 1200.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "frozen_colossus",
+          "name": "Awe & Frozen Colossus",
+          "description": "Grants bonus HP equal to 15% max Mana; CC grants a shield of 120 + 4.5% max Mana (Patch 7.3)."
+        }
+      ]
+    },
+    {
+      "id": "heartsteel",
+      "name": "Heartsteel",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 700.0,
+        "ability_haste": 20.0,
+        "health_regen_pct": 1.50
+      },
+      "passives": [
+        {
+          "id": "colossal_consumption",
+          "name": "Colossal Consumption",
+          "description": "Charged attack deals 120 + 5% max HP bonus physical damage and permanently increases max HP."
+        }
+      ]
+    },
+    {
+      "id": "kaenic_rookern",
+      "name": "Kaenic Rookern",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 350.0,
+        "magic_resist": 80.0,
+        "health_regen_pct": 1.0
+      },
+      "passives": [
+        {
+          "id": "magebane",
+          "name": "Magebane",
+          "description": "Out of magic combat for 12s, grants a magic shield of 50-150 + 14% max HP."
+        }
+      ]
+    },
+    {
+      "id": "zekes_convergence",
+      "name": "Zeke's Convergence",
+      "patch_version": "7.3h",
+      "cost": 2400,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 300.0,
+        "armor": 25.0,
+        "magic_resist": 25.0,
+        "ultimate_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "frostfire_tempest",
+          "name": "Frostfire Tempest",
+          "description": "Casting Ultimate deals 150 magic damage and applies a 30% slow (Patch 7.3)."
+        }
+      ]
+    },
+    {
+      "id": "dawnshroud",
+      "name": "Dawnshroud",
+      "patch_version": "7.3h",
+      "cost": 2700,
+      "is_boots": false,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 250.0,
+        "armor": 50.0,
+        "magic_resist": 30.0
+      },
+      "passives": [
+        {
+          "id": "dawnbringer",
+          "name": "Dawnbringer",
+          "description": "Immobilizing or being immobilized deals nearby magic damage and reveals champions."
+        }
+      ]
+    }
+  ]
+}

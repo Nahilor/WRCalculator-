@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wr-damage-lab"
+version = "0.1.0"
+description = "Wild Rift Damage Lab: accurate damage calculator, combo simulator, and build optimizer for League of Legends: Wild Rift."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "pydantic>=2.10.0",
+    "streamlit>=1.40.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+wr-lab = "wr_damage_lab.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wr_damage_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

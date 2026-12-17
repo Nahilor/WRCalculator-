@@ -1,0 +1,385 @@
+"""Thin CLI interface to test Wild Rift Damage Lab combo simulations and build optimizer."""
+
+import argparse
+from collections.abc import Sequence
+
+from wr_damage_lab.champions import HweiSkillRanks, TargetProfile, YoneSkillRanks
+from wr_damage_lab.data_loader import load_game_database, load_hwei_kit, load_yone_kit
+from wr_damage_lab.engine import CritMode
+from wr_damage_lab.optimizer import (
+    OptimizationObjective,
+    OptimizationResult,
+    OptimizerConfig,
+    optimize_champion_build,
+)
+from wr_damage_lab.simulator import (
+    ComboSimulationResult,
+    SimulationOptions,
+    parse_combo_string,
+    simulate_hwei_combo,
+    simulate_timed_hwei_fight,
+    simulate_timed_yone_fight,
+    simulate_yone_combo,
+)
+
+
+def format_simulation_report(result: ComboSimulationResult) -> str:
+    """Render a human-readable chronological timeline and damage breakdown."""
+    lines: list[str] = []
+    lines.append(
+        f"=== Wild Rift Damage Lab: {result.champion_id.upper()} "
+        f"(Level {result.level}, Gold {result.total_gold_cost}g) ==="
+    )
+    lines.append(
+        f"Total Damage: {result.totals.total:.1f} | Duration: {result.duration_seconds:.2f}s | "
+        f"DPS: {result.dps:.1f}"
+    )
+    kill_str = (
+        f"YES (TTK {result.time_to_kill:.2f}s)"
+        if result.target_killed and result.time_to_kill is not None
+        else f"NO (Remaining HP: {result.target_remaining_hp:.1f}/{result.target_initial_hp:.1f})"
+    )
+    lines.append(f"Target Killed: {kill_str}")
+    lines.append("")
+    lines.append("Damage by Type:")
+    lines.append(
+        f"  Physical: {result.totals.physical:8.1f} ({result.damage_type_shares['physical']:5.1f}%)"
+    )
+    lines.append(
+        f"  Magical:  {result.totals.magical:8.1f} ({result.damage_type_shares['magical']:5.1f}%)"
+    )
+    lines.append(
+        f"  True:     {result.totals.true:8.1f} ({result.damage_type_shares['true']:5.1f}%)"
+    )
+    lines.append("")
+    lines.append("Breakdown by Action:")
+    for action_name, b in result.breakdown_by_action.items():
+        lines.append(
+            f"  {action_name:<10} x{b.count:<2} | Total {b.total:8.1f} "
+            f"(Phys {b.physical:7.1f}, Mag {b.magical:7.1f}, True {b.true:7.1f})"
+        )
+    lines.append("")
+    lines.append("Chronological Timeline:")
+    lines.append(
+        "  Time(s)  Action     Event                                      Phys     Mag    True   Total   TargetHP"
+    )
+    for ev in result.events:
+        lines.append(
+            f"  {ev.timestamp:6.2f}   {ev.action.value:<9}  {ev.description:<40} "
+            f"{ev.physical_damage:6.1f}  {ev.magical_damage:6.1f}  {ev.true_damage:6.1f}  "
+            f"{ev.total_damage:6.1f}   {ev.target_hp_after:7.1f}"
+        )
+    return "\n".join(lines)
+
+
+def format_optimization_report(result: OptimizationResult) -> str:
+    """Render top-K recommended builds from the optimizer."""
+    lines: list[str] = []
+    champ_title = (
+        result.recommendations[0].simulation.champion_id.title()
+        if result.recommendations
+        else "Champion"
+    )
+    lines.append(
+        f"=== {champ_title} Build Optimizer ({result.objective.value}) | "
+        f"Evaluated {result.evaluated_builds} builds in {result.elapsed_ms:.1f} ms ==="
+    )
+    for rec in result.recommendations:
+        sim = rec.simulation
+        lines.append("")
+        lines.append(
+            f"#{rec.rank} | {rec.keystone_name + ' | ' if rec.keystone_name else ''}"
+            f"Score: {rec.score:.1f} | Total Dmg: {sim.totals.total:.1f} | "
+            f"DPS: {sim.dps:.1f} | EHP: {rec.average_ehp:.0f} | Cost: {rec.total_gold_cost}g"
+        )
+        if sim.champion_id == "hwei":
+            lines.append(
+                f"   Stats: AP {rec.effective_ap:.1f} | AH {rec.ability_haste:.0f} | "
+                f"Magic Pen {rec.flat_magic_pen:.0f} + {rec.pct_magic_pen * 100:.0f}% | Q CD {rec.q_cooldown:.2f}s"
+            )
+        else:
+            lines.append(
+                f"   Stats: AD {rec.effective_total_ad:.1f} | Crit {rec.effective_crit_chance * 100:.0f}% | "
+                f"AS {rec.total_attack_speed:.2f} | Q CD {rec.q_cooldown:.2f}s"
+            )
+        lines.append(f"   Items: {', '.join(rec.item_names)}")
+    return "\n".join(lines)
+
+
+def _split_csv(raw: str) -> list[str]:
+    return [s.strip() for s in raw.split(",") if s.strip()]
+
+
+_COMBO_PRESETS: dict[str, str] = {
+    "all-in": "E, AA, Q, AA, W, R, AA, Q, AA, E2",
+    "short": "E, Q, AA, W, AA, E2",
+    "dps": "AA, Q, AA, AA, Q, AA, W, AA, Q, AA",
+    "burst": "R, AA, Q, W, AA",
+}
+
+_TARGET_PRESETS: dict[str, tuple[float, float, float, float]] = {
+    "squishy": (2100.0, 65.0, 42.0, 150.0),
+    "bruiser": (3100.0, 130.0, 75.0, 900.0),
+    "tank": (4500.0, 250.0, 150.0, 2100.0),
+    "dummy": (2500.0, 100.0, 60.0, 500.0),
+}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run a champion combo simulation or build optimization from command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Wild Rift Damage Lab CLI (Champion Combo Simulator & Optimizer)"
+    )
+    parser.add_argument(
+        "--champion",
+        choices=["yone", "hwei"],
+        default="yone",
+        help="Champion ID to simulate/optimize (default: yone)",
+    )
+    parser.add_argument("--level", type=int, default=15, help="Champion level (1-15)")
+    parser.add_argument(
+        "--items",
+        default=None,
+        help="Comma-separated item IDs (defaults to champion starter build)",
+    )
+    parser.add_argument(
+        "--runes",
+        default=None,
+        help="Comma-separated rune IDs (defaults to champion starter rune page)",
+    )
+    parser.add_argument(
+        "--preset",
+        choices=list(_COMBO_PRESETS.keys()),
+        default=None,
+        help="Optional combo preset (overrides --combo)",
+    )
+    parser.add_argument(
+        "--combo",
+        default=None,
+        help="Combo sequence (e.g. 'E, AA, Q, AA, W, R, AA, Q, AA, E2' or 'WE, EE, QQ, R, QW, AA')",
+    )
+    parser.add_argument(
+        "--target",
+        choices=list(_TARGET_PRESETS.keys()),
+        default=None,
+        help="Optional target preset (squishy, bruiser, tank, dummy)",
+    )
+    parser.add_argument("--target-hp", type=float, default=2500.0, help="Target max HP")
+    parser.add_argument("--target-armor", type=float, default=100.0, help="Target armor")
+    parser.add_argument("--target-mr", type=float, default=60.0, help="Target magic resist")
+    parser.add_argument("--target-bonus-hp", type=float, default=500.0, help="Target bonus HP")
+    parser.add_argument(
+        "--crit-mode",
+        choices=[m.value for m in CritMode],
+        default=CritMode.EXPECTED.value,
+        help="Crit evaluation mode",
+    )
+    parser.add_argument("--list-items", action="store_true", help="List available items and exit")
+    parser.add_argument("--list-runes", action="store_true", help="List available runes and exit")
+
+    # Optimizer flags
+    parser.add_argument("--optimize", action="store_true", help="Run item build optimizer")
+    parser.add_argument(
+        "--objective",
+        choices=[o.value for o in OptimizationObjective],
+        default=OptimizationObjective.TOTAL_DAMAGE.value,
+        help="Optimization objective",
+    )
+    parser.add_argument("--core-items", type=int, default=5, help="Number of core non-boots items (0-5)")
+    parser.add_argument("--no-boots", action="store_true", help="Exclude boots in optimizer")
+    parser.add_argument("--fixed-items", default="", help="Comma-separated fixed item IDs")
+    parser.add_argument("--exclude-items", default="", help="Comma-separated excluded item IDs")
+    parser.add_argument("--max-gold", type=int, default=None, help="Maximum gold budget")
+    parser.add_argument("--min-crit", type=float, default=0.0, help="Min effective crit chance (0.0-1.0)")
+    parser.add_argument("--top-k", type=int, default=5, help="Number of top builds to display")
+    parser.add_argument(
+        "--beam-width",
+        type=int,
+        default=10,
+        help="Beam search width for optimizer (default 10; pass --exact for exhaustive search)",
+    )
+    parser.add_argument(
+        "--exact",
+        action="store_true",
+        help="Run exact exhaustive optimizer search instead of beam search",
+    )
+    parser.add_argument(
+        "--timed",
+        type=float,
+        default=None,
+        help="Optional timed fight duration in seconds (AS & CD-aware weaving)",
+    )
+    parser.add_argument(
+        "--optimize-keystones",
+        action="store_true",
+        help="Co-optimize Keystone runes alongside items",
+    )
+    parser.add_argument(
+        "--surv-weight",
+        type=float,
+        default=0.0,
+        help="Survivability (Average EHP) weight in optimizer scoring",
+    )
+    parser.add_argument(
+        "--pool",
+        choices=["auto", "physical", "magical", "bruiser", "all"],
+        default="auto",
+        help="Item pool for optimizer (default: auto by champion)",
+    )
+
+    args = parser.parse_args(argv)
+    db = load_game_database()
+
+    if args.list_items:
+        for item in db.items.values():
+            print(f"{item.id:<26} | {item.name:<26} | {item.cost}g")
+        return 0
+
+    if args.list_runes:
+        for rune in db.runes.values():
+            print(f"{rune.id:<18} | {rune.name:<18} | {rune.slot.value}")
+        return 0
+
+    is_hwei = args.champion == "hwei"
+    champ = db.get_champion(args.champion)
+    kit = (
+        load_hwei_kit(expected_patch=db.metadata.patch_version)
+        if is_hwei
+        else load_yone_kit(expected_patch=db.metadata.patch_version)
+    )
+    default_items = (
+        "boots_of_mana,ludens_echo,rabadons_deathcap,infinity_orb,void_staff"
+        if is_hwei
+        else "berserkers_greaves,blade_of_the_ruined_king,infinity_edge,mortal_reminder,immortal_shieldbow"
+    )
+    default_runes = (
+        "electrocute,scorch,transcendence,coup_de_grace"
+        if is_hwei
+        else "lethal_tempo,brutal,legend_alacrity,coup_de_grace"
+    )
+    default_combo = "WE, EE, QQ, R, QW, AA" if is_hwei else "E, AA, Q, AA, W, R, AA, Q, AA, E2"
+
+    rune_ids = _split_csv(args.runes or default_runes)
+    combo_str = _COMBO_PRESETS[args.preset] if args.preset else (args.combo or default_combo)
+    steps = parse_combo_string(combo_str)
+    if args.target:
+        hp, armor, mr, bonus_hp = _TARGET_PRESETS[args.target]
+        target = TargetProfile(max_hp=hp, armor=armor, magic_resist=mr, bonus_hp=bonus_hp)
+    else:
+        target = TargetProfile(
+            max_hp=args.target_hp,
+            armor=args.target_armor,
+            magic_resist=args.target_mr,
+            bonus_hp=args.target_bonus_hp,
+        )
+    sim_options = SimulationOptions(
+        crit_mode=CritMode(args.crit_mode),
+        attack_speed_cap=db.metadata.system_constants.attack_speed_cap,
+        base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
+    )
+    ranks = HweiSkillRanks() if is_hwei else YoneSkillRanks()
+
+    if args.optimize:
+        fixed_ids = _split_csv(args.fixed_items)
+        pool_mode = ("magical" if is_hwei else "physical") if args.pool == "auto" else args.pool
+        allowed_cats = (
+            {"physical", "boots"}
+            if pool_mode == "physical"
+            else {"magical", "boots"}
+            if pool_mode == "magical"
+            else {"physical", "defense", "boots"}
+            if pool_mode == "bruiser"
+            else None
+        )
+        candidate_ids = (
+            [i.id for i in db.items.values() if i.category in allowed_cats or i.id in fixed_ids]
+            if allowed_cats is not None
+            else None
+        )
+        opt_result = optimize_champion_build(
+            champion=champ,
+            kit=kit,
+            item_catalog=list(db.items.values()),
+            steps=steps,
+            level=args.level,
+            runes=db.get_runes(rune_ids),
+            ranks=ranks,
+            target=target,
+            sim_options=sim_options,
+            rune_catalog=list(db.runes.values()),
+            config=OptimizerConfig(
+                objective=OptimizationObjective(args.objective),
+                num_core_items=args.core_items,
+                include_boots=not args.no_boots,
+                fixed_item_ids=fixed_ids,
+                excluded_item_ids=_split_csv(args.exclude_items),
+                candidate_item_ids=candidate_ids,
+                max_gold=args.max_gold,
+                min_effective_crit_chance=args.min_crit,
+                fight_duration_seconds=args.timed,
+                optimize_keystones=args.optimize_keystones,
+                survivability_weight=args.surv_weight,
+                top_k=args.top_k,
+                beam_width=None if args.exact else args.beam_width,
+            ),
+        )
+        print(format_optimization_report(opt_result))
+        return 0
+
+    item_ids = _split_csv(args.items or default_items)
+    if is_hwei:
+        assert not isinstance(ranks, YoneSkillRanks)
+        if args.timed is not None:
+            result = simulate_timed_hwei_fight(
+                champion=champ,
+                kit=kit,  # type: ignore[arg-type]
+                fight_duration_seconds=args.timed,
+                level=args.level,
+                items=db.get_items(item_ids),
+                runes=db.get_runes(rune_ids),
+                ranks=ranks,
+                target=target,
+                options=sim_options,
+            )
+        else:
+            result = simulate_hwei_combo(
+                champion=champ,
+                kit=kit,  # type: ignore[arg-type]
+                steps=steps,
+                level=args.level,
+                items=db.get_items(item_ids),
+                runes=db.get_runes(rune_ids),
+                ranks=ranks,
+                target=target,
+                options=sim_options,
+            )
+    elif args.timed is not None:
+        result = simulate_timed_yone_fight(
+            champion=champ,
+            kit=kit,  # type: ignore[arg-type]
+            fight_duration_seconds=args.timed,
+            level=args.level,
+            items=db.get_items(item_ids),
+            runes=db.get_runes(rune_ids),
+            ranks=ranks,  # type: ignore[arg-type]
+            target=target,
+            options=sim_options,
+        )
+    else:
+        result = simulate_yone_combo(
+            champion=champ,
+            kit=kit,  # type: ignore[arg-type]
+            steps=steps,
+            level=args.level,
+            items=db.get_items(item_ids),
+            runes=db.get_runes(rune_ids),
+            ranks=ranks,  # type: ignore[arg-type]
+            target=target,
+            options=sim_options,
+        )
+    print(format_simulation_report(result))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

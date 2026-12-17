@@ -1,0 +1,113 @@
+{
+  "champion_id": "hwei",
+  "patch_version": "7.3h",
+  "passive": {
+    "id": "signature_of_the_visionary",
+    "name": "Signature of the Visionary",
+    "min_base_damage": 40.0,
+    "max_base_damage": 285.0,
+    "ap_ratio": 0.30,
+    "mark_duration_seconds": 4.0,
+    "detonation_delay_seconds": 0.85,
+    "notes": "Patch 7.3a adjusted Signature detonation from 33-333 (+33% AP) to 40-285 (+30% AP)."
+  },
+  "q": {
+    "id": "subject_disaster",
+    "name": "Subject: Disaster",
+    "max_rank": 4,
+    "cooldown": [9.0, 8.0, 7.0, 6.0],
+    "qq": {
+      "id": "devastating_fire",
+      "name": "QQ: Devastating Fire",
+      "base_damage": [50.0, 85.0, 120.0, 155.0],
+      "ap_ratio": 0.70,
+      "target_max_hp_ratio": [0.04, 0.05, 0.06, 0.07]
+    },
+    "qw": {
+      "id": "severing_bolt",
+      "name": "QW: Severing Bolt",
+      "base_damage": [80.0, 110.0, 140.0, 170.0],
+      "ap_ratio": 0.30,
+      "max_ap_ratio": 0.75,
+      "missing_hp_amp": [1.0, 1.5, 2.0, 2.5]
+    },
+    "qe": {
+      "id": "molten_fissure",
+      "name": "QE: Molten Fissure",
+      "eruption_base_damage": [20.0, 35.0, 50.0, 65.0],
+      "eruption_ap_ratio": 0.30,
+      "lava_dps_base": [20.0, 40.0, 60.0, 80.0],
+      "lava_dps_ap_ratio": 0.30,
+      "lava_duration_seconds": 2.5
+    }
+  },
+  "w": {
+    "id": "subject_serenity",
+    "name": "Subject: Serenity",
+    "max_rank": 4,
+    "cooldown": [16.0, 16.0, 15.0, 15.0],
+    "we": {
+      "id": "stirring_lights",
+      "name": "WE: Stirring Lights",
+      "charges": 3,
+      "base_damage": [20.0, 30.0, 40.0, 50.0],
+      "ap_ratio": 0.15,
+      "mana_restore": [45.0, 50.0, 55.0, 60.0]
+    },
+    "ww": {
+      "id": "pool_of_reflection",
+      "name": "WW: Pool of Reflection",
+      "min_shield": [50.0, 70.0, 90.0, 110.0],
+      "min_shield_ap_ratio": 0.30,
+      "max_shield": [98.0, 118.0, 138.0, 158.0],
+      "max_shield_ap_ratio": 0.60
+    }
+  },
+  "e": {
+    "id": "subject_torment",
+    "name": "Subject: Torment",
+    "max_rank": 4,
+    "cooldown": [12.0, 11.0, 10.0, 9.0],
+    "eq": {
+      "id": "grim_visage",
+      "name": "EQ: Grim Visage",
+      "base_damage": [70.0, 120.0, 170.0, 220.0],
+      "ap_ratio": 0.70,
+      "applies_immobilize": true
+    },
+    "ew": {
+      "id": "gaze_of_the_abyss",
+      "name": "EW: Gaze of the Abyss",
+      "base_damage": [70.0, 120.0, 170.0, 220.0],
+      "ap_ratio": 0.70,
+      "applies_immobilize": true
+    },
+    "ee": {
+      "id": "crushing_maw",
+      "name": "EE: Crushing Maw",
+      "base_damage": [60.0, 110.0, 160.0, 210.0],
+      "ap_ratio": 0.60,
+      "applies_immobilize": true
+    }
+  },
+  "r": {
+    "id": "spiraling_despair",
+    "name": "Spiraling Despair",
+    "max_rank": 3,
+    "explosion_base_damage": [200.0, 300.0, 400.0],
+    "explosion_ap_ratio": 0.70,
+    "zone_dot_dps_base": [0.0, 0.0, 0.0],
+    "zone_dot_ap_ratio": 0.0,
+    "duration_seconds": 3.0,
+    "cooldown": [70.0, 60.0, 50.0]
+  },
+  "sources": [
+    "Wild Rift Patch 7.3a & Patch 7.3h notes (Passive 40-285 + 30% AP; QQ 50/85/120/155 + 70% AP + 4-7% max HP; QW amp 100/150/200/250%; R explosion 200/300/400 + 70% AP)",
+    "WildRiftFire / WildRiftCore (QE 20/35/50/65 + 30% AP & 20/40/60/80 + 30% AP/s; WE 20/30/40/50 + 15% AP; EQ/EW 70/120/170/220 + 70% AP; EE 60/110/160/210 + 60% AP)"
+  ],
+  "unverified_notes": [
+    "Secondary database (WildRiftFire) lists Passive at 30-280 (+25% AP) while Patch 7.3a notes cite 40-285 (+30% AP); verify exact Patch 7.3h tooltip in Practice Tool.",
+    "Spiraling Despair (R) aura DoT tick damage per second is set to 0.0 until verified in Practice Tool; only verified 200/300/400 (+70% AP) detonation damage is included.",
+    "Verify QW missing-HP curve on immobilized/isolated targets and whether EE cooldown differs (12/11/10/9s vs 13/12/11/10s) in Patch 7.3h."
+  ]
+}

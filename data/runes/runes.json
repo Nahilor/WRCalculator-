@@ -1,0 +1,781 @@
+{
+  "patch_version": "7.3h",
+  "runes": [
+    {
+      "id": "lethal_tempo",
+      "name": "Lethal Tempo",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "lethal_tempo_stacks",
+          "name": "Lethal Tempo (Patch 7.3 Rework)",
+          "description": "Basic attacks on champions grant 8% AS (melee) / 6.4% AS (ranged) per stack for 6s, max 6 stacks (48% melee). At max stacks, attacks fire an adaptive bullet dealing 9-30 (melee) base damage +1% per 1% bonus AS.",
+          "max_stacks": 6,
+          "stats_per_stack": {
+            "attack_speed": 0.08
+          }
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact per-level curve of Lethal Tempo max-stack bullet damage (9-30 melee) in Patch 7.3h."
+      ]
+    },
+    {
+      "id": "conqueror",
+      "name": "Conqueror",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "conqueror_stacks",
+          "name": "Conqueror",
+          "description": "Stacks up to 6 times, granting 2-6 AD (or 3-9 AP) per stack (12-36 AD max) and 8% Physical & Magic Vamp (melee) at 6 stacks.",
+          "max_stacks": 6
+        }
+      ]
+    },
+    {
+      "id": "electrocute",
+      "name": "Electrocute",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "electrocute_proc",
+          "name": "Electrocute",
+          "description": "3 separate attacks or abilities within 3s deal 40-194 + 35% bonus AD + 20% AP adaptive damage (20-13s CD)."
+        }
+      ]
+    },
+    {
+      "id": "fleet_footwork",
+      "name": "Fleet Footwork",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "fleet_footwork_proc",
+          "name": "Fleet Footwork",
+          "description": "Energized attack heals 15-110 + 15% bonus AD + 10% AP, grants +40% AS on hit, and restores 8% missing Mana/Energy vs champions."
+        }
+      ]
+    },
+    {
+      "id": "grasp_of_the_undying",
+      "name": "Grasp of the Undying",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "grasp_proc",
+          "name": "Grasp of the Undying",
+          "description": "After 3s in combat, next attack deals 3% max HP bonus magic damage, heals 2.5% max HP, and permanently grants +8-10 max HP."
+        }
+      ]
+    },
+    {
+      "id": "summon_aery",
+      "name": "Summon Aery",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "aery_proc",
+          "name": "Summon Aery",
+          "description": "Attacks and abilities send Aery to damage enemies (adaptive) or shield allies."
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact Summon Aery level-based damage and shield numbers in Wild Rift Patch 7.3h."
+      ]
+    },
+    {
+      "id": "arcane_comet",
+      "name": "Arcane Comet",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "comet_proc",
+          "name": "Arcane Comet",
+          "description": "Ability damage hurls a comet dealing 15-100 + (2 * hits) + 10% bonus AD + 5% AP damage."
+        }
+      ]
+    },
+    {
+      "id": "phase_rush",
+      "name": "Phase Rush",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "phase_rush_proc",
+          "name": "Phase Rush",
+          "description": "3 hits within 3s grant 30-60% MS and 75% Slow Resistance for 3s (15s CD)."
+        }
+      ]
+    },
+    {
+      "id": "first_strike",
+      "name": "First Strike",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "first_strike_proc",
+          "name": "First Strike",
+          "description": "Striking first deals +7% bonus true damage for 3s and grants gold based on damage dealt."
+        }
+      ]
+    },
+    {
+      "id": "dark_harvest",
+      "name": "Dark Harvest",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "dark_harvest_proc",
+          "name": "Dark Harvest",
+          "description": "Damaging champions below 50% HP deals 35 + 11/soul + 10% bonus AD + 5% AP adaptive damage (20s CD, 1s on takedown)."
+        }
+      ]
+    },
+    {
+      "id": "empowerment",
+      "name": "Empowerment",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "empowerment_proc",
+          "name": "Empowerment",
+          "description": "3 consecutive attacks deal 40-165 adaptive damage and amplify all your damage by +8% until leaving champion combat."
+        }
+      ]
+    },
+    {
+      "id": "ice_overlord",
+      "name": "Ice Overlord",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "ice_overlord_proc",
+          "name": "Ice Overlord",
+          "description": "Immobilizing creates a 3s ice zone slowing by 20% + 1.5% bonus HP, grants +35 + 80% bonus Armor/MR, and explodes for 25-125 + 5% bonus HP magic damage."
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "slot": "keystone",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "guardian_proc",
+          "name": "Guardian",
+          "description": "Shields you and a nearby ally for 1.5s and grants MS when taking damage (35-45s CD)."
+        }
+      ]
+    },
+    {
+      "id": "cheap_shot",
+      "name": "Cheap Shot",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "cheap_shot_proc",
+          "name": "Cheap Shot",
+          "description": "Damaging movement-impaired champions deals 10-45 bonus true damage (5s CD)."
+        }
+      ]
+    },
+    {
+      "id": "empowered_attack",
+      "name": "Empowered Attack",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "empowered_attack_proc",
+          "name": "Empowered Attack",
+          "description": "Every 8s, next basic attack vs a champion deals 35-50 bonus adaptive damage (80% for ranged)."
+        }
+      ]
+    },
+    {
+      "id": "sudden_impact",
+      "name": "Sudden Impact",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "sudden_impact_proc",
+          "name": "Sudden Impact",
+          "description": "After dashing, blinking, or leaving stealth, deals 15-65 bonus true damage over 4s."
+        }
+      ]
+    },
+    {
+      "id": "chain_assault",
+      "name": "Chain Assault",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "chain_assault_proc",
+          "name": "Chain Assault",
+          "description": "Ability hit marks target; next 2 attacks/abilities deal 12-38 + 3% bonus AD + 1.5% AP adaptive damage (15s CD)."
+        }
+      ]
+    },
+    {
+      "id": "hubris",
+      "name": "Hubris",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "hubris_proc",
+          "name": "Hubris",
+          "description": "Champion takedowns grant 5 + 1 per kill Adaptive Force for 30s."
+        }
+      ]
+    },
+    {
+      "id": "tyrant",
+      "name": "Tyrant",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "tyrant_proc",
+          "name": "Tyrant",
+          "description": "Damaging champions below 50% HP deals 20-70 + 6% bonus AD + 3% AP bonus adaptive damage (10s CD)."
+        }
+      ]
+    },
+    {
+      "id": "eyeball_collector",
+      "name": "Eyeball Collector",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "eyeball_stacks",
+          "name": "Eyeball Collector",
+          "description": "Grants 1 AD (or 2 AP) per takedown up to 10 stacks, plus +10 AD (or +20 AP) on completion (20 AD max).",
+          "max_stacks": 10,
+          "stats_per_stack": {
+            "attack_damage": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "relentless_hunter",
+      "name": "Relentless Hunter",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {
+        "move_speed_flat": 10.0
+      },
+      "passives": [
+        {
+          "id": "relentless_stacks",
+          "name": "Relentless Hunter",
+          "description": "Grants 10 out-of-combat MS plus 2 per unique takedown up to 5 stacks (20 MS max).",
+          "max_stacks": 5
+        }
+      ]
+    },
+    {
+      "id": "zombie_ward",
+      "name": "Zombie Ward",
+      "slot": "domination",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "zombie_ward_passive",
+          "name": "Zombie Ward",
+          "description": "Clearing enemy wards spawns friendly Zombie Wards."
+        }
+      ]
+    },
+    {
+      "id": "battle_zeal",
+      "name": "Battle Zeal",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "battle_zeal_amp",
+          "name": "Battle Zeal",
+          "description": "In champion combat, gain +2% basic ability damage amplification per second up to +6%.",
+          "max_stacks": 3
+        }
+      ]
+    },
+    {
+      "id": "brutal",
+      "name": "Brutal",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "brutal_on_hit",
+          "name": "Brutal",
+          "description": "Basic attacks against champions deal 6 + 8% bonus AD (or +4% AP) bonus adaptive damage on-hit."
+        }
+      ]
+    },
+    {
+      "id": "triumph",
+      "name": "Triumph",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "triumph_proc",
+          "name": "Triumph",
+          "description": "Takedowns restore 10% missing HP, 10% max Mana/Energy, and grant +35 MS for 2s."
+        }
+      ]
+    },
+    {
+      "id": "coup_de_grace",
+      "name": "Coup de Grace",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "coup_de_grace_amp",
+          "name": "Coup de Grace",
+          "description": "Deals 8% bonus adaptive damage to enemy champions below 40% Health."
+        }
+      ]
+    },
+    {
+      "id": "cut_down",
+      "name": "Cut Down",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "cut_down_amp",
+          "name": "Cut Down",
+          "description": "Deals +8% bonus adaptive damage to enemy champions above 60% Maximum Health."
+        }
+      ]
+    },
+    {
+      "id": "giant_slayer",
+      "name": "Giant Slayer",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "giant_slayer_amp",
+          "name": "Giant Slayer",
+          "description": "Deals up to 12% bonus damage to enemy champions with up to 1500 bonus Health."
+        }
+      ],
+      "unverified_notes": [
+        "Verify exact intermediate bonus-health scaling curve between 0 and 1500 bonus HP in Wild Rift Patch 7.3h."
+      ]
+    },
+    {
+      "id": "last_stand",
+      "name": "Last Stand",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "last_stand_amp",
+          "name": "Last Stand",
+          "description": "Deals 5% to 11% bonus adaptive damage while below 60% Health (max 11% below 30% Health)."
+        }
+      ]
+    },
+    {
+      "id": "legend_alacrity",
+      "name": "Legend: Alacrity",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {
+        "attack_speed": 0.03
+      },
+      "passives": [
+        {
+          "id": "alacrity_stacks",
+          "name": "Legend: Alacrity",
+          "description": "Grants 3% base AS plus 1.5% AS per stack up to 10 stacks (18% max AS).",
+          "max_stacks": 10,
+          "stats_per_stack": {
+            "attack_speed": 0.015
+          }
+        }
+      ]
+    },
+    {
+      "id": "legend_bloodline",
+      "name": "Legend: Bloodline",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "bloodline_stacks",
+          "name": "Legend: Bloodline",
+          "description": "Stacks up to 7% Omnivamp through takedowns."
+        }
+      ]
+    },
+    {
+      "id": "legend_haste",
+      "name": "Legend: Haste",
+      "slot": "precision",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "legend_haste_stacks",
+          "name": "Legend: Haste",
+          "description": "Stacks up to 15 Ability Haste through takedowns (Patch 7.3)."
+        }
+      ]
+    },
+    {
+      "id": "courage_of_the_colossus",
+      "name": "Courage of the Colossus",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "colossus_shield",
+          "name": "Courage of the Colossus",
+          "description": "Immobilizing a champion grants a 25-45 + 1% max HP shield for 3s (18s CD)."
+        }
+      ]
+    },
+    {
+      "id": "demolish",
+      "name": "Demolish",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "demolish_proc",
+          "name": "Demolish",
+          "description": "Charged turret hit deals 85 + 28% max HP (melee) / 50 + 20% max HP (ranged) physical damage."
+        }
+      ]
+    },
+    {
+      "id": "font_of_life",
+      "name": "Font of Life",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "font_of_life_mark",
+          "name": "Font of Life",
+          "description": "Marks targets to heal allies for 1.5% max HP + 5% AP (15s CD)."
+        }
+      ]
+    },
+    {
+      "id": "unshakeable",
+      "name": "Unshakeable",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "unshakeable_passive",
+          "name": "Unshakeable",
+          "description": "Grants +4% Armor and MR, plus +3% per nearby enemy champion (max 13% and 20% Slow Resist)."
+        }
+      ]
+    },
+    {
+      "id": "bone_plating",
+      "name": "Bone Plating",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "bone_plating_block",
+          "name": "Bone Plating",
+          "description": "Reduces damage from the trigger hit and next 3 attacks/abilities within 1.5s by 30-60 (40s CD)."
+        }
+      ]
+    },
+    {
+      "id": "nullifying_orb",
+      "name": "Nullifying Orb",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "nullifying_orb_shield",
+          "name": "Nullifying Orb",
+          "description": "Below 35% HP, grants a 60-180 damage shield."
+        }
+      ]
+    },
+    {
+      "id": "second_wind",
+      "name": "Second Wind",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "second_wind_regen",
+          "name": "Second Wind",
+          "description": "Grants +5 HP/5s and regenerates 3 + 1.5% missing HP over 5s after champion damage (doubled for melee)."
+        }
+      ]
+    },
+    {
+      "id": "overgrowth",
+      "name": "Overgrowth",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "overgrowth_stacks",
+          "name": "Overgrowth",
+          "description": "Absorbs nearby minion/monster deaths to permanently increase max HP."
+        }
+      ]
+    },
+    {
+      "id": "perseverance",
+      "name": "Perseverance",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "perseverance_passive",
+          "name": "Perseverance",
+          "description": "Out-of-combat regen (1.2%-4% missing HP) and +15-25 Armor/MR when immobilized."
+        }
+      ]
+    },
+    {
+      "id": "revitalize",
+      "name": "Revitalize",
+      "slot": "resolve",
+      "patch_version": "7.3h",
+      "stats": {
+        "heal_and_shield_power": 0.05
+      },
+      "passives": [
+        {
+          "id": "revitalize_amp",
+          "name": "Revitalize",
+          "description": "Amplifies healing and shielding by +5% (+15% total below 40% HP)."
+        }
+      ]
+    },
+    {
+      "id": "absolute_focus",
+      "name": "Absolute Focus",
+      "slot": "sorcery",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "absolute_focus_buff",
+          "name": "Absolute Focus",
+          "description": "Above 70% HP, grants 1.8-18 AD or 3-30 AP (adaptive)."
+        }
+      ]
+    },
+    {
+      "id": "celerity",
+      "name": "Celerity",
+      "slot": "sorcery",
+      "patch_version": "7.3h",
+      "stats": {
+        "move_speed_pct": 0.02
+      },
+      "passives": [
+        {
+          "id": "celerity_passive",
+          "name": "Celerity",
+          "description": "Grants +2% Movement Speed and increases all bonus MS effects by 7%."
+        }
+      ]
+    },
+    {
+      "id": "transcendence",
+      "name": "Transcendence",
+      "slot": "sorcery",
+      "patch_version": "7.3h",
+      "stats": {
+        "ability_haste": 5.0
+      },
+      "passives": [
+        {
+          "id": "transcendence_haste",
+          "name": "Transcendence",
+          "description": "Grants +5 AH at Level 1, +5 AH at Level 5 (10 total), and 8% basic CD refund on hit at Level 9+."
+        }
+      ]
+    },
+    {
+      "id": "gathering_storm",
+      "name": "Gathering Storm",
+      "slot": "sorcery",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "gathering_storm_stacks",
+          "name": "Gathering Storm",
+          "description": "Grants +2/+5/+9/+14 AD (or +4/+10/+18/+28 AP) every 3 minutes."
+        }
+      ]
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "slot": "sorcery",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "scorch_burn",
+          "name": "Scorch",
+          "description": "Next ability burns champions for 17-38 magic damage over 1s (10s CD)."
+        }
+      ]
+    },
+    {
+      "id": "manaflow_band",
+      "name": "Manaflow Band",
+      "slot": "sorcery",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "manaflow_stacks",
+          "name": "Manaflow Band",
+          "description": "Grants +30 max Mana per hit up to +300 Mana, then restores 10% missing Mana every 10s."
+        }
+      ]
+    },
+    {
+      "id": "nimbus_cloak",
+      "name": "Nimbus Cloak",
+      "slot": "sorcery",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "nimbus_ms",
+          "name": "Nimbus Cloak",
+          "description": "Summoner Spell cast grants 5-35% Movement Speed for 3s."
+        }
+      ]
+    },
+    {
+      "id": "axiom_arcanist",
+      "name": "Axiom Arcanist",
+      "slot": "inspiration",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "axiom_arcanist_ult",
+          "name": "Axiom Arcanist",
+          "description": "Increases Ultimate damage/heal/shield by 10% (5% for AoE) and refunds Ultimate cooldown on takedowns."
+        }
+      ]
+    },
+    {
+      "id": "botanist",
+      "name": "Botanist",
+      "slot": "inspiration",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "botanist_passive",
+          "name": "Botanist",
+          "description": "River/jungle plants grant extra gold and +20% Honeyfruit healing."
+        }
+      ]
+    },
+    {
+      "id": "hexflash",
+      "name": "Hexflash",
+      "slot": "inspiration",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "hexflash_active",
+          "name": "Hexflash",
+          "description": "Replaces Flash while on cooldown with a channeled blink."
+        }
+      ]
+    },
+    {
+      "id": "ixtali_seedjar",
+      "name": "Ixtali Seedjar",
+      "slot": "inspiration",
+      "patch_version": "7.3h",
+      "stats": {},
+      "passives": [
+        {
+          "id": "seedjar_passive",
+          "name": "Ixtali Seedjar",
+          "description": "Stores plant seeds for replanting utility."
+        }
+      ]
+    }
+  ]
+}

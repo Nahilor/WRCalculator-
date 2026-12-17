@@ -1,0 +1,17 @@
+{
+  "game": "League of Legends: Wild Rift",
+  "patch_version": "7.3h",
+  "verified_date": "2026-12-17",
+  "system_constants": {
+    "base_crit_multiplier": 2.0,
+    "base_crit_multiplier_notes": "Increased from 1.75 to 2.00 in Wild Rift Patch 7.3.",
+    "attack_speed_cap": 3.0,
+    "attack_speed_cap_notes": "Increased from 2.5 to 3.0 in Wild Rift Patch 7.3.",
+    "flat_armor_pen_scales_with_level": false,
+    "flat_armor_pen_notes": "Wild Rift applies flat armor penetration directly without PC-style Lethality level scaling."
+  },
+  "unverified_mechanics": [
+    "Exact in-game floating combat text rounding vs. internal HP float precision (requires Practice Tool verification).",
+    "Per-rune and per-item true damage amplification rules in Patch 7.3h (e.g., Coup de Grace / Last Stand / Shojin interactions with true damage)."
+  ]
+}

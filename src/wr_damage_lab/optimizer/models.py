@@ -1,0 +1,120 @@
+"""Data models and objective definitions for the Phase 5 build optimizer."""
+
+from enum import Enum
+
+from pydantic import BaseModel, Field
+
+from wr_damage_lab.champions import TargetProfile
+from wr_damage_lab.simulator import ComboSimulationResult
+
+
+class OptimizationObjective(str, Enum):
+    """Supported build optimization criteria."""
+
+    TOTAL_DAMAGE = "total_damage"
+    DPS = "dps"
+    GOLD_EFFICIENCY = "gold_efficiency"
+    BURST_TTK = "burst_ttk"
+
+
+class WeightedTarget(BaseModel):
+    """Single weighted target profile for multi-target / enemy-comp optimization."""
+
+    label: str = "Target"
+    target: TargetProfile
+    weight: float = Field(gt=0.0)
+
+
+class OptimizerConfig(BaseModel):
+    """Constraints and search configuration for item build optimization."""
+
+    objective: OptimizationObjective = OptimizationObjective.TOTAL_DAMAGE
+    num_core_items: int = Field(default=5, ge=0, le=5)
+    include_boots: bool = True
+    fixed_item_ids: list[str] = Field(default_factory=list)
+    excluded_item_ids: list[str] = Field(default_factory=list)
+    candidate_item_ids: list[str] | None = None
+    max_gold: int | None = Field(default=None, ge=0)
+    min_effective_crit_chance: float = Field(default=0.0, ge=0.0, le=1.0)
+    min_physical_ehp: float = Field(default=0.0, ge=0.0)
+    min_magical_ehp: float = Field(default=0.0, ge=0.0)
+    survivability_weight: float = Field(default=0.0, ge=0.0)
+    fight_duration_seconds: float | None = Field(default=None, gt=0.0)
+    include_e: bool = True
+    include_r: bool = True
+    target_weights: list[WeightedTarget] | None = None
+    optimize_keystones: bool = False
+    candidate_keystone_ids: list[str] | None = None
+    refine_by_1_swap: bool = True
+    top_k: int = Field(default=5, ge=1, le=50)
+    beam_width: int | None = Field(default=None, ge=1)
+    max_exhaustive_evaluations: int = Field(default=20000, ge=100)
+
+
+class ParetoPoint(BaseModel):
+    """Summary point for Damage vs. Survivability visualization."""
+
+    label: str
+    item_ids: list[str]
+    total_damage: float
+    average_ehp: float
+    physical_ehp: float
+    magical_ehp: float
+    total_gold_cost: int
+
+
+class BuildRecommendation(BaseModel):
+    """A ranked build candidate with key stats, survivability, and full simulation."""
+
+    rank: int
+    item_ids: list[str]
+    item_names: list[str]
+    keystone_id: str | None = None
+    keystone_name: str | None = None
+    total_gold_cost: int
+    score: float
+    effective_crit_chance: float
+    effective_total_ad: float
+    effective_ap: float = 0.0
+    total_attack_speed: float
+    ability_haste: float = 0.0
+    flat_magic_pen: float = 0.0
+    pct_magic_pen: float = 0.0
+    q_cooldown: float
+    physical_ehp: float = 0.0
+    magical_ehp: float = 0.0
+    average_ehp: float = 0.0
+    simulation: ComboSimulationResult
+
+
+class OptimizationResult(BaseModel):
+    """Summary, top-K recommendations, and Pareto data returned by the build optimizer."""
+
+    objective: OptimizationObjective
+    evaluated_builds: int
+    elapsed_ms: float
+    recommendations: list[BuildRecommendation]
+    pareto_points: list[ParetoPoint] = Field(default_factory=list)
+
+
+class ProgressionStep(BaseModel):
+    """Single power-spike stage in a 1-item to 5-item buy order progression."""
+
+    stage: int
+    level: int
+    added_item_id: str
+    added_item_name: str
+    item_ids: list[str]
+    item_names: list[str]
+    total_gold_cost: int
+    total_damage: float
+    dps: float
+    damage_per_1000g: float
+    physical_ehp: float
+    magical_ehp: float
+
+
+class BuildProgressionResult(BaseModel):
+    """Complete 1-item to N-item buy order progression."""
+
+    steps: list[ProgressionStep]

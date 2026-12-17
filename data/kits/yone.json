@@ -1,0 +1,71 @@
+{
+  "champion_id": "yone",
+  "patch_version": "7.3h",
+  "passive": {
+    "id": "way_of_the_hunter",
+    "name": "Way of the Hunter",
+    "crit_chance_multiplier": 2.0,
+    "excess_crit_to_ad_ratio": 0.5,
+    "crit_damage_modifier": 0.90,
+    "second_attack_magic_share": 0.50,
+    "notes": "Patch 7.3 changed excess crit conversion from 0.6 to 0.5 AD per 1% excess crit, and crit damage to 90% of normal crit damage on basic attacks and Q."
+  },
+  "q": {
+    "id": "mortal_steel",
+    "name": "Mortal Steel",
+    "max_rank": 4,
+    "base_damage": [30.0, 50.0, 70.0, 90.0],
+    "total_ad_ratio": 1.0,
+    "base_damage_crits": false,
+    "applies_crit_penalty": true,
+    "applies_on_hit_first_target": true,
+    "base_cooldown": 4.0,
+    "min_cooldown": 1.33,
+    "cooldown_reduction_per_bonus_as": 0.60,
+    "base_cast_time": 0.40,
+    "min_cast_time": 0.133
+  },
+  "w": {
+    "id": "spirit_cleave",
+    "name": "Spirit Cleave",
+    "max_rank": 4,
+    "base_damage": [20.0, 35.0, 50.0, 65.0],
+    "target_max_hp_ratio": [0.09, 0.10, 0.11, 0.12],
+    "physical_share": 0.50,
+    "magical_share": 0.50,
+    "base_cooldown": 14.0,
+    "base_shield": [40.0, 55.0, 70.0, 85.0],
+    "shield_bonus_ad_ratio": 0.60,
+    "notes": "Patch 7.3 reduced Spirit Cleave max HP scaling from 11/12/13/14% to 9/10/11/12%."
+  },
+  "e": {
+    "id": "soul_unbound",
+    "name": "Soul Unbound",
+    "max_rank": 4,
+    "duration_seconds": 5.0,
+    "echo_true_damage_ratio": [0.275, 0.30, 0.325, 0.35],
+    "cooldown": [20.0, 17.0, 14.0, 11.0],
+    "stores_post_mitigation": true,
+    "stores_item_and_rune_damage": true
+  },
+  "r": {
+    "id": "fate_sealed",
+    "name": "Fate Sealed",
+    "max_rank": 3,
+    "base_damage": [200.0, 375.0, 550.0],
+    "total_ad_ratio": 0.60,
+    "physical_share": 0.50,
+    "magical_share": 0.50,
+    "cooldown": [80.0, 70.0, 60.0]
+  },
+  "sources": [
+    "Wild Rift Patch 7.3 (Way of the Hunter 0.5 excess crit AD & 90% crit damage; Spirit Cleave 9/10/11/12% max HP)",
+    "Wild Rift Patch 6.0e (Soul Unbound cooldown 20/17/14/11s)",
+    "WildRiftFire / Liquipedia / RiftMath (Q 30/50/70/90 + 100% AD, 4s->1.33s CD; W 20/35/50/65 + 14s CD; E 27.5/30/32.5/35%; R 200/375/550 + 60% AD)"
+  ],
+  "unverified_notes": [
+    "Verify in Practice Tool whether Q base_cast_time is 0.40s and whether W cooldown scales with bonus Attack Speed in Patch 7.3h.",
+    "Verify W shield base/ratio in Patch 7.3h (Patch 6.2k cited 30 + 70% bonus AD vs WildRiftFire 40/55/70/85 + 60% bonus AD).",
+    "Verify in Practice Tool whether Soul Unbound (E) stores BotRK/Wit's End/Brutal item and rune on-hit damage in Patch 7.3h."
+  ]
+}
