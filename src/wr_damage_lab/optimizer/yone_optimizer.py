@@ -1,6 +1,7 @@
 """Phase 5: Automatic item build & keystone optimizer for Yone in Wild Rift."""
 
 from collections.abc import Sequence
+import math
 import time
 
 from wr_damage_lab.champions import (
@@ -282,11 +283,36 @@ def _can_add_item(
     return True
 
 
+def _fit_exhaustive_shortlist_dims(
+    *,
+    num_core_pool: int,
+    num_boots_pool: int,
+    remaining_core: int,
+    include_boots: bool,
+    has_fixed_boots: bool,
+    budget: int,
+) -> tuple[int, int]:
+    """Choose the largest (max_core, max_boots) whose exact combinations fit within budget."""
+    if remaining_core <= 0:
+        return num_core_pool, min(num_boots_pool, 3)
+    target_budget = max(250, min(budget, 12000))
+    eff_boots = 1 if (not include_boots or has_fixed_boots or num_boots_pool <= 1) else min(2, num_boots_pool)
+    best_core = min(num_core_pool, remaining_core)
+    for cand_core in range(min(num_core_pool, 24), remaining_core - 1, -1):
+        if math.comb(cand_core, remaining_core) * eff_boots <= target_budget:
+            best_core = cand_core
+            break
+    return max(best_core, min(num_core_pool, remaining_core)), eff_boots
+
+
 def _generate_valid_loadouts(
     fixed_items: Sequence[ItemDefinition],
     boots_pool: Sequence[ItemDefinition],
     core_pool: Sequence[ItemDefinition],
     config: OptimizerConfig,
+    *,
+    crit_mult: float = 1.0,
+    assume_stacked_items: bool = True,
 ) -> list[list[ItemDefinition]]:
     """Enumerate all valid Wild Rift loadouts via constraint-pruned backtracking."""
     fixed_boots = [item for item in fixed_items if item.is_boots]
@@ -319,11 +345,15 @@ def _generate_valid_loadouts(
     else:
         boots_choices = [[]]
 
+    fixed_crit = sum(_item_raw_crit(i, assume_stacked_items) for i in fixed_items)
+    core_crits = [_item_raw_crit(i, assume_stacked_items) for i in core_pool]
+
     loadouts: list[list[ItemDefinition]] = []
 
     def backtrack_core(
         start_idx: int,
         chosen_core: list[ItemDefinition],
+        chosen_crit: float,
         used_ids: set[str],
         used_groups: set[str],
         gold: int,
@@ -335,12 +365,18 @@ def _generate_valid_loadouts(
                 "Enable beam search (beam_width) or narrow candidate/fixed items."
             )
         if len(chosen_core) == remaining_core:
-            loadouts.append([*fixed_items, *boots, *chosen_core])
+            total_crit = min(1.0, (fixed_crit + chosen_crit) * crit_mult)
+            if total_crit + 1e-9 >= config.min_effective_crit_chance:
+                loadouts.append([*fixed_items, *boots, *chosen_core])
             return
 
         needed = remaining_core - len(chosen_core)
         if len(core_pool) - start_idx < needed:
             return
+        if config.min_effective_crit_chance > 0.0:
+            top_rem_crit = sum(sorted(core_crits[start_idx:], reverse=True)[:needed])
+            if min(1.0, (fixed_crit + chosen_crit + top_rem_crit) * crit_mult) + 1e-9 < config.min_effective_crit_chance:
+                return
 
         for idx in range(start_idx, len(core_pool)):
             item = core_pool[idx]
@@ -351,7 +387,15 @@ def _generate_valid_loadouts(
                 used_groups.add(item.exclusive_group)
             chosen_core.append(item)
 
-            backtrack_core(idx + 1, chosen_core, used_ids, used_groups, gold + item.cost, boots)
+            backtrack_core(
+                idx + 1,
+                chosen_core,
+                chosen_crit + core_crits[idx],
+                used_ids,
+                used_groups,
+                gold + item.cost,
+                boots,
+            )
 
             chosen_core.pop()
             used_ids.remove(item.id)
@@ -367,7 +411,7 @@ def _generate_valid_loadouts(
             if b.exclusive_group:
                 b_groups.add(b.exclusive_group)
             b_gold += b.cost
-        backtrack_core(0, [], b_ids, b_groups, b_gold, boots)
+        backtrack_core(0, [], 0.0, b_ids, b_groups, b_gold, boots)
 
     return loadouts
 
@@ -1007,7 +1051,8 @@ def _optimize_single_rune_page(
     target: TargetProfile,
     sim_options: SimulationOptions,
     cfg: OptimizerConfig,
-) -> tuple[list[BuildRecommendation], int]:
+    exhaustive_budget_override: int | None = None,
+) -> tuple[list[BuildRecommendation], int, str | None]:
     catalog_map = {item.id: item for item in item_catalog}
     for fixed_id in cfg.fixed_item_ids:
         if fixed_id not in catalog_map:
@@ -1069,15 +1114,80 @@ def _optimize_single_rune_page(
         return rec
 
     if cfg.beam_width is None:
-        loadouts = _generate_valid_loadouts(fixed_items, boots_pool, core_pool, cfg)
+        fixed_boots = [item for item in fixed_items if item.is_boots]
+        fixed_core = [item for item in fixed_items if not item.is_boots and not item.is_enchantment]
+        if len(fixed_core) > cfg.num_core_items:
+            raise BuildValidationError(
+                f"Fixed non-boots items ({len(fixed_core)}) exceed num_core_items ({cfg.num_core_items})."
+            )
+        if not cfg.include_boots and fixed_boots:
+            raise BuildValidationError("Fixed items include boots while include_boots=False.")
+        rem_core = max(0, cfg.num_core_items - len(fixed_core))
+        num_boots_opts = (
+            1 if (not cfg.include_boots or fixed_boots or not boots_pool) else len(boots_pool)
+        )
+        raw_combos = math.comb(len(core_pool), rem_core) * num_boots_opts if rem_core <= len(core_pool) else 0
+        eff_budget = exhaustive_budget_override or cfg.max_exhaustive_evaluations
+        eff_boots = boots_pool
+        eff_core = core_pool
+        narrowed_msg: str | None = None
+
+        if cfg.exhaustive_auto_narrow and raw_combos > eff_budget:
+            fit_core, fit_boots = _fit_exhaustive_shortlist_dims(
+                num_core_pool=len(core_pool),
+                num_boots_pool=len(boots_pool),
+                remaining_core=rem_core,
+                include_boots=cfg.include_boots,
+                has_fixed_boots=bool(fixed_boots),
+                budget=eff_budget,
+            )
+            eff_boots, eff_core, sl_evals = _shortlist_beam_pools(
+                fixed_items,
+                boots_pool,
+                core_pool,
+                champion=champion,
+                kit=kit,
+                steps=steps,
+                level=level,
+                runes=runes,
+                ranks=ranks,
+                target=target,
+                sim_options=sim_options,
+                cfg=search_cfg,
+                keystone=keystone,
+                max_core=fit_core,
+                max_boots=fit_boots,
+            )
+            evaluated += sl_evals
+            narrowed_msg = (
+                f"Exact Exhaustive auto-shortlisted the top {len(eff_core)} items x {len(eff_boots) or 1} boots "
+                f"(full C({len(core_pool)}, {rem_core}) x {num_boots_opts} = {raw_combos:,} exceeded budget) "
+                "and evaluated every combination in that shortlisted pool."
+            )
+
+        loadouts = _generate_valid_loadouts(
+            fixed_items,
+            eff_boots,
+            eff_core,
+            cfg,
+            crit_mult=crit_mult,
+            assume_stacked_items=sim_options.assume_stacked_items,
+        )
         for loadout in loadouts:
-            raw_crit = sum(_item_raw_crit(item, sim_options.assume_stacked_items) for item in loadout)
-            if min(1.0, raw_crit * crit_mult) + 1e-9 < cfg.min_effective_crit_chance:
-                continue
             rec = _cached_eval(loadout)
             if _passes_final_constraints(rec, cfg):
                 recommendations.append(rec)
-        return recommendations, evaluated
+        if use_proxy and recommendations:
+            recommendations.sort(key=lambda r: r.score, reverse=True)
+            exact_top: list[BuildRecommendation] = []
+            for rec in recommendations[: min(len(recommendations), max(12, cfg.top_k * 3))]:
+                trial = [catalog_map[iid] for iid in rec.item_ids]
+                exact_rec = _cached_eval(trial, active_cfg=cfg)
+                if _passes_final_constraints(exact_rec, cfg):
+                    exact_top.append(exact_rec)
+            if exact_top:
+                recommendations = exact_top
+        return recommendations, evaluated, narrowed_msg
 
     # Staged beam search with solo-item shortlisting on large pools + crit-feasibility pruning
     fixed_boots = [item for item in fixed_items if item.is_boots]
@@ -1225,7 +1335,7 @@ def _optimize_single_rune_page(
         if exact_top:
             recommendations = exact_top
 
-    return recommendations, evaluated
+    return recommendations, evaluated, None
 
 
 def optimize_champion_build(
@@ -1281,8 +1391,14 @@ def optimize_champion_build(
 
     all_recs: list[BuildRecommendation] = []
     total_evaluated = 0
+    narrowed_note: str | None = None
+    per_page_budget = (
+        max(600, min(12000, cfg.max_exhaustive_evaluations // max(1, len(rune_pages))))
+        if (cfg.beam_width is None and cfg.exhaustive_auto_narrow)
+        else None
+    )
     for page in rune_pages:
-        recs, count = _optimize_single_rune_page(
+        recs, count, page_note = _optimize_single_rune_page(
             champion=champion,
             kit=kit,
             item_catalog=item_catalog,
@@ -1293,9 +1409,12 @@ def optimize_champion_build(
             target=target_profile,
             sim_options=opts,
             cfg=cfg,
+            exhaustive_budget_override=per_page_budget,
         )
         all_recs.extend(recs)
         total_evaluated += count
+        if page_note and narrowed_note is None:
+            narrowed_note = page_note
 
     all_recs.sort(key=lambda r: r.score, reverse=True)
 
@@ -1402,6 +1521,7 @@ def optimize_champion_build(
         pareto_points=pareto_points,
         recommended_enchant_id=rec_enchant_id,
         recommended_enchant_name=rec_enchant_name,
+        narrowed_note=narrowed_note,
     )
 
 

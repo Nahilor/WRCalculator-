@@ -1423,6 +1423,8 @@ def _render_optimizer_tab(
 
     if opt_result is not None:
         st.success(f"Evaluated {opt_result.evaluated_builds} valid builds in {opt_result.elapsed_ms:.1f} ms")
+        if opt_result.narrowed_note:
+            st.caption(opt_result.narrowed_note)
         if not opt_result.recommendations:
             st.warning("No valid builds matched all of your constraints. Try relaxing Min EHP, Gold Budget, or 100% Crit.")
         else:

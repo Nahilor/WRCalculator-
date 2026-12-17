@@ -99,6 +99,7 @@ class OptimizerConfig(BaseModel):
     beam_shortlist_core: int = Field(default=20, ge=4, le=100)
     beam_shortlist_boots: int = Field(default=3, ge=1, le=14)
     max_exhaustive_evaluations: int = Field(default=20000, ge=100)
+    exhaustive_auto_narrow: bool = False
 
 
 class ParetoPoint(BaseModel):
@@ -153,6 +154,7 @@ class OptimizationResult(BaseModel):
     pareto_points: list[ParetoPoint] = Field(default_factory=list)
     recommended_enchant_id: str | None = None
     recommended_enchant_name: str | None = None
+    narrowed_note: str | None = None
 
 
 class ProgressionStep(BaseModel):

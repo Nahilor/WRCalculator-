@@ -713,6 +713,7 @@ def run_ui_optimization(
     optimize_keystones: bool = False,
     optimize_minor_runes: bool = False,
     include_enchantment: bool = True,
+    exhaustive_auto_narrow: bool = True,
     enemy_incoming_dps: float = 0.0,
     enemy_damage_phys_share: float = 0.5,
     top_k: int = 5,
@@ -762,6 +763,7 @@ def run_ui_optimization(
             enemy_damage_phys_share=enemy_damage_phys_share,
             top_k=top_k,
             beam_width=beam_width,
+            exhaustive_auto_narrow=exhaustive_auto_narrow,
         ),
     )
 

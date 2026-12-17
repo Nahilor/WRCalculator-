@@ -299,3 +299,26 @@ def test_practice_tool_benchmarks_and_build_sharing() -> None:
     assert restored["champion_id"] == "yasuo"
     assert restored["enchantment_id"] == "quicksilver_enchant"
     assert restored["hero_level"] == 14
+
+
+def test_exhaustive_search_auto_narrows_on_full_catalog_without_error() -> None:
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+    res = optimize_champion_build(
+        champion=db.get_champion("yone"),
+        kit=kits["yone"],
+        item_catalog=list(db.items.values()),
+        steps=parse_combo_string("E, AA, Q, AA, W, E2"),
+        runes=db.get_runes(["lethal_tempo", "brutal", "legend_alacrity", "coup_de_grace"]),
+        config=OptimizerConfig(
+            objective=OptimizationObjective.TOTAL_DAMAGE,
+            num_core_items=5,
+            beam_width=None,
+            exhaustive_auto_narrow=True,
+            min_effective_crit_chance=1.0,
+            top_k=3,
+        ),
+    )
+    assert len(res.recommendations) == 3
+    assert res.narrowed_note is not None
+    assert all(rec.effective_crit_chance >= 1.0 - 1e-9 for rec in res.recommendations)
