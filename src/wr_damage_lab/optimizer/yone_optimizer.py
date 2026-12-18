@@ -38,12 +38,14 @@ from wr_damage_lab.models import (
     validate_build_items,
     validate_build_runes,
 )
+from wr_damage_lab.optimizer.attribution import analyze_build_attribution
 from wr_damage_lab.optimizer.champion_context import (
     ChampionOptimizationContext,
     build_champion_optimization_context,
     item_axis_alignment,
     score_item_mechanistic_potential,
 )
+from wr_damage_lab.optimizer.sequence_search import optimize_combat_sequence
 from wr_damage_lab.optimizer.models import (
     BuildProgressionResult,
     BuildRecommendation,
@@ -1782,8 +1784,10 @@ def optimize_champion_build(
             allowed_ks = set(cfg.candidate_keystone_ids)
             all_keystones = [k for k in all_keystones if k.id in allowed_ks]
         elif len(all_keystones) > 5:
-            # Unrestricted champion-dependent keystone tournament: probe EVERY keystone
-            # against fixed + 2 top champion-context-aligned core items before beam search.
+            # Unrestricted multi-seed champion-dependent keystone tournament:
+            # test EVERY keystone across up to 3 distinct 2-item archetype cores
+            # (top context-aligned, burst/penetration, and sustained/AS/bruiser) so
+            # hybrid or build-defining keystones are never pruned by a single narrow seed.
             excl = set(cfg.excluded_item_ids) | {i.id for i in probe_fixed}
             allowed_cands = set(cfg.candidate_item_ids) if cfg.candidate_item_ids is not None else None
             seed_pool = [
@@ -1794,41 +1798,78 @@ def optimize_champion_build(
                 and it.id not in excl
                 and (allowed_cands is None or it.id in allowed_cands)
             ]
-            seed_pool.sort(
+
+            def _pick_2_item_seed(ranked_items: Sequence[ItemDefinition]) -> list[ItemDefinition]:
+                seed = list(probe_fixed)
+                used_groups = {i.exclusive_group for i in seed if i.exclusive_group}
+                for cand in ranked_items:
+                    if len(seed) >= len(probe_fixed) + 2:
+                        break
+                    if cand.exclusive_group and cand.exclusive_group in used_groups:
+                        continue
+                    seed.append(cand)
+                    if cand.exclusive_group:
+                        used_groups.add(cand.exclusive_group)
+                return seed
+
+            ctx_ranked = sorted(
+                seed_pool,
                 key=lambda it: score_item_mechanistic_potential(
                     it, champ_ctx, assume_stacked=opts.assume_stacked_items
                 ),
                 reverse=True,
             )
-            ks_seed_items = list(probe_fixed)
-            used_seed_groups = {i.exclusive_group for i in ks_seed_items if i.exclusive_group}
-            for cand in seed_pool:
-                if len(ks_seed_items) >= len(probe_fixed) + 2:
-                    break
-                if cand.exclusive_group and cand.exclusive_group in used_seed_groups:
-                    continue
-                ks_seed_items.append(cand)
-                if cand.exclusive_group:
-                    used_seed_groups.add(cand.exclusive_group)
+            burst_ranked = sorted(
+                seed_pool,
+                key=lambda it: (
+                    (it.stats.attack_damage * max(0.25, champ_ctx.ad_sensitivity))
+                    + (it.stats.ability_power * 0.65 * max(0.25, champ_ctx.ap_sensitivity))
+                    + (it.stats.flat_armor_pen + it.stats.flat_magic_pen) * 3.5
+                    + it.stats.crit_chance * 140.0
+                ),
+                reverse=True,
+            )
+            sustain_ranked = sorted(
+                seed_pool,
+                key=lambda it: (
+                    it.stats.attack_speed * 220.0 * max(0.25, champ_ctx.attack_speed_sensitivity + 0.15)
+                    + (it.stats.lifesteal + it.stats.omnivamp) * 400.0
+                    + (it.stats.health * 0.08 + it.stats.armor * 1.2 + it.stats.magic_resist * 1.2)
+                    * max(0.25, champ_ctx.durability_sensitivity + 0.15)
+                ),
+                reverse=True,
+            )
+            seed_sets: list[list[ItemDefinition]] = []
+            seen_seed_keys: set[tuple[str, ...]] = set()
+            for ranked_list in (ctx_ranked, burst_ranked, sustain_ranked):
+                s = _pick_2_item_seed(ranked_list)
+                skey = tuple(sorted(i.id for i in s))
+                if skey not in seen_seed_keys:
+                    seen_seed_keys.add(skey)
+                    seed_sets.append(s)
 
             ks_scores: list[tuple[float, RuneDefinition]] = []
             for ks_cand in all_keystones:
-                total_evaluated += 1
-                probe = _evaluate_loadout(
-                    ks_seed_items,
-                    champion=champion,
-                    kit=kit,
-                    steps=steps,
-                    level=level,
-                    runes=[ks_cand, *minor_runes],
-                    ranks=skill_ranks,
-                    target=target_profile,
-                    sim_options=opts,
-                    config=probe_cfg,
-                    keystone=ks_cand,
-                    collect_events=False,
-                )
-                ks_scores.append((probe.score, ks_cand))
+                best_ks_score = -1e18
+                for seed_items in seed_sets:
+                    total_evaluated += 1
+                    probe = _evaluate_loadout(
+                        seed_items,
+                        champion=champion,
+                        kit=kit,
+                        steps=steps,
+                        level=level,
+                        runes=[ks_cand, *minor_runes],
+                        ranks=skill_ranks,
+                        target=target_profile,
+                        sim_options=opts,
+                        config=probe_cfg,
+                        keystone=ks_cand,
+                        collect_events=False,
+                    )
+                    if probe.score > best_ks_score:
+                        best_ks_score = probe.score
+                ks_scores.append((best_ks_score, ks_cand))
             ks_scores.sort(key=lambda pair: pair[0], reverse=True)
             all_keystones = [k for _, k in ks_scores[:5]]
         rune_pages = [[ks, *minor_runes] for ks in all_keystones] if all_keystones else [list(runes)]
@@ -2027,6 +2068,49 @@ def optimize_champion_build(
         for pt in raw_pareto
     ]
 
+    seq_analysis = None
+    attr_report = None
+    if top_recs and not was_cancelled:
+        best_rec = top_recs[0]
+        best_items = [catalog_map[iid] for iid in best_rec.item_ids if iid in catalog_map]
+        if best_rec.enchantment_id and best_rec.enchantment_id in catalog_map and best_rec.enchantment_id not in best_rec.item_ids:
+            best_ench = catalog_map[best_rec.enchantment_id]
+        else:
+            best_ench = None
+        best_runes: list[RuneDefinition] = []
+        if best_rec.keystone_id and best_rec.keystone_id in ks_map:
+            best_runes.append(ks_map[best_rec.keystone_id])
+        best_runes.extend(best_minor_by_build.get((best_rec.keystone_id, tuple(sorted(best_rec.item_ids))), minor_base))
+        if cfg.optimize_combat_sequence:
+            seq_analysis = optimize_combat_sequence(
+                champion,
+                kit,
+                level=level,
+                items=[*best_items, *([best_ench] if best_ench else [])],
+                runes=best_runes,
+                ranks=skill_ranks,
+                target=target_profile,
+                options=opts,
+                objective=cfg.objective,
+                custom_weights=cfg.custom_weights,
+                max_duration_seconds=cfg.fight_duration_seconds or 5.0,
+                include_e=cfg.include_e,
+                include_r=cfg.include_r,
+            )
+        if cfg.analyze_attribution:
+            attr_report = analyze_build_attribution(
+                champion,
+                kit,
+                [*best_items, *([best_ench] if best_ench else [])],
+                steps=steps,
+                level=level,
+                runes=best_runes,
+                ranks=skill_ranks,
+                target=target_profile,
+                sim_options=opts,
+                config=cfg,
+            )
+
     if progress_callback is not None:
         progress_callback(
             total_pages * 100,
@@ -2045,6 +2129,8 @@ def optimize_champion_build(
         narrowed_note=narrowed_note,
         cancelled=was_cancelled,
         champion_context=champ_ctx,
+        sequence_analysis=seq_analysis,
+        attribution=attr_report,
     )
 
 

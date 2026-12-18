@@ -418,6 +418,137 @@ def optimization_results_dataframe(opt_result: OptimizationResult) -> pd.DataFra
     return pd.DataFrame(rows)
 
 
+def proc_attribution_dataframe(sim: ComboSimulationResult) -> pd.DataFrame:
+    """Tabulate per-item / per-rune triggered proc damage on a simulation."""
+    if not sim.proc_damage_by_source:
+        return pd.DataFrame(columns=["Source", "Proc Damage", "Share (%)"])
+    total_proc = max(1e-6, sum(sim.proc_damage_by_source.values()))
+    rows = [
+        {
+            "Source": src.replace("_", " ").title(),
+            "Proc Damage": round(val, 1),
+            "Share (%)": round(val / total_proc * 100.0, 1),
+        }
+        for src, val in sorted(sim.proc_damage_by_source.items(), key=lambda kv: kv[1], reverse=True)
+    ]
+    return pd.DataFrame(rows)
+
+
+def marginal_attribution_dataframe(report) -> pd.DataFrame:
+    """Convert BuildAttributionReport leave-one-out contributions into a display DataFrame."""
+    rows = [
+        {
+            "Item": c.item_name,
+            "Cost": c.cost,
+            "Damage Delta": c.damage_delta,
+            "Damage (%)": c.damage_delta_pct,
+            "1.5s Burst Delta": c.burst_delta,
+            "DPS Delta": c.dps_delta,
+            "EHP Delta": c.ehp_delta,
+            "Score Delta": c.score_delta,
+            "Dmg/1000g": c.damage_per_1000g_delta,
+        }
+        for c in report.contributions
+    ]
+    return pd.DataFrame(rows)
+
+
+def pair_synergy_dataframe(report) -> pd.DataFrame:
+    """Convert BuildAttributionReport pairwise synergies into a display DataFrame."""
+    rows = [
+        {
+            "Item Pair": f"{p.item_a_name} + {p.item_b_name}",
+            "Combined Gain": p.combined_damage_gain,
+            "Solo A Gain": p.solo_a_damage_gain,
+            "Solo B Gain": p.solo_b_damage_gain,
+            "Interaction Synergy": p.interaction_synergy_damage,
+        }
+        for p in report.pair_synergies
+    ]
+    return pd.DataFrame(rows)
+
+
+def combat_sequence_dataframe(seq_res) -> pd.DataFrame:
+    """Convert CombatSequenceResult candidates into a ranked DataFrame."""
+    all_evals = [seq_res.best_sequence, *seq_res.alternatives]
+    rows = [
+        {
+            "Rank": idx,
+            "Sequence": ev.sequence_name,
+            "Rotation": ev.steps_notation,
+            "Total Damage": ev.total_damage,
+            "DPS": ev.dps,
+            "Burst 1.5s": ev.burst_1_5s_damage,
+            "Duration (s)": ev.duration_seconds,
+            "TTK (s)": round(ev.time_to_kill, 2) if ev.time_to_kill is not None else None,
+        }
+        for idx, ev in enumerate(all_evals, start=1)
+    ]
+    return pd.DataFrame(rows)
+
+
+def verification_matrix_dataframe(report) -> pd.DataFrame:
+    """Convert SimulationVerificationReport into a display DataFrame."""
+    from wr_damage_lab.validation import format_verification_rows
+
+    return pd.DataFrame(format_verification_rows(report))
+
+
+def run_ui_sequence_and_attribution(
+    db: GameDatabase,
+    kit: ChampionKit,
+    *,
+    champion_id: str,
+    level: int,
+    item_ids: Sequence[str],
+    rune_ids: Sequence[str],
+    ranks: SkillRanks,
+    target: TargetProfile,
+    options: SimulationOptions,
+    objective: OptimizationObjective = OptimizationObjective.TOTAL_DAMAGE,
+    fight_duration_seconds: float = 5.0,
+    include_e: bool = True,
+    include_r: bool = True,
+):
+    """Run both Combat Sequence Search and Marginal/Synergy Attribution for the active UI build."""
+    from wr_damage_lab.optimizer import (
+        OptimizerConfig,
+        analyze_build_attribution,
+        optimize_combat_sequence,
+    )
+
+    champ = db.get_champion(champion_id)
+    items = db.get_items(list(item_ids))
+    runes = db.get_runes(list(rune_ids))
+    seq_res = optimize_combat_sequence(
+        champ,
+        kit,
+        level=level,
+        items=items,
+        runes=runes,
+        ranks=ranks,
+        target=target,
+        options=options,
+        objective=objective,
+        max_duration_seconds=fight_duration_seconds,
+        include_e=include_e,
+        include_r=include_r,
+    )
+    attr_res = analyze_build_attribution(
+        champ,
+        kit,
+        items,
+        steps=[],
+        level=level,
+        runes=runes,
+        ranks=ranks,
+        target=target,
+        sim_options=options,
+        config=OptimizerConfig(objective=objective, fight_duration_seconds=fight_duration_seconds),
+    )
+    return seq_res, attr_res
+
+
 def pareto_dataframe(opt_result: OptimizationResult) -> pd.DataFrame:
     """Convert Pareto points into a DataFrame for Damage vs. Survivability scatter chart."""
     rows = [
@@ -732,6 +863,8 @@ def run_ui_optimization(
     top_k: int = 5,
     beam_width: int | None = 10,
     champion_id: str | None = None,
+    optimize_combat_sequence: bool = False,
+    analyze_attribution: bool = False,
     progress_callback: Callable[[int, int, str], None] | None = None,
     cancel_check: Callable[[], bool] | None = None,
 ) -> OptimizationResult:
@@ -784,6 +917,8 @@ def run_ui_optimization(
             top_k=top_k,
             beam_width=beam_width,
             exhaustive_auto_narrow=exhaustive_auto_narrow,
+            optimize_combat_sequence=optimize_combat_sequence,
+            analyze_attribution=analyze_attribution,
         ),
     )
 
@@ -1043,153 +1178,23 @@ def parse_query_params_build(params: dict[str, str], db: GameDatabase) -> dict[s
 
 
 def run_practice_tool_benchmarks(db: GameDatabase, kits: dict[str, ChampionKit]) -> pd.DataFrame:
-    """Execute Patch 7.3h verification benchmarks and return a summary DataFrame."""
-    from wr_damage_lab.engine import (
-        DamageType,
-        calculate_damage,
-        calculate_vamp_healing,
-        combine_tenacity,
-    )
+    """Execute Patch 7.3h Level 1-4 verification benchmarks and return a summary DataFrame."""
+    from wr_damage_lab.validation import run_validation_laboratory
 
-    bench_path = Path(__file__).resolve().parents[3] / "data" / "verification" / "practice_tool_benchmarks.json"
-    raw = json.loads(bench_path.read_text(encoding="utf-8"))
-    rows: list[dict[str, object]] = []
-    as_cap = db.metadata.system_constants.attack_speed_cap
-    crit_mult = db.metadata.system_constants.base_crit_multiplier
-    for case in raw.get("benchmarks", []):
-        cid = str(case["champion_id"])
-        kind = str(case["kind"])
-        tol = float(case.get("tolerance", 0.01))
-        actual_val = 0.0
-        expected_val = 0.0
-        passed = False
-        if kind == "mitigation_physical":
-            res = calculate_damage(
-                raw_damage=float(case["raw_damage"]),
-                damage_type=DamageType.PHYSICAL,
-                target_resistance=float(case["armor"]),
-            )
-            actual_val = round(res.final_damage, 4)
-            expected_val = float(case["expected_damage"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "yone_crit_cap":
-            eff = compute_effective_stats_snapshot(
-                db.get_champion(cid),
-                kits[cid],
-                level=int(case["level"]),
-                items=db.get_items(list(case["items"])),
-                runes=(),
-                attack_speed_cap=as_cap,
-                base_crit_multiplier=crit_mult,
-            )
-            actual_val = round(eff.effective_crit_chance, 4)  # type: ignore[union-attr]
-            expected_val = float(case["expected_crit_chance"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "yone_crit_overcap_ad":
-            eff = compute_effective_stats_snapshot(
-                db.get_champion(cid),
-                kits[cid],
-                level=int(case["level"]),
-                items=db.get_items(list(case["items"])),
-                runes=(),
-                attack_speed_cap=as_cap,
-                base_crit_multiplier=crit_mult,
-            )
-            actual_val = round(eff.bonus_ad_from_excess_crit, 4)  # type: ignore[union-attr]
-            expected_val = float(case["expected_excess_ad"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "hwei_qe":
-            sim = simulate_hwei_combo(
-                champion=db.get_champion(cid),
-                kit=kits[cid],  # type: ignore[arg-type]
-                steps=parse_combo_string("QE"),
-                level=int(case["level"]),
-                ranks=HweiSkillRanks(q=4, w=4, e=4, r=3),
-                target=TargetProfile(max_hp=2500.0, armor=0.0, magic_resist=float(case.get("mr", 0.0))),
-                options=SimulationOptions(hwei_qe_lava_seconds=2.5),
-            )
-            actual_val = round(sim.totals.total, 4)
-            expected_val = float(case["expected_damage"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "generic_crit_override":
-            eff = compute_effective_stats_snapshot(
-                db.get_champion(cid),
-                kits[cid],
-                level=int(case["level"]),
-                items=db.get_items(list(case["items"])),
-                runes=(),
-                attack_speed_cap=as_cap,
-                base_crit_multiplier=crit_mult,
-            )
-            actual_val = round(eff.effective_crit_chance, 4)  # type: ignore[union-attr]
-            expected_val = float(case["expected_crit_chance"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "zeri_cap":
-            eff = compute_effective_stats_snapshot(
-                db.get_champion(cid),
-                kits[cid],
-                level=int(case["level"]),
-                items=db.get_items(list(case["items"])),
-                runes=(),
-                attack_speed_cap=as_cap,
-                base_crit_multiplier=crit_mult,
-            )
-            actual_val = round(eff.effective_attack_speed, 4)  # type: ignore[union-attr]
-            expected_val = float(case["expected_max_as"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "tenacity_multiplicative":
-            actual_val = round(combine_tenacity([float(x) for x in case["values"]]), 4)
-            expected_val = float(case["expected_tenacity"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "generic_combo_true":
-            sim = simulate_generic_combo(
-                champion=db.get_champion(cid),
-                kit=kits[cid],  # type: ignore[arg-type]
-                steps=parse_combo_string(str(case["combo"])),
-                level=int(case["level"]),
-                items=db.get_items(list(case.get("items", []))),
-                ranks=GenericSkillRanks(),
-                target=TargetProfile(max_hp=float(case.get("target_hp", 3000.0)), armor=100.0, magic_resist=80.0),
-            )
-            actual_val = round(sim.totals.true, 4)
-            expected_val = float(case["expected_true"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "vamp_grievous_wounds":
-            actual_val = round(
-                calculate_vamp_healing(
-                    physical_damage=float(case["physical_damage"]),
-                    lifesteal=float(case["lifesteal"]),
-                    grievous_wounds=float(case["grievous_wounds"]),
-                    is_basic_attack=True,
-                ),
-                4,
-            )
-            expected_val = float(case["expected_heal"])
-            passed = abs(actual_val - expected_val) <= tol
-        elif kind == "generic_true_min":
-            sim = simulate_generic_combo(
-                champion=db.get_champion(cid),
-                kit=kits[cid],  # type: ignore[arg-type]
-                steps=parse_combo_string(str(case["combo"])),
-                level=int(case["level"]),
-                items=db.get_items(list(case.get("items", []))),
-                ranks=GenericSkillRanks(),
-                target=TargetProfile(max_hp=float(case.get("target_hp", 3000.0)), armor=100.0, magic_resist=80.0),
-            )
-            actual_val = round(sim.totals.true, 2)
-            expected_val = float(case["expected_min_true"])
-            passed = actual_val + tol >= expected_val
-
-        rows.append(
-            {
-                "Benchmark": case["id"],
-                "Description": case["label"],
-                "Expected": expected_val,
-                "Measured": actual_val,
-                "Status": "PASS" if passed else "DRIFT",
-                "Source": case.get("status", "verified_formula"),
-            }
-        )
+    report = run_validation_laboratory(db, kits)
+    rows = [
+        {
+            "Benchmark": r.id,
+            "Level": r.level,
+            "Description": r.label,
+            "Expected": r.expected,
+            "Measured": r.predicted,
+            "Relative Error (%)": r.relative_error_pct,
+            "Status": r.status,
+            "Source": r.verification_tier,
+        }
+        for r in report.results
+    ]
     return pd.DataFrame(rows)
 
 
@@ -1343,3 +1348,134 @@ def multi_scenario_dataframe(ms_res: MultiScenarioResult, *, build_label: str | 
             row["Build"] = build_label
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+def proc_attribution_dataframe(sim: ComboSimulationResult) -> pd.DataFrame:
+    """Tabulate per-item / per-rune triggered proc damage on a simulation."""
+    if not sim.proc_damage_by_source:
+        return pd.DataFrame(columns=["Source", "Proc Damage", "Share (%)"])
+    total_proc = max(1e-6, sum(sim.proc_damage_by_source.values()))
+    rows = [
+        {
+            "Source": src.replace("_", " ").title(),
+            "Proc Damage": round(val, 1),
+            "Share (%)": round(val / total_proc * 100.0, 1),
+        }
+        for src, val in sorted(sim.proc_damage_by_source.items(), key=lambda kv: kv[1], reverse=True)
+    ]
+    return pd.DataFrame(rows)
+
+
+def marginal_attribution_dataframe(report) -> pd.DataFrame:
+    """Convert BuildAttributionReport leave-one-out contributions into a display DataFrame."""
+    rows = [
+        {
+            "Item": c.item_name,
+            "Cost": c.cost,
+            "Damage Delta": c.damage_delta,
+            "Damage (%)": c.damage_delta_pct,
+            "1.5s Burst Delta": c.burst_delta,
+            "DPS Delta": c.dps_delta,
+            "EHP Delta": c.ehp_delta,
+            "Score Delta": c.score_delta,
+            "Dmg/1000g": c.damage_per_1000g_delta,
+        }
+        for c in report.contributions
+    ]
+    return pd.DataFrame(rows)
+
+
+def pair_synergy_dataframe(report) -> pd.DataFrame:
+    """Convert BuildAttributionReport pairwise synergies into a display DataFrame."""
+    rows = [
+        {
+            "Item Pair": f"{p.item_a_name} + {p.item_b_name}",
+            "Combined Gain": p.combined_damage_gain,
+            "Solo A Gain": p.solo_a_damage_gain,
+            "Solo B Gain": p.solo_b_damage_gain,
+            "Interaction Synergy": p.interaction_synergy_damage,
+        }
+        for p in report.pair_synergies
+    ]
+    return pd.DataFrame(rows)
+
+
+def combat_sequence_dataframe(seq_res) -> pd.DataFrame:
+    """Convert CombatSequenceResult candidates into a ranked DataFrame."""
+    all_evals = [seq_res.best_sequence, *seq_res.alternatives]
+    rows = [
+        {
+            "Rank": idx,
+            "Sequence": ev.sequence_name,
+            "Rotation": ev.steps_notation,
+            "Total Damage": ev.total_damage,
+            "DPS": ev.dps,
+            "Burst 1.5s": ev.burst_1_5s_damage,
+            "Duration (s)": ev.duration_seconds,
+            "TTK (s)": round(ev.time_to_kill, 2) if ev.time_to_kill is not None else None,
+        }
+        for idx, ev in enumerate(all_evals, start=1)
+    ]
+    return pd.DataFrame(rows)
+
+
+def verification_matrix_dataframe(report) -> pd.DataFrame:
+    """Convert SimulationVerificationReport into a display DataFrame."""
+    from wr_damage_lab.validation import format_verification_rows
+
+    return pd.DataFrame(format_verification_rows(report))
+
+
+def run_ui_sequence_and_attribution(
+    db: GameDatabase,
+    kit: ChampionKit,
+    *,
+    champion_id: str,
+    level: int,
+    item_ids: Sequence[str],
+    rune_ids: Sequence[str],
+    ranks: SkillRanks,
+    target: TargetProfile,
+    options: SimulationOptions,
+    objective: OptimizationObjective = OptimizationObjective.TOTAL_DAMAGE,
+    fight_duration_seconds: float = 5.0,
+    include_e: bool = True,
+    include_r: bool = True,
+):
+    """Run both Combat Sequence Search and Marginal/Synergy Attribution for the active UI build."""
+    from wr_damage_lab.optimizer import (
+        OptimizerConfig,
+        analyze_build_attribution,
+        optimize_combat_sequence,
+    )
+
+    champ = db.get_champion(champion_id)
+    items = db.get_items(list(item_ids))
+    runes = db.get_runes(list(rune_ids))
+    seq_res = optimize_combat_sequence(
+        champ,
+        kit,
+        level=level,
+        items=items,
+        runes=runes,
+        ranks=ranks,
+        target=target,
+        options=options,
+        objective=objective,
+        max_duration_seconds=fight_duration_seconds,
+        include_e=include_e,
+        include_r=include_r,
+    )
+    attr_res = analyze_build_attribution(
+        champ,
+        kit,
+        items,
+        steps=[],
+        level=level,
+        runes=runes,
+        ranks=ranks,
+        target=target,
+        sim_options=options,
+        config=OptimizerConfig(objective=objective, fight_duration_seconds=fight_duration_seconds),
+    )
+    return seq_res, attr_res

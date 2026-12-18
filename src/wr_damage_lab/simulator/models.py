@@ -4,6 +4,28 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
+from wr_damage_lab.models.provenance import SimulationVerificationReport
+
+
+class CombatMode(str, Enum):
+    """Simulation fidelity mode separating theoretical perfection from realistic disruption."""
+
+    THEORETICAL = "theoretical"
+    REALISTIC = "realistic"
+
+
+class RealisticModeProfile(BaseModel):
+    """Configurable realistic combat parameters (accuracy, downtime, CC, escape window)."""
+
+    skillshot_hit_probability: float = Field(default=0.80, ge=0.0, le=1.0)
+    kiting_downtime_ratio: float = Field(default=0.12, ge=0.0, le=0.75)
+    cc_disruption_seconds: float = Field(default=0.60, ge=0.0, le=5.0)
+    cc_trigger_time: float = Field(default=1.75, ge=0.0, le=30.0)
+    target_escape_after_seconds: float | None = Field(default=None, gt=0.0, le=60.0)
+    melee_gapclose_delay: float = Field(default=0.15, ge=0.0, le=3.0)
+    sample_skillshots: bool = False
+    rng_seed: int | None = None
+
 
 class ComboActionType(str, Enum):
     """Chronological actions supported in champion combo timelines."""
@@ -87,3 +109,9 @@ class ComboSimulationResult(BaseModel):
     dot_damage: float = 0.0
     mana_spent: float = 0.0
     mana_remaining: float = 0.0
+    proc_damage_by_source: dict[str, float] = Field(default_factory=dict)
+    combat_mode: str = "theoretical"
+    missed_actions: int = 0
+    downtime_seconds: float = 0.0
+    mode_assumptions: list[str] = Field(default_factory=list)
+    verification: SimulationVerificationReport | None = None

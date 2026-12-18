@@ -258,3 +258,61 @@ def multi_scenario_comparison_figure(df: pd.DataFrame) -> go.Figure:
         color_discrete_sequence=["#4AA3E0", "#F0B941"],
     )
     return _apply_hextech_layout(fig, title="Multi-Scenario Damage Benchmark", height=340)
+
+
+def item_marginal_attribution_figure(attr_df: pd.DataFrame) -> go.Figure:
+    """Horizontal bar chart of leave-one-out item damage and EHP deltas."""
+    if attr_df.empty or "Item" not in attr_df.columns:
+        return _apply_hextech_layout(go.Figure(), title="Marginal Item Contribution")
+    ordered = attr_df.iloc[::-1]
+    fig = go.Figure()
+    fig.add_trace(
+        go.Bar(
+            x=ordered["Damage Delta"],
+            y=ordered["Item"],
+            orientation="h",
+            name="Damage Delta",
+            marker_color="#F0B941",
+            hovertemplate="<b>%{y}</b><br>Damage Delta=%{x:+,.1f}<extra></extra>",
+        )
+    )
+    if "EHP Delta" in ordered.columns and (ordered["EHP Delta"].abs() > 1.0).any():
+        fig.add_trace(
+            go.Bar(
+                x=ordered["EHP Delta"],
+                y=ordered["Item"],
+                orientation="h",
+                name="Avg EHP Delta",
+                marker_color="#4AA3E0",
+                opacity=0.80,
+                hovertemplate="<b>%{y}</b><br>Avg EHP Delta=%{x:+,.0f}<extra></extra>",
+            )
+        )
+    fig.update_layout(barmode="group", xaxis_title="Leave-One-Out Delta", yaxis_title="")
+    return _apply_hextech_layout(fig, title="Marginal Item Contribution (Leave-One-Out)", height=340)
+
+
+def combat_sequence_comparison_figure(seq_df: pd.DataFrame) -> go.Figure:
+    """Grouped bar chart comparing Total Damage vs. 1.5s Burst across candidate sequences."""
+    if seq_df.empty or "Sequence" not in seq_df.columns:
+        return _apply_hextech_layout(go.Figure(), title="Combat Sequence Comparison")
+    fig = go.Figure()
+    fig.add_trace(
+        go.Bar(
+            x=seq_df["Sequence"],
+            y=seq_df["Total Damage"],
+            name="Total Damage",
+            marker_color="#F0B941",
+        )
+    )
+    if "Burst 1.5s" in seq_df.columns:
+        fig.add_trace(
+            go.Bar(
+                x=seq_df["Sequence"],
+                y=seq_df["Burst 1.5s"],
+                name="1.5s Burst",
+                marker_color="#E06C4A",
+            )
+        )
+    fig.update_layout(barmode="group", xaxis_title="Sequence Archetype", yaxis_title="Damage")
+    return _apply_hextech_layout(fig, title="Legal Combat Sequence Comparison", height=340)

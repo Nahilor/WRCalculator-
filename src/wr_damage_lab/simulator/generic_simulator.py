@@ -19,7 +19,9 @@ from wr_damage_lab.engine import (
     CritMode,
     DamageModifiers,
     DamageType,
+    EffectTrigger,
     EnemyDefenseTracker,
+    ProcEffectTracker,
     calculate_damage,
     calculate_heal_amount,
     calculate_shield_amount,
@@ -27,21 +29,30 @@ from wr_damage_lab.engine import (
     effective_move_speed,
 )
 from wr_damage_lab.models import (
+    AttackRangeType,
     ChampionDefinition,
     ChampionLevelStats,
     ItemDefinition,
     RuneDefinition,
     StatBlock,
     aggregate_champion_stats,
+    assess_simulation_verification,
     champion_base_stats_at_level,
 )
 from wr_damage_lab.simulator.event_queue import CombatEventQueue, EventKind
 from wr_damage_lab.simulator.models import (
+    CombatMode,
     ComboActionType,
     ComboSimulationResult,
     ComboStep,
     DamageBreakdownTotals,
     DamageEvent,
+)
+from wr_damage_lab.simulator.timing import (
+    RealisticCombatTracker,
+    ability_is_skillshot,
+    compute_ability_timing,
+    compute_attack_timing,
 )
 from wr_damage_lab.simulator.yone_simulator import (
     SimulationOptions,
@@ -119,6 +130,7 @@ class _GenericCombatState:
         self.buff_ad_until = -1.0
         self.mechanic_as = 0.0
         self.mechanic_armor_shred = 0.0
+        self.mechanic_mr_shred = 0.0
         self.data_passive_ready_at = 0.0
         self.data_passive_hits = 0
 
@@ -157,6 +169,7 @@ class _GenericCombatState:
             self.buff_ad_pct if has_ad_buff else 0.0,
             round(self.mechanic_as, 4),
             round(self.mechanic_armor_shred, 4),
+            round(self.mechanic_mr_shred, 4),
             has_mal,
             round(extra_bonus_ad, 4),
         )
@@ -172,6 +185,7 @@ class _GenericCombatState:
         pct_apen: list[float] = []
         pct_mpen: list[float] = []
         pct_ared: list[float] = []
+        pct_mred: list[float] = []
         any_changed = False
 
         if self.mechanic_as > 0.0:
@@ -179,6 +193,9 @@ class _GenericCombatState:
             any_changed = True
         if self.mechanic_armor_shred > 0.0:
             pct_ared.append(self.mechanic_armor_shred)
+            any_changed = True
+        if self.mechanic_mr_shred > 0.0:
+            pct_mred.append(self.mechanic_mr_shred)
             any_changed = True
 
         if self.grasp_bonus_hp > 0.0:
@@ -242,7 +259,7 @@ class _GenericCombatState:
             flat_armor_reduction=0.0,
             pct_armor_reduction=pct_ared,
             flat_magic_reduction=flat_mred,
-            pct_magic_reduction=[],
+            pct_magic_reduction=pct_mred,
             lifesteal=0.0,
             omnivamp=0.0,
             heal_and_shield_power=0.0,
@@ -472,7 +489,14 @@ class _GenericComboExecutor:
         self.event_queue = CombatEventQueue()
         self._sunfire_started = False
         self._has_burn_aura = "sunfire_aegis" in self.item_ids
+        self.proc_tracker = ProcEffectTracker(self.item_ids | self.rune_ids)
         self._rng = random.Random(options.crit_rng_seed) if options.crit_rng_seed is not None else None
+        self.realistic = RealisticCombatTracker(
+            combat_mode=options.combat_mode,
+            profile=options.realistic_profile,
+            is_melee=(champion.range_type == AttackRangeType.MELEE),
+            sample_rng=self._rng,
+        )
 
         self.mechanic = mechanic_for_champion(champion.id)
         self._is_custom_mechanic = type(self.mechanic).__name__ not in ("ChampionMechanic", "NoSpecialMechanic")
@@ -554,6 +578,8 @@ class _GenericComboExecutor:
             self.state.mechanic_as = self.mechanic_ctx.bonus_attack_speed
         if self.mechanic_ctx.bonus_target_armor_shred > self.state.mechanic_armor_shred:
             self.state.mechanic_armor_shred = self.mechanic_ctx.bonus_target_armor_shred
+        if self.mechanic_ctx.bonus_target_magic_shred > self.state.mechanic_mr_shred:
+            self.state.mechanic_mr_shred = self.mechanic_ctx.bonus_target_magic_shred
 
     def _maybe_trigger_data_passive(
         self,
@@ -761,17 +787,23 @@ class _GenericComboExecutor:
         bonus_ad = calc.effective_stats.effective_bonus_ad
         ap = calc.effective_stats.effective_ap
 
+        is_ranged_champ = self.champion.range_type.value == "ranged"
+        hsp = s.heal_and_shield_power + (
+            0.10 if ("revitalize" in self.rune_ids and self.options.attacker_hp_pct < 0.40) else 0.0
+        )
+
         if is_aa and self.state.spellblade_armed and self.elapsed >= self.state.spellblade_ready_at:
             sb_raw = 0.0
             sb_type = DamageType.PHYSICAL
+            sb_src = ""
             if "essence_reaver" in self.item_ids:
-                sb_raw = max(sb_raw, 1.35 * s.base_ad + 80.0 * s.crit_chance)
-            if "trinity_force" in self.item_ids:
-                sb_raw = max(sb_raw, 1.30 * s.base_ad)
+                sb_raw, sb_src = 1.35 * s.base_ad + 80.0 * s.crit_chance, "essence_reaver"
+            if "trinity_force" in self.item_ids and 1.30 * s.base_ad > sb_raw:
+                sb_raw, sb_src = 1.30 * s.base_ad, "trinity_force"
             if "lich_bane" in self.item_ids:
                 lich_raw = 0.75 * s.base_ad + 0.50 * ap
                 if lich_raw > sb_raw:
-                    sb_raw, sb_type = lich_raw, DamageType.MAGICAL
+                    sb_raw, sb_type, sb_src = lich_raw, DamageType.MAGICAL, "lich_bane"
             if sb_raw > 0.0:
                 self.state.spellblade_armed = False
                 self.state.spellblade_ready_at = self.elapsed + 1.5
@@ -782,6 +814,7 @@ class _GenericComboExecutor:
                     penetration=mag_pen if sb_type == DamageType.MAGICAL else phys_pen,
                     modifiers=mods,
                 ).final_damage
+                self.proc_tracker.damage_by_source[sb_src] = self.proc_tracker.damage_by_source.get(sb_src, 0.0) + res_sb
                 if sb_type == DamageType.MAGICAL:
                     extra_m += res_sb
                 else:
@@ -789,13 +822,13 @@ class _GenericComboExecutor:
 
         if is_aa and "fiendhunter_bolts" in self.item_ids and self.state.fiendhunter_charges > 0:
             self.state.fiendhunter_charges -= 1
-            extra_t += 0.175 * (base_phys + base_mag)
+            fh_dmg = 0.175 * (base_phys + base_mag)
+            extra_t += fh_dmg
+            self.proc_tracker.damage_by_source["fiendhunter_bolts"] = (
+                self.proc_tracker.damage_by_source.get("fiendhunter_bolts", 0.0) + fh_dmg
+            )
 
         if is_aa:
-            is_ranged_champ = self.champion.range_type.value == "ranged"
-            hsp = s.heal_and_shield_power + (
-                0.10 if ("revitalize" in self.rune_ids and self.options.attacker_hp_pct < 0.40) else 0.0
-            )
             if any(eid in self.item_ids for eid in ("stormrazor", "rapid_firecannon", "statikk_shiv")) or "fleet_footwork" in self.rune_ids:
                 dt_move = max(0.0, self.elapsed - self.state.last_energized_time)
                 self.state.last_energized_time = self.elapsed
@@ -810,13 +843,17 @@ class _GenericComboExecutor:
                     if "statikk_shiv" in self.item_ids:
                         en_raw += _level_scale(50.0, 120.0, self.level)
                     if en_raw > 0.0:
-                        extra_m += calculate_damage(
+                        en_dmg = calculate_damage(
                             raw_damage=en_raw,
                             damage_type=DamageType.MAGICAL,
                             target_resistance=target.magic_resist,
                             penetration=mag_pen,
                             modifiers=mods,
                         ).final_damage
+                        extra_m += en_dmg
+                        self.proc_tracker.damage_by_source["energized"] = (
+                            self.proc_tracker.damage_by_source.get("energized", 0.0) + en_dmg
+                        )
                     if "fleet_footwork" in self.rune_ids:
                         fleet_heal = _level_scale(15.0, 110.0, self.level) + 0.15 * bonus_ad + 0.10 * ap
                         self._tot_healing += calculate_heal_amount(
@@ -832,39 +869,6 @@ class _GenericComboExecutor:
                                 self.current_mana + 0.08 * (self.max_mana - self.current_mana),
                             )
 
-            if "grasp_of_the_undying" in self.rune_ids and self.elapsed >= self.state.grasp_ready_at:
-                self.state.grasp_ready_at = self.elapsed + 4.0
-                grasp_scale = 0.60 if is_ranged_champ else 1.0
-                extra_m += calculate_damage(
-                    raw_damage=0.03 * s.total_health * grasp_scale,
-                    damage_type=DamageType.MAGICAL,
-                    target_resistance=target.magic_resist,
-                    penetration=mag_pen,
-                    modifiers=mods,
-                ).final_damage
-                self._tot_healing += calculate_heal_amount(
-                    0.025 * s.total_health * grasp_scale,
-                    heal_power=hsp,
-                    grievous_wounds=self.base_target.grievous_wounds,
-                )
-                self.state.grasp_bonus_hp += 10.0
-
-            if "empowered_attack" in self.rune_ids and self.elapsed >= self.state.empowered_attack_ready_at:
-                self.state.empowered_attack_ready_at = self.elapsed + 8.0
-                emp_raw = _level_scale(35.0, 50.0, self.level) * (0.80 if is_ranged_champ else 1.0)
-                emp_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
-                emp_dmg = calculate_damage(
-                    raw_damage=emp_raw,
-                    damage_type=emp_type,
-                    target_resistance=target.resistance_for(emp_type),
-                    penetration=mag_pen if emp_type == DamageType.MAGICAL else phys_pen,
-                    modifiers=mods,
-                ).final_damage
-                if emp_type == DamageType.MAGICAL:
-                    extra_m += emp_dmg
-                else:
-                    extra_p += emp_dmg
-
             if "lethal_tempo" in self.rune_ids and self.state.lt_stacks >= 6:
                 lt_raw = _level_scale(9.0, 30.0, self.level) * (1.0 + max(0.0, s.bonus_attack_speed_pct))
                 lt_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
@@ -875,6 +879,9 @@ class _GenericComboExecutor:
                     penetration=mag_pen if lt_type == DamageType.MAGICAL else phys_pen,
                     modifiers=mods,
                 ).final_damage
+                self.proc_tracker.damage_by_source["lethal_tempo"] = (
+                    self.proc_tracker.damage_by_source.get("lethal_tempo", 0.0) + lt_dmg
+                )
                 if lt_type == DamageType.MAGICAL:
                     extra_m += lt_dmg
                 else:
@@ -882,65 +889,30 @@ class _GenericComboExecutor:
 
             if "empowerment" in self.rune_ids and not self.state.empowerment_active and (self.state.aa_index + 1) >= 3:
                 self.state.empowerment_active = True
-                extra_p += calculate_damage(
+                ew_dmg = calculate_damage(
                     raw_damage=_level_scale(40.0, 165.0, self.level),
                     damage_type=DamageType.PHYSICAL,
                     target_resistance=target.armor,
                     penetration=phys_pen,
                     modifiers=mods,
                 ).final_damage
+                extra_p += ew_dmg
+                self.proc_tracker.damage_by_source["empowerment"] = (
+                    self.proc_tracker.damage_by_source.get("empowerment", 0.0) + ew_dmg
+                )
 
-        if is_ability and "ludens_echo" in self.item_ids and self.elapsed >= self.state.ludens_ready_at:
-            self.state.ludens_ready_at = self.elapsed + 9.0
-            extra_m += calculate_damage(
-                raw_damage=80.0 + 0.09 * ap,
-                damage_type=DamageType.MAGICAL,
-                target_resistance=target.magic_resist,
-                penetration=mag_pen,
-                modifiers=mods,
-            ).final_damage
-
-        if is_ability and "liandrys_torment" in self.item_ids:
-            if self.state.liandrys_first_hit_at is None:
-                self.state.liandrys_first_hit_at = self.elapsed
-            extra_m += calculate_damage(
-                raw_damage=0.02 * target.max_hp,
-                damage_type=DamageType.MAGICAL,
-                target_resistance=target.magic_resist,
-                penetration=mag_pen,
-                modifiers=mods,
-            ).final_damage
-
+        if is_ability and "liandrys_torment" in self.item_ids and self.state.liandrys_first_hit_at is None:
+            self.state.liandrys_first_hit_at = self.elapsed
         if "riftmaker" in self.item_ids and self.state.riftmaker_first_hit_at is None:
             self.state.riftmaker_first_hit_at = self.elapsed
         if is_ability and "horizon_focus" in self.item_ids:
             self.state.horizon_active = True
 
-        if "duskblade_of_draktharr" in self.item_ids and not self.state.duskblade_used and is_aa:
-            self.state.duskblade_used = True
-            extra_p += calculate_damage(
-                raw_damage=_level_scale(60.0, 160.0, self.level),
-                damage_type=DamageType.PHYSICAL,
-                target_resistance=target.armor,
-                penetration=phys_pen,
-                modifiers=mods,
-            ).final_damage
-
-        if "eclipse" in self.item_ids and not self.state.eclipse_triggered and self.state.hit_count >= 2:
-            self.state.eclipse_triggered = True
-            extra_p += calculate_damage(
-                raw_damage=0.07 * target.max_hp,
-                damage_type=DamageType.PHYSICAL,
-                target_resistance=target.armor,
-                penetration=phys_pen,
-                modifiers=mods,
-            ).final_damage
-
         if not self.state.enchant_triggered and (
             "protobelt_enchant" in self.item_ids or "meteor_enchant" in self.item_ids
         ):
             self.state.enchant_triggered = True
-            extra_m += enchantment_active_burst_damage(
+            ench_dmg = enchantment_active_burst_damage(
                 self.item_ids,
                 level=self.level,
                 effective_ap=ap,
@@ -949,135 +921,65 @@ class _GenericComboExecutor:
                 mag_pen=mag_pen,
                 modifiers=mods,
             )
+            extra_m += ench_dmg
+            ench_src = "meteor_enchant" if "meteor_enchant" in self.item_ids else "protobelt_enchant"
+            self.proc_tracker.damage_by_source[ench_src] = (
+                self.proc_tracker.damage_by_source.get(ench_src, 0.0) + ench_dmg
+            )
 
-        if is_ability and "arcane_comet" in self.rune_ids and self.elapsed >= self.state.comet_ready_at:
-            self.state.comet_ready_at = self.elapsed + max(8.0, 16.0 - (8.0 / 14.0) * (self.level - 1))
-            comet_raw = _level_scale(15.0, 100.0, self.level) + 0.10 * bonus_ad + 0.05 * ap
-            comet_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
-            c_dmg = calculate_damage(
-                raw_damage=comet_raw,
-                damage_type=comet_type,
-                target_resistance=target.resistance_for(comet_type),
-                penetration=mag_pen if comet_type == DamageType.MAGICAL else phys_pen,
-                modifiers=mods,
-            ).final_damage
-            if comet_type == DamageType.MAGICAL:
-                extra_m += c_dmg
-            else:
-                extra_p += c_dmg
-
-        if "electrocute" in self.rune_ids and self.elapsed >= self.state.electrocute_ready_at:
-            self.state.electrocute_hits = [t for t in self.state.electrocute_hits if (self.elapsed - t) <= 3.0]
-            self.state.electrocute_hits.append(self.elapsed)
-            if len(self.state.electrocute_hits) >= 3:
-                self.state.electrocute_hits.clear()
-                self.state.electrocute_ready_at = self.elapsed + max(13.0, _level_scale(20.0, 13.0, self.level))
-                elec_raw = _level_scale(40.0, 194.0, self.level) + 0.35 * bonus_ad + 0.20 * ap
-                e_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
-                e_dmg = calculate_damage(
-                    raw_damage=elec_raw,
-                    damage_type=e_type,
-                    target_resistance=target.resistance_for(e_type),
-                    penetration=mag_pen if e_type == DamageType.MAGICAL else phys_pen,
-                    modifiers=mods,
-                ).final_damage
-                if e_type == DamageType.MAGICAL:
-                    extra_m += e_dmg
-                else:
-                    extra_p += e_dmg
-
-        if "dark_harvest" in self.rune_ids and (self.current_hp / target.max_hp) < 0.50 and self.elapsed >= self.state.dark_harvest_ready_at:
-            self.state.dark_harvest_ready_at = self.elapsed + 20.0
-            dh_raw = 35.0 + 0.10 * bonus_ad + 0.05 * ap
-            dh_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
-            dh_dmg = calculate_damage(
-                raw_damage=dh_raw,
-                damage_type=dh_type,
-                target_resistance=target.resistance_for(dh_type),
-                penetration=mag_pen if dh_type == DamageType.MAGICAL else phys_pen,
-                modifiers=mods,
-            ).final_damage
-            if dh_type == DamageType.MAGICAL:
-                extra_m += dh_dmg
-            else:
-                extra_p += dh_dmg
-
-        if is_ability and "scorch" in self.rune_ids and self.elapsed >= self.state.scorch_ready_at:
-            self.state.scorch_ready_at = self.elapsed + 10.0
-            extra_m += calculate_damage(
-                raw_damage=_level_scale(17.0, 38.0, self.level),
+        # Declarative item & rune procs gated strictly by EffectTrigger (excluding DoT ticks)
+        ev_triggers: set[EffectTrigger] = {EffectTrigger.ANY_HIT}
+        if is_aa:
+            ev_triggers.add(EffectTrigger.BASIC_ATTACK)
+        if is_ability:
+            ev_triggers.add(EffectTrigger.ABILITY)
+        if did_cc:
+            ev_triggers.add(EffectTrigger.CC)
+        if did_dash:
+            ev_triggers.add(EffectTrigger.DASH)
+        if is_aa and "lich_bane" in self.item_ids and "ludens_echo" in self.item_ids and self.elapsed >= self.proc_tracker.ready_at.get("ludens_echo", 0.0):
+            # Wild Rift Spellblade triggers Luden's Echo on Lich Bane AA without firing spell-only runes
+            self.proc_tracker.ready_at["ludens_echo"] = self.elapsed + 9.0
+            ld_dmg = calculate_damage(
+                raw_damage=80.0 + 0.09 * ap,
                 damage_type=DamageType.MAGICAL,
                 target_resistance=target.magic_resist,
                 penetration=mag_pen,
                 modifiers=mods,
             ).final_damage
+            extra_m += ld_dmg
+            self.proc_tracker.damage_by_source["ludens_echo"] = (
+                self.proc_tracker.damage_by_source.get("ludens_echo", 0.0) + ld_dmg
+            )
 
-        if did_cc and "cheap_shot" in self.rune_ids and self.elapsed >= self.state.cheap_shot_ready_at:
-            self.state.cheap_shot_ready_at = self.elapsed + 5.0
-            extra_t += _level_scale(10.0, 45.0, self.level)
-
-        if did_dash and "sudden_impact" in self.rune_ids and self.elapsed >= self.state.sudden_impact_ready_at:
-            self.state.sudden_impact_ready_at = self.elapsed + 4.0
-            extra_t += _level_scale(15.0, 65.0, self.level)
-
-        if "first_strike" in self.rune_ids and self.elapsed <= 3.0:
-            extra_t += 0.07 * (base_phys + base_mag + base_true + extra_p + extra_m)
-
-        if "summon_aery" in self.rune_ids and self.elapsed >= self.state.aery_ready_at:
-            self.state.aery_ready_at = self.elapsed + 2.5
-            aery_raw = _level_scale(14.0, 46.0, self.level) + 0.15 * bonus_ad + 0.10 * ap
-            aery_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
-            a_dmg = calculate_damage(
-                raw_damage=aery_raw,
-                damage_type=aery_type,
-                target_resistance=target.resistance_for(aery_type),
-                penetration=mag_pen if aery_type == DamageType.MAGICAL else phys_pen,
-                modifiers=mods,
-            ).final_damage
-            if aery_type == DamageType.MAGICAL:
-                extra_m += a_dmg
-            else:
-                extra_p += a_dmg
-
-        if (did_cc or is_ability) and "ice_overlord" in self.rune_ids and self.elapsed >= self.state.ice_overlord_ready_at:
-            self.state.ice_overlord_ready_at = self.elapsed + 12.0
-            ice_raw = _level_scale(25.0, 125.0, self.level) + 0.05 * max(0.0, s.bonus_health)
-            extra_m += calculate_damage(
-                raw_damage=ice_raw,
-                damage_type=DamageType.MAGICAL,
-                target_resistance=target.magic_resist,
-                penetration=mag_pen,
-                modifiers=mods,
-            ).final_damage
-
-        hsp_shared = s.heal_and_shield_power + (
-            0.10 if ("revitalize" in self.rune_ids and self.options.attacker_hp_pct < 0.40) else 0.0
+        proc_res = self.proc_tracker.evaluate_hit(
+            elapsed=self.elapsed,
+            level=self.level,
+            event_triggers=ev_triggers,
+            is_ranged=is_ranged_champ,
+            is_ap_champ=self.state.is_ap_champ,
+            bonus_ad=bonus_ad,
+            ap=ap,
+            attacker_total_hp=s.total_health,
+            attacker_bonus_hp=s.bonus_health,
+            heal_and_shield_power=hsp,
+            target_grievous_wounds=self.base_target.grievous_wounds,
+            target_max_hp=target.max_hp,
+            target_current_hp=self.current_hp,
+            target_armor=target.armor,
+            target_mr=target.magic_resist,
+            phys_pen=phys_pen,
+            mag_pen=mag_pen,
+            modifiers=mods,
+            pre_proc_hit_damage=(base_phys + base_mag + base_true + extra_p + extra_m),
         )
-        if "guardian" in self.rune_ids and self.elapsed >= self.state.guardian_ready_at:
-            self.state.guardian_ready_at = self.elapsed + 35.0
-            guard_raw = _level_scale(70.0, 160.0, self.level) + 0.25 * ap + 0.12 * max(0.0, s.bonus_health)
-            self._tot_shielding += calculate_shield_amount(guard_raw, shield_power=hsp_shared)
-
-        if did_cc and "courage_of_the_colossus" in self.rune_ids and self.elapsed >= self.state.colossus_ready_at:
-            self.state.colossus_ready_at = self.elapsed + 18.0
-            col_raw = _level_scale(25.0, 45.0, self.level) + 0.01 * s.total_health
-            self._tot_shielding += calculate_shield_amount(col_raw, shield_power=hsp_shared)
-
-        if "tyrant" in self.rune_ids and (self.current_hp / target.max_hp) < 0.50 and self.elapsed >= self.state.tyrant_ready_at:
-            self.state.tyrant_ready_at = self.elapsed + 10.0
-            tyr_raw = _level_scale(20.0, 70.0, self.level) + 0.06 * bonus_ad + 0.03 * ap
-            t_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
-            t_dmg = calculate_damage(
-                raw_damage=tyr_raw,
-                damage_type=t_type,
-                target_resistance=target.resistance_for(t_type),
-                penetration=mag_pen if t_type == DamageType.MAGICAL else phys_pen,
-                modifiers=mods,
-            ).final_damage
-            if t_type == DamageType.MAGICAL:
-                extra_m += t_dmg
-            else:
-                extra_p += t_dmg
+        extra_p += proc_res.physical_damage
+        extra_m += proc_res.magical_damage
+        extra_t += proc_res.true_damage
+        self._tot_healing += proc_res.healing_done
+        self._tot_shielding += proc_res.shielding_done
+        if "grasp_of_the_undying" in proc_res.damage_by_source:
+            self.state.grasp_bonus_hp += 10.0
 
         if "chain_assault" in self.rune_ids:
             if self.state.chain_assault_charges > 0:
@@ -1091,6 +993,9 @@ class _GenericComboExecutor:
                     penetration=mag_pen if ca_type == DamageType.MAGICAL else phys_pen,
                     modifiers=mods,
                 ).final_damage
+                self.proc_tracker.damage_by_source["chain_assault"] = (
+                    self.proc_tracker.damage_by_source.get("chain_assault", 0.0) + ca_dmg
+                )
                 if ca_type == DamageType.MAGICAL:
                     extra_m += ca_dmg
                 else:
@@ -1148,6 +1053,10 @@ class _GenericComboExecutor:
             d_true = final if dmg_type == DamageType.TRUE else 0.0
             if final > 0.0:
                 self._tot_dot_dmg += final
+                if ev.source_id:
+                    self.proc_tracker.damage_by_source[ev.source_id] = (
+                        self.proc_tracker.damage_by_source.get(ev.source_id, 0.0) + final
+                    )
                 self._accumulate_sustain(eff, d_phys, d_mag, d_true, is_basic_attack=False)
                 self._record_event(
                     ComboActionType.DOT_TICK,
@@ -1157,6 +1066,25 @@ class _GenericComboExecutor:
                     d_mag,
                     d_true,
                 )
+        elif ev.kind == EventKind.PROJECTILE_IMPACT:
+            self._accumulate_sustain(
+                eff,
+                ev.phys_damage,
+                ev.mag_damage,
+                ev.true_damage,
+                is_basic_attack=(ev.action_value == ComboActionType.AA.value),
+            )
+            act = ComboActionType(ev.action_value) if ev.action_value else ComboActionType.AA
+            self._record_event(
+                act,
+                ev.description or "Projectile Impact",
+                ev.timestamp,
+                ev.phys_damage,
+                ev.mag_damage,
+                ev.true_damage,
+            )
+        elif ev.kind == EventKind.BUFF_EXPIRE:
+            return
         elif ev.kind == EventKind.PASSIVE_TICK and self.options.dynamic_stacking:
             self._sync_mechanic_ctx(eff, action_kind="tick")
             self.mechanic.on_tick(self.mechanic_ctx)
@@ -1185,7 +1113,7 @@ class _GenericComboExecutor:
     def advance_time(self, dt: float) -> None:
         if dt <= 0.0:
             return
-        if not (self._has_on_tick or self._has_burn_aura) or self.event_queue.empty():
+        if self.event_queue.empty():
             self._advance_clock_only(dt)
             return
         target_time = self.elapsed + dt
@@ -1225,6 +1153,8 @@ class _GenericComboExecutor:
     def execute_step(self, step: ComboStep) -> float:
         """Execute a single step and return duration consumed."""
         self.advance_time(step.delay_seconds)
+        if self.realistic.target_has_escaped(self.elapsed):
+            return 0.0
         calc = self.calculator()
         target = self.step_target()
         eff = calc.effective_stats
@@ -1233,6 +1163,28 @@ class _GenericComboExecutor:
             return 0.0
 
         if step.action == ComboActionType.AA:
+            eff_as = eff.effective_attack_speed if eff.effective_attack_speed > 0.0 else eff.base_stats.total_attack_speed
+            use_timing = self.options.model_windup_and_projectile
+            atk = (
+                compute_attack_timing(
+                    eff_as,
+                    range_type=self.champion.range_type,
+                    windup_ratio=self.options.attack_windup_ratio,
+                )
+                if use_timing
+                else None
+            )
+            dt = self.realistic.record_downtime_delta(atk.period if atk is not None else (1.0 / max(0.2, eff_as)))
+            impact_delay = atk.impact_offset if atk is not None else 0.0
+            in_flight_after_cycle = bool(atk is not None and impact_delay > dt + 1e-9)
+            if atk is not None:
+                # Windup always finishes before projectile launch/hit.
+                lead = atk.windup if in_flight_after_cycle else impact_delay
+                self.advance_time(lead)
+                calc = self.calculator()
+                target = self.step_target()
+                eff = calc.effective_stats
+
             crit_mode = self.options.crit_mode
             if self.options.dynamic_stacking:
                 self._sync_mechanic_ctx(eff, action_kind="aa")
@@ -1270,8 +1222,21 @@ class _GenericComboExecutor:
                 true_d += b_true
                 self.mechanic.on_damage_dealt(self.mechanic_ctx, phys + mag + true_d)
 
-            self._accumulate_sustain(eff, phys, mag, true_d, is_basic_attack=True)
-            self._record_event(ComboActionType.AA, "Basic Attack", self.elapsed, phys, mag, true_d)
+            if in_flight_after_cycle and atk is not None:
+                self.event_queue.schedule(
+                    self.elapsed + atk.projectile_travel,
+                    EventKind.PROJECTILE_IMPACT,
+                    source_id=f"aa_proj_{self.state.aa_index}",
+                    phys_damage=phys,
+                    mag_damage=mag,
+                    true_damage=true_d,
+                    action_value=ComboActionType.AA.value,
+                    description="Basic Attack (Projectile)",
+                )
+            else:
+                self._accumulate_sustain(eff, phys, mag, true_d, is_basic_attack=True)
+                self._record_event(ComboActionType.AA, "Basic Attack", self.elapsed, phys, mag, true_d)
+
             if self.options.dynamic_stacking:
                 self.state.aa_index += 1
                 self._maybe_trigger_data_passive(trigger_kind="aa", calc=calc, target=target, mods=mods)
@@ -1291,9 +1256,8 @@ class _GenericComboExecutor:
                     else:
                         self.state.terminus_next_light = True
                         self.state.terminus_dark_stacks = min(3, self.state.terminus_dark_stacks + 1)
-            eff_as = eff.effective_attack_speed if eff.effective_attack_speed > 0.0 else eff.base_stats.total_attack_speed
-            dt = 1.0 / max(0.2, eff_as)
-            self.advance_time(dt)
+            remaining_dt = max(0.0, dt - ((atk.windup if in_flight_after_cycle else impact_delay) if atk is not None else 0.0))
+            self.advance_time(remaining_dt)
             return dt
 
         slot_map = {
@@ -1319,16 +1283,47 @@ class _GenericComboExecutor:
                 self.state.fiendhunter_charges = 3
             if "malignance" in self.item_ids:
                 self.state.malignance_shred_until = self.elapsed + 3.0
+                if self.collect_events or self.options.model_windup_and_projectile:
+                    self.event_queue.cancel_source("malignance_shred")
+                    self.event_queue.schedule(
+                        self.state.malignance_shred_until,
+                        EventKind.BUFF_EXPIRE,
+                        source_id="malignance_shred",
+                        description="Malignance Shred Expire",
+                    )
                 calc = self.calculator()
 
         if ab.buff_attack_speed and self.options.dynamic_stacking:
             idx = max(0, min(len(ab.buff_attack_speed) - 1, rank - 1))
             self.state.buff_as_bonus = max(self.state.buff_as_bonus, ab.buff_attack_speed[idx])
             self.state.buff_as_until = max(self.state.buff_as_until, self.elapsed + 5.0)
+            if self.collect_events or self.options.model_windup_and_projectile:
+                self.event_queue.cancel_source("buff_as")
+                self.event_queue.schedule(
+                    self.state.buff_as_until,
+                    EventKind.BUFF_EXPIRE,
+                    source_id="buff_as",
+                    description=f"{ab.name} AS Buff Expire",
+                )
         if ab.buff_ad_pct and self.options.dynamic_stacking:
             idx = max(0, min(len(ab.buff_ad_pct) - 1, rank - 1))
             self.state.buff_ad_pct = max(self.state.buff_ad_pct, ab.buff_ad_pct[idx])
             self.state.buff_ad_until = max(self.state.buff_ad_until, self.elapsed + 8.0)
+            if self.collect_events or self.options.model_windup_and_projectile:
+                self.event_queue.cancel_source("buff_ad")
+                self.event_queue.schedule(
+                    self.state.buff_ad_until,
+                    EventKind.BUFF_EXPIRE,
+                    source_id="buff_ad",
+                    description=f"{ab.name} AD Buff Expire",
+                )
+
+        is_skillshot = ability_is_skillshot(ab)
+        hit_mult, did_hit = self.realistic.resolve_hit_multiplier(is_skillshot=is_skillshot)
+        dt = self.realistic.record_downtime_delta(ab.cast_time)
+        if not did_hit:
+            self.advance_time(dt)
+            return dt
 
         mods = self.state.build_damage_modifiers(
             target,
@@ -1360,6 +1355,19 @@ class _GenericComboExecutor:
             r_mag += b_mag
             r_true += b_true
 
+        ab_timing = (
+            compute_ability_timing(
+                ab.cast_time,
+                is_ranged_projectile=(
+                    self.champion.range_type == AttackRangeType.RANGED
+                    and is_skillshot
+                    and ab.slot != "passive"
+                ),
+            )
+            if self.options.model_windup_and_projectile
+            else None
+        )
+
         if res.total_damage > 0.0 or (r_phys + r_mag + r_true) > 0.0 or ab.buff_attack_speed or ab.buff_ad_pct or ab.applies_cc or ab.is_dash:
             phys, mag, true_d = self._apply_procs(
                 calc,
@@ -1383,22 +1391,58 @@ class _GenericComboExecutor:
                     modifiers=mods,
                 ).final_damage
                 mag += fog_dmg
+            if hit_mult < 1.0:
+                phys *= hit_mult
+                mag *= hit_mult
+                true_d *= hit_mult
             if self.options.dynamic_stacking:
                 self.mechanic.on_damage_dealt(self.mechanic_ctx, phys + mag + true_d)
-            self._accumulate_sustain(eff, phys, mag, true_d, is_basic_attack=False)
             desc = ab.name if not self.collect_events else f"{ab.name} ({ab.slot.upper()} R{rank})"
-            self._record_event(step.action, desc, self.elapsed, phys, mag, true_d)
-            if self.options.dynamic_stacking and ab.slot != "passive":
-                self._maybe_trigger_data_passive(trigger_kind="ability", calc=calc, target=target, mods=mods)
-            if self.options.dynamic_stacking:
-                if "conqueror" in self.rune_ids and res.total_damage > 0.0:
-                    self.state.conq_stacks = min(6, self.state.conq_stacks + 1)
-                if "spear_of_shojin" in self.item_ids:
-                    self.state.shojin_stacks = min(4, self.state.shojin_stacks + 1)
-                if "black_cleaver" in self.item_ids and phys > 0.0:
-                    self.state.cleaver_stacks = min(5, self.state.cleaver_stacks + 1)
+            if ab_timing is not None and ab_timing.projectile_travel > 0.0 and (phys + mag + true_d) > 0.0:
+                self.event_queue.schedule(
+                    self.elapsed + ab_timing.impact_offset,
+                    EventKind.PROJECTILE_IMPACT,
+                    source_id=f"spell_{ab.slot}_{self.state.hit_count}",
+                    phys_damage=phys,
+                    mag_damage=mag,
+                    true_damage=true_d,
+                    action_value=step.action.value,
+                    description=desc,
+                )
+            else:
+                impact_ts = self.elapsed + (ab_timing.cast_time if ab_timing is not None else 0.0)
+                if ab_timing is not None and ab_timing.cast_time > 0.0:
+                    self.advance_time(ab_timing.cast_time)
+                    impact_ts = self.elapsed
+                self._accumulate_sustain(eff, phys, mag, true_d, is_basic_attack=False)
+                self._record_event(step.action, desc, impact_ts, phys, mag, true_d)
+                if self.options.dynamic_stacking and ab.slot != "passive":
+                    self._maybe_trigger_data_passive(trigger_kind="ability", calc=calc, target=target, mods=mods)
+                if self.options.dynamic_stacking:
+                    if "conqueror" in self.rune_ids and res.total_damage > 0.0:
+                        self.state.conq_stacks = min(6, self.state.conq_stacks + 1)
+                    if "spear_of_shojin" in self.item_ids:
+                        self.state.shojin_stacks = min(4, self.state.shojin_stacks + 1)
+                    if "black_cleaver" in self.item_ids and phys > 0.0:
+                        self.state.cleaver_stacks = min(5, self.state.cleaver_stacks + 1)
+                if ab_timing is not None:
+                    self.advance_time(max(0.0, dt - ab_timing.cast_time))
+                    return dt
+            if ab_timing is not None and ab_timing.projectile_travel > 0.0:
+                if self.options.dynamic_stacking and ab.slot != "passive":
+                    self._maybe_trigger_data_passive(trigger_kind="ability", calc=calc, target=target, mods=mods)
+                if self.options.dynamic_stacking:
+                    if "conqueror" in self.rune_ids and res.total_damage > 0.0:
+                        self.state.conq_stacks = min(6, self.state.conq_stacks + 1)
+                    if "spear_of_shojin" in self.item_ids:
+                        self.state.shojin_stacks = min(4, self.state.shojin_stacks + 1)
+                    if "black_cleaver" in self.item_ids and phys > 0.0:
+                        self.state.cleaver_stacks = min(5, self.state.cleaver_stacks + 1)
+        elif self.options.dynamic_stacking and (
+            self.mechanic_ctx.shielding_done > 0.0 or self.mechanic_ctx.healing_done > 0.0
+        ):
+            self._accumulate_sustain(eff, 0.0, 0.0, 0.0, is_basic_attack=False)
 
-        dt = ab.cast_time
         self.advance_time(dt)
         return dt
 
@@ -1428,6 +1472,24 @@ class _GenericComboExecutor:
             )
             for k, v in self._action_acc.items()
         }
+        verif_report = (
+            assess_simulation_verification(
+                self.champion,
+                self.kit,
+                self.items,
+                self.runes,
+                has_bespoke_plugin=self._is_custom_mechanic,
+                is_dedicated_kit=False,
+                combat_mode=self.options.combat_mode.value,
+            )
+            if self.collect_events
+            else None
+        )
+        proc_attr = (
+            {k: round(v, 2) for k, v in self.proc_tracker.damage_by_source.items() if v > 0.0}
+            if self.collect_events
+            else {}
+        )
         return ComboSimulationResult.model_construct(
             champion_id=self.champion.id,
             level=self.level,
@@ -1447,7 +1509,26 @@ class _GenericComboExecutor:
             mana_spent=round(self._tot_mana_spent, 1),
             mana_remaining=round(self.current_mana, 1),
             events=self.events,
+            proc_damage_by_source=proc_attr,
+            combat_mode=self.options.combat_mode.value,
+            missed_actions=self.realistic.missed_actions,
+            downtime_seconds=round(self.realistic.downtime_seconds, 4),
+            mode_assumptions=self.realistic.assumptions() if self.collect_events else [],
+            verification=verif_report,
         )
+
+    def drain_pending_projectiles(self) -> None:
+        """Advance clock to resolve any in-flight projectile impacts at the end of a manual combo."""
+        while True:
+            next_t = self.event_queue.peek_time()
+            if next_t is None:
+                break
+            ev = self.event_queue.pop_next()
+            if ev is None:
+                break
+            if ev.kind == EventKind.PROJECTILE_IMPACT:
+                self._advance_clock_only(max(0.0, ev.timestamp - self.elapsed))
+                self._process_scheduled_tick(ev)
 
 
 def simulate_generic_combo(
@@ -1477,6 +1558,8 @@ def simulate_generic_combo(
     )
     for step in steps:
         executor.execute_step(step)
+    if executor.options.model_windup_and_projectile:
+        executor.drain_pending_projectiles()
     return executor.finalize()
 
 
@@ -1539,7 +1622,11 @@ def simulate_generic_timed_fight(
     weave_aa_pending = False
 
     basic_order = sorted(
-        (ab for ab in (kit.q, kit.w, kit.e) if _ability_has_payload(ab)),
+        (
+            ab
+            for ab in (kit.q, kit.w, kit.e)
+            if _ability_has_payload(ab) or executor.mechanic.provides_utility_cast(ab.slot)
+        ),
         key=_ability_priority_key,
     )
     step_by_slot = {"q": _STEP_Q, "w": _STEP_W, "e": _STEP_E_START}
@@ -1573,7 +1660,26 @@ def simulate_generic_timed_fight(
     else:  # ABILITY_FIGHTER
         max_aas = max(4, int(round(0.8 * fight_duration_seconds)))
 
-    while executor.elapsed < fight_duration_seconds:
+    init_gap = executor.realistic.initial_engagement_delay()
+    if init_gap > 0.0:
+        executor.advance_time(init_gap)
+        next_aa_at = max(next_aa_at, executor.elapsed)
+    escape_cap = (
+        executor.realistic.profile.target_escape_after_seconds
+        if (executor.realistic.is_realistic and executor.realistic.profile.target_escape_after_seconds is not None)
+        else fight_duration_seconds
+    )
+    effective_limit = min(fight_duration_seconds, escape_cap)
+
+    while executor.elapsed < effective_limit:
+        if executor.realistic.target_has_escaped(executor.elapsed):
+            break
+        cc_pause = executor.realistic.check_cc_disruption(executor.elapsed)
+        if cc_pause > 0.0:
+            executor.advance_time(cc_pause)
+            next_aa_at = max(next_aa_at, executor.elapsed)
+            continue
+
         eff = executor.calculator().effective_stats
         now = executor.elapsed
 
@@ -1659,7 +1765,7 @@ def simulate_generic_timed_fight(
             aa_casts += 1
             continue
 
-        wait_targets: list[float] = [fight_duration_seconds]
+        wait_targets: list[float] = [effective_limit]
         for ab in basic_order:
             act = step_by_slot[ab.slot].action
             if executor.can_afford_action(act):
@@ -1681,6 +1787,9 @@ def simulate_generic_timed_fight(
         q_next = executor.event_queue.peek_time()
         if q_next is not None and q_next > now + 1e-6:
             wait_targets.append(q_next)
+        cc_wake = executor.realistic.pending_cc_time(now, effective_limit)
+        if cc_wake is not None:
+            wait_targets.append(cc_wake)
         next_ready = min(wait_targets)
         if next_ready <= now + 1e-9:
             break

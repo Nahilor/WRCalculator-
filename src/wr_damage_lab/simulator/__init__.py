@@ -14,11 +14,21 @@ from wr_damage_lab.simulator.hwei_simulator import (
     simulate_timed_hwei_fight,
 )
 from wr_damage_lab.simulator.models import (
+    CombatMode,
     ComboActionType,
     ComboSimulationResult,
     ComboStep,
     DamageBreakdownTotals,
     DamageEvent,
+    RealisticModeProfile,
+)
+from wr_damage_lab.simulator.timing import (
+    AbilityTiming,
+    AttackTiming,
+    RealisticCombatTracker,
+    ability_is_skillshot,
+    compute_ability_timing,
+    compute_attack_timing,
 )
 from wr_damage_lab.simulator.monte_carlo import (
     DEFAULT_EVALUATION_SCENARIOS,
@@ -40,7 +50,10 @@ from wr_damage_lab.simulator.yone_simulator import (
 )
 
 __all__ = [
+    "AbilityTiming",
+    "AttackTiming",
     "CombatEventQueue",
+    "CombatMode",
     "ComboActionType",
     "ComboSimulationResult",
     "ComboStep",
@@ -50,10 +63,15 @@ __all__ = [
     "EventKind",
     "MonteCarloResult",
     "MultiScenarioResult",
+    "RealisticCombatTracker",
+    "RealisticModeProfile",
     "ScenarioDefinition",
     "ScenarioOutcome",
     "ScheduledEvent",
     "SimulationOptions",
+    "ability_is_skillshot",
+    "compute_ability_timing",
+    "compute_attack_timing",
     "evaluate_build_across_scenarios",
     "parse_combo_string",
     "prestacked_item_bonus_stats",

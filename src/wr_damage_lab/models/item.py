@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel, Field
 
+from wr_damage_lab.models.provenance import ConfidenceLevel, VerificationStatus
 from wr_damage_lab.models.stats import StatBlock
 
 
@@ -30,6 +31,9 @@ class ItemDefinition(BaseModel):
     stats: StatBlock = Field(default_factory=StatBlock)
     passives: list[PassiveEffect] = Field(default_factory=list)
     unverified_notes: list[str] = Field(default_factory=list)
+    verification_status: VerificationStatus = VerificationStatus.IMPLEMENTED_UNVERIFIED
+    confidence_level: ConfidenceLevel = ConfidenceLevel.MEDIUM
+    last_verified_date: str | None = None
 
 
 class ItemCatalog(BaseModel):

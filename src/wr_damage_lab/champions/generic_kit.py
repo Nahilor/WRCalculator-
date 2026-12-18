@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from wr_damage_lab.engine import DamageType
+from wr_damage_lab.models.provenance import ConfidenceLevel, VerificationStatus
 
 ChampionArchetype = Literal["fighter", "assassin", "marksman", "mage", "tank", "support"]
 SkillSlotName = Literal["passive", "q", "w", "e", "r"]
@@ -48,6 +49,7 @@ class GenericAbilitySpec(BaseModel):
     aa_reset: bool = False
     applies_cc: bool = False
     is_dash: bool = False
+    is_skillshot: bool | None = None
     cooldown_scales_with_as: bool = False
     passive_trigger: Literal["once", "on_aa", "on_ability", "every_n_hits", "every_n_aas", "cooldown"] = "once"
     passive_every_n: int = Field(default=3, ge=1, le=10)
@@ -67,3 +69,6 @@ class GenericChampionKitDefinition(BaseModel):
     r: GenericAbilitySpec
     sources: list[str] = Field(default_factory=list)
     unverified_notes: list[str] = Field(default_factory=list)
+    verification_status: VerificationStatus = VerificationStatus.IMPLEMENTED_UNVERIFIED
+    confidence_level: ConfidenceLevel = ConfidenceLevel.MEDIUM
+    last_verified_date: str | None = None

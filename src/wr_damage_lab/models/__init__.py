@@ -25,6 +25,13 @@ from wr_damage_lab.models.champion import (
     champion_base_stats_at_level,
 )
 from wr_damage_lab.models.item import ItemCatalog, ItemDefinition, PassiveEffect
+from wr_damage_lab.models.provenance import (
+    ComponentConfidence,
+    ConfidenceLevel,
+    SimulationVerificationReport,
+    VerificationStatus,
+    assess_simulation_verification,
+)
 from wr_damage_lab.models.rune import RuneCatalog, RuneDefinition, RuneSlot
 from wr_damage_lab.models.stats import AttackRangeType, StatBlock
 
@@ -42,6 +49,8 @@ __all__ = [
     "ChampionBaseStats",
     "ChampionDefinition",
     "ChampionLevelStats",
+    "ComponentConfidence",
+    "ConfidenceLevel",
     "ItemCatalog",
     "ItemDefinition",
     "LevelOneStats",
@@ -50,8 +59,11 @@ __all__ = [
     "RuneCatalog",
     "RuneDefinition",
     "RuneSlot",
+    "SimulationVerificationReport",
     "StatBlock",
+    "VerificationStatus",
     "aggregate_champion_stats",
+    "assess_simulation_verification",
     "can_add_rune",
     "champion_base_stats_at_level",
     "classify_rune_page_slots",

@@ -12,8 +12,10 @@ class EventKind(str, Enum):
 
     BUFF_EXPIRE = "buff_expire"
     PASSIVE_PROC = "passive_proc"
+    PROJECTILE_IMPACT = "projectile_impact"
     DOT_TICK = "dot_tick"
     PASSIVE_TICK = "passive_tick"
+    CC_DISRUPTION = "cc_disruption"
     ABILITY_CAST = "ability_cast"
     AUTO_ATTACK = "auto_attack"
 
@@ -21,10 +23,12 @@ class EventKind(str, Enum):
 _EVENT_PRIORITY: dict[EventKind, int] = {
     EventKind.BUFF_EXPIRE: 0,
     EventKind.PASSIVE_PROC: 1,
-    EventKind.DOT_TICK: 2,
-    EventKind.PASSIVE_TICK: 3,
-    EventKind.ABILITY_CAST: 4,
-    EventKind.AUTO_ATTACK: 5,
+    EventKind.PROJECTILE_IMPACT: 2,
+    EventKind.DOT_TICK: 3,
+    EventKind.PASSIVE_TICK: 4,
+    EventKind.CC_DISRUPTION: 5,
+    EventKind.ABILITY_CAST: 6,
+    EventKind.AUTO_ATTACK: 7,
 }
 
 
@@ -40,6 +44,10 @@ class ScheduledEvent:
     source_id: str = field(default="", compare=False)
     raw_damage: float = field(default=0.0, compare=False)
     damage_type: str = field(default="magical", compare=False)
+    phys_damage: float = field(default=0.0, compare=False)
+    mag_damage: float = field(default=0.0, compare=False)
+    true_damage: float = field(default=0.0, compare=False)
+    action_value: str = field(default="", compare=False)
     description: str = field(default="", compare=False)
     cancelled: bool = field(default=False, compare=False)
 
@@ -61,6 +69,10 @@ class CombatEventQueue:
         source_id: str = "",
         raw_damage: float = 0.0,
         damage_type: str = "magical",
+        phys_damage: float = 0.0,
+        mag_damage: float = 0.0,
+        true_damage: float = 0.0,
+        action_value: str = "",
         description: str = "",
     ) -> ScheduledEvent:
         """Schedule a discrete event at ``timestamp`` (>= 0)."""
@@ -74,6 +86,10 @@ class CombatEventQueue:
             source_id=source_id,
             raw_damage=raw_damage,
             damage_type=damage_type,
+            phys_damage=phys_damage,
+            mag_damage=mag_damage,
+            true_damage=true_damage,
+            action_value=action_value,
             description=description,
         )
         self._seq += 1

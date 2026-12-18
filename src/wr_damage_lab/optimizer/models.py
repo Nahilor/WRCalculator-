@@ -119,6 +119,8 @@ class OptimizerConfig(BaseModel):
     beam_shortlist_boots: int = Field(default=3, ge=1, le=14)
     max_exhaustive_evaluations: int = Field(default=20000, ge=100)
     exhaustive_auto_narrow: bool = False
+    optimize_combat_sequence: bool = False
+    analyze_attribution: bool = False
 
 
 class ParetoPoint(BaseModel):
@@ -164,6 +166,78 @@ class BuildRecommendation(BaseModel):
     simulation: ComboSimulationResult
 
 
+class SequenceEvaluation(BaseModel):
+    """Evaluated legal combat sequence for a specific champion and build."""
+
+    sequence_name: str
+    description: str = ""
+    steps_notation: str
+    score: float
+    total_damage: float
+    dps: float
+    burst_1_5s_damage: float = 0.0
+    duration_seconds: float = 0.0
+    target_killed: bool = False
+    time_to_kill: float | None = None
+    simulation: ComboSimulationResult | None = None
+
+
+class CombatSequenceResult(BaseModel):
+    """Ranked legal combat sequences discovered for a champion and loadout."""
+
+    champion_id: str
+    evaluated_sequences: int
+    best_sequence: SequenceEvaluation
+    alternatives: list[SequenceEvaluation] = Field(default_factory=list)
+
+
+class ItemMarginalContribution(BaseModel):
+    """Controlled leave-one-out marginal combat contribution of one equipped item."""
+
+    item_id: str
+    item_name: str
+    cost: int
+    score_delta: float
+    score_delta_pct: float
+    damage_delta: float
+    damage_delta_pct: float
+    dps_delta: float
+    burst_delta: float
+    ehp_delta: float
+    healing_delta: float = 0.0
+    shielding_delta: float = 0.0
+    cooldown_delta: float = 0.0
+    attack_speed_delta: float = 0.0
+    damage_per_1000g_delta: float = 0.0
+
+
+class ItemPairSynergy(BaseModel):
+    """Non-additive second-order interaction synergy between two equipped items."""
+
+    item_a_id: str
+    item_a_name: str
+    item_b_id: str
+    item_b_name: str
+    solo_a_damage_gain: float
+    solo_b_damage_gain: float
+    combined_damage_gain: float
+    interaction_synergy_damage: float
+    interaction_synergy_score: float
+
+
+class BuildAttributionReport(BaseModel):
+    """Complete item marginal contribution and pairwise synergy report for a build."""
+
+    champion_id: str
+    full_damage: float
+    full_dps: float
+    full_burst_1_5s: float
+    full_score: float
+    full_average_ehp: float
+    contributions: list[ItemMarginalContribution] = Field(default_factory=list)
+    pair_synergies: list[ItemPairSynergy] = Field(default_factory=list)
+
+
 class OptimizationResult(BaseModel):
     """Summary, top-K recommendations, and Pareto data returned by the build optimizer."""
 
@@ -177,6 +251,8 @@ class OptimizationResult(BaseModel):
     narrowed_note: str | None = None
     cancelled: bool = False
     champion_context: object | None = None
+    sequence_analysis: CombatSequenceResult | None = None
+    attribution: BuildAttributionReport | None = None
 
 
 class ProgressionStep(BaseModel):

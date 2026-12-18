@@ -123,6 +123,13 @@ def apply_generic_stats(
         extra_ad += stats.bonus_mana * 0.02
 
     extra_ap = override.extra_ap
+    if override.extra_health > 0.0:
+        stats = stats.model_copy(
+            update={
+                "bonus_health": stats.bonus_health + override.extra_health,
+                "total_health": stats.total_health + override.extra_health,
+            }
+        )
     if "seraphs_embrace" in equipped:
         extra_ap += 0.03 * stats.total_mana
     if "riftmaker" in equipped:

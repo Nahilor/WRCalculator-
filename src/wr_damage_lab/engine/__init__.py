@@ -10,6 +10,14 @@ from wr_damage_lab.engine.damage import (
     calculate_mixed_damage,
     damage_curve_over_resistance,
 )
+from wr_damage_lab.engine.effects import (
+    EFFECT_CATALOG,
+    EffectSourceKind,
+    EffectSpec,
+    EffectTrigger,
+    ProcEffectTracker,
+    ProcHitResult,
+)
 from wr_damage_lab.engine.resistance import (
     calculate_effective_resistance,
     combine_multiplicative_percentages,
@@ -45,9 +53,15 @@ __all__ = [
     "DamageModifiers",
     "DamageResult",
     "DamageType",
+    "EFFECT_CATALOG",
+    "EffectSourceKind",
+    "EffectSpec",
+    "EffectTrigger",
     "EnemyDefenseTracker",
     "MixedDamageResult",
     "PenetrationProfile",
+    "ProcEffectTracker",
+    "ProcHitResult",
     "ResistanceCalculation",
     "applied_anti_shield_reduction",
     "applied_grievous_wounds",

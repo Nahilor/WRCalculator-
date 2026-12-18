@@ -477,6 +477,9 @@ class AatroxMechanic(ChampionMechanic):
 class GarenMechanic(ChampionMechanic):
     """Judgment (E): 8-11 spin hits by level (+20% closest-target bonus) + 10% armor shred."""
 
+    def provides_utility_cast(self, slot: str) -> bool:
+        return slot == "w"
+
     def before_ability(self, ctx: MechanicContext) -> None:
         if ctx.ability_slot == "e":
             spins = min(11, 8 + (ctx.level // 4))
@@ -561,3 +564,185 @@ class KalistaMechanic(ChampionMechanic):
                 e_rank = max(1, min(4, ctx.ability_ranks[2]))
                 extra_per = (14.0, 22.0, 30.0, 38.0)[e_rank - 1] + 0.30 * ctx.effective_total_ad
                 ctx.bonus_raw_physical += extra_per * spears
+
+
+@register_champion_mechanic("rumble")
+class RumbleMechanic(ChampionMechanic):
+    """Junkyard Titan: Heat (+20 Q/W, +15 E), Danger Zone (>=50 -> 1.5x Q/W/E + MR shred), Overheat (>=150 -> +AS + on-hit magic)."""
+
+    def provides_utility_cast(self, slot: str) -> bool:
+        return slot == "w"
+
+    def _add_heat(self, ctx: MechanicContext, amount: int) -> None:
+        heat = min(150, ctx.counters.get("heat", 0) + amount)
+        ctx.counters["heat"] = heat
+        if heat >= 150 and ctx.time >= ctx.floats.get("overheat_until", -1.0):
+            ctx.floats["overheat_until"] = ctx.time + 4.0
+            ctx.bonus_attack_speed = max(ctx.bonus_attack_speed, _lvl_scale(0.55, 0.95, ctx.level))
+
+    def before_attack(self, ctx: MechanicContext) -> None:
+        if ctx.time <= ctx.floats.get("overheat_until", -1.0):
+            ctx.bonus_raw_magical += _lvl_scale(5.0, 55.0, ctx.level) + 0.25 * ctx.effective_ap + 0.05 * ctx.target_max_hp
+
+    def before_ability(self, ctx: MechanicContext) -> None:
+        heat = ctx.counters.get("heat", 0)
+        if heat >= 50 and ctx.ability_slot in ("q", "e"):
+            ctx.damage_multiplier = 1.50
+        if ctx.ability_slot == "e":
+            shred = 0.15 if heat >= 50 else 0.10
+            ctx.bonus_target_magic_shred = max(getattr(ctx, "bonus_target_magic_shred", 0.0), shred)
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot in ("q", "w"):
+            self._add_heat(ctx, 20)
+            if ctx.ability_slot == "w":
+                base_shield = 67.0 + 25.0 * (max(1, min(4, ctx.ability_ranks[1])) - 1)
+                ctx.shielding_done += base_shield * (1.5 if ctx.counters.get("heat", 0) >= 50 else 1.0)
+        elif ctx.ability_slot == "e":
+            self._add_heat(ctx, 15)
+
+
+@register_champion_mechanic("vladimir")
+class VladimirMechanic(ChampionMechanic):
+    """Crimson Rush (every 3rd Q +85% dmg & heal), full-charge E (2.0x), and Hemoplague R (+10% amp)."""
+
+    def on_combat_start(self, ctx: MechanicContext) -> None:
+        ctx.floats["r_amp_until"] = -1.0
+
+    def before_ability(self, ctx: MechanicContext) -> None:
+        mult = 1.10 if ctx.time <= ctx.floats.get("r_amp_until", -1.0) else 1.0
+        if ctx.ability_slot == "q":
+            q_cnt = ctx.counters.get("q_casts", 0) + 1
+            if q_cnt >= 3:
+                ctx.counters["q_casts"] = 0
+                mult *= 1.85
+                ctx.counters["crimson_rush"] = 1
+            else:
+                ctx.counters["q_casts"] = q_cnt
+                ctx.counters["crimson_rush"] = 0
+        elif ctx.ability_slot == "e":
+            # Model charged Tides of Blood release (+100% max charge)
+            mult *= 2.0
+        ctx.damage_multiplier = mult
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "q":
+            q_rank = max(1, min(4, ctx.ability_ranks[0]))
+            base_heal = (15.0, 20.0, 25.0, 30.0)[q_rank - 1] + 0.30 * ctx.effective_ap
+            if ctx.counters.get("crimson_rush", 0) > 0:
+                base_heal += _lvl_scale(30.0, 180.0, ctx.level) + 0.35 * ctx.effective_ap
+            ctx.healing_done += base_heal
+        elif ctx.ability_slot == "r":
+            ctx.floats["r_amp_until"] = ctx.time + 4.0
+            ctx.healing_done += 100.0 + 0.50 * ctx.effective_ap
+
+
+@register_champion_mechanic("sett")
+class SettMechanic(ChampionMechanic):
+    """Knuckle Down (2x Q max-HP AAs), Showstopper, and Haymaker Grit true-damage + shield override."""
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "q":
+            ctx.counters["q_punches"] = 2
+
+    def before_attack(self, ctx: MechanicContext) -> None:
+        if ctx.counters.get("q_punches", 0) > 0:
+            ctx.counters["q_punches"] -= 1
+            q_rank = max(1, min(4, ctx.ability_ranks[0]))
+            pct = (0.016, 0.020, 0.024, 0.028)[q_rank - 1] + 0.0002 * ctx.effective_total_ad
+            ctx.bonus_raw_physical += pct * ctx.target_max_hp
+
+    def before_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "w":
+            # Model 65% stacked Grit (~350-900 Grit in brawls) replacing malformed JSON stub
+            w_rank = max(1, min(4, ctx.ability_ranks[1]))
+            grit = 240.0 + 18.0 * ctx.level
+            w_base = (80.0, 110.0, 140.0, 170.0)[w_rank - 1]
+            grit_ratio = 0.25 + 0.002 * ctx.effective_bonus_ad
+            ctx.bonus_raw_true += w_base + grit * grit_ratio
+            ctx.shielding_done += grit
+
+
+@register_champion_mechanic("morgana")
+class MorganaMechanic(ChampionMechanic):
+    """Tormented Shadow (W multi-tick DoT scaling with target missing HP) + Soul Siphon 20% healing."""
+
+    def before_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "w":
+            missing_pct = max(0.0, 1.0 - (ctx.target_current_hp / max(1.0, ctx.target_max_hp)))
+            # ~6 ticks over 3s in real fights, each tick amplified up to +170% by missing HP
+            ctx.damage_multiplier = 6.0 * (1.0 + 1.40 * missing_pct)
+
+    def on_damage_dealt(self, ctx: MechanicContext, total_damage: float) -> None:
+        if ctx.action_kind == "ability" and total_damage > 0.0:
+            ctx.healing_done += 0.20 * total_damage
+
+
+@register_champion_mechanic("riven")
+class RivenMechanic(ChampionMechanic):
+    """Runic Blade (up to 3 empowered AA charges from abilities) + 3-cast Broken Wings Q + E shield."""
+
+    def provides_utility_cast(self, slot: str) -> bool:
+        return slot == "e"
+
+    def before_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "q":
+            ctx.damage_multiplier = 3.0
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot in ("q", "w", "e", "r"):
+            add = 3 if ctx.ability_slot == "q" else 1
+            ctx.counters["rb_charges"] = min(3, ctx.counters.get("rb_charges", 0) + add)
+        if ctx.ability_slot == "e":
+            e_rank = max(1, min(4, ctx.ability_ranks[2]))
+            ctx.shielding_done += (75.0, 105.0, 135.0, 165.0)[e_rank - 1] + 0.90 * ctx.effective_bonus_ad
+
+    def before_attack(self, ctx: MechanicContext) -> None:
+        if ctx.counters.get("rb_charges", 0) > 0:
+            ctx.counters["rb_charges"] -= 1
+            ctx.bonus_raw_physical += _lvl_scale(0.22, 0.48, ctx.level) * ctx.effective_total_ad
+
+
+@register_champion_mechanic("swain")
+class SwainMechanic(ChampionMechanic):
+    """Nevermove (E) return + Demonic Ascension (R) periodic drain ticks & heal."""
+
+    def on_combat_start(self, ctx: MechanicContext) -> None:
+        ctx.floats["r_until"] = -1.0
+
+    def before_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "e":
+            ctx.damage_multiplier = 2.0
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "r":
+            ctx.floats["r_until"] = ctx.time + 6.0
+
+    def on_tick(self, ctx: MechanicContext) -> None:
+        if ctx.time <= ctx.floats.get("r_until", -1.0):
+            r_rank = max(1, min(3, ctx.ability_ranks[3]))
+            ctx.bonus_raw_magical += (20.0, 35.0, 50.0)[r_rank - 1] + 0.12 * ctx.effective_ap
+            ctx.healing_done += (15.0, 25.0, 35.0)[r_rank - 1] + 0.10 * ctx.effective_ap
+
+
+@register_champion_mechanic("fiddlesticks")
+class FiddlesticksMechanic(ChampionMechanic):
+    """Bountiful Harvest (W multi-tick drain & heal) + Crowstorm (R) 5s AoE channel ticks."""
+
+    def on_combat_start(self, ctx: MechanicContext) -> None:
+        ctx.floats["r_until"] = -1.0
+
+    def before_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "w":
+            ctx.damage_multiplier = 2.2
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot == "w":
+            ctx.healing_done += 60.0 + 0.25 * ctx.effective_ap
+        elif ctx.ability_slot == "r":
+            ctx.floats["r_until"] = ctx.time + 5.0
+
+    def on_tick(self, ctx: MechanicContext) -> None:
+        if ctx.time <= ctx.floats.get("r_until", -1.0):
+            r_rank = max(1, min(3, ctx.ability_ranks[3]))
+            ctx.bonus_raw_magical += (120.0, 225.0, 330.0)[r_rank - 1] + 0.45 * ctx.effective_ap

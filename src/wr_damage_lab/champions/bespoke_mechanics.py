@@ -20,6 +20,7 @@ class GenericStatOverride:
 
     extra_ad: float = 0.0
     extra_ap: float = 0.0
+    extra_health: float = 0.0
     ad_pct_mult: float = 0.0
     extra_crit_chance: float = 0.0
     crit_chance_multiplier: float = 1.0
@@ -127,6 +128,13 @@ def compute_generic_stat_override(
 
     if champion_id == "veigar":
         return GenericStatOverride(extra_ap=float(stacks))
+
+    if champion_id == "vladimir":
+        # Crimson Pact (Patch 7.3h WR): +5% bonus HP as AP and +150% AP as bonus HP (non-recursive).
+        return GenericStatOverride(
+            extra_ap=0.05 * stats.bonus_health,
+            extra_health=1.50 * stats.ability_power,
+        )
 
     if champion_id == "kindred":
         # Mark of the Kindred grants 5% bonus AS per mark above initial base.

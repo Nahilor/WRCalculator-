@@ -36,6 +36,7 @@ class MechanicContext:
     extra_bonus_ad: float = 0.0
     bonus_attack_speed: float = 0.0
     bonus_target_armor_shred: float = 0.0
+    bonus_target_magic_shred: float = 0.0
     force_guaranteed_crit: bool = False
     healing_done: float = 0.0
     shielding_done: float = 0.0
@@ -83,6 +84,10 @@ class ChampionMechanic:
 
     def on_tick(self, ctx: MechanicContext) -> None:
         """Called on periodic simulation ticks."""
+
+    def provides_utility_cast(self, slot: str) -> bool:
+        """Return True if a zero-damage slot (shield/heal/heat/dash) should be cast in timed rotations."""
+        return False
 
 
 class NoSpecialMechanic(ChampionMechanic):

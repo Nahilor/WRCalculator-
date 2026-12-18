@@ -28,13 +28,22 @@ from wr_damage_lab.models import (
     RuneDefinition,
     StatBlock,
     aggregate_champion_stats,
+    assess_simulation_verification,
 )
 from wr_damage_lab.simulator.models import (
+    CombatMode,
     ComboActionType,
     ComboSimulationResult,
     ComboStep,
     DamageBreakdownTotals,
     DamageEvent,
+    RealisticModeProfile,
+)
+from wr_damage_lab.simulator.timing import (
+    RealisticCombatTracker,
+    ability_is_skillshot,
+    compute_ability_timing,
+    compute_attack_timing,
 )
 
 
@@ -63,6 +72,10 @@ class SimulationOptions(BaseModel):
     enemy_attack_dps: float = Field(default=0.0, ge=0.0)
     track_mana_budget: bool = False
     crit_rng_seed: int | None = None
+    combat_mode: CombatMode = CombatMode.THEORETICAL
+    realistic_profile: RealisticModeProfile | None = None
+    model_windup_and_projectile: bool = False
+    attack_windup_ratio: float | None = Field(default=None, ge=0.10, le=0.50)
 
 
 def resolve_stochastic_crit_mode(
@@ -534,6 +547,12 @@ class _YoneComboExecutor:
         self._calc_cache: dict[tuple[int, ...], YoneCalculator] = {}
         self._validated_once = False
         self._rng = random.Random(options.crit_rng_seed) if options.crit_rng_seed is not None else None
+        self.realistic = RealisticCombatTracker(
+            combat_mode=options.combat_mode,
+            profile=options.realistic_profile,
+            is_melee=True,
+            sample_rng=self._rng,
+        )
 
     def calculator(self) -> YoneCalculator:
         key = self.state.cache_key()
@@ -960,6 +979,9 @@ class _YoneComboExecutor:
             snap_time = self.state.e_start_time + self.kit.e.duration_seconds
             self.trigger_e_detonation(snap_time, "Soul Unbound (E) expired detonation")
 
+        if self.realistic.target_has_escaped(self.elapsed):
+            return 0.0
+
         if step.action == ComboActionType.WAIT:
             return 0.0
 
@@ -994,6 +1016,22 @@ class _YoneComboExecutor:
         )
 
         if step.action == ComboActionType.AA:
+            atk = (
+                compute_attack_timing(
+                    calc.effective_stats.base_stats.total_attack_speed,
+                    range_type=self.champion.range_type,
+                    windup_ratio=self.options.attack_windup_ratio,
+                )
+                if self.options.model_windup_and_projectile
+                else None
+            )
+            dt = self.realistic.record_downtime_delta(
+                atk.period if atk is not None else (1.0 / calc.effective_stats.base_stats.total_attack_speed)
+            )
+            impact_offset = atk.impact_offset if atk is not None else 0.0
+            if impact_offset > 0.0:
+                self.elapsed += impact_offset
+
             is_second = (self.state.aa_index % 2) == 1
             aa_crit_mode = self.options.crit_mode
             if self.options.dynamic_stacking:
@@ -1073,11 +1111,15 @@ class _YoneComboExecutor:
                 if "black_cleaver" in self.item_ids and phys > 0.0:
                     self.state.cleaver_stacks = min(5, self.state.cleaver_stacks + 1)
 
-            dt = 1.0 / calc.effective_stats.base_stats.total_attack_speed
-            self.elapsed += dt
+            self.elapsed += max(0.0, dt - impact_offset)
             return dt
 
         if step.action == ComboActionType.Q:
+            hit_mult, did_hit = self.realistic.resolve_hit_multiplier(is_skillshot=True)
+            dt = self.realistic.record_downtime_delta(calc.effective_stats.q_cast_time)
+            if not did_hit:
+                self.elapsed += dt
+                return dt
             is_q3 = self.state.q_stacks >= 2
             q_crit_mode = resolve_stochastic_crit_mode(
                 self.options.crit_mode, calc.effective_stats.effective_crit_chance, self._rng
@@ -1101,11 +1143,15 @@ class _YoneComboExecutor:
                 did_cc=is_q3,
                 did_dash=is_q3,
             )
+            if hit_mult < 1.0:
+                phys *= hit_mult
+                mag *= hit_mult
+                true_d *= hit_mult
             if self.state.e_active:
                 kit_d, proc_d = _split_result_for_e_storage(res)
-                self.state.e_stored_attack_ability += kit_d
+                self.state.e_stored_attack_ability += kit_d * hit_mult
                 self.state.e_stored_procs += (
-                    proc_d + (phys - res.physical_damage) + (mag - res.magical_damage) + (true_d - res.true_damage)
+                    proc_d * hit_mult + (phys - res.physical_damage * hit_mult) + (mag - res.magical_damage * hit_mult) + (true_d - res.true_damage * hit_mult)
                 )
 
             q_tag = " [Q3 Whirlwind]" if is_q3 else ""
@@ -1126,7 +1172,6 @@ class _YoneComboExecutor:
                 if "black_cleaver" in self.item_ids and phys > 0.0:
                     self.state.cleaver_stacks = min(5, self.state.cleaver_stacks + 1)
 
-            dt = calc.effective_stats.q_cast_time
             self.elapsed += dt
             return dt
 
@@ -1168,11 +1213,16 @@ class _YoneComboExecutor:
                 if "black_cleaver" in self.item_ids and phys > 0.0:
                     self.state.cleaver_stacks = min(5, self.state.cleaver_stacks + 1)
 
-            dt = self.options.w_cast_time
+            dt = self.realistic.record_downtime_delta(self.options.w_cast_time)
             self.elapsed += dt
             return dt
 
         if step.action == ComboActionType.R:
+            hit_mult, did_hit = self.realistic.resolve_hit_multiplier(is_skillshot=True)
+            dt = self.realistic.record_downtime_delta(self.options.r_cast_time)
+            if not did_hit:
+                self.elapsed += dt
+                return dt
             res = calc.fate_sealed(step_target, modifiers=mods)
             self.state.spellblade_armed = True
             if self.options.dynamic_stacking and "fiendhunter_bolts" in self.item_ids:
@@ -1190,11 +1240,15 @@ class _YoneComboExecutor:
                 did_cc=True,
                 did_dash=True,
             )
+            if hit_mult < 1.0:
+                phys *= hit_mult
+                mag *= hit_mult
+                true_d *= hit_mult
             if self.state.e_active:
                 kit_d, proc_d = _split_result_for_e_storage(res)
-                self.state.e_stored_attack_ability += kit_d
+                self.state.e_stored_attack_ability += kit_d * hit_mult
                 self.state.e_stored_procs += (
-                    proc_d + (phys - res.physical_damage) + (mag - res.magical_damage) + (true_d - res.true_damage)
+                    proc_d * hit_mult + (phys - res.physical_damage * hit_mult) + (mag - res.magical_damage * hit_mult) + (true_d - res.true_damage * hit_mult)
                 )
 
             self._record_event(
@@ -1213,7 +1267,6 @@ class _YoneComboExecutor:
                 if "black_cleaver" in self.item_ids and phys > 0.0:
                     self.state.cleaver_stacks = min(5, self.state.cleaver_stacks + 1)
 
-            dt = self.options.r_cast_time
             self.elapsed += dt
             return dt
 
@@ -1251,6 +1304,19 @@ class _YoneComboExecutor:
             for k, v in self._action_acc.items()
         }
 
+        verif = (
+            assess_simulation_verification(
+                self.champion,
+                self.kit,
+                self.items,
+                self.runes,
+                has_bespoke_plugin=True,
+                is_dedicated_kit=True,
+                combat_mode=self.options.combat_mode.value,
+            )
+            if self.collect_events
+            else None
+        )
         return ComboSimulationResult.model_construct(
             champion_id=self.champion.id,
             level=self.level,
@@ -1266,7 +1332,16 @@ class _YoneComboExecutor:
             breakdown_by_action=by_action,
             healing_done=round(self._tot_healing, 2),
             shielding_done=round(self._tot_shielding, 2),
+            dot_damage=0.0,
+            mana_spent=0.0,
+            mana_remaining=0.0,
             events=self.events,
+            proc_damage_by_source={},
+            combat_mode=self.options.combat_mode.value,
+            missed_actions=self.realistic.missed_actions,
+            downtime_seconds=round(self.realistic.downtime_seconds, 4),
+            mode_assumptions=self.realistic.assumptions() if self.collect_events else [],
+            verification=verif,
         )
 
 
@@ -1350,14 +1425,32 @@ def simulate_timed_yone_fight(
     r_used = not include_r
     e_snap_at = min(fight_duration_seconds, kit.e.duration_seconds)
 
-    if include_e:
+    init_gap = executor.realistic.initial_engagement_delay()
+    if init_gap > 0.0:
+        executor.elapsed += init_gap
+        next_aa_at = max(next_aa_at, executor.elapsed)
+    escape_cap = (
+        executor.realistic.profile.target_escape_after_seconds
+        if (executor.realistic.is_realistic and executor.realistic.profile.target_escape_after_seconds is not None)
+        else fight_duration_seconds
+    )
+    effective_limit = min(fight_duration_seconds, escape_cap)
+
+    if include_e and executor.elapsed < effective_limit - 1e-6:
         executor.execute_step(_YONE_STEP_E)
         next_aa_at = max(next_aa_at, executor.elapsed)
 
-    while executor.elapsed < fight_duration_seconds - 1e-6:
+    while executor.elapsed < effective_limit - 1e-6:
+        if executor.realistic.target_has_escaped(executor.elapsed):
+            break
+        cc_pause = executor.realistic.check_cc_disruption(executor.elapsed)
+        if cc_pause > 0.0:
+            executor.elapsed += cc_pause
+            next_aa_at = max(next_aa_at, executor.elapsed)
+            continue
         if include_e and executor.state.e_active and executor.elapsed >= e_snap_at - 1e-6:
             executor.trigger_e_detonation(e_snap_at, "Soul Unbound (E) timed detonation")
-            if executor.elapsed >= fight_duration_seconds - 1e-6:
+            if executor.elapsed >= effective_limit - 1e-6:
                 break
 
         calc = executor.calculator()
@@ -1388,22 +1481,27 @@ def simulate_timed_yone_fight(
                 if w_ready_at > executor.elapsed:
                     w_ready_at = executor.elapsed + 0.85 * (w_ready_at - executor.elapsed)
         else:
-            next_event_at = min(
+            wake_targets = [
                 next_aa_at,
                 q_ready_at,
                 w_ready_at,
-                e_snap_at if (include_e and executor.state.e_active) else fight_duration_seconds,
-                fight_duration_seconds,
-            )
+                e_snap_at if (include_e and executor.state.e_active) else effective_limit,
+                effective_limit,
+            ]
+            cc_wake = executor.realistic.pending_cc_time(executor.elapsed, effective_limit)
+            if cc_wake is not None:
+                wake_targets.append(cc_wake)
+            next_event_at = min(wake_targets)
             if next_event_at <= executor.elapsed + 1e-9:
                 break
             executor.elapsed = next_event_at
 
     if include_e and executor.state.e_active:
+        det_t = min(max(executor.elapsed, e_snap_at), effective_limit)
         executor.trigger_e_detonation(
-            max(executor.elapsed, e_snap_at),
+            det_t,
             "Soul Unbound (E) timed detonation",
         )
-        executor.elapsed = max(executor.elapsed, e_snap_at)
+        executor.elapsed = max(executor.elapsed, det_t)
 
     return executor.finalize()

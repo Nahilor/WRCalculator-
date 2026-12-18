@@ -1,5 +1,6 @@
 """Phase 5: Automatic item build & keystone optimizer."""
 
+from wr_damage_lab.optimizer.attribution import analyze_build_attribution
 from wr_damage_lab.optimizer.champion_context import (
     ChampionOptimizationContext,
     build_champion_optimization_context,
@@ -14,15 +15,20 @@ from wr_damage_lab.optimizer.leaderboard import (
     rank_strongest_champions,
 )
 from wr_damage_lab.optimizer.models import (
+    BuildAttributionReport,
     BuildProgressionResult,
     BuildRecommendation,
+    CombatSequenceResult,
     CustomObjectiveWeights,
     EnemyChampionAnalysis,
+    ItemMarginalContribution,
+    ItemPairSynergy,
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
     ParetoPoint,
     ProgressionStep,
+    SequenceEvaluation,
     TeamCompAnalysis,
     WeightedTarget,
 )
@@ -32,6 +38,10 @@ from wr_damage_lab.optimizer.pareto import (
     lexicographic_rank_recommendations,
     multi_pass_local_refine,
     normalized_weighted_scores,
+)
+from wr_damage_lab.optimizer.sequence_search import (
+    generate_legal_sequence_candidates,
+    optimize_combat_sequence,
 )
 from wr_damage_lab.optimizer.team_comp import (
     ANTI_HEAL_ITEMS,
@@ -56,21 +66,27 @@ from wr_damage_lab.optimizer.yone_optimizer import (
 __all__ = [
     "ANTI_HEAL_ITEMS",
     "ANTI_SHIELD_ITEMS",
+    "BuildAttributionReport",
     "BuildProgressionResult",
     "BuildRecommendation",
     "ChampionLeaderboardEntry",
     "ChampionLeaderboardResult",
     "ChampionOptimizationContext",
+    "CombatSequenceResult",
     "CustomObjectiveWeights",
     "EnemyChampionAnalysis",
+    "ItemMarginalContribution",
+    "ItemPairSynergy",
     "OptimizationObjective",
     "OptimizationResult",
     "OptimizerConfig",
     "PRESET_ENEMY_COMPS",
     "ParetoPoint",
     "ProgressionStep",
+    "SequenceEvaluation",
     "TeamCompAnalysis",
     "WeightedTarget",
+    "analyze_build_attribution",
     "analyze_enemy_champion",
     "analyze_enemy_team",
     "build_champion_optimization_context",
@@ -79,11 +95,13 @@ __all__ = [
     "compute_pareto_frontier_points",
     "compute_pareto_frontier_recommendations",
     "estimate_enemy_incoming_dps",
+    "generate_legal_sequence_candidates",
     "item_axis_alignment",
     "kit_prefers_ap",
     "lexicographic_rank_recommendations",
     "multi_pass_local_refine",
     "normalized_weighted_scores",
+    "optimize_combat_sequence",
     "recommend_boot_enchantment",
     "optimize_champion_build",
     "optimize_champion_build_progression",

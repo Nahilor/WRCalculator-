@@ -243,3 +243,76 @@ def test_stale_reloaded_kit_types_and_cache_guard() -> None:
     assert _resources_match_current_classes(db, kits) is True
     assert _resources_match_current_classes(db, {**kits, "yone": stale_yone}) is False
     assert _resources_match_current_classes(db, {**kits, "hwei": stale_hwei}) is False
+
+
+def test_phase6_ui_controls_charts_and_realistic_mode() -> None:
+    from wr_damage_lab.data_loader import load_all_kits
+    from wr_damage_lab.simulator import CombatMode, RealisticModeProfile
+    from wr_damage_lab.ui import (
+        combat_sequence_dataframe,
+        marginal_attribution_dataframe,
+        pair_synergy_dataframe,
+        proc_attribution_dataframe,
+        run_ui_sequence_and_attribution,
+        verification_matrix_dataframe,
+    )
+    from wr_damage_lab.ui.charts import (
+        combat_sequence_comparison_figure,
+        item_marginal_attribution_figure,
+    )
+
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+    _, sim = run_ui_simulation(
+        db,
+        kits["morgana"],
+        champion_id="morgana",
+        level=15,
+        item_ids=["ludens_echo", "rabadons_deathcap", "boots_of_mana"],
+        rune_ids=["arcane_comet", "brutal"],
+        combo_text="",
+        ranks=YoneSkillRanks(),
+        target=TargetProfile(max_hp=2600.0, armor=80.0, magic_resist=60.0, enemy_heal_per_sec=30.0),
+        options=SimulationOptions(
+            combat_mode=CombatMode.REALISTIC,
+            realistic_profile=RealisticModeProfile(skillshot_hit_probability=0.75),
+        ),
+        fight_duration_seconds=5.0,
+    )
+    assert sim.verification is not None
+    v_df = verification_matrix_dataframe(sim.verification)
+    assert len(v_df) == 5
+    p_df = proc_attribution_dataframe(sim)
+    assert not p_df.empty
+
+    seq_res, attr_res = run_ui_sequence_and_attribution(
+        db,
+        kits["lux"],
+        champion_id="lux",
+        level=15,
+        item_ids=["ludens_echo", "rabadons_deathcap", "boots_of_mana"],
+        rune_ids=["electrocute"],
+        ranks=YoneSkillRanks(),
+        target=TargetProfile(max_hp=2400.0, armor=70.0, magic_resist=50.0),
+        options=SimulationOptions(),
+    )
+    s_df = combat_sequence_dataframe(seq_res)
+    a_df = marginal_attribution_dataframe(attr_res)
+    sy_df = pair_synergy_dataframe(attr_res)
+    assert not s_df.empty and not a_df.empty and not sy_df.empty
+    assert len(combat_sequence_comparison_figure(s_df).data) >= 1
+    assert len(item_marginal_attribution_figure(a_df).data) >= 1
+
+    # AppTest toggles Combat Fidelity Mode -> Realistic and verifies clean re-render with lower Realistic DPS
+    app_path = Path(__file__).resolve().parents[2] / "src" / "wr_damage_lab" / "ui" / "app.py"
+    at = AppTest.from_file(str(app_path), default_timeout=30)
+    at.run()
+    assert not at.exception
+    theo_dmg = float(next(m for m in at.metric if m.label == "Total Combo Damage").value.replace(",", ""))
+
+    fidelity_sb = next(sb for sb in at.selectbox if sb.label == "Combat Fidelity Mode")
+    fidelity_sb.select(CombatMode.REALISTIC.value).run()
+    assert not at.exception
+    real_dmg = float(next(m for m in at.metric if m.label == "Total Combo Damage").value.replace(",", ""))
+    assert real_dmg < theo_dmg
+    assert any(m.label == "Benchmarks Passed" for m in at.metric)

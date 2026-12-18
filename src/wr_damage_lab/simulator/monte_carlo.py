@@ -28,7 +28,12 @@ from wr_damage_lab.simulator.hwei_simulator import (
     simulate_hwei_combo,
     simulate_timed_hwei_fight,
 )
-from wr_damage_lab.simulator.models import ComboSimulationResult, ComboStep
+from wr_damage_lab.simulator.models import (
+    CombatMode,
+    ComboSimulationResult,
+    ComboStep,
+    RealisticModeProfile,
+)
 from wr_damage_lab.simulator.yone_simulator import (
     SimulationOptions,
     simulate_timed_yone_fight,
@@ -57,6 +62,7 @@ class MonteCarloResult(BaseModel):
     kill_probability: float
     mean_ttk: float | None = None
     deterministic_damage: float
+    combat_mode: str = "theoretical"
     damage_samples: list[float] = Field(default_factory=list)
     dps_samples: list[float] = Field(default_factory=list)
 
@@ -260,7 +266,14 @@ def run_monte_carlo_simulation(
     opts = options or SimulationOptions()
     tgt = target or TargetProfile()
 
-    det_opts = opts.model_copy(update={"crit_mode": CritMode.EXPECTED, "crit_rng_seed": None})
+    det_real = (
+        (opts.realistic_profile or RealisticModeProfile()).model_copy(update={"sample_skillshots": False})
+        if opts.combat_mode == CombatMode.REALISTIC
+        else opts.realistic_profile
+    )
+    det_opts = opts.model_copy(
+        update={"crit_mode": CritMode.EXPECTED, "crit_rng_seed": None, "realistic_profile": det_real}
+    )
     det_res = _execute_single_run(
         champion=champion,
         kit=kit,
@@ -282,8 +295,19 @@ def run_monte_carlo_simulation(
     kills = 0
     ttks: list[float] = []
 
+    trial_real = (
+        (opts.realistic_profile or RealisticModeProfile()).model_copy(update={"sample_skillshots": True})
+        if opts.combat_mode == CombatMode.REALISTIC
+        else opts.realistic_profile
+    )
     for idx in range(trials):
-        trial_opts = opts.model_copy(update={"crit_mode": CritMode.EXPECTED, "crit_rng_seed": seed + idx})
+        trial_opts = opts.model_copy(
+            update={
+                "crit_mode": CritMode.EXPECTED,
+                "crit_rng_seed": seed + idx,
+                "realistic_profile": trial_real,
+            }
+        )
         sim = _execute_single_run(
             champion=champion,
             kit=kit,
@@ -326,6 +350,7 @@ def run_monte_carlo_simulation(
         kill_probability=round(kills / trials, 4),
         mean_ttk=round(float(np.mean(ttks)), 3) if ttks else None,
         deterministic_damage=round(det_res.totals.total, 2),
+        combat_mode=opts.combat_mode.value,
         damage_samples=dmg_samples,
         dps_samples=dps_samples,
     )

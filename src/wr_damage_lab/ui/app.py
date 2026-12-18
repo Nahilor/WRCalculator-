@@ -53,12 +53,19 @@ from wr_damage_lab.optimizer import (
     estimate_enemy_incoming_dps,
     kit_prefers_ap,
 )
-from wr_damage_lab.simulator import ComboSimulationResult, SimulationOptions
+from wr_damage_lab.simulator import (
+    CombatMode,
+    ComboSimulationResult,
+    RealisticModeProfile,
+    SimulationOptions,
+)
 from wr_damage_lab.ui.charts import (
     build_comparison_figure,
+    combat_sequence_comparison_figure,
     cumulative_damage_timeline_figure,
     damage_by_action_bar_figure,
     damage_type_donut_figure,
+    item_marginal_attribution_figure,
     leaderboard_bar_figure,
     monte_carlo_distribution_figure,
     multi_scenario_comparison_figure,
@@ -78,16 +85,20 @@ from wr_damage_lab.ui.helpers import (
     analyze_ui_enemy_champion,
     analyze_ui_enemy_team,
     build_to_query_params,
+    combat_sequence_dataframe,
     compute_effective_stats_snapshot,
     compute_ehp_snapshot,
     deserialize_build_payload,
     format_stat_badges,
     get_icon_data_uri,
     leaderboard_dataframe,
+    marginal_attribution_dataframe,
     multi_scenario_dataframe,
     optimization_results_dataframe,
+    pair_synergy_dataframe,
     pareto_dataframe,
     parse_query_params_build,
+    proc_attribution_dataframe,
     progression_dataframe,
     resistance_sweep_dataframe,
     resolve_bulk_excluded_item_ids,
@@ -97,11 +108,14 @@ from wr_damage_lab.ui.helpers import (
     run_ui_multi_scenario,
     run_ui_optimization,
     run_ui_progression,
+    run_ui_sequence_and_attribution,
     run_ui_simulation,
     serialize_build_payload,
     simulation_timeline_dataframe,
     starter_loadout_for_champion,
+    verification_matrix_dataframe,
 )
+from wr_damage_lab.validation import run_validation_laboratory
 
 _HEXTECH_CSS = """
 <style>
@@ -297,6 +311,13 @@ def _init_state() -> None:
         "target_mr": 60.0,
         "target_bonus_hp": 500.0,
         "target_grievous_wounds": 0.0,
+        "target_heal_per_sec": 0.0,
+        "target_shield_amount": 0.0,
+        "target_shield_cooldown": 10.0,
+        "combat_mode": CombatMode.THEORETICAL.value,
+        "real_hit_prob": 0.80,
+        "real_downtime_pct": 12,
+        "real_cc_disruption": 0.60,
         "lab_sim_mode": "Fixed Combo",
         "lab_fight_window": 5.0,
         "lab_include_e": True,
@@ -472,6 +493,29 @@ def _render_hero_banner(
         key="track_mana_budget",
         help="Track mana pool depletion & regen in extended generic-kit fights.",
     )
+    cm_c1, cm_c2, cm_c3, cm_c4 = st.columns([1.4, 1.1, 1.1, 1.1])
+    cm_c1.selectbox(
+        "Combat Fidelity Mode",
+        options=[CombatMode.THEORETICAL.value, CombatMode.REALISTIC.value],
+        format_func=lambda v: "Theoretical (100% Hit)" if v == CombatMode.THEORETICAL.value else "Realistic (Accuracy & CC)",
+        key="combat_mode",
+        help="Compare idealized Theoretical uptime against Realistic skillshot accuracy, kiting downtime, and CC lockout.",
+    )
+    if st.session_state.combat_mode == CombatMode.REALISTIC.value:
+        st.session_state.real_hit_prob = (
+            float(cm_c2.slider("Skillshot Hit %", min_value=30, max_value=100, value=int(round(float(st.session_state.real_hit_prob) * 100)), step=5))
+            / 100.0
+        )
+        st.session_state.real_downtime_pct = int(
+            cm_c3.slider("Kiting Downtime %", min_value=0, max_value=40, value=int(st.session_state.real_downtime_pct), step=2)
+        )
+        st.session_state.real_cc_disruption = float(
+            cm_c4.slider("Enemy CC Pause (s)", min_value=0.0, max_value=2.5, value=float(st.session_state.real_cc_disruption), step=0.2)
+        )
+    else:
+        cm_c2.caption("Skillshot Hit: **100%**")
+        cm_c3.caption("Downtime: **0%**")
+        cm_c4.caption("CC Interrupt: **0.0s**")
     champion_stacks: int | None = None
     stackable_champs = {"veigar", "nasus", "senna", "smolder", "aurelion_sol", "kindred"}
     if selected_champ_id == "hwei":
@@ -782,6 +826,16 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
                 ),
                 help="Enemy Grievous Wounds anti-heal applied against self-sustain.",
             )
+        )
+        td1, td2, td3 = st.columns(3)
+        st.session_state.target_heal_per_sec = float(
+            td1.number_input("Enemy Heal/s", min_value=0.0, max_value=1500.0, value=float(st.session_state.target_heal_per_sec), step=20.0)
+        )
+        st.session_state.target_shield_amount = float(
+            td2.number_input("Enemy Shield", min_value=0.0, max_value=4000.0, value=float(st.session_state.target_shield_amount), step=50.0)
+        )
+        st.session_state.target_shield_cooldown = float(
+            td3.number_input("Shield CD (s)", min_value=1.0, max_value=30.0, value=float(st.session_state.target_shield_cooldown), step=1.0)
         )
 
     with right_col:
@@ -1177,6 +1231,70 @@ def _render_combo_builder_and_results(
         st.markdown("**Chronological Hit-by-Hit Timeline**")
         st.dataframe(timeline_df, hide_index=True, use_container_width=True)
 
+    with st.expander("Combat Sequence Search, Item Attribution & Proc Breakdown", expanded=False):
+        if sim_result.combat_mode == CombatMode.REALISTIC.value:
+            st.info(
+                f"**Realistic Mode** — Missed Skillshots: **{sim_result.missed_actions}** | "
+                f"Downtime: **{sim_result.downtime_seconds:.2f}s** — "
+                + (" ".join(sim_result.mode_assumptions))
+            )
+        if sim_result.proc_damage_by_source:
+            st.markdown("**Item & Rune Proc Attribution**")
+            st.dataframe(proc_attribution_dataframe(sim_result), hide_index=True, use_container_width=True)
+        sa1, sa2 = st.columns(2)
+        seq_obj_choice = sa1.selectbox(
+            "Sequence Search Objective",
+            options=[OptimizationObjective.TOTAL_DAMAGE.value, OptimizationObjective.DPS.value, OptimizationObjective.BURST_TTK.value],
+            format_func=lambda k: OBJECTIVE_LABELS.get(k, k),
+            key="lab_seq_obj",
+        )
+        if sa2.button("Discover Best Sequence & Item Attribution", key="run_lab_seq_attr", use_container_width=True):
+            seq_r, attr_r = run_ui_sequence_and_attribution(
+                db,
+                kit,
+                champion_id=champion_id,
+                level=level,
+                item_ids=item_ids,
+                rune_ids=rune_ids,
+                ranks=ranks,
+                target=target,
+                options=sim_options,
+                objective=OptimizationObjective(seq_obj_choice),
+                fight_duration_seconds=fight_duration or 5.0,
+                include_e=include_e,
+                include_r=include_r,
+            )
+            st.session_state["last_lab_seq_res"] = seq_r
+            st.session_state["last_lab_attr_res"] = attr_r
+        lab_seq = st.session_state.get("last_lab_seq_res")
+        lab_attr = st.session_state.get("last_lab_attr_res")
+        if lab_seq is not None and lab_seq.champion_id == champion_id:
+            st.success(
+                f"Best Legal Sequence: **{lab_seq.best_sequence.sequence_name}** (`{lab_seq.best_sequence.steps_notation}`) "
+                f"→ **{lab_seq.best_sequence.total_damage:,.1f}** Damage ({lab_seq.best_sequence.dps:,.1f} DPS)"
+            )
+            seq_df = combat_sequence_dataframe(lab_seq)
+            st.dataframe(seq_df, hide_index=True, use_container_width=True)
+            st.plotly_chart(combat_sequence_comparison_figure(seq_df), use_container_width=True)
+        if lab_attr is not None and lab_attr.champion_id == champion_id and lab_attr.contributions:
+            attr_df = marginal_attribution_dataframe(lab_attr)
+            syn_df = pair_synergy_dataframe(lab_attr)
+            st.markdown("**Leave-One-Out Item Contributions**")
+            st.dataframe(attr_df, hide_index=True, use_container_width=True)
+            st.plotly_chart(item_marginal_attribution_figure(attr_df), use_container_width=True)
+            if not syn_df.empty:
+                st.markdown("**2-Item Multiplicative Interaction Synergies**")
+                st.dataframe(syn_df, hide_index=True, use_container_width=True)
+
+    if sim_result.verification is not None:
+        with st.expander(
+            f"Simulation Confidence & Verification Matrix (Overall: {sim_result.verification.overall_confidence.value.upper()})",
+            expanded=False,
+        ):
+            st.dataframe(verification_matrix_dataframe(sim_result.verification), hide_index=True, use_container_width=True)
+            for warn in sim_result.verification.unverified_warnings:
+                st.caption(f"Note: {warn}")
+
     with st.expander("Monte Carlo Stochastic Crit Simulation & Multi-Scenario Benchmark", expanded=False):
         mc_col, ms_col = st.columns(2)
         with mc_col:
@@ -1546,6 +1664,16 @@ def _render_optimizer_tab(
             value=True,
             help="Scale enemy HP/Armor/MR by level (5->15) during 1->5 item buy-order optimization.",
         )
+        opt_seq_search = ec0.checkbox(
+            "Discover Best Sequence for Winner",
+            value=False,
+            help="Search legal combat rotations tailored to the #1 recommended build.",
+        )
+        opt_attr_analysis = ec1.checkbox(
+            "Analyze Item Marginal Attribution",
+            value=False,
+            help="Compute leave-one-out item contributions & 2-item synergies for the #1 build.",
+        )
 
         all_item_map = {
             f"{i.name} ({i.cost}g)": i.id
@@ -1657,6 +1785,8 @@ def _render_optimizer_tab(
                 enemy_damage_phys_share=phys_threat,
                 top_k=top_k,
                 beam_width=beam_width,
+                optimize_combat_sequence=opt_seq_search,
+                analyze_attribution=opt_attr_analysis,
                 progress_callback=_ui_progress,
                 cancel_check=lambda: bool(st.session_state.get("opt_cancel_requested", False)),
             )
@@ -1733,8 +1863,13 @@ def _render_optimizer_tab(
         if not opt_result.recommendations:
             st.warning("No valid builds matched all of your constraints. Try relaxing Min EHP, Gold Budget, or 100% Crit.")
         else:
-            res_tab1, res_tab2, res_tab3 = st.tabs(
-                ["Top Builds", "Damage vs. Survivability (Pareto)", "Comparison Table"]
+            res_tab1, res_tab2, res_tab3, res_tab4 = st.tabs(
+                [
+                    "Top Builds",
+                    "Damage vs. Survivability (Pareto)",
+                    "Comparison Table",
+                    "Sequence & Item Attribution",
+                ]
             )
             with res_tab1:
                 if opt_result.recommended_enchant_name:
@@ -1829,6 +1964,57 @@ def _render_optimizer_tab(
 
             with res_tab3:
                 st.dataframe(optimization_results_dataframe(opt_result), hide_index=True, use_container_width=True)
+
+            with res_tab4:
+                top_winner = opt_result.recommendations[0]
+                seq_data = getattr(opt_result, "sequence_analysis", None)
+                attr_data = getattr(opt_result, "attribution", None)
+                if seq_data is None and attr_data is None:
+                    st.caption(
+                        "Enable **Discover Best Sequence** / **Analyze Item Marginal Attribution** in Search Settings, "
+                        "or run deep explainability on the #1 recommended build right now:"
+                    )
+                    if st.button("Analyze Winner Sequence & Item Attribution", key="opt_winner_attr_btn"):
+                        w_runes = (
+                            ([top_winner.keystone_id] if top_winner.keystone_id else [])
+                            + list(top_winner.minor_rune_ids)
+                        )
+                        seq_data, attr_data = run_ui_sequence_and_attribution(
+                            db,
+                            kit,
+                            champion_id=champion_id,
+                            level=level,
+                            item_ids=top_winner.item_ids,
+                            rune_ids=w_runes,
+                            ranks=ranks,
+                            target=opt_target,
+                            options=sim_options,
+                            objective=OptimizationObjective(objective_str),
+                            fight_duration_seconds=fight_duration or 5.0,
+                            include_e=include_e,
+                            include_r=include_r,
+                        )
+                        opt_result = opt_result.model_copy(
+                            update={"sequence_analysis": seq_data, "attribution": attr_data}
+                        )
+                        st.session_state["last_opt_result"] = opt_result
+                if seq_data is not None:
+                    st.success(
+                        f"Best Legal Sequence (#1 Build): **{seq_data.best_sequence.sequence_name}** "
+                        f"(`{seq_data.best_sequence.steps_notation}`) → **{seq_data.best_sequence.total_damage:,.1f}** Damage"
+                    )
+                    s_df = combat_sequence_dataframe(seq_data)
+                    st.dataframe(s_df, hide_index=True, use_container_width=True)
+                    st.plotly_chart(combat_sequence_comparison_figure(s_df), use_container_width=True)
+                if attr_data is not None and attr_data.contributions:
+                    a_df = marginal_attribution_dataframe(attr_data)
+                    sy_df = pair_synergy_dataframe(attr_data)
+                    st.markdown("**Winner Build — Leave-One-Out Item Contributions**")
+                    st.dataframe(a_df, hide_index=True, use_container_width=True)
+                    st.plotly_chart(item_marginal_attribution_figure(a_df), use_container_width=True)
+                    if not sy_df.empty:
+                        st.markdown("**2-Item Multiplicative Interaction Synergies**")
+                        st.dataframe(sy_df, hide_index=True, use_container_width=True)
 
     if prog_result is not None and prog_result.steps:
         st.subheader("1-Item → 5-Item Power-Spike Buy Order")
@@ -2266,6 +2452,19 @@ def main() -> None:
         magic_resist=float(st.session_state.target_mr),
         bonus_hp=float(st.session_state.target_bonus_hp),
         grievous_wounds=float(st.session_state.target_grievous_wounds),
+        enemy_heal_per_sec=float(st.session_state.target_heal_per_sec),
+        enemy_shield_amount=float(st.session_state.target_shield_amount),
+        enemy_shield_cooldown=float(st.session_state.target_shield_cooldown),
+    )
+    active_combat_mode = CombatMode(st.session_state.combat_mode)
+    realistic_prof = (
+        RealisticModeProfile(
+            skillshot_hit_probability=float(st.session_state.real_hit_prob),
+            kiting_downtime_ratio=float(st.session_state.real_downtime_pct) / 100.0,
+            cc_disruption_seconds=float(st.session_state.real_cc_disruption),
+        )
+        if active_combat_mode == CombatMode.REALISTIC
+        else None
     )
     sim_options = SimulationOptions(
         crit_mode=crit_mode,
@@ -2278,6 +2477,8 @@ def main() -> None:
         base_crit_multiplier=db.metadata.system_constants.base_crit_multiplier,
         champion_stacks=champion_stacks,
         track_mana_budget=track_mana,
+        combat_mode=active_combat_mode,
+        realistic_profile=realistic_prof,
     )
 
     try:
@@ -2450,7 +2651,17 @@ def main() -> None:
             curve_df = resistance_sweep_dataframe(eff_snapshot, crit_mode=crit_mode)
             st.plotly_chart(resistance_curve_figure(curve_df), use_container_width=True)
 
-        st.subheader("Practice Tool & Formula Calibration Bench")
+        st.subheader("Validation Laboratory (Levels 1–4) & Roster Confidence")
+        val_report = run_validation_laboratory(db, kits)
+        vr1, vr2, vr3, vr4 = st.columns(4)
+        vr1.metric("Benchmarks Passed", f"{val_report.passed_count}/{val_report.total_benchmarks}")
+        vr2.metric("Max Relative Error", f"{val_report.max_relative_error_pct:.2f}%")
+        vr3.metric("Mean Relative Error", f"{val_report.mean_relative_error_pct:.2f}%")
+        vr4.metric(
+            "Champion Mechanics",
+            f"{len(val_report.roster_summary.dedicated_kits) + len(val_report.roster_summary.calibrated_plugins)}/{val_report.roster_summary.total_champions}",
+            f"{len(val_report.roster_summary.dedicated_kits)} Dedicated • {len(val_report.roster_summary.calibrated_plugins)} Plugins",
+        )
         bench_df = run_practice_tool_benchmarks(db, kits)
         st.dataframe(bench_df, hide_index=True, use_container_width=True)
 

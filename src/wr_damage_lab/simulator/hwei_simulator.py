@@ -11,11 +11,13 @@ from wr_damage_lab.champions import (
 )
 from wr_damage_lab.engine import DamageModifiers, DamageType, EnemyDefenseTracker, calculate_damage
 from wr_damage_lab.models import (
+    AttackRangeType,
     ChampionDefinition,
     ItemDefinition,
     RuneDefinition,
     StatBlock,
     aggregate_champion_stats,
+    assess_simulation_verification,
 )
 from wr_damage_lab.simulator.models import (
     ComboActionType,
@@ -23,6 +25,10 @@ from wr_damage_lab.simulator.models import (
     ComboStep,
     DamageBreakdownTotals,
     DamageEvent,
+)
+from wr_damage_lab.simulator.timing import (
+    RealisticCombatTracker,
+    compute_attack_timing,
 )
 from wr_damage_lab.simulator.yone_simulator import (
     SimulationOptions,
@@ -209,6 +215,12 @@ class _HweiComboExecutor:
         self._validated_once = False
         self._calc_cache: dict[tuple[int, bool], HweiCalculator] = {}
         self._rng = random.Random(options.crit_rng_seed) if options.crit_rng_seed is not None else None
+        self.realistic = RealisticCombatTracker(
+            combat_mode=options.combat_mode,
+            profile=options.realistic_profile,
+            is_melee=(champion.range_type == AttackRangeType.MELEE),
+            sample_rng=self._rng,
+        )
 
         self.totals = DamageBreakdownTotals()
         self.by_action: dict[str, DamageBreakdownTotals] = {}
@@ -492,6 +504,8 @@ class _HweiComboExecutor:
     def execute_step(self, step: ComboStep) -> float:
         """Execute a single Hwei combo step and return elapsed cast/attack duration."""
         self.elapsed += step.delay_seconds
+        if self.realistic.target_has_escaped(self.elapsed):
+            return 0.0
         calc = self.calculator()
         target = self.step_target()
 
@@ -502,7 +516,7 @@ class _HweiComboExecutor:
             self.state.we_charges = self.kit.w.we.charges
             self.state.spellblade_armed = True
             self._record_event(ComboActionType.WE, f"WE: Stirring Lights (+{self.kit.w.we.charges} charges)", self.elapsed, 0.0, 0.0, 0.0)
-            dt = 0.15
+            dt = self.realistic.record_downtime_delta(0.15)
             self.elapsed += dt
             return dt
 
@@ -510,11 +524,26 @@ class _HweiComboExecutor:
             self.state.spellblade_armed = True
             label = "WQ: Fleeting Current" if step.action == ComboActionType.WQ else "WW: Pool of Reflection"
             self._record_event(step.action, label, self.elapsed, 0.0, 0.0, 0.0)
-            dt = 0.15
+            dt = self.realistic.record_downtime_delta(0.15)
             self.elapsed += dt
             return dt
 
         if step.action == ComboActionType.AA:
+            atk = (
+                compute_attack_timing(
+                    calc.effective_stats.base_stats.total_attack_speed,
+                    range_type=self.champion.range_type,
+                    windup_ratio=self.options.attack_windup_ratio,
+                )
+                if self.options.model_windup_and_projectile
+                else None
+            )
+            dt = self.realistic.record_downtime_delta(
+                atk.period if atk is not None else (1.0 / calc.effective_stats.base_stats.total_attack_speed)
+            )
+            impact_offset = atk.impact_offset if atk is not None else 0.0
+            if impact_offset > 0.0:
+                self.elapsed += impact_offset
             mods = self.state.build_damage_modifiers(
                 target, self.current_hp, elapsed_time=self.elapsed, is_ability=False, is_ultimate=False
             )
@@ -530,8 +559,7 @@ class _HweiComboExecutor:
             self._record_event(ComboActionType.AA, "Basic Attack", self.elapsed, phys, mag, true_d)
             if self.options.dynamic_stacking and "conqueror" in self.rune_ids:
                 self.state.conq_stacks = min(6, self.state.conq_stacks + 1)
-            dt = 1.0 / calc.effective_stats.base_stats.total_attack_speed
-            self.elapsed += dt
+            self.elapsed += max(0.0, dt - impact_offset)
             return dt
 
         if step.action == ComboActionType.PASSIVE:
@@ -542,7 +570,13 @@ class _HweiComboExecutor:
             self._record_event(ComboActionType.PASSIVE, "Signature of the Visionary (Passive)", self.elapsed, 0.0, res.magical_damage, 0.0)
             return 0.0
 
-        # Spellbook abilities (Q, E, R)
+        # Spellbook abilities (Q, E, R) — all offensive spellbook subjects are skillshots in Wild Rift.
+        hit_mult, did_hit = self.realistic.resolve_hit_multiplier(is_skillshot=True)
+        dt = self.realistic.record_downtime_delta(self.options.spell_cast_time)
+        if not did_hit:
+            self.elapsed += dt
+            return dt
+
         self.state.spellblade_armed = True
         is_ult = step.action == ComboActionType.R
         mods = self.state.build_damage_modifiers(
@@ -602,6 +636,10 @@ class _HweiComboExecutor:
         phys, mag, true_d = self._apply_hit_procs(
             calc, target, mods, res.physical_damage, res.magical_damage, res.true_damage, is_aa=False, is_ability=True, did_cc=did_cc
         )
+        if hit_mult < 1.0:
+            phys *= hit_mult
+            mag *= hit_mult
+            true_d *= hit_mult
         self._record_event(step.action, desc, self.elapsed, phys, mag, true_d)
         if self.options.dynamic_stacking and "conqueror" in self.rune_ids:
             self.state.conq_stacks = min(6, self.state.conq_stacks + 1)
@@ -609,7 +647,6 @@ class _HweiComboExecutor:
         if slot:
             self._handle_signature_passive(slot, self.step_target(), mods)
 
-        dt = self.options.spell_cast_time
         self.elapsed += dt
         return dt
 
@@ -621,6 +658,19 @@ class _HweiComboExecutor:
             "magical": (self.totals.magical / self.totals.total * 100.0) if self.totals.total > 0.0 else 0.0,
             "true": (self.totals.true / self.totals.total * 100.0) if self.totals.total > 0.0 else 0.0,
         }
+        verif = (
+            assess_simulation_verification(
+                self.champion,
+                self.kit,
+                self.items,
+                self.runes,
+                has_bespoke_plugin=True,
+                is_dedicated_kit=True,
+                combat_mode=self.options.combat_mode.value,
+            )
+            if self.collect_events
+            else None
+        )
         return ComboSimulationResult(
             champion_id=self.champion.id,
             level=self.level,
@@ -635,6 +685,11 @@ class _HweiComboExecutor:
             damage_type_shares=shares,
             breakdown_by_action=self.by_action,
             events=self.events,
+            combat_mode=self.options.combat_mode.value,
+            missed_actions=self.realistic.missed_actions,
+            downtime_seconds=round(self.realistic.downtime_seconds, 4),
+            mode_assumptions=self.realistic.assumptions() if self.collect_events else [],
+            verification=verif,
         )
 
 
@@ -703,8 +758,21 @@ def simulate_timed_hwei_fight(
     q_ready_at = 0.0
     r_ready_at = 0.0
     next_aa_at = 0.0
+    escape_cap = (
+        executor.realistic.profile.target_escape_after_seconds
+        if (executor.realistic.is_realistic and executor.realistic.profile.target_escape_after_seconds is not None)
+        else fight_duration_seconds
+    )
+    effective_limit = min(fight_duration_seconds, escape_cap)
 
-    while executor.elapsed < fight_duration_seconds:
+    while executor.elapsed < effective_limit:
+        if executor.realistic.target_has_escaped(executor.elapsed):
+            break
+        cc_pause = executor.realistic.check_cc_disruption(executor.elapsed)
+        if cc_pause > 0.0:
+            executor.elapsed += cc_pause
+            next_aa_at = max(next_aa_at, executor.elapsed)
+            continue
         calc = executor.calculator()
         eff = calc.effective_stats
         now = executor.elapsed
@@ -755,11 +823,14 @@ def simulate_timed_hwei_fight(
             w_ready_at,
             e_ready_at,
             q_ready_at,
-            r_ready_at if include_r else fight_duration_seconds,
-            fight_duration_seconds,
+            r_ready_at if include_r else effective_limit,
+            effective_limit,
         ]
         if can_weave_aa:
             ready_candidates.append(next_aa_at)
+        cc_wake = executor.realistic.pending_cc_time(now, effective_limit)
+        if cc_wake is not None:
+            ready_candidates.append(cc_wake)
         next_ready = min(ready_candidates)
         if next_ready <= now:
             break
