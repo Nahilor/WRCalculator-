@@ -49,6 +49,8 @@ class GenericAbilitySpec(BaseModel):
     applies_cc: bool = False
     is_dash: bool = False
     cooldown_scales_with_as: bool = False
+    passive_trigger: Literal["once", "on_aa", "on_ability", "every_n_hits", "every_n_aas", "cooldown"] = "once"
+    passive_every_n: int = Field(default=3, ge=1, le=10)
     description: str = ""
 
 

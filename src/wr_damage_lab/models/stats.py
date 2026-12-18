@@ -135,7 +135,7 @@ class StatBlock(BaseModel):
         health_regen_pct = 0.0
         move_speed_flat = 0.0
         move_speed_pct = 0.0
-        tenacity = 0.0
+        remaining_cc = 1.0
         pct_armor_pen: list[float] = []
         pct_magic_pen: list[float] = []
         pct_armor_reduction: list[float] = []
@@ -164,7 +164,8 @@ class StatBlock(BaseModel):
             health_regen_pct += b.health_regen_pct
             move_speed_flat += b.move_speed_flat
             move_speed_pct += b.move_speed_pct
-            tenacity += b.tenacity
+            if b.tenacity > 0.0:
+                remaining_cc *= 1.0 - min(1.0, b.tenacity)
             if b.pct_armor_pen:
                 pct_armor_pen.extend(b.pct_armor_pen)
             if b.pct_magic_pen:
@@ -173,6 +174,7 @@ class StatBlock(BaseModel):
                 pct_armor_reduction.extend(b.pct_armor_reduction)
             if b.pct_magic_reduction:
                 pct_magic_reduction.extend(b.pct_magic_reduction)
+        tenacity = 1.0 - remaining_cc
 
         return cls.model_construct(
             health=health,

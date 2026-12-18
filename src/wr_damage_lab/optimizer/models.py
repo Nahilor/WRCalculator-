@@ -21,6 +21,21 @@ class OptimizationObjective(str, Enum):
     SUSTAIN_DUELIST = "sustain_duelist"
     DUEL_SURVIVAL = "duel_survival"
     ENCHANTER_UTILITY = "enchanter_utility"
+    LETHALITY_BURST = "lethality_burst"
+    CUSTOM_WEIGHTED = "custom_weighted"
+
+
+class CustomObjectiveWeights(BaseModel):
+    """User-defined normalized objective weights for custom multi-goal optimization."""
+
+    damage_weight: float = Field(default=1.0, ge=0.0, le=5.0)
+    dps_weight: float = Field(default=0.5, ge=0.0, le=5.0)
+    ehp_weight: float = Field(default=0.0, ge=0.0, le=5.0)
+    sustain_weight: float = Field(default=0.0, ge=0.0, le=5.0)
+    haste_weight: float = Field(default=0.0, ge=0.0, le=5.0)
+    crit_weight: float = Field(default=0.0, ge=0.0, le=5.0)
+    penetration_weight: float = Field(default=0.0, ge=0.0, le=5.0)
+    gold_efficiency_weight: float = Field(default=0.0, ge=0.0, le=5.0)
 
 
 class WeightedTarget(BaseModel):
@@ -76,6 +91,8 @@ class OptimizerConfig(BaseModel):
     min_effective_crit_chance: float = Field(default=0.0, ge=0.0, le=1.0)
     min_physical_ehp: float = Field(default=0.0, ge=0.0)
     min_magical_ehp: float = Field(default=0.0, ge=0.0)
+    min_ability_haste: float = Field(default=0.0, ge=0.0)
+    custom_weights: CustomObjectiveWeights | None = None
     survivability_weight: float = Field(default=0.0, ge=0.0)
     physical_threat_share: float = Field(default=0.5, ge=0.0, le=1.0)
     magical_threat_share: float = Field(default=0.5, ge=0.0, le=1.0)
@@ -94,6 +111,8 @@ class OptimizerConfig(BaseModel):
     enemy_damage_phys_share: float = Field(default=0.5, ge=0.0, le=1.0)
     track_mana_budget: bool = False
     refine_by_1_swap: bool = True
+    refine_by_2_swap: bool = True
+    local_search_iterations: int = Field(default=1, ge=1, le=5)
     top_k: int = Field(default=5, ge=1, le=50)
     beam_width: int | None = Field(default=None, ge=1)
     beam_shortlist_core: int = Field(default=20, ge=4, le=100)
@@ -112,6 +131,7 @@ class ParetoPoint(BaseModel):
     physical_ehp: float
     magical_ehp: float
     total_gold_cost: int
+    is_frontier: bool = False
 
 
 class BuildRecommendation(BaseModel):
@@ -155,6 +175,8 @@ class OptimizationResult(BaseModel):
     recommended_enchant_id: str | None = None
     recommended_enchant_name: str | None = None
     narrowed_note: str | None = None
+    cancelled: bool = False
+    champion_context: object | None = None
 
 
 class ProgressionStep(BaseModel):

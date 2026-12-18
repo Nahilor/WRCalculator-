@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 from pydantic import BaseModel, Field
 
+from wr_damage_lab.engine import effective_move_speed
 from wr_damage_lab.engine.types import CritConfig, CritMode, DamageType, PenetrationProfile
 from wr_damage_lab.models.champion import ChampionDefinition, champion_base_stats_at_level
 from wr_damage_lab.models.item import ItemDefinition
@@ -15,6 +16,7 @@ MAX_BOOTS_ITEMS = 1
 MAX_NON_BOOTS_ITEMS = 5
 MAX_ENCHANTMENT_ITEMS = 1
 MAX_KEYSTONE_RUNES = 1
+MAX_MINOR_RUNES = 4
 MAX_TOTAL_RUNES = 5
 MAX_PRIMARY_MINOR_RUNES = 3
 MAX_SECONDARY_MINOR_RUNES = 1
@@ -71,7 +73,11 @@ def validate_build_items(items: Sequence[ItemDefinition]) -> None:
             seen_groups[item.exclusive_group] = item.id
 
 
-def validate_build_runes(runes: Sequence[RuneDefinition]) -> None:
+def validate_build_runes(
+    runes: Sequence[RuneDefinition],
+    *,
+    require_complete: bool = False,
+) -> None:
     """Enforce Wild Rift rune uniqueness, keystone limit, and 3-primary + 1-secondary tree rules."""
     if len(runes) > MAX_TOTAL_RUNES:
         raise BuildValidationError(
@@ -80,6 +86,7 @@ def validate_build_runes(runes: Sequence[RuneDefinition]) -> None:
 
     seen_ids: set[str] = set()
     keystones: list[str] = []
+    minors: list[RuneDefinition] = []
     tree_counts: dict[RuneSlot, int] = {}
     for rune in runes:
         if rune.id in seen_ids:
@@ -88,11 +95,17 @@ def validate_build_runes(runes: Sequence[RuneDefinition]) -> None:
         if rune.slot == RuneSlot.KEYSTONE:
             keystones.append(rune.id)
         else:
+            minors.append(rune)
             tree_counts[rune.slot] = tree_counts.get(rune.slot, 0) + 1
 
     if len(keystones) > MAX_KEYSTONE_RUNES:
         raise BuildValidationError(
             f"At most {MAX_KEYSTONE_RUNES} keystone rune is allowed, got {keystones}."
+        )
+
+    if len(minors) > MAX_MINOR_RUNES:
+        raise BuildValidationError(
+            f"At most {MAX_MINOR_RUNES} minor runes are allowed (3 primary + 1 secondary), got {len(minors)}."
         )
 
     if len(tree_counts) > 2:
@@ -110,6 +123,88 @@ def validate_build_runes(runes: Sequence[RuneDefinition]) -> None:
             raise BuildValidationError(
                 f"At most {MAX_SECONDARY_MINOR_RUNES} minor rune is allowed in the secondary tree (3+1 rule)."
             )
+
+    if require_complete:
+        if len(keystones) != MAX_KEYSTONE_RUNES:
+            raise BuildValidationError("A complete Wild Rift rune page requires exactly 1 keystone rune.")
+        if len(minors) != MAX_MINOR_RUNES or len(tree_counts) != 2 or sorted(tree_counts.values(), reverse=True) != [3, 1]:
+            raise BuildValidationError(
+                "A complete Wild Rift rune page requires 3 minor runes from 1 primary characteristic and 1 minor rune from a different characteristic."
+            )
+
+
+def classify_rune_page_slots(runes: Sequence[RuneDefinition]) -> dict[str, object]:
+    """Group equipped runes into keystone, primary tree (up to 3), and secondary tree (1 from another tree)."""
+    keystone = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
+    minors = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
+    tree_order: list[RuneSlot] = []
+    by_tree: dict[RuneSlot, list[RuneDefinition]] = {}
+    for r in minors:
+        if r.slot not in by_tree:
+            tree_order.append(r.slot)
+            by_tree[r.slot] = []
+        by_tree[r.slot].append(r)
+
+    primary_tree: RuneSlot | None = None
+    secondary_tree: RuneSlot | None = None
+    if by_tree:
+        primary_tree = max(tree_order, key=lambda sl: (len(by_tree[sl]), -tree_order.index(sl)))
+        other_trees = [sl for sl in tree_order if sl != primary_tree]
+        if other_trees:
+            secondary_tree = other_trees[0]
+
+    primary_runes = by_tree.get(primary_tree, []) if primary_tree is not None else []
+    secondary_runes = by_tree.get(secondary_tree, []) if secondary_tree is not None else []
+    is_complete = (
+        keystone is not None
+        and primary_tree is not None
+        and secondary_tree is not None
+        and secondary_tree != primary_tree
+        and len(primary_runes) == MAX_PRIMARY_MINOR_RUNES
+        and len(secondary_runes) == MAX_SECONDARY_MINOR_RUNES
+        and len(minors) == MAX_MINOR_RUNES
+    )
+    return {
+        "keystone": keystone,
+        "primary_tree": primary_tree,
+        "secondary_tree": secondary_tree,
+        "primary_runes": primary_runes,
+        "secondary_runes": secondary_runes,
+        "is_complete": is_complete,
+    }
+
+
+def can_add_rune(
+    current_runes: Sequence[RuneDefinition],
+    candidate: RuneDefinition,
+) -> tuple[bool, str | None]:
+    """Return whether `candidate` can legally be added to `current_runes` (swapping keystones is allowed)."""
+    if any(r.id == candidate.id for r in current_runes):
+        return False, "Selected"
+    if candidate.slot == RuneSlot.KEYSTONE:
+        return True, None
+
+    current_minors = [r for r in current_runes if r.slot != RuneSlot.KEYSTONE]
+    if len(current_minors) >= MAX_MINOR_RUNES:
+        return False, "Page Full (3+1)"
+
+    try:
+        validate_build_runes([*current_minors, candidate])
+        return True, None
+    except BuildValidationError:
+        tree_counts: dict[RuneSlot, int] = {}
+        for r in current_minors:
+            tree_counts[r.slot] = tree_counts.get(r.slot, 0) + 1
+        new_counts = dict(tree_counts)
+        new_counts[candidate.slot] = new_counts.get(candidate.slot, 0) + 1
+        if len(new_counts) > 2:
+            return False, "Max 2 Characteristics"
+        counts_sorted = sorted(new_counts.values(), reverse=True)
+        if counts_sorted[0] > MAX_PRIMARY_MINOR_RUNES:
+            return False, "Primary Full (3/3)"
+        if len(counts_sorted) > 1 and counts_sorted[1] > MAX_SECONDARY_MINOR_RUNES:
+            return False, "Secondary Full (1/1)"
+        return False, "Invalid 3+1"
 
 
 class AggregatedStats(BaseModel):
@@ -166,6 +261,7 @@ class AggregatedStats(BaseModel):
     omnivamp: float
     heal_and_shield_power: float = 0.0
     move_speed: float
+    effective_move_speed_capped: float = 0.0
     tenacity: float
 
     def to_penetration_profile(self, damage_type: DamageType) -> PenetrationProfile:
@@ -287,5 +383,6 @@ def aggregate_champion_stats(
         omnivamp=bonus.omnivamp,
         heal_and_shield_power=bonus.heal_and_shield_power,
         move_speed=move_speed,
+        effective_move_speed_capped=effective_move_speed(move_speed),
         tenacity=bonus.tenacity,
     )

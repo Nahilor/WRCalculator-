@@ -3,12 +3,15 @@
 from wr_damage_lab.models.build import (
     MAX_BOOTS_ITEMS,
     MAX_KEYSTONE_RUNES,
+    MAX_MINOR_RUNES,
     MAX_NON_BOOTS_ITEMS,
     MAX_TOTAL_ITEMS,
     MAX_TOTAL_RUNES,
     AggregatedStats,
     BuildValidationError,
     aggregate_champion_stats,
+    can_add_rune,
+    classify_rune_page_slots,
     validate_build_items,
     validate_build_runes,
 )
@@ -28,6 +31,7 @@ from wr_damage_lab.models.stats import AttackRangeType, StatBlock
 __all__ = [
     "MAX_BOOTS_ITEMS",
     "MAX_KEYSTONE_RUNES",
+    "MAX_MINOR_RUNES",
     "MAX_NON_BOOTS_ITEMS",
     "MAX_TOTAL_ITEMS",
     "MAX_TOTAL_RUNES",
@@ -48,7 +52,9 @@ __all__ = [
     "RuneSlot",
     "StatBlock",
     "aggregate_champion_stats",
+    "can_add_rune",
     "champion_base_stats_at_level",
+    "classify_rune_page_slots",
     "validate_build_items",
     "validate_build_runes",
 ]

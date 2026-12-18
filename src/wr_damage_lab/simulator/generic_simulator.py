@@ -1,17 +1,31 @@
 """Data-driven chronological combo & timed-fight simulator for all Wild Rift champions."""
 
 from collections.abc import Sequence
+import random
 
 from wr_damage_lab.champions import (
+    ChampionMechanic,
     CombatStyle,
     GenericChampionCalculator,
     GenericChampionKitDefinition,
     GenericSkillRanks,
+    MechanicContext,
     TargetProfile,
     apply_generic_stats,
     classify_combat_style,
+    mechanic_for_champion,
 )
-from wr_damage_lab.engine import CritMode, DamageModifiers, DamageType, calculate_damage
+from wr_damage_lab.engine import (
+    CritMode,
+    DamageModifiers,
+    DamageType,
+    EnemyDefenseTracker,
+    calculate_damage,
+    calculate_heal_amount,
+    calculate_shield_amount,
+    calculate_vamp_healing,
+    effective_move_speed,
+)
 from wr_damage_lab.models import (
     ChampionDefinition,
     ChampionLevelStats,
@@ -21,6 +35,7 @@ from wr_damage_lab.models import (
     aggregate_champion_stats,
     champion_base_stats_at_level,
 )
+from wr_damage_lab.simulator.event_queue import CombatEventQueue, EventKind
 from wr_damage_lab.simulator.models import (
     ComboActionType,
     ComboSimulationResult,
@@ -33,6 +48,7 @@ from wr_damage_lab.simulator.yone_simulator import (
     _level_scale,
     enchantment_active_burst_damage,
     prestacked_item_bonus_stats,
+    resolve_stochastic_crit_mode,
     static_build_bonus_stats,
 )
 
@@ -89,7 +105,7 @@ class _GenericCombatState:
 
         self.spellblade_armed = False
         self.spellblade_ready_at = 0.0
-        self.energized_charge = 0.0
+        self.energized_charge = 100.0 if "fleet_footwork" in rune_ids else 0.0
         self.last_energized_time = 0.0
         self.ludens_ready_at = 0.0
         self.horizon_active = False
@@ -101,6 +117,10 @@ class _GenericCombatState:
         self.buff_as_until = -1.0
         self.buff_ad_pct = 0.0
         self.buff_ad_until = -1.0
+        self.mechanic_as = 0.0
+        self.mechanic_armor_shred = 0.0
+        self.data_passive_ready_at = 0.0
+        self.data_passive_hits = 0
 
         self.comet_ready_at = 0.0
         self.electrocute_hits: list[float] = []
@@ -109,12 +129,18 @@ class _GenericCombatState:
         self.scorch_ready_at = 0.0
         self.cheap_shot_ready_at = 0.0
         self.sudden_impact_ready_at = 0.0
-        self.vayne_rings = 0
-        self.kaisa_marks = 0
-        self.varus_blight = 0
-        self.hemorrhage_stacks = 0
+        self.grasp_ready_at = 2.0
+        self.grasp_bonus_hp = 0.0
+        self.aery_ready_at = 0.0
+        self.ice_overlord_ready_at = 0.0
+        self.guardian_ready_at = 0.0
+        self.colossus_ready_at = 0.0
+        self.empowered_attack_ready_at = 0.0
+        self.tyrant_ready_at = 0.0
+        self.chain_assault_charges = 0
+        self.chain_assault_ready_at = 0.0
 
-    def state_key(self, elapsed: float) -> tuple[object, ...]:
+    def state_key(self, elapsed: float, extra_bonus_ad: float = 0.0) -> tuple[object, ...]:
         has_as_buff = elapsed <= self.buff_as_until and self.buff_as_bonus > 0.0
         has_ad_buff = elapsed <= self.buff_ad_until and self.buff_ad_pct > 0.0
         has_mal = elapsed <= self.malignance_shred_until
@@ -129,13 +155,16 @@ class _GenericCombatState:
             has_yuntal_flurry,
             self.buff_as_bonus if has_as_buff else 0.0,
             self.buff_ad_pct if has_ad_buff else 0.0,
+            round(self.mechanic_as, 4),
+            round(self.mechanic_armor_shred, 4),
             has_mal,
-            self.hemorrhage_stacks >= 5,
+            round(extra_bonus_ad, 4),
         )
 
     def dynamic_bonus_stats(self, *, elapsed_time: float) -> StatBlock:
         ad = 0.0
         ap = 0.0
+        hp = 0.0
         atk_spd = 0.0
         crit = 0.0
         ms_pct = 0.0
@@ -144,6 +173,17 @@ class _GenericCombatState:
         pct_mpen: list[float] = []
         pct_ared: list[float] = []
         any_changed = False
+
+        if self.mechanic_as > 0.0:
+            atk_spd += self.mechanic_as
+            any_changed = True
+        if self.mechanic_armor_shred > 0.0:
+            pct_ared.append(self.mechanic_armor_shred)
+            any_changed = True
+
+        if self.grasp_bonus_hp > 0.0:
+            hp += self.grasp_bonus_hp
+            any_changed = True
 
         if self.pd_stacks > 0 and "phantom_dancer" in self.item_ids:
             atk_spd += 0.06 * self.pd_stacks
@@ -184,7 +224,7 @@ class _GenericCombatState:
             return _EMPTY_STAT_BLOCK
 
         return StatBlock.model_construct(
-            health=0.0,
+            health=hp,
             mana=0.0,
             attack_damage=ad,
             ability_power=ap,
@@ -237,7 +277,7 @@ class _GenericCombatState:
             if z > 0:
                 pre_mults.append(1.0 + 0.02 * z)
         if "axiom_arcanist" in self.rune_ids and is_ultimate:
-            pre_mults.append(1.05)
+            pre_mults.append(1.08)
         if "empowerment" in self.rune_ids and self.empowerment_active:
             pre_mults.append(1.08)
         if "horizon_focus" in self.item_ids and self.horizon_active and (is_basic_ability or is_ultimate):
@@ -336,6 +376,7 @@ def _fast_aggregate_from_static(
         omnivamp=bonus.omnivamp,
         heal_and_shield_power=bonus.heal_and_shield_power,
         move_speed=ms,
+        effective_move_speed_capped=effective_move_speed(ms),
         tenacity=bonus.tenacity,
     )
 
@@ -399,6 +440,12 @@ class _GenericComboExecutor:
 
         self.elapsed = 0.0
         self.initial_hp = target.resolved_current_hp()
+        self.enemy_tracker = EnemyDefenseTracker(
+            initial_hp=self.initial_hp,
+            enemy_heal_per_sec=target.enemy_heal_per_sec,
+            enemy_shield_amount=target.enemy_shield_amount,
+            enemy_shield_cooldown=target.enemy_shield_cooldown,
+        )
         self.current_hp = self.initial_hp
         self.time_to_kill: float | None = None
         self.mana_pool_enabled = options.track_mana_budget and self.base_level_stats.mana > 0.0
@@ -416,8 +463,31 @@ class _GenericComboExecutor:
         self._tot_true = 0.0
         self._tot_total = 0.0
         self._tot_cnt = 0
+        self._tot_healing = 0.0
+        self._tot_shielding = 0.0
+        self._tot_dot_dmg = 0.0
+        self._tot_mana_spent = 0.0
         self._action_acc: dict[str, list[float]] = {}
         self.events: list[DamageEvent] = []
+        self.event_queue = CombatEventQueue()
+        self._sunfire_started = False
+        self._has_burn_aura = "sunfire_aegis" in self.item_ids
+        self._rng = random.Random(options.crit_rng_seed) if options.crit_rng_seed is not None else None
+
+        self.mechanic = mechanic_for_champion(champion.id)
+        self._is_custom_mechanic = type(self.mechanic).__name__ not in ("ChampionMechanic", "NoSpecialMechanic")
+        self._has_on_tick = type(self.mechanic).on_tick is not ChampionMechanic.on_tick
+        self.mechanic_ctx = MechanicContext(
+            time=0.0,
+            champion_id=champion.id,
+            level=level,
+            ability_ranks=(ranks.q, ranks.w, ranks.e, ranks.r),
+            target_max_hp=target.max_hp,
+            target_current_hp=self.initial_hp,
+        )
+        self.mechanic.on_combat_start(self.mechanic_ctx)
+        if self._has_on_tick and self.options.dynamic_stacking:
+            self.event_queue.schedule(1.0, EventKind.PASSIVE_TICK, source_id="champion_tick", description="Passive Tick")
 
     def step_target(self) -> TargetProfile:
         return TargetProfile.model_construct(
@@ -426,10 +496,12 @@ class _GenericComboExecutor:
             armor=self.base_target.armor,
             magic_resist=self.base_target.magic_resist,
             bonus_hp=self.base_target.bonus_hp,
+            grievous_wounds=self.base_target.grievous_wounds,
         )
 
     def calculator(self) -> GenericChampionCalculator:
-        key = self.state.state_key(self.elapsed)
+        extra_ad = self.mechanic_ctx.extra_bonus_ad if self.options.dynamic_stacking else 0.0
+        key = self.state.state_key(self.elapsed, extra_ad)
         cached = self._calc_cache.get(key)
         if cached is not None:
             return cached
@@ -445,11 +517,6 @@ class _GenericComboExecutor:
             attack_speed_cap=self.options.attack_speed_cap,
         )
         ad_buff = self.state.buff_ad_pct if self.elapsed <= self.state.buff_ad_until else 0.0
-        noxian_might_ad = (
-            _level_scale(32.0, 220.0, self.level)
-            if self.champion.id == "darius" and self.state.hemorrhage_stacks >= 5
-            else 0.0
-        )
         calc = GenericChampionCalculator(
             kit=self.kit,
             stats=agg,
@@ -460,10 +527,158 @@ class _GenericComboExecutor:
             ad_pct_buff=ad_buff,
             champion_stacks=self.options.champion_stacks,
             assume_stacked=self.options.assume_stacked_items,
-            extra_bonus_ad=noxian_might_ad,
+            extra_bonus_ad=extra_ad,
         )
         self._calc_cache[key] = calc
         return calc
+
+    def _sync_mechanic_ctx(
+        self,
+        eff,
+        *,
+        action_kind: str,
+        ability_slot: str | None = None,
+    ) -> None:
+        self.mechanic_ctx.reset_step_outputs()
+        self.mechanic_ctx.time = self.elapsed
+        self.mechanic_ctx.action_kind = action_kind
+        self.mechanic_ctx.ability_slot = ability_slot
+        self.mechanic_ctx.effective_ap = eff.effective_ap
+        self.mechanic_ctx.effective_total_ad = eff.effective_total_ad
+        self.mechanic_ctx.effective_bonus_ad = eff.effective_bonus_ad
+        self.mechanic_ctx.effective_crit_chance = eff.effective_crit_chance or eff.base_stats.crit_chance
+        self.mechanic_ctx.target_current_hp = self.current_hp
+
+    def _sync_mechanic_buffs(self) -> None:
+        if self.mechanic_ctx.bonus_attack_speed > self.state.mechanic_as:
+            self.state.mechanic_as = self.mechanic_ctx.bonus_attack_speed
+        if self.mechanic_ctx.bonus_target_armor_shred > self.state.mechanic_armor_shred:
+            self.state.mechanic_armor_shred = self.mechanic_ctx.bonus_target_armor_shred
+
+    def _maybe_trigger_data_passive(
+        self,
+        *,
+        trigger_kind: str,
+        calc: GenericChampionCalculator,
+        target: TargetProfile,
+        mods: DamageModifiers,
+    ) -> None:
+        """Fire recurring kit.passive procs driven by GenericAbilitySpec.passive_trigger / cooldown."""
+        if self._is_custom_mechanic or not self.kit.passive.components:
+            return
+        trig = getattr(self.kit.passive, "passive_trigger", "once")
+        if trig == "once":
+            return
+        cd = self.kit.passive.cooldown[0] if self.kit.passive.cooldown else 0.0
+        should_fire = False
+        if trig == "on_aa" and trigger_kind == "aa" and self.elapsed >= self.state.data_passive_ready_at:
+            should_fire = True
+        elif trig == "on_ability" and trigger_kind == "ability" and self.elapsed >= self.state.data_passive_ready_at:
+            should_fire = True
+        elif trig == "every_n_hits":
+            self.state.data_passive_hits += 1
+            if self.state.data_passive_hits >= self.kit.passive.passive_every_n:
+                self.state.data_passive_hits = 0
+                should_fire = True
+        elif trig == "every_n_aas" and trigger_kind == "aa":
+            self.state.data_passive_hits += 1
+            if self.state.data_passive_hits >= self.kit.passive.passive_every_n:
+                self.state.data_passive_hits = 0
+                should_fire = True
+        if not should_fire:
+            return
+        if cd > 0.0:
+            self.state.data_passive_ready_at = self.elapsed + cd
+        eff = calc.effective_stats
+        p_res = calc.cast_ability(self.kit.passive, target, rank=1, crit_mode=CritMode.NONE, modifiers=mods)
+        if p_res.total_damage > 0.0:
+            self._accumulate_sustain(
+                eff, p_res.physical_damage, p_res.magical_damage, p_res.true_damage, is_basic_attack=False
+            )
+            self._record_event(
+                ComboActionType.PASSIVE,
+                f"{self.kit.passive.name} (PASSIVE)",
+                self.elapsed,
+                p_res.physical_damage,
+                p_res.magical_damage,
+                p_res.true_damage,
+            )
+
+    def _mitigate_mechanic_bonus(
+        self,
+        target: TargetProfile,
+        eff,
+        mods: DamageModifiers,
+    ) -> tuple[float, float, float]:
+        b_phys = 0.0
+        b_mag = 0.0
+        b_true = 0.0
+        if self.mechanic_ctx.bonus_raw_physical > 0.0:
+            b_phys = calculate_damage(
+                raw_damage=self.mechanic_ctx.bonus_raw_physical,
+                damage_type=DamageType.PHYSICAL,
+                target_resistance=target.armor,
+                penetration=eff.base_stats.to_penetration_profile(DamageType.PHYSICAL),
+                modifiers=mods,
+            ).final_damage
+        if self.mechanic_ctx.bonus_raw_magical > 0.0:
+            b_mag = calculate_damage(
+                raw_damage=self.mechanic_ctx.bonus_raw_magical,
+                damage_type=DamageType.MAGICAL,
+                target_resistance=target.magic_resist,
+                penetration=eff.base_stats.to_penetration_profile(DamageType.MAGICAL),
+                modifiers=mods,
+            ).final_damage
+        if self.mechanic_ctx.bonus_raw_true > 0.0:
+            b_true = self.mechanic_ctx.bonus_raw_true
+        return b_phys, b_mag, b_true
+
+    def _accumulate_sustain(
+        self,
+        eff,
+        phys: float,
+        mag: float,
+        true_d: float,
+        *,
+        is_basic_attack: bool,
+    ) -> None:
+        base = eff.base_stats
+        conq_omni = 0.0
+        if "conqueror" in self.rune_ids and self.state.conq_stacks >= 6:
+            conq_omni = 0.05 if self.champion.range_type.value == "ranged" else 0.08
+        revitalize_bonus = (
+            0.10 if ("revitalize" in self.rune_ids and self.options.attacker_hp_pct < 0.40) else 0.0
+        )
+        hsp = base.heal_and_shield_power + revitalize_bonus
+        vamp = calculate_vamp_healing(
+            physical_damage=phys,
+            magical_damage=mag,
+            true_damage=true_d,
+            lifesteal=eff.effective_lifesteal,
+            omnivamp=base.omnivamp + conq_omni,
+            heal_power=hsp,
+            grievous_wounds=self.base_target.grievous_wounds,
+            is_basic_attack=is_basic_attack,
+        )
+        direct_heal = (
+            calculate_heal_amount(
+                self.mechanic_ctx.healing_done,
+                heal_power=hsp,
+                grievous_wounds=self.base_target.grievous_wounds,
+            )
+            if self.mechanic_ctx.healing_done > 0.0
+            else 0.0
+        )
+        direct_shield = (
+            calculate_shield_amount(
+                self.mechanic_ctx.shielding_done,
+                shield_power=hsp,
+            )
+            if self.mechanic_ctx.shielding_done > 0.0
+            else 0.0
+        )
+        self._tot_healing += vamp + direct_heal
+        self._tot_shielding += direct_shield
 
     def _record_event(
         self,
@@ -475,11 +690,16 @@ class _GenericComboExecutor:
         true_dmg: float,
     ) -> None:
         total = phys + mag + true_dmg
-        hp_before = self.current_hp
-        hp_after = max(0.0, hp_before - total)
-        if hp_after == 0.0 and hp_before > 0.0 and self.time_to_kill is None:
-            self.time_to_kill = at_time
-        self.current_hp = hp_after
+        hp_before, hp_after = self.enemy_tracker.apply_hit(
+            at_time,
+            phys,
+            mag,
+            true_dmg,
+            item_ids=self.item_ids,
+            is_ranged=(self.champion.range_type.value == "ranged"),
+        )
+        self.current_hp = self.enemy_tracker.current_hp
+        self.time_to_kill = self.enemy_tracker.time_to_kill
 
         if self.collect_events:
             self.events.append(
@@ -572,7 +792,11 @@ class _GenericComboExecutor:
             extra_t += 0.175 * (base_phys + base_mag)
 
         if is_aa:
-            if any(eid in self.item_ids for eid in ("stormrazor", "rapid_firecannon", "statikk_shiv")):
+            is_ranged_champ = self.champion.range_type.value == "ranged"
+            hsp = s.heal_and_shield_power + (
+                0.10 if ("revitalize" in self.rune_ids and self.options.attacker_hp_pct < 0.40) else 0.0
+            )
+            if any(eid in self.item_ids for eid in ("stormrazor", "rapid_firecannon", "statikk_shiv")) or "fleet_footwork" in self.rune_ids:
                 dt_move = max(0.0, self.elapsed - self.state.last_energized_time)
                 self.state.last_energized_time = self.elapsed
                 self.state.energized_charge += self.options.energized_stacks_per_aa + dt_move * self.options.energized_movement_per_second
@@ -585,13 +809,61 @@ class _GenericComboExecutor:
                         en_raw += 65.0
                     if "statikk_shiv" in self.item_ids:
                         en_raw += _level_scale(50.0, 120.0, self.level)
-                    extra_m += calculate_damage(
-                        raw_damage=en_raw,
-                        damage_type=DamageType.MAGICAL,
-                        target_resistance=target.magic_resist,
-                        penetration=mag_pen,
-                        modifiers=mods,
-                    ).final_damage
+                    if en_raw > 0.0:
+                        extra_m += calculate_damage(
+                            raw_damage=en_raw,
+                            damage_type=DamageType.MAGICAL,
+                            target_resistance=target.magic_resist,
+                            penetration=mag_pen,
+                            modifiers=mods,
+                        ).final_damage
+                    if "fleet_footwork" in self.rune_ids:
+                        fleet_heal = _level_scale(15.0, 110.0, self.level) + 0.15 * bonus_ad + 0.10 * ap
+                        self._tot_healing += calculate_heal_amount(
+                            fleet_heal,
+                            heal_power=hsp,
+                            grievous_wounds=self.base_target.grievous_wounds,
+                        )
+                        self.state.buff_as_bonus = max(self.state.buff_as_bonus, 0.40)
+                        self.state.buff_as_until = max(self.state.buff_as_until, self.elapsed + 1.0)
+                        if self.mana_pool_enabled and self.max_mana > self.current_mana:
+                            self.current_mana = min(
+                                self.max_mana,
+                                self.current_mana + 0.08 * (self.max_mana - self.current_mana),
+                            )
+
+            if "grasp_of_the_undying" in self.rune_ids and self.elapsed >= self.state.grasp_ready_at:
+                self.state.grasp_ready_at = self.elapsed + 4.0
+                grasp_scale = 0.60 if is_ranged_champ else 1.0
+                extra_m += calculate_damage(
+                    raw_damage=0.03 * s.total_health * grasp_scale,
+                    damage_type=DamageType.MAGICAL,
+                    target_resistance=target.magic_resist,
+                    penetration=mag_pen,
+                    modifiers=mods,
+                ).final_damage
+                self._tot_healing += calculate_heal_amount(
+                    0.025 * s.total_health * grasp_scale,
+                    heal_power=hsp,
+                    grievous_wounds=self.base_target.grievous_wounds,
+                )
+                self.state.grasp_bonus_hp += 10.0
+
+            if "empowered_attack" in self.rune_ids and self.elapsed >= self.state.empowered_attack_ready_at:
+                self.state.empowered_attack_ready_at = self.elapsed + 8.0
+                emp_raw = _level_scale(35.0, 50.0, self.level) * (0.80 if is_ranged_champ else 1.0)
+                emp_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
+                emp_dmg = calculate_damage(
+                    raw_damage=emp_raw,
+                    damage_type=emp_type,
+                    target_resistance=target.resistance_for(emp_type),
+                    penetration=mag_pen if emp_type == DamageType.MAGICAL else phys_pen,
+                    modifiers=mods,
+                ).final_damage
+                if emp_type == DamageType.MAGICAL:
+                    extra_m += emp_dmg
+                else:
+                    extra_p += emp_dmg
 
             if "lethal_tempo" in self.rune_ids and self.state.lt_stacks >= 6:
                 lt_raw = _level_scale(9.0, 30.0, self.level) * (1.0 + max(0.0, s.bonus_attack_speed_pct))
@@ -751,13 +1023,182 @@ class _GenericComboExecutor:
         if "first_strike" in self.rune_ids and self.elapsed <= 3.0:
             extra_t += 0.07 * (base_phys + base_mag + base_true + extra_p + extra_m)
 
+        if "summon_aery" in self.rune_ids and self.elapsed >= self.state.aery_ready_at:
+            self.state.aery_ready_at = self.elapsed + 2.5
+            aery_raw = _level_scale(14.0, 46.0, self.level) + 0.15 * bonus_ad + 0.10 * ap
+            aery_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
+            a_dmg = calculate_damage(
+                raw_damage=aery_raw,
+                damage_type=aery_type,
+                target_resistance=target.resistance_for(aery_type),
+                penetration=mag_pen if aery_type == DamageType.MAGICAL else phys_pen,
+                modifiers=mods,
+            ).final_damage
+            if aery_type == DamageType.MAGICAL:
+                extra_m += a_dmg
+            else:
+                extra_p += a_dmg
+
+        if (did_cc or is_ability) and "ice_overlord" in self.rune_ids and self.elapsed >= self.state.ice_overlord_ready_at:
+            self.state.ice_overlord_ready_at = self.elapsed + 12.0
+            ice_raw = _level_scale(25.0, 125.0, self.level) + 0.05 * max(0.0, s.bonus_health)
+            extra_m += calculate_damage(
+                raw_damage=ice_raw,
+                damage_type=DamageType.MAGICAL,
+                target_resistance=target.magic_resist,
+                penetration=mag_pen,
+                modifiers=mods,
+            ).final_damage
+
+        hsp_shared = s.heal_and_shield_power + (
+            0.10 if ("revitalize" in self.rune_ids and self.options.attacker_hp_pct < 0.40) else 0.0
+        )
+        if "guardian" in self.rune_ids and self.elapsed >= self.state.guardian_ready_at:
+            self.state.guardian_ready_at = self.elapsed + 35.0
+            guard_raw = _level_scale(70.0, 160.0, self.level) + 0.25 * ap + 0.12 * max(0.0, s.bonus_health)
+            self._tot_shielding += calculate_shield_amount(guard_raw, shield_power=hsp_shared)
+
+        if did_cc and "courage_of_the_colossus" in self.rune_ids and self.elapsed >= self.state.colossus_ready_at:
+            self.state.colossus_ready_at = self.elapsed + 18.0
+            col_raw = _level_scale(25.0, 45.0, self.level) + 0.01 * s.total_health
+            self._tot_shielding += calculate_shield_amount(col_raw, shield_power=hsp_shared)
+
+        if "tyrant" in self.rune_ids and (self.current_hp / target.max_hp) < 0.50 and self.elapsed >= self.state.tyrant_ready_at:
+            self.state.tyrant_ready_at = self.elapsed + 10.0
+            tyr_raw = _level_scale(20.0, 70.0, self.level) + 0.06 * bonus_ad + 0.03 * ap
+            t_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
+            t_dmg = calculate_damage(
+                raw_damage=tyr_raw,
+                damage_type=t_type,
+                target_resistance=target.resistance_for(t_type),
+                penetration=mag_pen if t_type == DamageType.MAGICAL else phys_pen,
+                modifiers=mods,
+            ).final_damage
+            if t_type == DamageType.MAGICAL:
+                extra_m += t_dmg
+            else:
+                extra_p += t_dmg
+
+        if "chain_assault" in self.rune_ids:
+            if self.state.chain_assault_charges > 0:
+                self.state.chain_assault_charges -= 1
+                ca_raw = _level_scale(12.0, 38.0, self.level) + 0.03 * bonus_ad + 0.015 * ap
+                ca_type = DamageType.MAGICAL if self.state.is_ap_champ else DamageType.PHYSICAL
+                ca_dmg = calculate_damage(
+                    raw_damage=ca_raw,
+                    damage_type=ca_type,
+                    target_resistance=target.resistance_for(ca_type),
+                    penetration=mag_pen if ca_type == DamageType.MAGICAL else phys_pen,
+                    modifiers=mods,
+                ).final_damage
+                if ca_type == DamageType.MAGICAL:
+                    extra_m += ca_dmg
+                else:
+                    extra_p += ca_dmg
+            if is_ability and self.elapsed >= self.state.chain_assault_ready_at:
+                self.state.chain_assault_ready_at = self.elapsed + 15.0
+                self.state.chain_assault_charges = 2
+
+        if self._has_burn_aura and not self._sunfire_started and "sunfire_aegis" in self.item_ids:
+            self._sunfire_started = True
+            immolate_raw = 18.0 + 1.0 * self.level + 0.01 * max(0.0, s.bonus_health)
+            for offset in (1.0, 2.0, 3.0, 4.0, 5.0):
+                self.event_queue.schedule(
+                    self.elapsed + offset,
+                    EventKind.DOT_TICK,
+                    source_id="sunfire_aegis",
+                    raw_damage=immolate_raw,
+                    damage_type="magical",
+                    description="Sunfire Immolate",
+                )
+
         return base_phys + extra_p, base_mag + extra_m, base_true + extra_t
 
-    def advance_time(self, dt: float) -> None:
+    def _advance_clock_only(self, dt: float) -> None:
         if dt > 0.0:
             self.elapsed += dt
             if self.mana_pool_enabled:
                 self.current_mana = min(self.max_mana, self.current_mana + self.mana_regen_per_sec * dt)
+
+    def _process_scheduled_tick(self, ev) -> None:
+        calc = self.calculator()
+        eff = calc.effective_stats
+        target = self.step_target()
+        mods = self.state.build_damage_modifiers(
+            target,
+            self.current_hp,
+            elapsed_time=ev.timestamp,
+            is_basic_ability=False,
+            is_ultimate=False,
+            effective_crit_chance=eff.base_stats.crit_chance,
+        )
+        if ev.kind == EventKind.DOT_TICK:
+            dmg_type = DamageType(ev.damage_type)
+            res_val = target.resistance_for(dmg_type)
+            pen = eff.base_stats.to_penetration_profile(dmg_type)
+            final = calculate_damage(
+                raw_damage=ev.raw_damage,
+                damage_type=dmg_type,
+                target_resistance=res_val,
+                penetration=pen,
+                modifiers=mods,
+            ).final_damage
+            d_phys = final if dmg_type == DamageType.PHYSICAL else 0.0
+            d_mag = final if dmg_type == DamageType.MAGICAL else 0.0
+            d_true = final if dmg_type == DamageType.TRUE else 0.0
+            if final > 0.0:
+                self._tot_dot_dmg += final
+                self._accumulate_sustain(eff, d_phys, d_mag, d_true, is_basic_attack=False)
+                self._record_event(
+                    ComboActionType.DOT_TICK,
+                    ev.description or "Damage Over Time",
+                    ev.timestamp,
+                    d_phys,
+                    d_mag,
+                    d_true,
+                )
+        elif ev.kind == EventKind.PASSIVE_TICK and self.options.dynamic_stacking:
+            self._sync_mechanic_ctx(eff, action_kind="tick")
+            self.mechanic.on_tick(self.mechanic_ctx)
+            b_phys, b_mag, b_true = self._mitigate_mechanic_bonus(target, eff, mods)
+            tot_b = b_phys + b_mag + b_true
+            if tot_b > 0.0 or self.mechanic_ctx.healing_done > 0.0 or self.mechanic_ctx.shielding_done > 0.0:
+                self._tot_dot_dmg += tot_b
+                self._accumulate_sustain(eff, b_phys, b_mag, b_true, is_basic_attack=False)
+                if tot_b > 0.0:
+                    self._record_event(
+                        ComboActionType.PASSIVE,
+                        f"{self.champion.name} Passive Tick",
+                        ev.timestamp,
+                        b_phys,
+                        b_mag,
+                        b_true,
+                    )
+            if ev.timestamp + 1.0 <= 30.0:
+                self.event_queue.schedule(
+                    ev.timestamp + 1.0,
+                    EventKind.PASSIVE_TICK,
+                    source_id="champion_tick",
+                    description="Passive Tick",
+                )
+
+    def advance_time(self, dt: float) -> None:
+        if dt <= 0.0:
+            return
+        if not (self._has_on_tick or self._has_burn_aura) or self.event_queue.empty():
+            self._advance_clock_only(dt)
+            return
+        target_time = self.elapsed + dt
+        while True:
+            next_t = self.event_queue.peek_time()
+            if next_t is None or next_t > target_time + 1e-9:
+                break
+            ev = self.event_queue.pop_next()
+            if ev is None:
+                break
+            self._advance_clock_only(max(0.0, ev.timestamp - self.elapsed))
+            self._process_scheduled_tick(ev)
+        self._advance_clock_only(max(0.0, target_time - self.elapsed))
 
     def _spell_mana_cost(self, ab, rank: int) -> float:
         if ab.slot == "passive" or not self.mana_pool_enabled:
@@ -767,16 +1208,19 @@ class _GenericComboExecutor:
             return ab.mana_cost[idx]
         return 100.0 if ab.slot == "r" else 65.0
 
-    def can_afford_action(self, action: ComboActionType) -> bool:
+    def action_mana_cost(self, action: ComboActionType) -> float:
         if not self.mana_pool_enabled:
-            return True
+            return 0.0
         cost_map = {
             ComboActionType.Q: self._spell_mana_cost(self.kit.q, self.ranks.q),
             ComboActionType.W: self._spell_mana_cost(self.kit.w, self.ranks.w),
             ComboActionType.E_START: self._spell_mana_cost(self.kit.e, self.ranks.e),
             ComboActionType.R: self._spell_mana_cost(self.kit.r, self.ranks.r),
         }
-        return self.current_mana + 1e-6 >= cost_map.get(action, 0.0)
+        return cost_map.get(action, 0.0)
+
+    def can_afford_action(self, action: ComboActionType) -> bool:
+        return self.current_mana + 1e-6 >= self.action_mana_cost(action)
 
     def execute_step(self, step: ComboStep) -> float:
         """Execute a single step and return duration consumed."""
@@ -790,71 +1234,47 @@ class _GenericComboExecutor:
 
         if step.action == ComboActionType.AA:
             crit_mode = self.options.crit_mode
-            is_jhin_fourth = self.champion.id == "jhin" and (self.state.aa_index % 4 == 3)
-            if is_jhin_fourth or (
-                self.options.dynamic_stacking
-                and (
+            if self.options.dynamic_stacking:
+                self._sync_mechanic_ctx(eff, action_kind="aa")
+                self.mechanic.before_attack(self.mechanic_ctx)
+                if self.mechanic_ctx.force_guaranteed_crit:
+                    crit_mode = CritMode.GUARANTEED
+                if (
                     ("sundered_sky" in self.item_ids and self.elapsed >= self.state.sundered_ready_at)
                     or ("fiendhunter_bolts" in self.item_ids and self.state.fiendhunter_charges > 0)
-                )
-            ):
-                if "sundered_sky" in self.item_ids and self.elapsed >= self.state.sundered_ready_at:
-                    self.state.sundered_ready_at = self.elapsed + 6.0
-                crit_mode = CritMode.GUARANTEED
+                ):
+                    if "sundered_sky" in self.item_ids and self.elapsed >= self.state.sundered_ready_at:
+                        self.state.sundered_ready_at = self.elapsed + 6.0
+                    crit_mode = CritMode.GUARANTEED
 
+            eff_crit = eff.effective_crit_chance or eff.base_stats.crit_chance
+            crit_mode = resolve_stochastic_crit_mode(crit_mode, eff_crit, self._rng)
             mods = self.state.build_damage_modifiers(
                 target,
                 self.current_hp,
                 elapsed_time=self.elapsed,
                 is_basic_ability=False,
                 is_ultimate=False,
-                effective_crit_chance=eff.effective_crit_chance or eff.base_stats.crit_chance,
+                effective_crit_chance=eff_crit,
             )
             res = calc.basic_attack(target, crit_mode=crit_mode, modifiers=mods)
             phys, mag, true_d = self._apply_procs(
                 calc, target, mods, res.physical_damage, res.magical_damage, res.true_damage, is_aa=True, is_ability=False, did_cc=False, did_dash=False
             )
-            if is_jhin_fourth:
-                missing_hp = max(0.0, target.max_hp - target.resolved_current_hp())
-                phys += calculate_damage(
-                    raw_damage=0.12 * missing_hp,
-                    damage_type=DamageType.PHYSICAL,
-                    target_resistance=target.armor,
-                    penetration=eff.base_stats.to_penetration_profile(DamageType.PHYSICAL),
-                    modifiers=mods,
-                ).final_damage
-
             if self.options.dynamic_stacking:
-                cid = self.champion.id
-                if cid == "vayne":
-                    self.state.vayne_rings += 1
-                    if self.state.vayne_rings >= 3:
-                        self.state.vayne_rings = 0
-                        w_res = calc.cast_ability(self.kit.w, target, rank=self.ranks.w, crit_mode=self.options.crit_mode, modifiers=mods)
-                        true_d += w_res.true_damage
-                        phys += w_res.physical_damage
-                        mag += w_res.magical_damage
-                elif cid == "kaisa":
-                    self.state.kaisa_marks += 1
-                    if self.state.kaisa_marks >= 5:
-                        self.state.kaisa_marks = 0
-                        missing_hp = max(0.0, target.max_hp - target.resolved_current_hp())
-                        caustic_pct = 0.15 + 0.00025 * eff.effective_ap
-                        mag += calculate_damage(
-                            raw_damage=caustic_pct * missing_hp,
-                            damage_type=DamageType.MAGICAL,
-                            target_resistance=target.magic_resist,
-                            penetration=eff.base_stats.to_penetration_profile(DamageType.MAGICAL),
-                            modifiers=mods,
-                        ).final_damage
-                elif cid == "varus":
-                    self.state.varus_blight = min(3, self.state.varus_blight + 1)
-                elif cid == "darius":
-                    self.state.hemorrhage_stacks = min(5, self.state.hemorrhage_stacks + 1)
+                self.mechanic.after_attack(self.mechanic_ctx)
+                self._sync_mechanic_buffs()
+                b_phys, b_mag, b_true = self._mitigate_mechanic_bonus(target, eff, mods)
+                phys += b_phys
+                mag += b_mag
+                true_d += b_true
+                self.mechanic.on_damage_dealt(self.mechanic_ctx, phys + mag + true_d)
 
+            self._accumulate_sustain(eff, phys, mag, true_d, is_basic_attack=True)
             self._record_event(ComboActionType.AA, "Basic Attack", self.elapsed, phys, mag, true_d)
             if self.options.dynamic_stacking:
                 self.state.aa_index += 1
+                self._maybe_trigger_data_passive(trigger_kind="aa", calc=calc, target=target, mods=mods)
                 if "conqueror" in self.rune_ids:
                     self.state.conq_stacks = min(6, self.state.conq_stacks + 1)
                 if "lethal_tempo" in self.rune_ids:
@@ -892,6 +1312,7 @@ class _GenericComboExecutor:
             return 0.0
         if self.mana_pool_enabled:
             self.current_mana = max(0.0, self.current_mana - mana_cost)
+            self._tot_mana_spent += mana_cost
         self.state.spellblade_armed = True
         if is_ult and self.options.dynamic_stacking:
             if "fiendhunter_bolts" in self.item_ids:
@@ -917,41 +1338,27 @@ class _GenericComboExecutor:
             is_ultimate=is_ult,
             effective_crit_chance=eff.base_stats.crit_chance,
         )
-        res = calc.cast_ability(ab, target, rank=rank, crit_mode=self.options.crit_mode, modifiers=mods)
-        r_phys, r_mag, r_true = res.physical_damage, res.magical_damage, res.true_damage
         if self.options.dynamic_stacking:
-            cid = self.champion.id
-            if cid == "darius":
-                if is_ult:
-                    amp = 1.0 + 0.20 * min(5, self.state.hemorrhage_stacks)
-                    r_phys *= amp
-                    r_mag *= amp
-                    r_true *= amp
-                elif ab.slot in ("q", "w"):
-                    self.state.hemorrhage_stacks = min(5, self.state.hemorrhage_stacks + 1)
-            elif cid == "varus" and ab.slot in ("q", "e") and self.state.varus_blight > 0:
-                blight_pct = (0.04 + 0.01 * (self.ranks.w - 1) + 0.00015 * eff.effective_ap) * self.state.varus_blight
-                self.state.varus_blight = 0
-                r_mag += calculate_damage(
-                    raw_damage=blight_pct * target.max_hp,
-                    damage_type=DamageType.MAGICAL,
-                    target_resistance=target.magic_resist,
-                    penetration=eff.base_stats.to_penetration_profile(DamageType.MAGICAL),
-                    modifiers=mods,
-                ).final_damage
-            elif cid == "kaisa" and ab.slot == "w":
-                self.state.kaisa_marks = min(5, self.state.kaisa_marks + 2)
-                if self.state.kaisa_marks >= 5:
-                    self.state.kaisa_marks = 0
-                    missing_hp = max(0.0, target.max_hp - target.resolved_current_hp())
-                    caustic_pct = 0.15 + 0.00025 * eff.effective_ap
-                    r_mag += calculate_damage(
-                        raw_damage=caustic_pct * missing_hp,
-                        damage_type=DamageType.MAGICAL,
-                        target_resistance=target.magic_resist,
-                        penetration=eff.base_stats.to_penetration_profile(DamageType.MAGICAL),
-                        modifiers=mods,
-                    ).final_damage
+            self._sync_mechanic_ctx(eff, action_kind="ability", ability_slot=ab.slot)
+            self.mechanic.before_ability(self.mechanic_ctx)
+
+        ab_crit_mode = resolve_stochastic_crit_mode(
+            self.options.crit_mode,
+            eff.effective_crit_chance or eff.base_stats.crit_chance,
+            self._rng,
+        )
+        res = calc.cast_ability(ab, target, rank=rank, crit_mode=ab_crit_mode, modifiers=mods)
+        amp = self.mechanic_ctx.damage_multiplier if self.options.dynamic_stacking else 1.0
+        r_phys = res.physical_damage * amp
+        r_mag = res.magical_damage * amp
+        r_true = res.true_damage * amp
+        if self.options.dynamic_stacking:
+            self.mechanic.after_ability(self.mechanic_ctx)
+            self._sync_mechanic_buffs()
+            b_phys, b_mag, b_true = self._mitigate_mechanic_bonus(target, eff, mods)
+            r_phys += b_phys
+            r_mag += b_mag
+            r_true += b_true
 
         if res.total_damage > 0.0 or (r_phys + r_mag + r_true) > 0.0 or ab.buff_attack_speed or ab.buff_ad_pct or ab.applies_cc or ab.is_dash:
             phys, mag, true_d = self._apply_procs(
@@ -976,8 +1383,13 @@ class _GenericComboExecutor:
                     modifiers=mods,
                 ).final_damage
                 mag += fog_dmg
+            if self.options.dynamic_stacking:
+                self.mechanic.on_damage_dealt(self.mechanic_ctx, phys + mag + true_d)
+            self._accumulate_sustain(eff, phys, mag, true_d, is_basic_attack=False)
             desc = ab.name if not self.collect_events else f"{ab.name} ({ab.slot.upper()} R{rank})"
             self._record_event(step.action, desc, self.elapsed, phys, mag, true_d)
+            if self.options.dynamic_stacking and ab.slot != "passive":
+                self._maybe_trigger_data_passive(trigger_kind="ability", calc=calc, target=target, mods=mods)
             if self.options.dynamic_stacking:
                 if "conqueror" in self.rune_ids and res.total_damage > 0.0:
                     self.state.conq_stacks = min(6, self.state.conq_stacks + 1)
@@ -1029,6 +1441,11 @@ class _GenericComboExecutor:
             totals=totals,
             damage_type_shares=shares,
             breakdown_by_action=by_action,
+            healing_done=round(self._tot_healing, 2),
+            shielding_done=round(self._tot_shielding, 2),
+            dot_damage=round(self._tot_dot_dmg, 2),
+            mana_spent=round(self._tot_mana_spent, 1),
+            mana_remaining=round(self.current_mana, 1),
             events=self.events,
         )
 
@@ -1136,10 +1553,19 @@ def simulate_generic_timed_fight(
     # - ABILITY_ASSASSIN: 1-2 burst AA weaves (dash/combo -> weave -> execute), no ADC AA duels
     # - ARTILLERY_MAGE: 1 AA weave per 5s window (or 2 weaves if building Spellblade), no AS turret spam
     # - TANK_VANGUARD: 1 AA weave per ability cast (up to 3 per 5s window)
+    passive_cd = (kit.passive.cooldown[0] if kit.passive.cooldown else 0.0)
+    passive_trig = getattr(kit.passive, "passive_trigger", "once")
+    passive_is_periodic = bool(kit.passive.components) and (passive_trig == "cooldown" or passive_cd >= 1.5)
+    passive_ready_at = 0.0
+    has_aa_passive = (
+        type(executor.mechanic).before_attack is not ChampionMechanic.before_attack
+        or type(executor.mechanic).after_attack is not ChampionMechanic.after_attack
+        or passive_trig in ("on_aa", "every_n_aas")
+    )
     if style == CombatStyle.AUTO_DPS_CARRY:
         max_aas = 999
     elif style == CombatStyle.ARTILLERY_MAGE:
-        max_aas = 1
+        max_aas = max(2, int(fight_duration_seconds // 1.75)) if (has_spellblade or has_aa_passive) else 1
     elif style == CombatStyle.ABILITY_ASSASSIN:
         max_aas = max(2, int(round(0.4 * fight_duration_seconds)))
     elif style == CombatStyle.TANK_VANGUARD:
@@ -1151,8 +1577,12 @@ def simulate_generic_timed_fight(
         eff = executor.calculator().effective_stats
         now = executor.elapsed
 
-        if not passive_used and kit.passive.components:
-            passive_used = True
+        if kit.passive.components and passive_trig == "once" and now >= passive_ready_at:
+            passive_ready_at = (now + passive_cd) if passive_is_periodic else 1e9
+            executor.execute_step(_STEP_PASSIVE)
+            continue
+        if kit.passive.components and passive_trig == "cooldown" and now >= passive_ready_at:
+            passive_ready_at = now + max(1.5, passive_cd)
             executor.execute_step(_STEP_PASSIVE)
             continue
 
@@ -1215,7 +1645,8 @@ def simulate_generic_timed_fight(
                 allow_aa = True
             elif style == CombatStyle.ARTILLERY_MAGE:
                 allow_aa = weave_aa_pending and (
-                    (has_spellblade and executor.state.spellblade_armed and now >= executor.state.spellblade_ready_at)
+                    has_aa_passive
+                    or (has_spellblade and executor.state.spellblade_armed and now >= executor.state.spellblade_ready_at)
                     or aa_casts == 0
                 )
             else:
@@ -1228,17 +1659,30 @@ def simulate_generic_timed_fight(
             aa_casts += 1
             continue
 
-        wait_targets = [
-            ready_at[ab.slot]
-            for ab in basic_order
-            if ready_at[ab.slot] > now and executor.can_afford_action(step_by_slot[ab.slot].action)
-        ] + [fight_duration_seconds]
-        if include_r and r_has_payload and r_ready_at > now and executor.can_afford_action(_STEP_R.action):
-            wait_targets.append(r_ready_at)
-        if allow_aa:
+        wait_targets: list[float] = [fight_duration_seconds]
+        for ab in basic_order:
+            act = step_by_slot[ab.slot].action
+            if executor.can_afford_action(act):
+                if ready_at[ab.slot] > now:
+                    wait_targets.append(ready_at[ab.slot])
+            elif executor.mana_regen_per_sec > 0.0:
+                needed = executor.action_mana_cost(act) - executor.current_mana
+                mana_ready = now + max(1e-4, needed / executor.mana_regen_per_sec)
+                wait_targets.append(max(ready_at[ab.slot], mana_ready))
+        if include_r and r_has_payload:
+            if executor.can_afford_action(_STEP_R.action):
+                if r_ready_at > now:
+                    wait_targets.append(r_ready_at)
+            elif executor.mana_regen_per_sec > 0.0:
+                needed_r = executor.action_mana_cost(_STEP_R.action) - executor.current_mana
+                wait_targets.append(max(r_ready_at, now + max(1e-4, needed_r / executor.mana_regen_per_sec)))
+        if allow_aa and next_aa_at > now:
             wait_targets.append(next_aa_at)
+        q_next = executor.event_queue.peek_time()
+        if q_next is not None and q_next > now + 1e-6:
+            wait_targets.append(q_next)
         next_ready = min(wait_targets)
-        if next_ready <= now:
+        if next_ready <= now + 1e-9:
             break
         executor.advance_time(next_ready - now)
 

@@ -59,6 +59,77 @@
       "kind": "zeri_cap",
       "expected_max_as": 1.50,
       "tolerance": 0.001
+    },
+    {
+      "id": "multiplicative_tenacity_stack",
+      "label": "Tenacity stacks multiplicatively (35% + 25% -> 51.25% CC reduction)",
+      "status": "verified_formula",
+      "champion_id": "darius",
+      "level": 15,
+      "kind": "tenacity_multiplicative",
+      "values": [0.35, 0.25],
+      "expected_tenacity": 0.5125,
+      "tolerance": 0.0005
+    },
+    {
+      "id": "vayne_silver_bolts_rank4_3aa",
+      "label": "Vayne 3 basic attacks trigger Rank 4 Silver Bolts true damage (10% of 3000 HP = 300.0)",
+      "status": "verified_formula",
+      "champion_id": "vayne",
+      "level": 15,
+      "kind": "generic_combo_true",
+      "combo": "AA, AA, AA",
+      "target_hp": 3000.0,
+      "expected_true": 300.0,
+      "tolerance": 0.05
+    },
+    {
+      "id": "grievous_wounds_60_vamp",
+      "label": "60% Grievous Wounds reduces 10% Lifesteal on 500 physical AA damage from 50.0 to 20.0 heal",
+      "status": "verified_formula",
+      "champion_id": "draven",
+      "level": 15,
+      "kind": "vamp_grievous_wounds",
+      "physical_damage": 500.0,
+      "lifesteal": 0.10,
+      "grievous_wounds": 0.60,
+      "expected_heal": 20.0,
+      "tolerance": 0.01
+    },
+    {
+      "id": "camille_q2_precision_protocol",
+      "label": "Camille Q -> AA converts Precision Protocol Q2 into True Damage against 3000 HP / 100 Armor",
+      "status": "calibrated_plugin",
+      "champion_id": "camille",
+      "level": 15,
+      "items": ["trinity_force"],
+      "kind": "generic_true_min",
+      "combo": "Q, AA",
+      "expected_min_true": 150.0,
+      "tolerance": 0.01
+    },
+    {
+      "id": "fiora_vital_ad_true_damage",
+      "label": "Fiora Vital AA triggers Bonus-AD scaled % max-HP True Damage against 3000 HP dummy",
+      "status": "calibrated_plugin",
+      "champion_id": "fiora",
+      "level": 15,
+      "items": ["trinity_force", "bloodthirster"],
+      "kind": "generic_true_min",
+      "combo": "AA",
+      "expected_min_true": 200.0,
+      "tolerance": 0.01
+    },
+    {
+      "id": "yone_way_of_hunter_overcap_ad",
+      "label": "Yone overcapping crit to 150% converts 50% excess crit into +25.0 Bonus AD",
+      "status": "verified_formula",
+      "champion_id": "yone",
+      "level": 15,
+      "items": ["infinity_edge", "immortal_shieldbow", "phantom_dancer"],
+      "kind": "yone_crit_overcap_ad",
+      "expected_excess_ad": 25.0,
+      "tolerance": 0.01
     }
   ]
 }

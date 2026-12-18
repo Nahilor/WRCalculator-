@@ -1,6 +1,7 @@
 """Phase 4: Chronological combo & timed-fight simulator for Yone in Wild Rift."""
 
 from collections.abc import Sequence
+import random
 
 from pydantic import BaseModel, Field
 
@@ -14,8 +15,12 @@ from wr_damage_lab.engine import (
     CritMode,
     DamageModifiers,
     DamageType,
+    EnemyDefenseTracker,
     MixedDamageResult,
     calculate_damage,
+    calculate_heal_amount,
+    calculate_shield_amount,
+    calculate_vamp_healing,
 )
 from wr_damage_lab.models import (
     ChampionDefinition,
@@ -57,6 +62,19 @@ class SimulationOptions(BaseModel):
     champion_stacks: int | None = Field(default=None, ge=0)
     enemy_attack_dps: float = Field(default=0.0, ge=0.0)
     track_mana_budget: bool = False
+    crit_rng_seed: int | None = None
+
+
+def resolve_stochastic_crit_mode(
+    crit_mode: CritMode,
+    crit_chance: float,
+    rng: random.Random | None,
+) -> CritMode:
+    """Resolve CritMode.EXPECTED into a Bernoulli crit roll when Monte Carlo RNG is enabled."""
+    if rng is None or crit_mode != CritMode.EXPECTED:
+        return crit_mode
+    clamped = min(1.0, max(0.0, crit_chance))
+    return CritMode.GUARANTEED if rng.random() < clamped else CritMode.NONE
 
 
 _COMBO_ALIASES: dict[str, ComboActionType] = {
@@ -182,6 +200,7 @@ def static_build_bonus_stats(
     crit = 0.0
     ah = 0.0
     ms_pct = 0.0
+    omnivamp = 0.0
 
     if opts.assume_stacked_items:
         if "yun_tal_wildarrows" in item_ids:
@@ -198,6 +217,8 @@ def static_build_bonus_stats(
 
     if "legend_alacrity" in rune_ids and opts.alacrity_stacks > 0:
         atk_spd += 0.015 * opts.alacrity_stacks
+    if "legend_bloodline" in rune_ids:
+        omnivamp += 0.07
     if "legend_haste" in rune_ids:
         ah += 15.0
     if "transcendence" in rune_ids and level >= 5:
@@ -205,6 +226,14 @@ def static_build_bonus_stats(
         ah += 5.0
     if "manaflow_band" in rune_ids:
         mana += 300.0
+    if "overgrowth" in rune_ids and level >= 5:
+        # Scales with absorbed minion/monster deaths across game progression
+        hp += 140.0 + 8.0 * max(0, level - 5)
+    if "hubris" in rune_ids and opts.eyeball_stacks > 0:
+        if is_ap:
+            ap += 14.0
+        else:
+            ad += 7.0
     if "eyeball_collector" in rune_ids and opts.eyeball_stacks > 0:
         if is_ap:
             ap += 2.0 * float(opts.eyeball_stacks) + (20.0 if opts.eyeball_stacks >= 10 else 0.0)
@@ -221,6 +250,8 @@ def static_build_bonus_stats(
             ap += 2.0 * gs_ad
         else:
             ad += gs_ad
+    if "celerity" in rune_ids:
+        ms_pct *= 1.07
 
     return StatBlock.model_construct(
         health=hp,
@@ -243,7 +274,7 @@ def static_build_bonus_stats(
         flat_magic_reduction=0.0,
         pct_magic_reduction=[],
         lifesteal=0.0,
-        omnivamp=0.0,
+        omnivamp=omnivamp,
         heal_and_shield_power=0.0,
         move_speed_flat=0.0,
         move_speed_pct=ms_pct,
@@ -289,7 +320,7 @@ class _CombatState:
         self.titanic_ready_at = 0.0
         self.sundered_ready_at = 0.0
         self.fiendhunter_charges = 0
-        self.energized_charge = 0.0
+        self.energized_charge = 100.0 if "fleet_footwork" in rune_ids else 0.0
         self.last_energized_time = 0.0
         self.tyrant_ready_at = 0.0
         self.chain_assault_charges = 0
@@ -298,6 +329,12 @@ class _CombatState:
         self.cheap_shot_ready_at = 0.0
         self.sudden_impact_ready_at = 0.0
         self.scorch_ready_at = 0.0
+        self.grasp_ready_at = 2.0
+        self.aery_ready_at = 0.0
+        self.ice_overlord_ready_at = 0.0
+        self.guardian_ready_at = 0.0
+        self.colossus_ready_at = 0.0
+        self.fleet_as_until = -1.0
 
         self.e_active = False
         self.e_start_time = 0.0
@@ -474,6 +511,12 @@ class _YoneComboExecutor:
         )
 
         self.initial_hp = target.resolved_current_hp()
+        self.enemy_tracker = EnemyDefenseTracker(
+            initial_hp=self.initial_hp,
+            enemy_heal_per_sec=target.enemy_heal_per_sec,
+            enemy_shield_amount=target.enemy_shield_amount,
+            enemy_shield_cooldown=target.enemy_shield_cooldown,
+        )
         self.current_hp = self.initial_hp
         self.elapsed = 0.0
         self.time_to_kill: float | None = None
@@ -485,9 +528,12 @@ class _YoneComboExecutor:
         self._tot_true = 0.0
         self._tot_total = 0.0
         self._tot_cnt = 0
+        self._tot_healing = 0.0
+        self._tot_shielding = 0.0
         self._action_acc: dict[str, list[float]] = {}
         self._calc_cache: dict[tuple[int, ...], YoneCalculator] = {}
         self._validated_once = False
+        self._rng = random.Random(options.crit_rng_seed) if options.crit_rng_seed is not None else None
 
     def calculator(self) -> YoneCalculator:
         key = self.state.cache_key()
@@ -525,12 +571,16 @@ class _YoneComboExecutor:
         true_dmg: float,
     ) -> None:
         total = phys + mag + true_dmg
-        hp_before = self.current_hp
-        hp_after = max(0.0, self.current_hp - total)
-        self.current_hp = hp_after
-
-        if hp_before > 0.0 and hp_after == 0.0 and self.time_to_kill is None:
-            self.time_to_kill = timestamp
+        hp_before, hp_after = self.enemy_tracker.apply_hit(
+            timestamp,
+            phys,
+            mag,
+            true_dmg,
+            item_ids=self.item_ids,
+            is_ranged=False,
+        )
+        self.current_hp = self.enemy_tracker.current_hp
+        self.time_to_kill = self.enemy_tracker.time_to_kill
 
         if self.collect_events:
             include_procs = (
@@ -665,10 +715,11 @@ class _YoneComboExecutor:
         if not self.options.dynamic_stacking:
             return base_phys, base_mag, base_true
 
-        phys_pen = calc.effective_stats.base_stats.to_penetration_profile(DamageType.PHYSICAL)
-        mag_pen = calc.effective_stats.base_stats.to_penetration_profile(DamageType.MAGICAL)
+        agg = calc.effective_stats.base_stats
+        phys_pen = agg.to_penetration_profile(DamageType.PHYSICAL)
+        mag_pen = agg.to_penetration_profile(DamageType.MAGICAL)
         bonus_ad = calc.effective_stats.effective_bonus_ad
-        ap = calc.effective_stats.base_stats.ability_power
+        ap = agg.ability_power
 
         if is_aa:
             sp_p, sp_m = self._spellblade_proc(calc, step_target, mods)
@@ -687,7 +738,7 @@ class _YoneComboExecutor:
                 ).final_damage
 
             # Patch 7.3b Energized: 7 stacks per basic attack + movement charge over elapsed time
-            if self.item_ids & {"stormrazor", "rapid_firecannon", "statikk_shiv"}:
+            if (self.item_ids & {"stormrazor", "rapid_firecannon", "statikk_shiv"}) or ("fleet_footwork" in self.rune_ids):
                 dt_move = max(0.0, self.elapsed - self.state.last_energized_time)
                 self.state.last_energized_time = self.elapsed
                 self.state.energized_charge += (
@@ -701,13 +752,36 @@ class _YoneComboExecutor:
                         + (80.0 if "rapid_firecannon" in self.item_ids else 0.0)
                         + (60.0 if "statikk_shiv" in self.item_ids else 0.0)
                     )
-                    extra_m += calculate_damage(
-                        raw_damage=energized_raw,
-                        damage_type=DamageType.MAGICAL,
-                        target_resistance=step_target.magic_resist,
-                        penetration=mag_pen,
-                        modifiers=mods,
-                    ).final_damage
+                    if energized_raw > 0.0:
+                        extra_m += calculate_damage(
+                            raw_damage=energized_raw,
+                            damage_type=DamageType.MAGICAL,
+                            target_resistance=step_target.magic_resist,
+                            penetration=mag_pen,
+                            modifiers=mods,
+                        ).final_damage
+                    if "fleet_footwork" in self.rune_ids:
+                        fleet_heal = _level_scale(15.0, 110.0, self.level) + 0.15 * bonus_ad + 0.10 * ap
+                        self._tot_healing += calculate_heal_amount(
+                            fleet_heal,
+                            heal_power=agg.heal_and_shield_power,
+                            grievous_wounds=step_target.grievous_wounds,
+                        )
+
+            if "grasp_of_the_undying" in self.rune_ids and self.elapsed >= self.state.grasp_ready_at:
+                self.state.grasp_ready_at = self.elapsed + 4.0
+                extra_m += calculate_damage(
+                    raw_damage=0.03 * agg.total_health,
+                    damage_type=DamageType.MAGICAL,
+                    target_resistance=step_target.magic_resist,
+                    penetration=mag_pen,
+                    modifiers=mods,
+                ).final_damage
+                self._tot_healing += calculate_heal_amount(
+                    0.025 * agg.total_health,
+                    heal_power=agg.heal_and_shield_power,
+                    grievous_wounds=step_target.grievous_wounds,
+                )
 
             if "fiendhunter_bolts" in self.item_ids and self.state.fiendhunter_charges > 0:
                 self.state.fiendhunter_charges -= 1
@@ -822,7 +896,57 @@ class _YoneComboExecutor:
         if "first_strike" in self.rune_ids and self.elapsed <= 3.0:
             extra_t += 0.07 * (base_phys + base_mag + base_true + extra_p + extra_m)
 
-        return base_phys + extra_p, base_mag + extra_m, base_true + extra_t
+        if "summon_aery" in self.rune_ids and self.elapsed >= self.state.aery_ready_at:
+            self.state.aery_ready_at = self.elapsed + 2.5
+            extra_p += calculate_damage(
+                raw_damage=_level_scale(14.0, 46.0, self.level) + 0.15 * bonus_ad + 0.10 * ap,
+                damage_type=DamageType.PHYSICAL,
+                target_resistance=step_target.armor,
+                penetration=phys_pen,
+                modifiers=mods,
+            ).final_damage
+
+        if (did_cc or is_ability) and "ice_overlord" in self.rune_ids and self.elapsed >= self.state.ice_overlord_ready_at:
+            self.state.ice_overlord_ready_at = self.elapsed + 12.0
+            extra_m += calculate_damage(
+                raw_damage=_level_scale(25.0, 125.0, self.level) + 0.05 * max(0.0, agg.bonus_health),
+                damage_type=DamageType.MAGICAL,
+                target_resistance=step_target.magic_resist,
+                penetration=mag_pen,
+                modifiers=mods,
+            ).final_damage
+
+        hsp = agg.heal_and_shield_power + (
+            0.10 if ("revitalize" in self.rune_ids and self.options.attacker_hp_pct < 0.40) else 0.0
+        )
+        if "guardian" in self.rune_ids and self.elapsed >= self.state.guardian_ready_at:
+            self.state.guardian_ready_at = self.elapsed + 35.0
+            self._tot_shielding += calculate_shield_amount(
+                _level_scale(70.0, 160.0, self.level) + 0.25 * ap + 0.12 * max(0.0, agg.bonus_health),
+                shield_power=hsp,
+            )
+        if did_cc and "courage_of_the_colossus" in self.rune_ids and self.elapsed >= self.state.colossus_ready_at:
+            self.state.colossus_ready_at = self.elapsed + 18.0
+            self._tot_shielding += calculate_shield_amount(
+                _level_scale(25.0, 45.0, self.level) + 0.01 * agg.total_health,
+                shield_power=hsp,
+            )
+
+        out_p = base_phys + extra_p
+        out_m = base_mag + extra_m
+        out_t = base_true + extra_t
+        conq_omni = 0.08 if ("conqueror" in self.rune_ids and self.state.conq_stacks >= 6) else 0.0
+        self._tot_healing += calculate_vamp_healing(
+            physical_damage=out_p,
+            magical_damage=out_m,
+            true_damage=out_t,
+            lifesteal=agg.lifesteal,
+            omnivamp=agg.omnivamp + conq_omni,
+            heal_power=hsp,
+            grievous_wounds=step_target.grievous_wounds,
+            is_basic_attack=is_aa,
+        )
+        return out_p, out_m, out_t
 
     def execute_step(self, step: ComboStep) -> float:
         """Execute a single ComboStep and return the duration consumed by the action."""
@@ -878,6 +1002,9 @@ class _YoneComboExecutor:
                     aa_crit_mode = CritMode.GUARANTEED
                 elif "fiendhunter_bolts" in self.item_ids and self.state.fiendhunter_charges > 0:
                     aa_crit_mode = CritMode.GUARANTEED
+            aa_crit_mode = resolve_stochastic_crit_mode(
+                aa_crit_mode, calc.effective_stats.effective_crit_chance, self._rng
+            )
 
             res = calc.basic_attack(
                 step_target,
@@ -952,9 +1079,12 @@ class _YoneComboExecutor:
 
         if step.action == ComboActionType.Q:
             is_q3 = self.state.q_stacks >= 2
+            q_crit_mode = resolve_stochastic_crit_mode(
+                self.options.crit_mode, calc.effective_stats.effective_crit_chance, self._rng
+            )
             res = calc.mortal_steel(
                 step_target,
-                crit_mode=self.options.crit_mode,
+                crit_mode=q_crit_mode,
                 is_first_target=step.is_first_target,
                 modifiers=mods,
             )
@@ -1134,6 +1264,8 @@ class _YoneComboExecutor:
             totals=totals,
             damage_type_shares=shares,
             breakdown_by_action=by_action,
+            healing_done=round(self._tot_healing, 2),
+            shielding_done=round(self._tot_shielding, 2),
             events=self.events,
         )
 

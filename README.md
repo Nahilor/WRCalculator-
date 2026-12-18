@@ -42,8 +42,10 @@ uv sync
 ### 2. Launch the Streamlit Web App
 
 ```powershell
-uv run streamlit run streamlit_app.py
+uv run streamlit run app.py
 ```
+
+(`streamlit_app.py` is also preserved for Streamlit Community Cloud.)
 
 ### 3. Deploy to Streamlit Community Cloud
 

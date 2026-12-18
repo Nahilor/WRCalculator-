@@ -1,5 +1,11 @@
 """Phase 5: Automatic item build & keystone optimizer."""
 
+from wr_damage_lab.optimizer.champion_context import (
+    ChampionOptimizationContext,
+    build_champion_optimization_context,
+    item_axis_alignment,
+    score_item_mechanistic_potential,
+)
 from wr_damage_lab.optimizer.leaderboard import (
     ChampionLeaderboardEntry,
     ChampionLeaderboardResult,
@@ -10,6 +16,7 @@ from wr_damage_lab.optimizer.leaderboard import (
 from wr_damage_lab.optimizer.models import (
     BuildProgressionResult,
     BuildRecommendation,
+    CustomObjectiveWeights,
     EnemyChampionAnalysis,
     OptimizationObjective,
     OptimizationResult,
@@ -18,6 +25,13 @@ from wr_damage_lab.optimizer.models import (
     ProgressionStep,
     TeamCompAnalysis,
     WeightedTarget,
+)
+from wr_damage_lab.optimizer.pareto import (
+    compute_pareto_frontier_points,
+    compute_pareto_frontier_recommendations,
+    lexicographic_rank_recommendations,
+    multi_pass_local_refine,
+    normalized_weighted_scores,
 )
 from wr_damage_lab.optimizer.team_comp import (
     ANTI_HEAL_ITEMS,
@@ -46,6 +60,8 @@ __all__ = [
     "BuildRecommendation",
     "ChampionLeaderboardEntry",
     "ChampionLeaderboardResult",
+    "ChampionOptimizationContext",
+    "CustomObjectiveWeights",
     "EnemyChampionAnalysis",
     "OptimizationObjective",
     "OptimizationResult",
@@ -57,10 +73,17 @@ __all__ = [
     "WeightedTarget",
     "analyze_enemy_champion",
     "analyze_enemy_team",
+    "build_champion_optimization_context",
     "champion_archetype",
     "compute_build_ehp",
+    "compute_pareto_frontier_points",
+    "compute_pareto_frontier_recommendations",
     "estimate_enemy_incoming_dps",
+    "item_axis_alignment",
     "kit_prefers_ap",
+    "lexicographic_rank_recommendations",
+    "multi_pass_local_refine",
+    "normalized_weighted_scores",
     "recommend_boot_enchantment",
     "optimize_champion_build",
     "optimize_champion_build_progression",
@@ -69,5 +92,6 @@ __all__ = [
     "optimize_yone_build",
     "optimize_yone_build_progression",
     "rank_strongest_champions",
+    "score_item_mechanistic_potential",
     "score_simulation",
 ]

@@ -274,14 +274,20 @@ class GenericChampionCalculator:
             )
 
         if "brutal" in self.rune_ids:
-            brutal_raw = 6.0 + 0.08 * self.effective_stats.effective_bonus_ad
+            use_ap = self.effective_stats.effective_ap > self.effective_stats.effective_bonus_ad * 1.4
+            brutal_type = DamageType.MAGICAL if use_ap else DamageType.PHYSICAL
+            brutal_raw = (
+                6.0 + 0.04 * self.effective_stats.effective_ap
+                if use_ap
+                else 6.0 + 0.08 * self.effective_stats.effective_bonus_ad
+            )
             comps.append(
                 DamageComponentInput.model_construct(
                     label="onhit_rune_brutal",
                     raw_damage=brutal_raw,
-                    damage_type=DamageType.PHYSICAL,
-                    target_resistance=target.armor,
-                    penetration=s.to_penetration_profile(DamageType.PHYSICAL),
+                    damage_type=brutal_type,
+                    target_resistance=target.resistance_for(brutal_type),
+                    penetration=s.to_penetration_profile(brutal_type),
                     crit=None,
                     modifiers=mods,
                 )

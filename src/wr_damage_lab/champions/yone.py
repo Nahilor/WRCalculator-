@@ -29,6 +29,10 @@ class TargetProfile(BaseModel):
     armor: float = Field(default=80.0)
     magic_resist: float = Field(default=50.0)
     bonus_hp: float = Field(default=0.0, ge=0.0)
+    grievous_wounds: float = Field(default=0.0, ge=0.0, le=1.0)
+    enemy_heal_per_sec: float = Field(default=0.0, ge=0.0)
+    enemy_shield_amount: float = Field(default=0.0, ge=0.0)
+    enemy_shield_cooldown: float = Field(default=10.0, gt=0.0)
 
     def resolved_current_hp(self) -> float:
         """Return explicit current HP or default to max_hp."""

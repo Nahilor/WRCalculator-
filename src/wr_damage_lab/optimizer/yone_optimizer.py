@@ -1,6 +1,6 @@
 """Phase 5: Automatic item build & keystone optimizer for Yone in Wild Rift."""
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 import math
 import time
 
@@ -21,7 +21,12 @@ from wr_damage_lab.champions import (
     is_hwei_kit,
     is_yone_kit,
 )
-from wr_damage_lab.engine import combine_multiplicative_percentages, effective_hp
+from wr_damage_lab.engine import (
+    calculate_shield_amount,
+    calculate_vamp_healing,
+    combine_multiplicative_percentages,
+    effective_hp,
+)
 from wr_damage_lab.models import (
     AggregatedStats,
     BuildValidationError,
@@ -31,10 +36,18 @@ from wr_damage_lab.models import (
     RuneSlot,
     aggregate_champion_stats,
     validate_build_items,
+    validate_build_runes,
+)
+from wr_damage_lab.optimizer.champion_context import (
+    ChampionOptimizationContext,
+    build_champion_optimization_context,
+    item_axis_alignment,
+    score_item_mechanistic_potential,
 )
 from wr_damage_lab.optimizer.models import (
     BuildProgressionResult,
     BuildRecommendation,
+    CustomObjectiveWeights,
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
@@ -42,6 +55,7 @@ from wr_damage_lab.optimizer.models import (
     ProgressionStep,
     WeightedTarget,
 )
+from wr_damage_lab.optimizer.pareto import compute_pareto_frontier_points
 from wr_damage_lab.optimizer.team_comp import (
     ANTI_HEAL_ITEMS,
     ANTI_SHIELD_ITEMS,
@@ -69,6 +83,8 @@ ChampionSkillRanks = YoneSkillRanks | HweiSkillRanks | GenericSkillRanks
 def score_simulation(
     result: ComboSimulationResult,
     objective: OptimizationObjective,
+    *,
+    custom_weights: CustomObjectiveWeights | None = None,
 ) -> float:
     """Compute scalar objective score (higher is always better)."""
     if objective == OptimizationObjective.TOTAL_DAMAGE:
@@ -95,6 +111,17 @@ def score_simulation(
         return result.dps
     if objective == OptimizationObjective.ENCHANTER_UTILITY:
         return result.totals.total * 0.45
+    if objective == OptimizationObjective.LETHALITY_BURST:
+        return result.totals.total
+    if objective == OptimizationObjective.CUSTOM_WEIGHTED:
+        w = custom_weights or CustomObjectiveWeights()
+        gold_eff = (result.totals.total / result.total_gold_cost) * 1000.0 if result.total_gold_cost > 0 else 0.0
+        return (
+            result.totals.total * w.damage_weight
+            + result.dps * 4.0 * w.dps_weight
+            + result.healing_done * 1.5 * w.sustain_weight
+            + gold_eff * 6.0 * w.gold_efficiency_weight
+        )
     raise ValueError(f"Unsupported objective: {objective}")
 
 
@@ -128,59 +155,195 @@ def _candidate_minor_rune_pages(
     style: CombatStyle,
     rune_catalog: Sequence[RuneDefinition],
 ) -> list[list[RuneDefinition]]:
-    """Build curated legal Wild Rift 3-primary + 1-secondary minor rune pages."""
-    by_id = {r.id: r for r in rune_catalog if r.slot != RuneSlot.KEYSTONE}
-    if not by_id:
-        return []
-
-    if prefers_ap:
-        prim_sets = [
-            ["scorch", "transcendence", "gathering_storm"],
-            ["scorch", "absolute_focus", "gathering_storm"],
-            ["cheap_shot", "eyeball_collector", "tyrant"],
-            ["brutal", "giant_slayer", "coup_de_grace"],
-        ]
-        sec_pool = ["coup_de_grace", "giant_slayer", "sudden_impact", "eyeball_collector", "manaflow_band", "overgrowth"]
-    elif style == CombatStyle.TANK_VANGUARD:
-        prim_sets = [
-            ["courage_of_the_colossus", "bone_plating", "overgrowth"],
-            ["font_of_life", "second_wind", "overgrowth"],
-            ["brutal", "giant_slayer", "coup_de_grace"],
-        ]
-        sec_pool = ["transcendence", "triumph", "giant_slayer", "perseverance"]
-    elif style == CombatStyle.ABILITY_ASSASSIN:
-        prim_sets = [
-            ["sudden_impact", "eyeball_collector", "tyrant"],
-            ["sudden_impact", "hubris", "eyeball_collector"],
-            ["brutal", "giant_slayer", "coup_de_grace"],
-        ]
-        sec_pool = ["coup_de_grace", "transcendence", "scorch", "bone_plating"]
-    else:
-        prim_sets = [
-            ["brutal", "legend_alacrity", "coup_de_grace"],
-            ["brutal", "giant_slayer", "coup_de_grace"],
-            ["brutal", "legend_bloodline", "last_stand"],
-            ["sudden_impact", "eyeball_collector", "tyrant"],
-        ]
-        sec_pool = ["sudden_impact", "eyeball_collector", "transcendence", "gathering_storm", "bone_plating", "overgrowth"]
+    """Build legal Wild Rift 3-primary + 1-secondary candidate minor pages covering all rune trees."""
+    by_tree: dict[RuneSlot, list[RuneDefinition]] = {}
+    for r in rune_catalog:
+        if r.slot != RuneSlot.KEYSTONE:
+            by_tree.setdefault(r.slot, []).append(r)
 
     pages: list[list[RuneDefinition]] = []
     seen_keys: set[tuple[str, ...]] = set()
-    for p_ids in prim_sets:
-        prim = [by_id[rid] for rid in p_ids if rid in by_id]
-        if len(prim) != 3:
+    for p_tree, p_list in by_tree.items():
+        if len(p_list) < 3:
             continue
-        prim_slots = {r.slot for r in prim}
-        for s_id in sec_pool:
-            sec = by_id.get(s_id)
-            if sec is None or sec.slot in prim_slots:
+        prim = p_list[:3]
+        for s_tree, s_list in by_tree.items():
+            if s_tree == p_tree or not s_list:
                 continue
-            page = [*prim, sec]
+            page = [*prim, s_list[0]]
             key = tuple(sorted(r.id for r in page))
             if key not in seen_keys:
                 seen_keys.add(key)
                 pages.append(page)
-    return pages[:14]
+    return pages
+
+
+def _optimize_minor_rune_page_for_build(
+    probe_items: Sequence[ItemDefinition],
+    *,
+    champion: ChampionDefinition,
+    kit: ChampionKit,
+    steps: Sequence[ComboStep],
+    level: int,
+    ranks: ChampionSkillRanks,
+    target: TargetProfile,
+    sim_options: SimulationOptions,
+    cfg: OptimizerConfig,
+    keystone: RuneDefinition | None,
+    baseline_minor: Sequence[RuneDefinition],
+    rune_catalog: Sequence[RuneDefinition],
+) -> tuple[list[RuneDefinition], int]:
+    """Systematically discover the optimal legal 3+1 minor rune page for a build via simulation.
+
+    Phase A probes all individual minor runes across all 5 Wild Rift rune trees.
+    Phase B tests the best (3 primary + 1 secondary) tree combination per tree jointly.
+    Phase C performs coordinate-ascent swaps to capture multi-rune synergies.
+    """
+    minor_all = [r for r in rune_catalog if r.slot != RuneSlot.KEYSTONE]
+    if not minor_all:
+        return list(baseline_minor), 0
+
+    evals = 0
+    ks_prefix = [keystone] if keystone else []
+
+    # Phase A: individual marginal contribution of every minor rune
+    solo_scores: dict[str, float] = {}
+    for r in minor_all:
+        evals += 1
+        rec = _evaluate_loadout(
+            probe_items,
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=level,
+            runes=[*ks_prefix, r],
+            ranks=ranks,
+            target=target,
+            sim_options=sim_options,
+            config=cfg,
+            keystone=keystone,
+            collect_events=False,
+        )
+        solo_scores[r.id] = rec.score
+
+    by_tree: dict[RuneSlot, list[RuneDefinition]] = {}
+    for r in minor_all:
+        by_tree.setdefault(r.slot, []).append(r)
+    for slot_runes in by_tree.values():
+        slot_runes.sort(key=lambda r: solo_scores.get(r.id, -1e18), reverse=True)
+
+    def _is_valid_3_plus_1(page: Sequence[RuneDefinition]) -> bool:
+        if len(page) != 4:
+            return False
+        counts: dict[RuneSlot, int] = {}
+        for rune in page:
+            if rune.slot == RuneSlot.KEYSTONE:
+                return False
+            counts[rune.slot] = counts.get(rune.slot, 0) + 1
+        if sorted(counts.values(), reverse=True) != [3, 1]:
+            return False
+        try:
+            validate_build_runes(page)
+            return True
+        except BuildValidationError:
+            return False
+
+    # Phase B: construct legal 3+1 champion-ranked pages from EVERY tree with >=3 runes
+    candidate_pages: list[list[RuneDefinition]] = []
+    seen_keys: set[tuple[str, ...]] = set()
+    if _is_valid_3_plus_1(baseline_minor):
+        bkey = tuple(sorted(r.id for r in baseline_minor))
+        seen_keys.add(bkey)
+        candidate_pages.append(list(baseline_minor))
+    for p_tree, p_runes in by_tree.items():
+        if len(p_runes) < 3:
+            continue
+        prim_3 = p_runes[:3]
+        other_best = sorted(
+            (r for r in minor_all if r.slot != p_tree),
+            key=lambda r: solo_scores.get(r.id, -1e18),
+            reverse=True,
+        )
+        for sec_cand in other_best[:3]:
+            page = [*prim_3, sec_cand]
+            key = tuple(sorted(r.id for r in page))
+            if key not in seen_keys and _is_valid_3_plus_1(page):
+                seen_keys.add(key)
+                candidate_pages.append(page)
+
+    best_score = -1e18
+    best_page: list[RuneDefinition] = list(candidate_pages[0]) if candidate_pages else list(baseline_minor)
+    for page in candidate_pages:
+        evals += 1
+        rec = _evaluate_loadout(
+            probe_items,
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=level,
+            runes=[*ks_prefix, *page],
+            ranks=ranks,
+            target=target,
+            sim_options=sim_options,
+            config=cfg,
+            keystone=keystone,
+            collect_events=False,
+        )
+        if rec.score > best_score:
+            best_score = rec.score
+            best_page = list(page)
+
+    # Phase C: 1-pass coordinate-ascent legal slot refinement around the winning 3+1 page
+    if _is_valid_3_plus_1(best_page):
+        counts: dict[RuneSlot, int] = {}
+        for r in best_page:
+            counts[r.slot] = counts.get(r.slot, 0) + 1
+        prim_tree = max(counts, key=lambda sl: counts[sl]) if counts else None
+        if prim_tree is not None:
+            current = list(best_page)
+            tested_keys = {tuple(sorted(r.id for r in current))}
+            for idx, cur_rune in enumerate(list(current)):
+                current_ids = {r.id for r in current}
+                pool = (
+                    by_tree.get(prim_tree, [])[:6]
+                    if cur_rune.slot == prim_tree
+                    else sorted(
+                        (r for r in minor_all if r.slot != prim_tree),
+                        key=lambda r: solo_scores.get(r.id, -1e18),
+                        reverse=True,
+                    )[:6]
+                )
+                for alt in pool:
+                    if alt.id in current_ids:
+                        continue
+                    trial = [*current[:idx], alt, *current[idx + 1 :]]
+                    if not _is_valid_3_plus_1(trial):
+                        continue
+                    tkey = tuple(sorted(r.id for r in trial))
+                    if tkey in tested_keys:
+                        continue
+                    tested_keys.add(tkey)
+                    evals += 1
+                    rec = _evaluate_loadout(
+                        probe_items,
+                        champion=champion,
+                        kit=kit,
+                        steps=steps,
+                        level=level,
+                        runes=[*ks_prefix, *trial],
+                        ranks=ranks,
+                        target=target,
+                        sim_options=sim_options,
+                        config=cfg,
+                        keystone=keystone,
+                        collect_events=False,
+                    )
+                    if rec.score > best_score:
+                        best_score = rec.score
+                        current = trial
+            best_page = current
+
+    return best_page, evals
 
 
 def compute_build_ehp(
@@ -191,7 +354,8 @@ def compute_build_ehp(
     sim: ComboSimulationResult | None = None,
     rune_ids: set[str] | None = None,
 ) -> tuple[float, float]:
-    """Estimate Physical and Magical Effective HP including shields, sustain, Cauterize & boots."""
+    """Estimate Physical and Magical Effective HP including shields, sustain, Resolve runes, Cauterize & boots."""
+    r_ids = rune_ids or set()
     hp_pool = agg.total_health
     phys_shield = 0.0
     mag_shield = 0.0
@@ -231,20 +395,74 @@ def compute_build_ehp(
         phys_shield += locket
         mag_shield += locket
 
+    if "nullifying_orb" in r_ids:
+        orb_shield = 60.0 + (120.0 / 14.0) * (level - 1)
+        phys_shield += orb_shield
+        mag_shield += orb_shield
+    if "bone_plating" in r_ids:
+        bp_block = 4.0 * (30.0 + (30.0 / 14.0) * (level - 1))
+        phys_shield += bp_block
+        mag_shield += bp_block
+    if "guardian" in r_ids and (sim is None or sim.shielding_done <= 0.0):
+        guard_shield = 70.0 + (90.0 / 14.0) * (level - 1) + 0.25 * agg.ability_power + 0.12 * max(0.0, agg.bonus_health)
+        phys_shield += guard_shield
+        mag_shield += guard_shield
+    if "courage_of_the_colossus" in r_ids and (sim is None or sim.shielding_done <= 0.0):
+        col_shield = 25.0 + (20.0 / 14.0) * (level - 1) + 0.01 * hp_pool
+        phys_shield += col_shield
+        mag_shield += col_shield
+
     sustain_heal = 0.0
     if sim is not None:
         conqueror_omnivamp = (
             (0.05 if agg.champion_id == "hwei" else 0.08)
-            if rune_ids and "conqueror" in rune_ids
+            if "conqueror" in r_ids
             else 0.0
         )
         riftmaker_omnivamp = (0.06 if agg.champion_id == "hwei" else 0.10) if "riftmaker" in item_ids else 0.0
         total_omnivamp = agg.omnivamp + conqueror_omnivamp + riftmaker_omnivamp
-        raw_heal = sim.totals.physical * agg.lifesteal + sim.totals.total * total_omnivamp
+        vamp_heal = calculate_vamp_healing(
+            physical_damage=sim.totals.physical,
+            magical_damage=sim.totals.magical,
+            true_damage=sim.totals.true,
+            lifesteal=agg.lifesteal,
+            omnivamp=total_omnivamp,
+            heal_power=agg.heal_and_shield_power,
+            is_basic_attack=True,
+        )
+        raw_heal = max(vamp_heal, sim.healing_done)
+        if "second_wind" in r_ids:
+            raw_heal += 0.05 * hp_pool
+        if "perseverance" in r_ids:
+            raw_heal += 0.04 * hp_pool
         sustain_heal = min(0.60 * hp_pool, raw_heal)
+        phys_shield += sim.shielding_done
+        mag_shield += sim.shielding_done
+    else:
+        if "second_wind" in r_ids:
+            sustain_heal += 0.05 * hp_pool
+        if "perseverance" in r_ids:
+            sustain_heal += 0.04 * hp_pool
 
-    phys_ehp = effective_hp(hp_pool + phys_shield + sustain_heal, agg.total_armor)
-    mag_ehp = effective_hp(hp_pool + mag_shield + sustain_heal, agg.total_magic_resist)
+    phys_shield = calculate_shield_amount(phys_shield, shield_power=agg.heal_and_shield_power)
+    mag_shield = calculate_shield_amount(mag_shield, shield_power=agg.heal_and_shield_power)
+
+    eff_armor = agg.total_armor
+    eff_mr = agg.total_magic_resist
+    if "unshakeable" in r_ids:
+        eff_armor *= 1.08
+        eff_mr *= 1.08
+    if "perseverance" in r_ids:
+        res_bonus = 15.0 + (10.0 / 14.0) * (level - 1)
+        eff_armor += res_bonus
+        eff_mr += res_bonus
+    if "ice_overlord" in r_ids:
+        ice_res = 35.0 + 0.35 * max(0.0, agg.bonus_armor + agg.bonus_magic_resist)
+        eff_armor += ice_res
+        eff_mr += ice_res
+
+    phys_ehp = effective_hp(hp_pool + phys_shield + sustain_heal, eff_armor)
+    mag_ehp = effective_hp(hp_pool + mag_shield + sustain_heal, eff_mr)
 
     if "plated_steelcaps" in item_ids or "armored_advance" in item_ids:
         phys_ehp /= 0.90
@@ -607,7 +825,12 @@ def _evaluate_loadout(
         weighted_dmg = 0.0
         weighted_dps = 0.0
         weighted_ttk = 0.0
+        weighted_net_hp_removed = 0.0
         all_killed = True
+        has_enemy_sustain_or_shield = any(
+            (wt.target.enemy_heal_per_sec > 0.0 or wt.target.enemy_shield_amount > 0.0)
+            for wt in config.target_weights
+        )
         primary_sim: ComboSimulationResult | None = None
         for wt in config.target_weights:
             sim_t = _run_simulation(
@@ -626,12 +849,15 @@ def _evaluate_loadout(
             if primary_sim is None:
                 primary_sim = sim_t
             w_norm = wt.weight / total_weight
-            weighted_score += w_norm * score_simulation(sim_t, config.objective)
+            weighted_score += w_norm * score_simulation(
+                sim_t, config.objective, custom_weights=config.custom_weights
+            )
             weighted_phys += w_norm * sim_t.totals.physical
             weighted_mag += w_norm * sim_t.totals.magical
             weighted_true += w_norm * sim_t.totals.true
             weighted_dmg += w_norm * sim_t.totals.total
             weighted_dps += w_norm * sim_t.dps
+            weighted_net_hp_removed += w_norm * max(0.0, sim_t.target_initial_hp - sim_t.target_remaining_hp)
             if sim_t.target_killed and sim_t.time_to_kill is not None:
                 weighted_ttk += w_norm * sim_t.time_to_kill
             else:
@@ -661,7 +887,9 @@ def _evaluate_loadout(
             }
         )
         base_score = weighted_score
+        net_hp_removed = weighted_net_hp_removed
     else:
+        has_enemy_sustain_or_shield = target.enemy_heal_per_sec > 0.0 or target.enemy_shield_amount > 0.0
         sim = _run_simulation(
             champion,
             kit,
@@ -675,7 +903,10 @@ def _evaluate_loadout(
             config=config,
             collect_events=collect_events,
         )
-        base_score = score_simulation(sim, config.objective)
+        base_score = score_simulation(
+            sim, config.objective, custom_weights=config.custom_weights
+        )
+        net_hp_removed = max(0.0, sim.target_initial_hp - sim.target_remaining_hp)
 
     rune_ids = {r.id for r in runes}
     phys_ehp, mag_ehp = compute_build_ehp(agg, item_ids, level, sim=sim, rune_ids=rune_ids)
@@ -725,6 +956,24 @@ def _evaluate_loadout(
             goal_bonus += 0.20 * capped_ehp + sim.dps * 1.15
     elif config.objective == OptimizationObjective.ENCHANTER_UTILITY:
         goal_bonus += support_util * 3.0
+    elif config.objective == OptimizationObjective.LETHALITY_BURST:
+        pct_apen = combine_multiplicative_percentages(agg.pct_armor_pen)
+        goal_bonus += agg.flat_armor_pen * 35.0 + pct_apen * 550.0 + min(1.0, eff_crit) * 280.0
+    elif config.objective == OptimizationObjective.CUSTOM_WEIGHTED:
+        w = config.custom_weights or CustomObjectiveWeights()
+        pct_apen = combine_multiplicative_percentages(agg.pct_armor_pen)
+        pct_mpen = combine_multiplicative_percentages(agg.pct_magic_pen)
+        goal_bonus += (
+            0.28 * capped_ehp * w.ehp_weight
+            + (agg.lifesteal * 2600.0 + agg.omnivamp * 3000.0) * w.sustain_weight
+            + agg.ability_haste * 22.0 * w.haste_weight
+            + min(1.0, eff_crit) * 1800.0 * w.crit_weight
+            + (agg.flat_armor_pen * 35.0 + agg.flat_magic_pen * 35.0 + max(pct_apen, pct_mpen) * 1400.0)
+            * w.penetration_weight
+        )
+
+    if has_enemy_sustain_or_shield and len(loadout) >= 1:
+        goal_bonus += 0.55 * net_hp_removed + (220.0 if sim.target_killed else 0.0)
 
     counter_bonus = enemy_counter_bonus_score(item_ids, config) if len(loadout) >= 2 else 0.0
     final_score = base_score + goal_bonus + config.survivability_weight * threat_ehp + counter_bonus
@@ -771,6 +1020,8 @@ def _passes_final_constraints(
         return False
     if rec.magical_ehp < config.min_magical_ehp:
         return False
+    if rec.ability_haste + 1e-9 < config.min_ability_haste:
+        return False
     return True
 
 
@@ -802,10 +1053,9 @@ def _select_synergy_beam(
     catalog_map: dict[str, ItemDefinition],
     beam_width: int,
     assume_stacked: bool,
-    combat_style: CombatStyle = CombatStyle.AUTO_DPS_CARRY,
-    prefers_ap: bool = False,
+    champ_ctx: ChampionOptimizationContext | None = None,
 ) -> list[list[ItemDefinition]]:
-    """Keep diverse playstyle-matched archetype buckets and top Overall seeds at each beam stage."""
+    """Keep diverse champion-sensitivity-aligned builds and top Overall simulated seeds."""
     selected: list[BuildRecommendation] = []
     seen: set[tuple[str, ...]] = set()
 
@@ -823,55 +1073,31 @@ def _select_synergy_beam(
             break
         _try_add(rec)
 
-    if prefers_ap:
-        if combat_style == CombatStyle.AUTO_DPS_CARRY:
-            ap_onhit_a = {"rabadons_deathcap", "riftmaker", "infinity_orb", "lich_bane"}
-            ap_onhit_b = {"nashors_tooth", "terminus", "wits_end", "void_staff"}
-            bucket_a = [rec for rec in candidates if any(iid in ap_onhit_a for iid in rec.item_ids)]
-            bucket_b = [rec for rec in candidates if any(iid in ap_onhit_b for iid in rec.item_ids)]
-        else:
-            burst_ap_ids = {"rabadons_deathcap", "ludens_echo", "infinity_orb", "horizon_focus", "seraphs_embrace"}
-            pen_burn_ids = {"void_staff", "cryptbloom", "liandrys_torment", "cosmic_drive", "malignance", "spellslingers_shoes"}
-            bucket_a = [rec for rec in candidates if any(iid in burst_ap_ids for iid in rec.item_ids)]
-            bucket_b = [
+    if champ_ctx is not None:
+        active_axes = [ax for ax, sens in champ_ctx.top_axes if sens >= 0.12][:3]
+        axis_buckets: list[list[BuildRecommendation]] = []
+        for ax in active_axes:
+            aligned = [
                 rec
                 for rec in candidates
-                if any(iid in pen_burn_ids or catalog_map[iid].stats.flat_magic_pen > 0.0 for iid in rec.item_ids)
+                if sum(
+                    item_axis_alignment(catalog_map[iid], champ_ctx, assume_stacked=assume_stacked).get(ax, 0.0)
+                    for iid in rec.item_ids
+                )
+                > 0.15
             ]
-    elif combat_style == CombatStyle.ABILITY_ASSASSIN:
-        lethality_ids = {"duskblade_of_draktharr", "youmuus_ghostblade", "edge_of_night", "the_collector", "boots_of_dynamism"}
-        caster_pen_ids = {"seryldas_grudge", "mortal_reminder", "eclipse", "spear_of_shojin", "manamune", "black_cleaver"}
-        bucket_a = [rec for rec in candidates if any(iid in lethality_ids for iid in rec.item_ids)]
-        bucket_b = [rec for rec in candidates if any(iid in caster_pen_ids for iid in rec.item_ids)]
-    elif combat_style in (CombatStyle.ABILITY_FIGHTER, CombatStyle.TANK_VANGUARD):
-        bruiser_a = {"trinity_force", "sundered_sky", "spear_of_shojin", "eclipse", "steraks_gage", "sunfire_aegis"}
-        bruiser_b = {"black_cleaver", "seryldas_grudge", "mortal_reminder", "blade_of_the_ruined_king", "deaths_dance", "heartsteel"}
-        bucket_a = [rec for rec in candidates if any(iid in bruiser_a for iid in rec.item_ids)]
-        bucket_b = [rec for rec in candidates if any(iid in bruiser_b for iid in rec.item_ids)]
-    else:
-        as_onhit_ids = {"blade_of_the_ruined_king", "wits_end", "terminus", "nashors_tooth"}
-        bucket_a = [
-            rec
-            for rec in candidates
-            if any(_item_raw_crit(catalog_map[iid], assume_stacked) > 0.0 or iid in {"infinity_edge", "rabadons_deathcap"} for iid in rec.item_ids)
-        ]
-        bucket_b = [
-            rec
-            for rec in candidates
-            if any(
-                catalog_map[iid].stats.attack_speed > 0.0 or iid in as_onhit_ids or iid in {"mortal_reminder", "seryldas_grudge"}
-                for iid in rec.item_ids
-            )
-        ]
+            if aligned:
+                axis_buckets.append(aligned)
 
-    max_bucket_len = max(len(bucket_a), len(bucket_b))
-    for idx in range(max_bucket_len):
-        if len(selected) >= beam_width:
-            break
-        if idx < len(bucket_a):
-            _try_add(bucket_a[idx])
-        if idx < len(bucket_b):
-            _try_add(bucket_b[idx])
+        max_bucket_len = max((len(b) for b in axis_buckets), default=0)
+        for idx in range(max_bucket_len):
+            if len(selected) >= beam_width:
+                break
+            for bucket in axis_buckets:
+                if len(selected) >= beam_width:
+                    break
+                if idx < len(bucket):
+                    _try_add(bucket[idx])
 
     for rec in candidates:
         if len(selected) >= beam_width:
@@ -898,9 +1124,39 @@ def _shortlist_beam_pools(
     keystone: RuneDefinition | None,
     max_core: int = 20,
     max_boots: int = 3,
-) -> tuple[list[ItemDefinition], list[ItemDefinition], int]:
-    """Pre-rank large item pools via 1-item solo evaluations + key synergy multipliers."""
+    champ_ctx: ChampionOptimizationContext | None = None,
+) -> tuple[list[ItemDefinition], list[ItemDefinition], int, ChampionOptimizationContext]:
+    """Pre-rank large item pools via solo combat sims + champion-mechanistic synergy potential."""
     evals = 0
+    if champ_ctx is None:
+        def _probe_fn(probe_items: Sequence[ItemDefinition]) -> tuple[float, float, float, float]:
+            nonlocal evals
+            evals += 1
+            rec = _evaluate_loadout(
+                probe_items,
+                champion=champion,
+                kit=kit,
+                steps=steps,
+                level=level,
+                runes=runes,
+                ranks=ranks,
+                target=target,
+                sim_options=sim_options,
+                config=cfg,
+                keystone=keystone,
+                collect_events=False,
+            )
+            t = rec.simulation.totals
+            return rec.score, t.physical, t.magical, t.true
+
+        champ_ctx = build_champion_optimization_context(
+            champion=champion,
+            kit=kit,
+            fixed_items=fixed_items,
+            target=target,
+            probe_eval_fn=_probe_fn,
+        )
+
     has_fixed_boots = any(i.is_boots for i in fixed_items)
     fixed_groups = {i.exclusive_group for i in fixed_items if i.exclusive_group}
     eligible_core = [
@@ -934,7 +1190,7 @@ def _shortlist_beam_pools(
         short_boots = list(boots_pool)
 
     if len(eligible_core) <= max_core:
-        return short_boots, eligible_core, evals
+        return short_boots, eligible_core, evals, champ_ctx
 
     core_recs: list[tuple[float, ItemDefinition]] = []
     for item in eligible_core:
@@ -956,50 +1212,69 @@ def _shortlist_beam_pools(
         core_recs.append((rec.score, item))
     core_recs.sort(key=lambda pair: pair[0], reverse=True)
 
-    # Guarantee multiplicative synergy staples (Crit, Pen, Deathcap, Lethality, Spellblade) remain eligible
-    synergy_ids = {
-        "infinity_edge",
-        "yun_tal_wildarrows",
-        "mortal_reminder",
-        "seryldas_grudge",
-        "terminus",
-        "black_cleaver",
-        "duskblade_of_draktharr",
-        "youmuus_ghostblade",
-        "serpents_fang",
-        "trinity_force",
-        "sundered_sky",
-        "spear_of_shojin",
-        "rabadons_deathcap",
-        "void_staff",
-        "cryptbloom",
-        "infinity_orb",
-        "seraphs_embrace",
-        "ludens_echo",
-        "horizon_focus",
-        "malignance",
-        "morellonomicon",
-        "oceanids_trident",
-        "kaenic_rookern",
-        "maw_of_malmortius",
-        "deaths_dance",
-        "thornmail",
-    }
     selected: list[ItemDefinition] = []
     seen: set[str] = set()
-    for _, item in core_recs[:14]:
+    direct_quota = min(12, max(4, max_core // 2))
+    for _, item in core_recs[:direct_quota]:
         seen.add(item.id)
         selected.append(item)
-    for _, item in core_recs:
+
+    # 2-item synergy lookahead: test top mechanistic multiplier candidates paired with the #1 anchor
+    # item so items needing a companion (Deathcap, IE, Twinguard, Muramana, Navori) aren't pruned early.
+    pair_gains: dict[str, float] = {}
+    if core_recs:
+        anchor = core_recs[0][1]
+        synergy_cands = sorted(
+            core_recs,
+            key=lambda pair: (
+                score_item_mechanistic_potential(
+                    pair[1], champ_ctx, assume_stacked=sim_options.assume_stacked_items
+                ),
+                pair[0],
+            ),
+            reverse=True,
+        )
+        for solo_sc, cand in synergy_cands[:8]:
+            if cand.id == anchor.id:
+                continue
+            if anchor.exclusive_group and cand.exclusive_group == anchor.exclusive_group:
+                continue
+            evals += 1
+            pair_rec = _evaluate_loadout(
+                [*fixed_items, anchor, cand],
+                champion=champion,
+                kit=kit,
+                steps=steps,
+                level=level,
+                runes=runes,
+                ranks=ranks,
+                target=target,
+                sim_options=sim_options,
+                config=cfg,
+                keystone=keystone,
+                collect_events=False,
+            )
+            pair_gains[cand.id] = max(solo_sc, pair_rec.score - core_recs[0][0])
+
+    # Fill remaining shortlist slots by 2-item lookahead + champion-mechanistic synergy potential.
+    synergy_ranked = sorted(
+        core_recs,
+        key=lambda pair: (
+            pair_gains.get(pair[1].id, -1e18),
+            score_item_mechanistic_potential(
+                pair[1], champ_ctx, assume_stacked=sim_options.assume_stacked_items
+            ),
+            pair[0],
+        ),
+        reverse=True,
+    )
+    for _, item in synergy_ranked:
         if len(selected) >= max_core:
             break
-        if item.id not in seen and (
-            item.id in synergy_ids
-            or _item_raw_crit(item, sim_options.assume_stacked_items) > 0.0
-            or bool(item.stats.pct_armor_pen or item.stats.pct_magic_pen)
-        ):
+        if item.id not in seen:
             seen.add(item.id)
             selected.append(item)
+
     for _, item in core_recs:
         if len(selected) >= max_core:
             break
@@ -1007,7 +1282,7 @@ def _shortlist_beam_pools(
             seen.add(item.id)
             selected.append(item)
 
-    return short_boots, selected, evals
+    return short_boots, selected, evals, champ_ctx
 
 
 def _search_proxy_config(cfg: OptimizerConfig) -> OptimizerConfig:
@@ -1030,6 +1305,9 @@ def _search_proxy_config(cfg: OptimizerConfig) -> OptimizerConfig:
                 armor=sum(g.target.armor * g.weight for g in group) / tot_w,
                 magic_resist=sum(g.target.magic_resist * g.weight for g in group) / tot_w,
                 bonus_hp=sum(g.target.bonus_hp * g.weight for g in group) / tot_w,
+                enemy_heal_per_sec=sum(g.target.enemy_heal_per_sec * g.weight for g in group) / tot_w,
+                enemy_shield_amount=sum(g.target.enemy_shield_amount * g.weight for g in group) / tot_w,
+                enemy_shield_cooldown=sum(g.target.enemy_shield_cooldown * g.weight for g in group) / tot_w,
             ),
         )
 
@@ -1052,7 +1330,10 @@ def _optimize_single_rune_page(
     sim_options: SimulationOptions,
     cfg: OptimizerConfig,
     exhaustive_budget_override: int | None = None,
-) -> tuple[list[BuildRecommendation], int, str | None]:
+    progress_callback: Callable[[int, int, str], None] | None = None,
+    cancel_check: Callable[[], bool] | None = None,
+    champ_ctx: ChampionOptimizationContext | None = None,
+) -> tuple[list[BuildRecommendation], int, str | None, bool]:
     catalog_map = {item.id: item for item in item_catalog}
     for fixed_id in cfg.fixed_item_ids:
         if fixed_id not in catalog_map:
@@ -1076,6 +1357,7 @@ def _optimize_single_rune_page(
 
     recommendations: list[BuildRecommendation] = []
     evaluated = 0
+    was_cancelled = False
     eval_cache: dict[tuple[str, ...], BuildRecommendation] = {}
     search_cfg = _search_proxy_config(cfg) if cfg.beam_width is not None else cfg
     use_proxy = search_cfg is not cfg
@@ -1141,7 +1423,7 @@ def _optimize_single_rune_page(
                 has_fixed_boots=bool(fixed_boots),
                 budget=eff_budget,
             )
-            eff_boots, eff_core, sl_evals = _shortlist_beam_pools(
+            eff_boots, eff_core, sl_evals, champ_ctx = _shortlist_beam_pools(
                 fixed_items,
                 boots_pool,
                 core_pool,
@@ -1157,6 +1439,7 @@ def _optimize_single_rune_page(
                 keystone=keystone,
                 max_core=fit_core,
                 max_boots=fit_boots,
+                champ_ctx=champ_ctx,
             )
             evaluated += sl_evals
             narrowed_msg = (
@@ -1173,11 +1456,17 @@ def _optimize_single_rune_page(
             crit_mult=crit_mult,
             assume_stacked_items=sim_options.assume_stacked_items,
         )
-        for loadout in loadouts:
+        total_loadouts = max(1, len(loadouts))
+        for idx, loadout in enumerate(loadouts, start=1):
+            if cancel_check is not None and cancel_check():
+                was_cancelled = True
+                break
             rec = _cached_eval(loadout)
             if _passes_final_constraints(rec, cfg):
                 recommendations.append(rec)
-        if use_proxy and recommendations:
+            if progress_callback is not None and (idx == 1 or idx == total_loadouts or idx % 64 == 0):
+                progress_callback(idx, total_loadouts, f"Exhaustive search ({idx}/{total_loadouts})")
+        if use_proxy and recommendations and not was_cancelled:
             recommendations.sort(key=lambda r: r.score, reverse=True)
             exact_top: list[BuildRecommendation] = []
             for rec in recommendations[: min(len(recommendations), max(12, cfg.top_k * 3))]:
@@ -1187,7 +1476,7 @@ def _optimize_single_rune_page(
                     exact_top.append(exact_rec)
             if exact_top:
                 recommendations = exact_top
-        return recommendations, evaluated, narrowed_msg
+        return recommendations, evaluated, narrowed_msg, was_cancelled
 
     # Staged beam search with solo-item shortlisting on large pools + crit-feasibility pruning
     fixed_boots = [item for item in fixed_items if item.is_boots]
@@ -1199,7 +1488,7 @@ def _optimize_single_rune_page(
     if not cfg.include_boots and fixed_boots:
         raise BuildValidationError("Fixed items include boots while include_boots=False.")
 
-    beam_boots, beam_core, shortlist_evals = _shortlist_beam_pools(
+    beam_boots, beam_core, shortlist_evals, champ_ctx = _shortlist_beam_pools(
         fixed_items,
         boots_pool,
         core_pool,
@@ -1215,6 +1504,7 @@ def _optimize_single_rune_page(
         keystone=keystone,
         max_core=cfg.beam_shortlist_core,
         max_boots=cfg.beam_shortlist_boots,
+        champ_ctx=champ_ctx,
     )
     evaluated += shortlist_evals
 
@@ -1235,12 +1525,21 @@ def _optimize_single_rune_page(
     remaining_core = cfg.num_core_items - len(fixed_core)
     final_stage_recs: list[BuildRecommendation] = []
 
+    total_stages = max(1, remaining_core + (cfg.local_search_iterations if cfg.refine_by_1_swap else 0))
     for stage in range(remaining_core):
+        if cancel_check is not None and cancel_check():
+            was_cancelled = True
+            break
+        if progress_callback is not None:
+            progress_callback(stage + 1, total_stages, f"Beam stage {stage + 1}/{remaining_core}")
         slots_after_this = remaining_core - (stage + 1)
         max_future_crit = sum(sorted_crit_desc[:slots_after_this])
         seen_keys: set[tuple[str, ...]] = set()
         next_candidates: list[BuildRecommendation] = []
         for partial in beam:
+            if cancel_check is not None and cancel_check():
+                was_cancelled = True
+                break
             used_ids = {i.id for i in partial}
             used_groups = {i.exclusive_group for i in partial if i.exclusive_group}
             gold = sum(i.cost for i in partial)
@@ -1263,19 +1562,16 @@ def _optimize_single_rune_page(
                 seen_keys.add(key)
                 next_candidates.append(_cached_eval(candidate))
         next_candidates.sort(key=lambda r: r.score, reverse=True)
-        combat_style = classify_combat_style(kit)
-        prefers_ap = _kit_is_ap_primary(kit)
         beam = _select_synergy_beam(
             next_candidates,
             catalog_map,
             cfg.beam_width,
             sim_options.assume_stacked_items,
-            combat_style=combat_style,
-            prefers_ap=prefers_ap,
+            champ_ctx=champ_ctx,
         )
-        if stage == remaining_core - 1:
+        if next_candidates and (stage == remaining_core - 1 or was_cancelled):
             final_stage_recs = next_candidates
-        if not beam:
+        if not beam or was_cancelled:
             break
 
     if remaining_core == 0:
@@ -1288,42 +1584,110 @@ def _optimize_single_rune_page(
             if _passes_final_constraints(rec, cfg):
                 recommendations.append(rec)
 
-    # 1-swap local refinement searches the FULL catalog pools around top seeds
-    if cfg.refine_by_1_swap and recommendations:
-        recommendations.sort(key=lambda r: r.score, reverse=True)
+    # Iterative multi-pass 1-swap local refinement searches the FULL catalog pools around top seeds
+    if cfg.refine_by_1_swap and recommendations and not was_cancelled:
         seen_full = {tuple(sorted(r.item_ids)) for r in recommendations}
         fixed_set = set(cfg.fixed_item_ids)
-        seeds = list(recommendations[: min(5, len(recommendations))])
-        for seed in seeds:
-            seed_items = [catalog_map[iid] for iid in seed.item_ids]
-            for swap_idx, old_item in enumerate(seed_items):
-                if old_item.id in fixed_set:
-                    continue
-                pool = boots_pool if old_item.is_boots else core_pool
-                other_items = [it for idx, it in enumerate(seed_items) if idx != swap_idx]
-                used_ids = {i.id for i in other_items}
-                used_groups = {i.exclusive_group for i in other_items if i.exclusive_group}
-                other_gold = sum(i.cost for i in other_items)
+        for it_pass in range(max(1, cfg.local_search_iterations)):
+            if cancel_check is not None and cancel_check():
+                was_cancelled = True
+                break
+            if progress_callback is not None:
+                progress_callback(
+                    min(total_stages, remaining_core + it_pass + 1),
+                    total_stages,
+                    f"1-swap local refinement (pass {it_pass + 1})",
+                )
+            recommendations.sort(key=lambda r: r.score, reverse=True)
+            best_before = recommendations[0].score
+            seeds = list(recommendations[: min(5, len(recommendations))])
+            improved_any = False
+            for seed in seeds:
+                if cancel_check is not None and cancel_check():
+                    was_cancelled = True
+                    break
+                seed_items = [catalog_map[iid] for iid in seed.item_ids]
+                for swap_idx, old_item in enumerate(seed_items):
+                    if old_item.id in fixed_set:
+                        continue
+                    pool = boots_pool if old_item.is_boots else core_pool
+                    other_items = [it for idx, it in enumerate(seed_items) if idx != swap_idx]
+                    used_ids = {i.id for i in other_items}
+                    used_groups = {i.exclusive_group for i in other_items if i.exclusive_group}
+                    other_gold = sum(i.cost for i in other_items)
 
-                for cand in pool:
-                    if cand.id == old_item.id:
-                        continue
-                    if not _can_add_item(cand, used_ids, used_groups, other_gold, cfg.max_gold):
-                        continue
-                    trial = [*other_items, cand]
-                    key = tuple(sorted(i.id for i in trial))
-                    if key in seen_full:
-                        continue
-                    seen_full.add(key)
-                    raw_crit = sum(_item_raw_crit(i, sim_options.assume_stacked_items) for i in trial)
-                    if min(1.0, raw_crit * crit_mult) + 1e-9 < cfg.min_effective_crit_chance:
-                        continue
-                    rec = _cached_eval(trial)
-                    if _passes_final_constraints(rec, cfg):
-                        recommendations.append(rec)
+                    for cand in pool:
+                        if cand.id == old_item.id:
+                            continue
+                        if not _can_add_item(cand, used_ids, used_groups, other_gold, cfg.max_gold):
+                            continue
+                        trial = [*other_items, cand]
+                        key = tuple(sorted(i.id for i in trial))
+                        if key in seen_full:
+                            continue
+                        seen_full.add(key)
+                        raw_crit = sum(_item_raw_crit(i, sim_options.assume_stacked_items) for i in trial)
+                        if min(1.0, raw_crit * crit_mult) + 1e-9 < cfg.min_effective_crit_chance:
+                            continue
+                        rec = _cached_eval(trial)
+                        if _passes_final_constraints(rec, cfg):
+                            recommendations.append(rec)
+                            if rec.score > best_before:
+                                improved_any = True
+                if was_cancelled:
+                    break
+            if not improved_any or was_cancelled:
+                break
+
+    # Bounded 2-swap local refinement around top build to capture 2-item multiplicative breakpoints
+    if cfg.refine_by_2_swap and recommendations and not was_cancelled:
+        recommendations.sort(key=lambda r: r.score, reverse=True)
+        top_seed = recommendations[0]
+        top_items = [catalog_map[iid] for iid in top_seed.item_ids]
+        fixed_set = set(cfg.fixed_item_ids)
+        top_ids = {it.id for it in top_items}
+        mutable_indices = [
+            idx for idx, it in enumerate(top_items) if it.id not in fixed_set and not it.is_boots
+        ]
+        pair_pool = [it for it in beam_core if it.id not in top_ids][:5]
+        if len(mutable_indices) >= 2 and len(pair_pool) >= 2:
+            seen_2 = {tuple(sorted(r.item_ids)) for r in recommendations}
+            best_2_score = top_seed.score
+            for pos_a in range(len(mutable_indices)):
+                idx_a = mutable_indices[pos_a]
+                for pos_b in range(pos_a + 1, len(mutable_indices)):
+                    idx_b = mutable_indices[pos_b]
+                    base_others = [
+                        it for k, it in enumerate(top_items) if k != idx_a and k != idx_b
+                    ]
+                    base_ids = {i.id for i in base_others}
+                    base_groups = {i.exclusive_group for i in base_others if i.exclusive_group}
+                    base_gold = sum(i.cost for i in base_others)
+                    for ca_i, cand_a in enumerate(pair_pool):
+                        if not _can_add_item(cand_a, base_ids, base_groups, base_gold, cfg.max_gold):
+                            continue
+                        next_ids = base_ids | {cand_a.id}
+                        next_groups = base_groups | ({cand_a.exclusive_group} if cand_a.exclusive_group else set())
+                        next_gold = base_gold + cand_a.cost
+                        for cand_b in pair_pool[ca_i + 1 :]:
+                            if not _can_add_item(cand_b, next_ids, next_groups, next_gold, cfg.max_gold):
+                                continue
+                            trial = [*base_others, cand_a, cand_b]
+                            key = tuple(sorted(i.id for i in trial))
+                            if key in seen_2:
+                                continue
+                            seen_2.add(key)
+                            raw_crit = sum(_item_raw_crit(i, sim_options.assume_stacked_items) for i in trial)
+                            if min(1.0, raw_crit * crit_mult) + 1e-9 < cfg.min_effective_crit_chance:
+                                continue
+                            rec = _cached_eval(trial)
+                            if _passes_final_constraints(rec, cfg):
+                                recommendations.append(rec)
+                                if rec.score > best_2_score:
+                                    best_2_score = rec.score
 
     # Re-evaluate top proxy candidates against ALL exact enemy targets when a proxy was used during beam search
-    if use_proxy and recommendations:
+    if use_proxy and recommendations and not was_cancelled:
         recommendations.sort(key=lambda r: r.score, reverse=True)
         exact_top: list[BuildRecommendation] = []
         exact_n = min(len(recommendations), max(12, cfg.top_k * 3))
@@ -1335,7 +1699,7 @@ def _optimize_single_rune_page(
         if exact_top:
             recommendations = exact_top
 
-    return recommendations, evaluated, None
+    return recommendations, evaluated, None, was_cancelled
 
 
 def optimize_champion_build(
@@ -1351,6 +1715,8 @@ def optimize_champion_build(
     sim_options: SimulationOptions | None = None,
     config: OptimizerConfig | None = None,
     rune_catalog: Sequence[RuneDefinition] = (),
+    progress_callback: Callable[[int, int, str], None] | None = None,
+    cancel_check: Callable[[], bool] | None = None,
 ) -> OptimizationResult:
     """Find top-K Wild Rift item builds (and optionally Keystones) maximizing the objective."""
     started = time.perf_counter()
@@ -1366,6 +1732,46 @@ def optimize_champion_build(
         skill_ranks = YoneSkillRanks()
     target_profile = target or TargetProfile()
 
+    all_recs: list[BuildRecommendation] = []
+    total_evaluated = 0
+    narrowed_note: str | None = None
+    was_cancelled = False
+    catalog_map_probe = {item.id: item for item in item_catalog}
+    probe_fixed = [catalog_map_probe[fid] for fid in cfg.fixed_item_ids if fid in catalog_map_probe]
+    probe_cfg = _search_proxy_config(cfg) if cfg.beam_width is not None else cfg
+    probe_runes = list(runes)
+    probe_ks = next((r for r in probe_runes if r.slot == RuneSlot.KEYSTONE), None)
+    probe_evals = 0
+
+    def _top_probe_fn(probe_items: Sequence[ItemDefinition]) -> tuple[float, float, float, float]:
+        nonlocal probe_evals
+        probe_evals += 1
+        rec = _evaluate_loadout(
+            probe_items,
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=level,
+            runes=probe_runes,
+            ranks=skill_ranks,
+            target=target_profile,
+            sim_options=opts,
+            config=probe_cfg,
+            keystone=probe_ks,
+            collect_events=False,
+        )
+        t = rec.simulation.totals
+        return rec.score, t.physical, t.magical, t.true
+
+    champ_ctx = build_champion_optimization_context(
+        champion=champion,
+        kit=kit,
+        fixed_items=probe_fixed,
+        target=target_profile,
+        probe_eval_fn=_top_probe_fn,
+    )
+    total_evaluated += probe_evals
+
     rune_pages: list[list[RuneDefinition]]
     if cfg.optimize_keystones:
         minor_runes = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
@@ -1375,30 +1781,79 @@ def optimize_champion_build(
         if cfg.candidate_keystone_ids is not None:
             allowed_ks = set(cfg.candidate_keystone_ids)
             all_keystones = [k for k in all_keystones if k.id in allowed_ks]
-        else:
-            if is_hwei_kit(kit) or (
-                is_generic_kit(kit) and kit.archetype in ("mage", "support")
-            ):
-                combat_ks = {"electrocute", "arcane_comet", "first_strike", "conqueror", "dark_harvest", "summon_aery"}
-            else:
-                combat_ks = {"lethal_tempo", "conqueror", "empowerment", "electrocute", "first_strike", "dark_harvest"}
-            filtered_ks = [k for k in all_keystones if k.id in combat_ks]
-            if filtered_ks:
-                all_keystones = filtered_ks
+        elif len(all_keystones) > 5:
+            # Unrestricted champion-dependent keystone tournament: probe EVERY keystone
+            # against fixed + 2 top champion-context-aligned core items before beam search.
+            excl = set(cfg.excluded_item_ids) | {i.id for i in probe_fixed}
+            allowed_cands = set(cfg.candidate_item_ids) if cfg.candidate_item_ids is not None else None
+            seed_pool = [
+                it
+                for it in item_catalog
+                if not it.is_boots
+                and not it.is_enchantment
+                and it.id not in excl
+                and (allowed_cands is None or it.id in allowed_cands)
+            ]
+            seed_pool.sort(
+                key=lambda it: score_item_mechanistic_potential(
+                    it, champ_ctx, assume_stacked=opts.assume_stacked_items
+                ),
+                reverse=True,
+            )
+            ks_seed_items = list(probe_fixed)
+            used_seed_groups = {i.exclusive_group for i in ks_seed_items if i.exclusive_group}
+            for cand in seed_pool:
+                if len(ks_seed_items) >= len(probe_fixed) + 2:
+                    break
+                if cand.exclusive_group and cand.exclusive_group in used_seed_groups:
+                    continue
+                ks_seed_items.append(cand)
+                if cand.exclusive_group:
+                    used_seed_groups.add(cand.exclusive_group)
+
+            ks_scores: list[tuple[float, RuneDefinition]] = []
+            for ks_cand in all_keystones:
+                total_evaluated += 1
+                probe = _evaluate_loadout(
+                    ks_seed_items,
+                    champion=champion,
+                    kit=kit,
+                    steps=steps,
+                    level=level,
+                    runes=[ks_cand, *minor_runes],
+                    ranks=skill_ranks,
+                    target=target_profile,
+                    sim_options=opts,
+                    config=probe_cfg,
+                    keystone=ks_cand,
+                    collect_events=False,
+                )
+                ks_scores.append((probe.score, ks_cand))
+            ks_scores.sort(key=lambda pair: pair[0], reverse=True)
+            all_keystones = [k for _, k in ks_scores[:5]]
         rune_pages = [[ks, *minor_runes] for ks in all_keystones] if all_keystones else [list(runes)]
     else:
         rune_pages = [list(runes)]
 
-    all_recs: list[BuildRecommendation] = []
-    total_evaluated = 0
-    narrowed_note: str | None = None
     per_page_budget = (
         max(600, min(12000, cfg.max_exhaustive_evaluations // max(1, len(rune_pages))))
         if (cfg.beam_width is None and cfg.exhaustive_auto_narrow)
         else None
     )
-    for page in rune_pages:
-        recs, count, page_note = _optimize_single_rune_page(
+    total_pages = max(1, len(rune_pages))
+    for page_idx, page in enumerate(rune_pages):
+        if cancel_check is not None and cancel_check():
+            was_cancelled = True
+            break
+
+        def _page_progress(step_done: int, step_total: int, label: str, *, _idx: int = page_idx) -> None:
+            if progress_callback is None:
+                return
+            overall_done = _idx * 100 + int((step_done / max(1, step_total)) * 100)
+            prefix = f"[Keystone {_idx + 1}/{total_pages}] " if total_pages > 1 else ""
+            progress_callback(min(overall_done, total_pages * 100), total_pages * 100, f"{prefix}{label}")
+
+        recs, count, page_note, page_cancelled = _optimize_single_rune_page(
             champion=champion,
             kit=kit,
             item_catalog=item_catalog,
@@ -1410,11 +1865,17 @@ def optimize_champion_build(
             sim_options=opts,
             cfg=cfg,
             exhaustive_budget_override=per_page_budget,
+            progress_callback=_page_progress if progress_callback is not None else None,
+            cancel_check=cancel_check,
+            champ_ctx=champ_ctx,
         )
         all_recs.extend(recs)
         total_evaluated += count
         if page_note and narrowed_note is None:
             narrowed_note = page_note
+        if page_cancelled:
+            was_cancelled = True
+            break
 
     all_recs.sort(key=lambda r: r.score, reverse=True)
 
@@ -1423,43 +1884,33 @@ def optimize_champion_build(
     ks_map = {r.id: r for r in (rune_catalog or runes) if r.slot == RuneSlot.KEYSTONE}
     minor_base = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
 
-    best_minor_by_ks: dict[str | None, list[RuneDefinition]] = {}
+    best_minor_by_build: dict[tuple[str | None, tuple[str, ...]], list[RuneDefinition]] = {}
     if cfg.optimize_minor_runes and rune_catalog and all_recs:
-        prefers_ap_opt = _kit_is_ap_primary(kit)
-        style_opt = classify_combat_style(kit)
-        minor_pages = _candidate_minor_rune_pages(prefers_ap_opt, style_opt, rune_catalog)
-        if minor_base and minor_base not in minor_pages:
-            minor_pages = [minor_base, *minor_pages]
-        for rec in all_recs[: min(3, len(all_recs))]:
-            ks_key = rec.keystone_id
-            if ks_key in best_minor_by_ks:
+        probe_limit = max(cfg.top_k, 5)
+        for rec in all_recs[: min(probe_limit, len(all_recs))]:
+            build_key = (rec.keystone_id, tuple(sorted(rec.item_ids)))
+            if build_key in best_minor_by_build:
                 continue
-            ks_obj = ks_map.get(ks_key) if ks_key else None
+            ks_obj = ks_map.get(rec.keystone_id) if rec.keystone_id else None
             probe_items = [catalog_map[iid] for iid in rec.item_ids]
-            best_score = -1e18
-            best_page = minor_base
-            for m_page in minor_pages:
-                total_evaluated += 1
-                trial_runes = ([ks_obj] if ks_obj else []) + m_page
-                probe = _evaluate_loadout(
-                    probe_items,
-                    champion=champion,
-                    kit=kit,
-                    steps=steps,
-                    level=level,
-                    runes=trial_runes,
-                    ranks=skill_ranks,
-                    target=target_profile,
-                    sim_options=opts,
-                    config=cfg,
-                    keystone=ks_obj,
-                    collect_events=False,
-                )
-                if probe.score > best_score:
-                    best_score = probe.score
-                    best_page = m_page
-            best_minor_by_ks[ks_key] = best_page
+            opt_minor, minor_evals = _optimize_minor_rune_page_for_build(
+                probe_items,
+                champion=champion,
+                kit=kit,
+                steps=steps,
+                level=level,
+                ranks=skill_ranks,
+                target=target_profile,
+                sim_options=opts,
+                cfg=cfg,
+                keystone=ks_obj,
+                baseline_minor=minor_base,
+                rune_catalog=rune_catalog,
+            )
+            total_evaluated += minor_evals
+            best_minor_by_build[build_key] = opt_minor
 
+    enchant_pool = [item for item in item_catalog if item.is_enchantment]
     rec_enchant_id: str | None = None
     rec_enchant_name: str | None = None
     if cfg.include_enchantment:
@@ -1471,12 +1922,14 @@ def optimize_champion_build(
         )
 
     top_recs: list[BuildRecommendation] = []
-    for idx, rec in enumerate(all_recs[: cfg.top_k], start=1):
+    for idx, rec in enumerate(all_recs[: max(cfg.top_k, 5) if cfg.optimize_minor_runes and rune_catalog else cfg.top_k], start=1):
         winner_items = [catalog_map[iid] for iid in rec.item_ids]
         ks_obj = ks_map.get(rec.keystone_id) if rec.keystone_id else None
-        chosen_minor = best_minor_by_ks.get(rec.keystone_id, minor_base)
+        build_key = (rec.keystone_id, tuple(sorted(rec.item_ids)))
+        chosen_minor = best_minor_by_build.get(build_key, minor_base)
         winner_runes = ([ks_obj] if ks_obj else []) + chosen_minor
-        hydrated = _evaluate_loadout(
+
+        base_hydrated = _evaluate_loadout(
             winner_items,
             champion=champion,
             kit=kit,
@@ -1490,16 +1943,70 @@ def optimize_champion_build(
             keystone=ks_obj,
             collect_events=True,
         )
-        update_fields: dict[str, object] = {"rank": idx}
+        hydrated = base_hydrated
+        # Co-simulate boot enchantments when boots are equipped and affordable under max_gold
+        if (
+            cfg.include_enchantment
+            and enchant_pool
+            and any(i.is_boots for i in winner_items)
+            and not any(i.is_enchantment for i in winner_items)
+        ):
+            best_ench_rec: BuildRecommendation | None = None
+            base_gold = sum(i.cost for i in winner_items)
+            for ench in enchant_pool:
+                if cfg.max_gold is not None and (base_gold + ench.cost) > cfg.max_gold:
+                    continue
+                total_evaluated += 1
+                trial_ench = _evaluate_loadout(
+                    [*winner_items, ench],
+                    champion=champion,
+                    kit=kit,
+                    steps=steps,
+                    level=level,
+                    runes=winner_runes,
+                    ranks=skill_ranks,
+                    target=target_profile,
+                    sim_options=opts,
+                    config=cfg,
+                    keystone=ks_obj,
+                    collect_events=False,
+                )
+                if _passes_final_constraints(trial_ench, cfg) and trial_ench.score > (
+                    best_ench_rec.score if best_ench_rec is not None else base_hydrated.score + 1e-6
+                ):
+                    best_ench_rec = trial_ench
+            if best_ench_rec is not None:
+                best_ench_item = catalog_map[best_ench_rec.enchantment_id]  # type: ignore[index]
+                hydrated = _evaluate_loadout(
+                    [*winner_items, best_ench_item],
+                    champion=champion,
+                    kit=kit,
+                    steps=steps,
+                    level=level,
+                    runes=winner_runes,
+                    ranks=skill_ranks,
+                    target=target_profile,
+                    sim_options=opts,
+                    config=cfg,
+                    keystone=ks_obj,
+                    collect_events=True,
+                )
+
+        update_fields: dict[str, object] = {
+            "rank": idx,
+            "item_ids": [i.id for i in winner_items],
+            "item_names": [i.name for i in winner_items],
+        }
         if not hydrated.enchantment_id and rec_enchant_id:
             update_fields["enchantment_id"] = rec_enchant_id
             update_fields["enchantment_name"] = rec_enchant_name
         top_recs.append(hydrated.model_copy(update=update_fields))
     top_recs.sort(key=lambda r: r.score, reverse=True)
-    top_recs = [r.model_copy(update={"rank": i}) for i, r in enumerate(top_recs, start=1)]
+    top_recs = [r.model_copy(update={"rank": i}) for i, r in enumerate(top_recs[: cfg.top_k], start=1)]
 
     # Sample up to 60 top diverse builds for Damage vs. Survivability Pareto visualization
-    pareto_points = [
+    # and mark non-dominated builds via true Pareto dominance.
+    raw_pareto = [
         ParetoPoint(
             label=f"{rec.keystone_name + ' | ' if rec.keystone_name else ''}" + " + ".join(rec.item_names[:3]),
             item_ids=rec.item_ids,
@@ -1511,7 +2018,21 @@ def optimize_champion_build(
         )
         for rec in all_recs[:60]
     ]
+    frontier_keys = {
+        (p.label, p.total_damage, p.average_ehp)
+        for p in compute_pareto_frontier_points(raw_pareto, maximize=("total_damage", "average_ehp"))
+    }
+    pareto_points = [
+        pt.model_copy(update={"is_frontier": (pt.label, pt.total_damage, pt.average_ehp) in frontier_keys})
+        for pt in raw_pareto
+    ]
 
+    if progress_callback is not None:
+        progress_callback(
+            total_pages * 100,
+            total_pages * 100,
+            "Cancelled (returning best partial builds)" if was_cancelled else "Optimization complete",
+        )
     elapsed_ms = (time.perf_counter() - started) * 1000.0
     return OptimizationResult(
         objective=cfg.objective,
@@ -1522,6 +2043,8 @@ def optimize_champion_build(
         recommended_enchant_id=rec_enchant_id,
         recommended_enchant_name=rec_enchant_name,
         narrowed_note=narrowed_note,
+        cancelled=was_cancelled,
+        champion_context=champ_ctx,
     )
 
 

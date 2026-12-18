@@ -147,43 +147,43 @@ def _default_loadout_for_kit(champion_id: str, kit: ChampionKit) -> tuple[str, s
     if champion_id == "yone":
         return (
             "berserkers_greaves,blade_of_the_ruined_king,infinity_edge,mortal_reminder,immortal_shieldbow",
-            "lethal_tempo,brutal,legend_alacrity,coup_de_grace",
+            "lethal_tempo,brutal,legend_alacrity,coup_de_grace,sudden_impact",
             "E, AA, Q, AA, W, R, AA, Q, AA, E2",
         )
     if champion_id == "hwei":
         return (
             "boots_of_mana,ludens_echo,rabadons_deathcap,infinity_orb,void_staff",
-            "electrocute,scorch,transcendence,coup_de_grace",
+            "electrocute,scorch,transcendence,gathering_storm,coup_de_grace",
             "WE, EE, QQ, R, QW, AA",
         )
     arch = champion_archetype(kit)
     if kit_prefers_ap(kit) or arch in ("mage", "support"):
         return (
             "boots_of_mana,ludens_echo,rabadons_deathcap,infinity_orb,void_staff",
-            "electrocute,scorch,transcendence,coup_de_grace",
+            "electrocute,scorch,transcendence,gathering_storm,coup_de_grace",
             "Q, W, E, R, AA",
         )
     if arch == "marksman":
         return (
             "berserkers_greaves,yun_tal_wildarrows,infinity_edge,mortal_reminder,blade_of_the_ruined_king",
-            "lethal_tempo,brutal,legend_alacrity,coup_de_grace",
+            "lethal_tempo,brutal,legend_alacrity,coup_de_grace,eyeball_collector",
             "AA, Q, AA, W, AA, E, AA, R",
         )
     if arch == "assassin":
         return (
             "boots_of_dynamism,youmuus_ghostblade,duskblade_of_draktharr,seryldas_grudge,edge_of_night",
-            "electrocute,sudden_impact,eyeball_collector,coup_de_grace",
+            "electrocute,sudden_impact,eyeball_collector,chain_assault,coup_de_grace",
             "E, Q, AA, W, R, AA",
         )
     if arch == "tank":
         return (
             "plated_steelcaps,sunfire_aegis,heartsteel,amaranth_twinguard,thornmail",
-            "conqueror,brutal,giant_slayer,coup_de_grace",
+            "grasp_of_the_undying,unshakeable,perseverance,overgrowth,triumph",
             "Q, AA, W, E, AA, R",
         )
     return (
         "berserkers_greaves,trinity_force,steraks_gage,blade_of_the_ruined_king,deaths_dance",
-        "conqueror,brutal,legend_alacrity,coup_de_grace",
+        "conqueror,brutal,legend_alacrity,coup_de_grace,sudden_impact",
         "Q, AA, E, AA, W, R, AA",
     )
 

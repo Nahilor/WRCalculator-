@@ -176,6 +176,11 @@ def analyze_enemy_champion(
         else any(ab.applies_cc for ab in (kit.q, kit.w, kit.e, kit.r))
     )
 
+    has_heal = champion.id in _HEAVY_HEAL_CHAMPIONS
+    has_shield = champion.id in _HEAVY_SHIELD_CHAMPIONS
+    enemy_hps = round(55.0 * item_scale, 1) if has_heal else 0.0
+    enemy_shield = round(260.0 * item_scale, 1) if has_shield else 0.0
+
     return EnemyChampionAnalysis(
         champion_id=champion.id,
         champion_name=champion.name,
@@ -184,8 +189,8 @@ def analyze_enemy_champion(
         physical_share=phys_share,
         magical_share=mag_share,
         is_tank=(arch == "tank" or max_hp >= 3100.0),
-        has_heavy_healing=(champion.id in _HEAVY_HEAL_CHAMPIONS),
-        has_heavy_shields=(champion.id in _HEAVY_SHIELD_CHAMPIONS),
+        has_heavy_healing=has_heal,
+        has_heavy_shields=has_shield,
         has_heavy_cc=has_cc,
         priority_weight=priority_weight,
         target_profile=TargetProfile(
@@ -193,6 +198,9 @@ def analyze_enemy_champion(
             armor=armor,
             magic_resist=mr,
             bonus_hp=bonus_hp,
+            enemy_heal_per_sec=enemy_hps,
+            enemy_shield_amount=enemy_shield,
+            enemy_shield_cooldown=10.0,
         ),
     )
 

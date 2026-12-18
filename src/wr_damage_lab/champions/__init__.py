@@ -51,6 +51,15 @@ from wr_damage_lab.champions.kit_types import (
     is_yone_kit,
     is_yone_stats,
 )
+from wr_damage_lab.champions.mechanic_registry import (
+    MECHANICS,
+    ChampionMechanic,
+    MechanicContext,
+    NoSpecialMechanic,
+    mechanic_for_champion,
+    register_champion_mechanic,
+)
+import wr_damage_lab.champions.mechanic_plugins as _mechanic_plugins  # noqa: F401
 from wr_damage_lab.champions.yone import (
     TargetProfile,
     YoneCalculator,
@@ -116,4 +125,10 @@ __all__ = [
     "is_hwei_stats",
     "is_yone_kit",
     "is_yone_stats",
+    "MECHANICS",
+    "ChampionMechanic",
+    "MechanicContext",
+    "NoSpecialMechanic",
+    "mechanic_for_champion",
+    "register_champion_mechanic",
 ]

@@ -2,6 +2,7 @@
 
 import html
 
+import pandas as pd
 import streamlit as st
 
 from wr_damage_lab.champions import (
@@ -29,12 +30,22 @@ from wr_damage_lab.data_loader import (
     load_all_kits,
     load_game_database,
 )
+from wr_damage_lab.database import BuildLabRepository, SavedBuildRecord
 from wr_damage_lab.engine import CritMode
-from wr_damage_lab.models import BuildValidationError, ItemDefinition, RuneDefinition, RuneSlot
+from wr_damage_lab.models import (
+    BuildValidationError,
+    ItemDefinition,
+    RuneDefinition,
+    RuneSlot,
+    can_add_rune,
+    classify_rune_page_slots,
+    validate_build_runes,
+)
 from wr_damage_lab.optimizer import (
     PRESET_ENEMY_COMPS,
     BuildProgressionResult,
     ChampionLeaderboardResult,
+    CustomObjectiveWeights,
     OptimizationObjective,
     OptimizationResult,
     WeightedTarget,
@@ -43,6 +54,17 @@ from wr_damage_lab.optimizer import (
     kit_prefers_ap,
 )
 from wr_damage_lab.simulator import ComboSimulationResult, SimulationOptions
+from wr_damage_lab.ui.charts import (
+    build_comparison_figure,
+    cumulative_damage_timeline_figure,
+    damage_by_action_bar_figure,
+    damage_type_donut_figure,
+    leaderboard_bar_figure,
+    monte_carlo_distribution_figure,
+    multi_scenario_comparison_figure,
+    pareto_frontier_figure,
+    resistance_curve_figure,
+)
 from wr_damage_lab.ui.helpers import (
     BULK_EXCLUDE_GROUPS,
     CHAMPION_STARTER_LOADOUTS,
@@ -62,6 +84,7 @@ from wr_damage_lab.ui.helpers import (
     format_stat_badges,
     get_icon_data_uri,
     leaderboard_dataframe,
+    multi_scenario_dataframe,
     optimization_results_dataframe,
     pareto_dataframe,
     parse_query_params_build,
@@ -70,6 +93,8 @@ from wr_damage_lab.ui.helpers import (
     resolve_bulk_excluded_item_ids,
     run_practice_tool_benchmarks,
     run_ui_leaderboard,
+    run_ui_monte_carlo,
+    run_ui_multi_scenario,
     run_ui_optimization,
     run_ui_progression,
     run_ui_simulation,
@@ -231,6 +256,11 @@ def _sanitize_session_state() -> None:
             st.session_state["pinned_build_a"] = None
 
 
+@st.cache_resource
+def _get_repository() -> BuildLabRepository:
+    return BuildLabRepository()
+
+
 def _apply_starter_loadout(champion_id: str, kit: ChampionKit) -> None:
     starter = starter_loadout_for_champion(champion_id, kit)
     st.session_state.champion_id = champion_id
@@ -266,6 +296,7 @@ def _init_state() -> None:
         "target_armor": 100.0,
         "target_mr": 60.0,
         "target_bonus_hp": 500.0,
+        "target_grievous_wounds": 0.0,
         "lab_sim_mode": "Fixed Combo",
         "lab_fight_window": 5.0,
         "lab_include_e": True,
@@ -634,8 +665,23 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
         for slot_idx in range(5):
             if slot_idx < len(core_ids):
                 item = db.get_item(core_ids[slot_idx])
-                c_card, c_btn = st.columns([5, 1])
+                c_card, c_up, c_dn, c_btn = st.columns([4.4, 0.55, 0.55, 0.65])
                 c_card.markdown(_render_item_card_html(item, compact=True), unsafe_allow_html=True)
+                if c_up.button("↑", key=f"up_core_{slot_idx}", disabled=(slot_idx == 0), help="Move item earlier"):
+                    updated = list(st.session_state.core_item_ids)
+                    updated[slot_idx - 1], updated[slot_idx] = updated[slot_idx], updated[slot_idx - 1]
+                    st.session_state.core_item_ids = updated
+                    st.rerun()
+                if c_dn.button(
+                    "↓",
+                    key=f"dn_core_{slot_idx}",
+                    disabled=(slot_idx >= len(core_ids) - 1),
+                    help="Move item later",
+                ):
+                    updated = list(st.session_state.core_item_ids)
+                    updated[slot_idx + 1], updated[slot_idx] = updated[slot_idx], updated[slot_idx + 1]
+                    st.session_state.core_item_ids = updated
+                    st.rerun()
                 if c_btn.button("✕", key=f"rm_core_{slot_idx}", help=f"Remove {item.name}"):
                     updated = list(st.session_state.core_item_ids)
                     updated.pop(slot_idx)
@@ -647,19 +693,51 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
                     unsafe_allow_html=True,
                 )
 
-        st.subheader("Equipped Runes")
+        st.subheader("Equipped Runes (1 Keystone + 3 Primary + 1 Secondary)")
         active_rune_ids = (
             [st.session_state.keystone_id] if st.session_state.keystone_id else []
         ) + list(st.session_state.minor_rune_ids)
-        if active_rune_ids:
-            rune_cols = st.columns(min(5, len(active_rune_ids)))
-            for idx, r_id in enumerate(active_rune_ids):
-                rune = db.get_rune(r_id)
+        active_rune_objs = db.get_runes(active_rune_ids) if active_rune_ids else []
+        rune_page_info = classify_rune_page_slots(active_rune_objs)
+        ks_equipped: RuneDefinition | None = rune_page_info["keystone"]  # type: ignore[assignment]
+        prim_tree: RuneSlot | None = rune_page_info["primary_tree"]  # type: ignore[assignment]
+        sec_tree: RuneSlot | None = rune_page_info["secondary_tree"]  # type: ignore[assignment]
+        prim_runes: list[RuneDefinition] = rune_page_info["primary_runes"]  # type: ignore[assignment]
+        sec_runes: list[RuneDefinition] = rune_page_info["secondary_runes"]  # type: ignore[assignment]
+        try:
+            validate_build_runes(active_rune_objs)
+        except BuildValidationError as exc:
+            st.warning(str(exc))
+
+        if active_rune_objs:
+            ordered_display: list[tuple[str, RuneDefinition]] = []
+            if ks_equipped is not None:
+                ordered_display.append(("Keystone", ks_equipped))
+            for r in prim_runes:
+                ordered_display.append((f"Primary • {r.slot.value.capitalize()}", r))
+            for r in sec_runes:
+                ordered_display.append((f"Secondary • {r.slot.value.capitalize()}", r))
+            rune_cols = st.columns(len(ordered_display))
+            for idx, (slot_tag, rune) in enumerate(ordered_display):
                 uri = get_icon_data_uri("runes", rune.id)
                 with rune_cols[idx]:
                     if uri:
                         st.image(uri, width=42)
-                    st.caption(rune.name)
+                    st.caption(f"**{rune.name}**\n{slot_tag}")
+                    if st.button("✕", key=f"eq_rm_rune_{rune.id}", help=f"Remove {rune.name}"):
+                        if rune.slot == RuneSlot.KEYSTONE:
+                            st.session_state.keystone_id = None
+                        else:
+                            st.session_state.minor_rune_ids = [
+                                rid for rid in st.session_state.minor_rune_ids if rid != rune.id
+                            ]
+                        st.rerun()
+            prim_lbl = f"{prim_tree.value.capitalize()} ({len(prim_runes)}/3)" if prim_tree else "Primary (0/3)"
+            sec_lbl = f"{sec_tree.value.capitalize()} ({len(sec_runes)}/1)" if sec_tree else "Secondary (0/1 different tree)"
+            if rune_page_info["is_complete"]:
+                st.caption(f"Legal 1+3+1 Rune Page • Keystone + {prim_lbl} + {sec_lbl}")
+            else:
+                st.caption(f"Incomplete Page • Keystone {'1/1' if ks_equipped else '0/1'} • {prim_lbl} • {sec_lbl}")
         else:
             st.caption("No runes selected.")
 
@@ -681,7 +759,7 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
             st.session_state.target_bonus_hp = vals["bonus_hp"]
             st.rerun()
 
-        t1, t2, t3, t4 = st.columns(4)
+        t1, t2, t3, t4, t5 = st.columns(5)
         st.session_state.target_max_hp = float(
             t1.number_input("Max HP", min_value=100.0, max_value=15000.0, value=float(st.session_state.target_max_hp), step=100.0)
         )
@@ -693,6 +771,17 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
         )
         st.session_state.target_bonus_hp = float(
             t4.number_input("Bonus HP", min_value=0.0, max_value=10000.0, value=float(st.session_state.target_bonus_hp), step=100.0)
+        )
+        st.session_state.target_grievous_wounds = float(
+            t5.selectbox(
+                "Anti-Heal (GW)",
+                options=[0.0, 0.40, 0.60],
+                format_func=lambda v: f"{int(round(v * 100))}%",
+                index=[0.0, 0.40, 0.60].index(
+                    min([0.0, 0.40, 0.60], key=lambda v: abs(v - float(st.session_state.target_grievous_wounds)))
+                ),
+                help="Enemy Grievous Wounds anti-heal applied against self-sustain.",
+            )
         )
 
     with right_col:
@@ -789,8 +878,25 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
                             st.rerun()
 
         with rune_tab:
+            current_rune_ids = (
+                [st.session_state.keystone_id] if st.session_state.keystone_id else []
+            ) + list(st.session_state.minor_rune_ids)
+            current_runes = db.get_runes(current_rune_ids) if current_rune_ids else []
+            page_status = classify_rune_page_slots(current_runes)
+            p_tree: RuneSlot | None = page_status["primary_tree"]  # type: ignore[assignment]
+            s_tree: RuneSlot | None = page_status["secondary_tree"]  # type: ignore[assignment]
+            p_cnt = len(page_status["primary_runes"])  # type: ignore[arg-type]
+            s_cnt = len(page_status["secondary_runes"])  # type: ignore[arg-type]
+            ks_txt = db.get_rune(st.session_state.keystone_id).name if st.session_state.keystone_id else "None"
+            p_txt = f"{p_tree.value.capitalize()} ({p_cnt}/3)" if p_tree else "Unchosen (0/3)"
+            s_txt = f"{s_tree.value.capitalize()} ({s_cnt}/1)" if s_tree else "Different tree (0/1)"
+            st.caption(
+                f"Wild Rift Rule: **1 Keystone** + **3 Primary** (same characteristic) + **1 Secondary** (different characteristic).  \n"
+                f"Active: Keystone **{ks_txt}** • Primary **{p_txt}** • Secondary **{s_txt}**"
+            )
+
             path_filter = st.selectbox(
-                "Rune Path",
+                "Rune Characteristic",
                 options=["keystone", "precision", "domination", "resolve", "sorcery", "inspiration"],
                 format_func=lambda s: s.capitalize(),
             )
@@ -807,12 +913,22 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
                             if is_ks
                             else rune.id in st.session_state.minor_rune_ids
                         )
-                        minor_full = (not is_ks) and (not selected) and len(st.session_state.minor_rune_ids) >= 4
-                        label = "Selected (Click to Remove)" if selected else ("Max 4 Minor" if minor_full else "Select")
+                        if selected:
+                            allowed = True
+                            block_reason = None
+                            label = "Selected (Click to Remove)"
+                        elif is_ks:
+                            allowed = True
+                            block_reason = None
+                            label = "Swap Keystone" if st.session_state.keystone_id else "Select Keystone"
+                        else:
+                            allowed, block_reason = can_add_rune(current_runes, rune)
+                            label = "Select" if allowed else (block_reason or "Restricted")
+
                         if st.button(
                             label,
                             key=f"rune_btn_{rune.id}",
-                            disabled=minor_full,
+                            disabled=not allowed,
                             use_container_width=True,
                         ):
                             if is_ks:
@@ -821,7 +937,7 @@ def _render_loadout_and_shop(db: GameDatabase, *, prefers_ap: bool = False) -> N
                                 minors = list(st.session_state.minor_rune_ids)
                                 if selected:
                                     minors.remove(rune.id)
-                                else:
+                                elif can_add_rune(current_runes, rune)[0]:
                                     minors.append(rune.id)
                                 st.session_state.minor_rune_ids = minors
                             st.rerun()
@@ -964,6 +1080,8 @@ def _render_combo_builder_and_results(
     if cmp1.button("Pin Current as Build A", use_container_width=True):
         st.session_state.pinned_build_a = {
             "items": [db.get_item(iid).name for iid in item_ids],
+            "item_ids": list(item_ids),
+            "rune_ids": list(rune_ids),
             "total_damage": sim_result.totals.total,
             "dps": sim_result.dps,
             "cost": sim_result.total_gold_cost,
@@ -1022,13 +1140,105 @@ def _render_combo_builder_and_results(
         unsafe_allow_html=True,
     )
 
+    s1, s2, s3, s4 = st.columns(4)
+    s1.metric("Healing Done", f"{sim_result.healing_done:,.1f}")
+    s2.metric("Shielding Done", f"{sim_result.shielding_done:,.1f}")
+    s3.metric("DoT / Tick Damage", f"{sim_result.dot_damage:,.1f}")
+    s4.metric(
+        "Mana Spent / Left",
+        f"{sim_result.mana_spent:,.0f} / {sim_result.mana_remaining:,.0f}"
+        if sim_result.mana_spent > 0 or sim_result.mana_remaining > 0
+        else "N/A",
+    )
+
+    timeline_df = simulation_timeline_dataframe(sim_result)
+    action_df = action_breakdown_dataframe(sim_result)
+
+    ch1, ch2 = st.columns([1.65, 1.0])
+    with ch1:
+        st.plotly_chart(cumulative_damage_timeline_figure(timeline_df), use_container_width=True)
+    with ch2:
+        st.plotly_chart(
+            damage_type_donut_figure(
+                sim_result.totals.physical,
+                sim_result.totals.magical,
+                sim_result.totals.true,
+            ),
+            use_container_width=True,
+        )
+
+    st.plotly_chart(damage_by_action_bar_figure(action_df), use_container_width=True)
+
     c_left, c_right = st.columns([1, 1.5])
     with c_left:
         st.markdown("**Damage by Ability**")
-        st.dataframe(action_breakdown_dataframe(sim_result), hide_index=True, use_container_width=True)
+        st.dataframe(action_df, hide_index=True, use_container_width=True)
     with c_right:
         st.markdown("**Chronological Hit-by-Hit Timeline**")
-        st.dataframe(simulation_timeline_dataframe(sim_result), hide_index=True, use_container_width=True)
+        st.dataframe(timeline_df, hide_index=True, use_container_width=True)
+
+    with st.expander("Monte Carlo Stochastic Crit Simulation & Multi-Scenario Benchmark", expanded=False):
+        mc_col, ms_col = st.columns(2)
+        with mc_col:
+            mc_trials = int(st.slider("Monte Carlo Trials", min_value=50, max_value=500, value=150, step=50, key="mc_trials"))
+            if st.button("Run Monte Carlo Simulation", key="run_mc_btn", use_container_width=True):
+                mc_res = run_ui_monte_carlo(
+                    db,
+                    kit,
+                    champion_id=champion_id,
+                    level=level,
+                    item_ids=item_ids,
+                    rune_ids=rune_ids,
+                    combo_text=combo_text,
+                    ranks=ranks,
+                    target=target,
+                    options=sim_options,
+                    trials=mc_trials,
+                    fight_duration_seconds=fight_duration,
+                    include_e=include_e,
+                    include_r=include_r,
+                )
+                st.session_state["last_mc_result"] = mc_res
+            mc_res = st.session_state.get("last_mc_result")
+            if mc_res is not None:
+                m_a, m_b, m_c, m_d = st.columns(4)
+                m_a.metric("Mean Damage", f"{mc_res.mean_damage:,.1f}", f"EV {mc_res.deterministic_damage:,.1f}")
+                m_b.metric("Std Dev", f"{mc_res.std_damage:,.1f}")
+                m_c.metric("P10 / P90", f"{mc_res.p10_damage:,.0f} / {mc_res.p90_damage:,.0f}")
+                m_d.metric("Kill Probability", f"{mc_res.kill_probability * 100:.1f}%")
+                st.plotly_chart(
+                    monte_carlo_distribution_figure(
+                        mc_res.damage_samples,
+                        p10=mc_res.p10_damage,
+                        p50=mc_res.p50_damage,
+                        p90=mc_res.p90_damage,
+                        deterministic=mc_res.deterministic_damage,
+                    ),
+                    use_container_width=True,
+                )
+        with ms_col:
+            st.caption("Evaluate current build simultaneously vs. Squishy, Bruiser, Tank & 60% Grievous Wounds.")
+            if st.button("Run Multi-Scenario Stress Test", key="run_ms_btn", use_container_width=True):
+                ms_res = run_ui_multi_scenario(
+                    db,
+                    kit,
+                    champion_id=champion_id,
+                    level=level,
+                    item_ids=item_ids,
+                    rune_ids=rune_ids,
+                    combo_text=combo_text,
+                    ranks=ranks,
+                    options=sim_options,
+                    fight_duration_seconds=fight_duration,
+                    include_e=include_e,
+                    include_r=include_r,
+                )
+                st.session_state["last_ms_result"] = ms_res
+            ms_res = st.session_state.get("last_ms_result")
+            if ms_res is not None:
+                ms_df = multi_scenario_dataframe(ms_res)
+                st.dataframe(ms_df, hide_index=True, use_container_width=True)
+                st.plotly_chart(multi_scenario_comparison_figure(ms_df), use_container_width=True)
 
 
 def _render_optimizer_tab(
@@ -1091,6 +1301,31 @@ def _render_optimizer_tab(
         require_100_crit = oc4.checkbox("Require 100% Crit", value=False)
     optimize_keystones = oc5.checkbox("Co-Optimize Keystones", value=False)
     optimize_minor_runes = oc5.checkbox("Co-Optimize Minor Runes (3+1)", value=False)
+
+    custom_weights: CustomObjectiveWeights | None = None
+    if objective_str == OptimizationObjective.CUSTOM_WEIGHTED.value:
+        with st.container():
+            st.caption("Custom Objective Weights (0 = ignore, higher = prioritize)")
+            cw1, cw2, cw3, cw4 = st.columns(4)
+            w_dmg = float(cw1.slider("Damage", 0.0, 3.0, 1.0, 0.1, key="cw_dmg"))
+            w_dps = float(cw2.slider("DPS", 0.0, 3.0, 0.5, 0.1, key="cw_dps"))
+            w_ehp = float(cw3.slider("Survivability (EHP)", 0.0, 3.0, 0.3, 0.1, key="cw_ehp"))
+            w_sus = float(cw4.slider("Sustain / Vamp", 0.0, 3.0, 0.2, 0.1, key="cw_sus"))
+            cw5, cw6, cw7, cw8 = st.columns(4)
+            w_ah = float(cw5.slider("Ability Haste", 0.0, 3.0, 0.2, 0.1, key="cw_ah"))
+            w_crit = float(cw6.slider("Critical Strike", 0.0, 3.0, 0.0, 0.1, key="cw_crit"))
+            w_pen = float(cw7.slider("Armor / Magic Pen", 0.0, 3.0, 0.2, 0.1, key="cw_pen"))
+            w_gold = float(cw8.slider("Gold Efficiency", 0.0, 3.0, 0.0, 0.1, key="cw_gold"))
+            custom_weights = CustomObjectiveWeights(
+                damage_weight=w_dmg,
+                dps_weight=w_dps,
+                ehp_weight=w_ehp,
+                sustain_weight=w_sus,
+                haste_weight=w_ah,
+                crit_weight=w_crit,
+                penetration_weight=w_pen,
+                gold_efficiency_weight=w_gold,
+            )
 
     # Enemy Mode: Single Dummy, Specific Enemy Champion, 5-Champ Enemy Team Comp, or Role Weights
     target_mode = st.radio(
@@ -1289,6 +1524,8 @@ def _render_optimizer_tab(
             format_func=lambda t: {"tier2": "Tier 2 Boots", "tier3": "Tier 3 Boots (10:00+)", "all": "Any Boots"}[t],
         )
         min_phys_ehp = float(ec1.number_input("Min Physical EHP", min_value=0.0, max_value=20000.0, value=0.0, step=500.0))
+        min_mag_ehp = float(ec1.number_input("Min Magical EHP", min_value=0.0, max_value=20000.0, value=0.0, step=500.0))
+        min_ah = float(ec1.number_input("Min Ability Haste", min_value=0.0, max_value=150.0, value=0.0, step=10.0))
         surv_weight = float(ec1.slider("Survivability Weight", min_value=0.0, max_value=1.0, value=0.0, step=0.05, help="Blends Avg EHP into the build score (e.g. 0.25 balances damage & tankiness)."))
         use_budget = ec2.checkbox("Enforce Gold Budget", value=False)
         max_gold = (
@@ -1302,6 +1539,7 @@ def _render_optimizer_tab(
             if search_mode == "Beam Search (Fast)"
             else None
         )
+        local_passes = int(ec3.slider("Local Refinement Passes", min_value=1, max_value=3, value=1))
         top_k = int(ec3.slider("Builds to Show", min_value=1, max_value=10, value=5))
         scale_prog_target = ec3.checkbox(
             "Scale Target by Level (Buy Order)",
@@ -1366,49 +1604,77 @@ def _render_optimizer_tab(
         f"({len(excluded_ids)} excluded via filters)"
     )
 
-    b1, b2 = st.columns([2, 1])
+    b1, b2, b3 = st.columns([1.8, 1.0, 0.7])
+    if b3.button("Cancel Run", key="opt_cancel_btn", use_container_width=True):
+        st.session_state["opt_cancel_requested"] = True
+
     if b1.button("Find Best Builds", type="primary", use_container_width=True):
+        st.session_state["opt_cancel_requested"] = False
+        progress_bar = st.progress(0.0, text="Starting build optimization...")
+
+        def _ui_progress(done: int, total: int, msg: str) -> None:
+            frac = min(1.0, max(0.0, done / max(1, total)))
+            progress_bar.progress(frac, text=msg)
+
         try:
-            with st.spinner("Optimizing builds (+ 1-swap refinement)..."):
-                opt_result = run_ui_optimization(
-                    db,
-                    kit,
-                    champion_id=champion_id,
-                    level=level,
-                    rune_ids=rune_ids,
-                    combo_text=combo_text,
-                    ranks=ranks,
-                    target=opt_target,
-                    options=sim_options,
-                    objective=OptimizationObjective(objective_str),
-                    num_core_items=num_core,
-                    include_boots=include_boots,
-                    fixed_item_ids=fixed_ids,
-                    excluded_item_ids=excluded_ids,
-                    candidate_item_ids=candidate_ids,
-                    max_gold=max_gold,
-                    min_effective_crit_chance=1.0 if require_100_crit else 0.0,
-                    min_physical_ehp=min_phys_ehp,
-                    survivability_weight=surv_weight,
-                    physical_threat_share=phys_threat,
-                    magical_threat_share=mag_threat,
-                    enemy_heal_threat_count=heal_threat_count,
-                    enemy_shield_threat_count=shield_threat_count,
-                    champion_focus_id=champion_focus_id,
-                    fight_duration_seconds=fight_duration,
-                    include_e=include_e,
-                    include_r=include_r,
-                    target_weights=target_weights,
-                    optimize_keystones=optimize_keystones,
-                    optimize_minor_runes=optimize_minor_runes,
-                    include_enchantment=True,
-                    enemy_incoming_dps=enemy_incoming_dps,
-                    enemy_damage_phys_share=phys_threat,
-                    top_k=top_k,
-                    beam_width=beam_width,
-                )
+            opt_result = run_ui_optimization(
+                db,
+                kit,
+                champion_id=champion_id,
+                level=level,
+                rune_ids=rune_ids,
+                combo_text=combo_text,
+                ranks=ranks,
+                target=opt_target,
+                options=sim_options,
+                objective=OptimizationObjective(objective_str),
+                num_core_items=num_core,
+                include_boots=include_boots,
+                fixed_item_ids=fixed_ids,
+                excluded_item_ids=excluded_ids,
+                candidate_item_ids=candidate_ids,
+                max_gold=max_gold,
+                min_effective_crit_chance=1.0 if require_100_crit else 0.0,
+                min_physical_ehp=min_phys_ehp,
+                min_magical_ehp=min_mag_ehp,
+                min_ability_haste=min_ah,
+                custom_weights=custom_weights,
+                local_search_iterations=local_passes,
+                survivability_weight=surv_weight,
+                physical_threat_share=phys_threat,
+                magical_threat_share=mag_threat,
+                enemy_heal_threat_count=heal_threat_count,
+                enemy_shield_threat_count=shield_threat_count,
+                champion_focus_id=champion_focus_id,
+                fight_duration_seconds=fight_duration,
+                include_e=include_e,
+                include_r=include_r,
+                target_weights=target_weights,
+                optimize_keystones=optimize_keystones,
+                optimize_minor_runes=optimize_minor_runes,
+                include_enchantment=True,
+                enemy_incoming_dps=enemy_incoming_dps,
+                enemy_damage_phys_share=phys_threat,
+                top_k=top_k,
+                beam_width=beam_width,
+                progress_callback=_ui_progress,
+                cancel_check=lambda: bool(st.session_state.get("opt_cancel_requested", False)),
+            )
+            progress_bar.empty()
             st.session_state["last_opt_result"] = opt_result
+            if opt_result.recommendations:
+                top_r = opt_result.recommendations[0]
+                _get_repository().record_analysis(
+                    entry_type="optimization",
+                    champion_id=champion_id,
+                    objective=objective_str,
+                    summary=f"{db.get_champion(champion_id).name}: {top_r.simulation.totals.total:,.0f} Dmg ({top_r.simulation.dps:,.0f} DPS) — {', '.join(top_r.item_names[:3])}...",
+                    best_score=top_r.score,
+                    best_dps=top_r.simulation.dps,
+                    payload={"item_ids": top_r.item_ids, "keystone_id": top_r.keystone_id},
+                )
         except (BuildValidationError, ValueError, KeyError) as exc:
+            progress_bar.empty()
             st.error(f"Optimizer error: {exc}")
 
     if b2.button("Compute 1→5 Buy Order", use_container_width=True):
@@ -1447,7 +1713,21 @@ def _render_optimizer_tab(
     prog_result = st.session_state.get("last_prog_result")
 
     if opt_result is not None:
-        st.success(f"Evaluated {opt_result.evaluated_builds} valid builds in {opt_result.elapsed_ms:.1f} ms")
+        if getattr(opt_result, "cancelled", False):
+            st.warning(f"Optimization cancelled after {opt_result.evaluated_builds} builds ({opt_result.elapsed_ms:.1f} ms) — showing best partial builds.")
+        else:
+            st.success(f"Evaluated {opt_result.evaluated_builds} valid builds in {opt_result.elapsed_ms:.1f} ms")
+        champ_ctx = getattr(opt_result, "champion_context", None)
+        if champ_ctx is not None and getattr(champ_ctx, "top_axes", None):
+            top_lbls = " • ".join(f"{ax.replace('_', ' ').title()}: {val:.2f}" for ax, val in champ_ctx.top_axes[:4] if val > 0.05)
+            flags = []
+            if getattr(champ_ctx, "q_cd_scales_with_as", False):
+                flags.append("Q CD scales with AS")
+            if getattr(champ_ctx, "has_crit_conversion", False):
+                flags.append("Passive Crit Conversion")
+            flag_str = f" | Mechanics: {', '.join(flags)}" if flags else ""
+            if top_lbls:
+                st.caption(f"Simulated Champion Sensitivity Profile — **{top_lbls}**{flag_str}")
         if opt_result.narrowed_note:
             st.caption(opt_result.narrowed_note)
         if not opt_result.recommendations:
@@ -1543,8 +1823,8 @@ def _render_optimizer_tab(
             with res_tab2:
                 p_df = pareto_dataframe(opt_result)
                 if not p_df.empty:
-                    st.caption("Higher & further right = both higher damage and higher survivability (Average EHP).")
-                    st.scatter_chart(p_df, x="Average EHP", y="Total Damage", size="Gold")
+                    st.caption("Gold diamonds = True non-dominated Pareto frontier builds (no other build beats them on BOTH Damage and Average EHP).")
+                    st.plotly_chart(pareto_frontier_figure(p_df), use_container_width=True)
                     st.dataframe(p_df, hide_index=True, use_container_width=True)
 
             with res_tab3:
@@ -1683,9 +1963,244 @@ def _render_leaderboard_tab(
 
     lb_df = leaderboard_dataframe(lb_result)
     chart_metric = "DPS" if lb_result.objective == OptimizationObjective.DPS else "Total Damage"
-    chart_df = lb_df.head(15).set_index("Champion")[[chart_metric]]
-    st.bar_chart(chart_df)
+    st.plotly_chart(leaderboard_bar_figure(lb_df, metric=chart_metric), use_container_width=True)
     st.dataframe(lb_df, hide_index=True, use_container_width=True)
+
+
+def _render_dashboard_tab(
+    db: GameDatabase,
+    kits: dict[str, ChampionKit],
+    repo: BuildLabRepository,
+    *,
+    champion_id: str,
+    level: int,
+    active_item_ids: list[str],
+    active_rune_ids: list[str],
+    sim_strip=None,
+    eff_snapshot=None,
+) -> None:
+    """Render Build Lab Dashboard showing saved SQLite builds, recent champions, and opt history."""
+    d1, d2, d3, d4 = st.columns(4)
+    saved_builds = repo.list_saved_builds(limit=25)
+    recent_champs = repo.list_recent_champions(limit=8)
+    recent_opts = repo.list_recent_optimizations(limit=8)
+    d1.metric("Active Patch", db.metadata.patch_version)
+    d2.metric("Catalog Coverage", f"{len(db.champions)} Champs / {len(db.items)} Items")
+    d3.metric("Saved Builds (SQLite)", str(len(saved_builds)))
+    d4.metric("Recent Optimizations", str(len(recent_opts)))
+
+    with st.expander("Save Current Loadout to Build Library (SQLite)", expanded=False):
+        s_col1, s_col2, s_col3 = st.columns([1.4, 2.0, 0.9])
+        default_name = f"{db.get_champion(champion_id).name} Lvl {level} Build"
+        save_name = s_col1.text_input("Build Name", value=default_name, key="dash_save_build_name")
+        save_notes = s_col2.text_input("Notes (Optional)", placeholder="e.g. Anti-tank / 100% Crit", key="dash_save_notes")
+        if s_col3.button("Save Build", key="dash_save_btn", use_container_width=True):
+            phys_ehp = mag_ehp = 0.0
+            if eff_snapshot is not None:
+                phys_ehp, mag_ehp = compute_ehp_snapshot(
+                    eff_snapshot, active_item_ids, level, sim=sim_strip, rune_ids=active_rune_ids
+                )
+            repo.save_build(
+                SavedBuildRecord(
+                    name=save_name.strip() or default_name,
+                    champion_id=champion_id,
+                    patch_version=db.metadata.patch_version,
+                    level=level,
+                    boots_id=st.session_state.boots_id,
+                    enchantment_id=st.session_state.get("enchantment_id"),
+                    core_item_ids=list(st.session_state.core_item_ids),
+                    keystone_id=st.session_state.keystone_id,
+                    minor_rune_ids=list(st.session_state.minor_rune_ids),
+                    combo_tokens=list(st.session_state.combo_tokens),
+                    total_damage=round(sim_strip.totals.total, 1) if sim_strip is not None else 0.0,
+                    dps=round(sim_strip.dps, 1) if sim_strip is not None else 0.0,
+                    average_ehp=round(0.5 * (phys_ehp + mag_ehp), 1),
+                    total_gold_cost=sum(db.get_item(iid).cost for iid in active_item_ids if iid in db.items),
+                    notes=save_notes.strip(),
+                )
+            )
+            st.success(f"Saved **{save_name.strip() or default_name}** to SQLite!")
+            st.rerun()
+
+    left_d, right_d = st.columns([1.3, 1.0], gap="large")
+    with left_d:
+        st.subheader("Saved Builds Library")
+        if not saved_builds:
+            st.info("No saved builds yet. Save your active build above to revisit or compare it anytime.")
+        else:
+            for sb in saved_builds:
+                sb_items = [sb.boots_id] if sb.boots_id else []
+                if sb.enchantment_id:
+                    sb_items.append(sb.enchantment_id)
+                sb_items.extend(sb.core_item_ids)
+                icons = "".join(_icon_img_tag("items", iid, size=32) for iid in sb_items if iid in db.items)
+                sb_c, sb_b1, sb_b2 = st.columns([4.2, 1.1, 0.7])
+                sb_c.markdown(
+                    _compact_html(
+                        f"""
+                    <div class="wr-card">
+                      <div style="font-weight:800; color:#F0B941;">{html.escape(sb.name)} — {html.escape(db.get_champion(sb.champion_id).name)} (Lvl {sb.level})</div>
+                      <div style="font-size:0.78rem; color:#9EB0CC; margin-bottom:4px;">
+                        Dmg {sb.total_damage:,.0f} • DPS {sb.dps:,.0f} • Avg EHP {sb.average_ehp:,.0f} • {sb.total_gold_cost:,}g • {html.escape(sb.created_at)}
+                      </div>
+                      <div style="display:flex; gap:5px; flex-wrap:wrap;">{icons}</div>
+                    </div>
+                    """
+                    ),
+                    unsafe_allow_html=True,
+                )
+                with sb_b1:
+                    st.write("")
+                    if st.button("Load Saved Build", key=f"load_saved_{sb.id}", use_container_width=True):
+                        st.session_state["_pending_updates"] = {
+                            "champion_id": sb.champion_id,
+                            "hero_champ_select": sb.champion_id,
+                            "hero_level": sb.level,
+                            "boots_id": sb.boots_id,
+                            "enchantment_id": sb.enchantment_id,
+                            "core_item_ids": list(sb.core_item_ids),
+                            "keystone_id": sb.keystone_id,
+                            "minor_rune_ids": list(sb.minor_rune_ids),
+                            "combo_tokens": list(sb.combo_tokens),
+                        }
+                        st.rerun()
+                with sb_b2:
+                    st.write("")
+                    if sb.id is not None and st.button("Del", key=f"del_saved_{sb.id}", use_container_width=True):
+                        repo.delete_build(sb.id)
+                        st.rerun()
+
+    with right_d:
+        st.subheader("Recently Analyzed Champions")
+        if not recent_champs:
+            st.caption("Select champions in the banner above to populate recent champion history.")
+        else:
+            for rc in recent_champs:
+                if rc.champion_id not in db.champions:
+                    continue
+                c_col1, c_col2 = st.columns([3.5, 1.2])
+                c_col1.markdown(
+                    f"**{db.get_champion(rc.champion_id).name}** — {html.escape(rc.summary)}  \n"
+                    f"<span style='font-size:0.75rem; color:#9EB0CC;'>{html.escape(rc.created_at)}</span>",
+                    unsafe_allow_html=True,
+                )
+                if c_col2.button("Inspect", key=f"dash_champ_{rc.id}_{rc.champion_id}", use_container_width=True):
+                    if rc.champion_id in kits:
+                        _apply_starter_loadout(rc.champion_id, kits[rc.champion_id])
+                        st.session_state["hero_champ_select"] = rc.champion_id
+                        st.rerun()
+
+        st.subheader("Recent Optimization Runs")
+        if not recent_opts:
+            st.caption("Run the Auto Build Optimizer to log top discovered builds here.")
+        else:
+            for ro in recent_opts:
+                st.caption(f"• {ro.summary} ({ro.created_at})")
+
+
+def _render_comparison_tab(
+    db: GameDatabase,
+    *,
+    sim_strip,
+    eff_snapshot,
+    active_item_ids: list[str],
+    active_rune_ids: list[str],
+    level: int,
+    kit: ChampionKit | None = None,
+    champion_id: str | None = None,
+    ranks: SkillRanks | None = None,
+    sim_options: SimulationOptions | None = None,
+) -> None:
+    """Render side-by-side Build A vs Build B comparison with Plotly visuals."""
+    st.subheader("Side-by-Side Build Comparison")
+    pinned = st.session_state.get("pinned_build_a")
+    if pinned is None:
+        st.info(
+            "Pin a baseline build using **Pin Current as Build A** in **Build & Combo Lab**, "
+            "then modify items/runes/enchantment to compare side-by-side metrics and Plotly charts here."
+        )
+        return
+    if sim_strip is None or eff_snapshot is None:
+        st.warning("Equip a valid build in Build & Combo Lab to compare against Pinned Build A.")
+        return
+
+    phys_b, mag_b = compute_ehp_snapshot(eff_snapshot, active_item_ids, level, sim=sim_strip, rune_ids=active_rune_ids)
+    cur_names = [db.get_item(iid).name for iid in active_item_ids if iid in db.items]
+    a_avg_ehp = 0.5 * (pinned["phys_ehp"] + pinned["mag_ehp"])
+    b_avg_ehp = 0.5 * (phys_b + mag_b)
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("**Build A (Pinned Baseline)**")
+        st.caption(", ".join(pinned["items"]))
+        st.metric("Total Damage", f"{pinned['total_damage']:,.1f}")
+        st.metric("DPS", f"{pinned['dps']:,.1f}")
+        st.metric("Average EHP", f"{a_avg_ehp:,.0f}")
+        st.metric("Gold Cost", f"{pinned['cost']:,}g")
+    with c2:
+        st.markdown("**Build B (Current Active Loadout)**")
+        st.caption(", ".join(cur_names))
+        st.metric("Total Damage", f"{sim_strip.totals.total:,.1f}", f"{sim_strip.totals.total - pinned['total_damage']:+.1f}")
+        st.metric("DPS", f"{sim_strip.dps:,.1f}", f"{sim_strip.dps - pinned['dps']:+.1f}")
+        st.metric("Average EHP", f"{b_avg_ehp:,.0f}", f"{b_avg_ehp - a_avg_ehp:+.0f}")
+        st.metric("Gold Cost", f"{sim_strip.total_gold_cost:,}g", f"{sim_strip.total_gold_cost - pinned['cost']:+d}g")
+
+    added = [n for n in cur_names if n not in pinned["items"]]
+    removed = [n for n in pinned["items"] if n not in cur_names]
+    if added or removed:
+        st.info(f"Item Diff — **Added**: {', '.join(added) or 'None'} | **Removed**: {', '.join(removed) or 'None'}")
+
+    chart_rows = [
+        {"Metric": "Total Damage", "Build": "Build A (Pinned)", "Value": pinned["total_damage"]},
+        {"Metric": "Total Damage", "Build": "Build B (Current)", "Value": sim_strip.totals.total},
+        {"Metric": "DPS", "Build": "Build A (Pinned)", "Value": pinned["dps"]},
+        {"Metric": "DPS", "Build": "Build B (Current)", "Value": sim_strip.dps},
+        {"Metric": "Avg EHP", "Build": "Build A (Pinned)", "Value": a_avg_ehp},
+        {"Metric": "Avg EHP", "Build": "Build B (Current)", "Value": b_avg_ehp},
+    ]
+    st.plotly_chart(build_comparison_figure(chart_rows), use_container_width=True)
+
+    if kit is not None and champion_id and ranks is not None and sim_options is not None and pinned.get("item_ids"):
+        combo_text = ", ".join(st.session_state.combo_tokens) if st.session_state.get("combo_tokens") else "R, Q, E, W, AA"
+        fight_dur = (
+            float(st.session_state.lab_fight_window)
+            if st.session_state.get("lab_sim_mode") == "Timed Fight (AS & CD Aware)"
+            else None
+        )
+        ms_a = run_ui_multi_scenario(
+            db,
+            kit,
+            champion_id=champion_id,
+            level=level,
+            item_ids=pinned["item_ids"],
+            rune_ids=pinned.get("rune_ids", active_rune_ids),
+            combo_text=combo_text,
+            ranks=ranks,
+            options=sim_options,
+            fight_duration_seconds=fight_dur,
+        )
+        ms_b = run_ui_multi_scenario(
+            db,
+            kit,
+            champion_id=champion_id,
+            level=level,
+            item_ids=active_item_ids,
+            rune_ids=active_rune_ids,
+            combo_text=combo_text,
+            ranks=ranks,
+            options=sim_options,
+            fight_duration_seconds=fight_dur,
+        )
+        df_cmp = pd.concat(
+            [
+                multi_scenario_dataframe(ms_a, build_label="Build A (Pinned)"),
+                multi_scenario_dataframe(ms_b, build_label="Build B (Current)"),
+            ],
+            ignore_index=True,
+        )
+        st.subheader("Multi-Scenario Stress Test: Build A vs. Build B")
+        st.plotly_chart(multi_scenario_comparison_figure(df_cmp), use_container_width=True)
+        st.dataframe(df_cmp, hide_index=True, use_container_width=True)
 
 
 def main() -> None:
@@ -1700,6 +2215,7 @@ def main() -> None:
     _sanitize_session_state()
 
     db, kits = _load_fresh_resources()
+    repo = _get_repository()
     if not st.session_state.get("query_params_loaded"):
         st.session_state.query_params_loaded = True
         qp_updates = parse_query_params_build({k: str(v) for k, v in st.query_params.items()}, db)
@@ -1723,6 +2239,13 @@ def main() -> None:
     champ = db.get_champion(champion_id)
     kit = kits[champion_id]
     prefers_ap = kit_prefers_ap(kit)
+    if st.session_state.get("_last_logged_champ") != champion_id:
+        st.session_state["_last_logged_champ"] = champion_id
+        repo.record_analysis(
+            entry_type="champion_view",
+            champion_id=champion_id,
+            summary=f"{champion_archetype(kit).capitalize()} • {'AP' if prefers_ap else 'AD'}",
+        )
 
     active_item_ids = (
         ([st.session_state.boots_id] if st.session_state.boots_id else [])
@@ -1742,6 +2265,7 @@ def main() -> None:
         armor=float(st.session_state.target_armor),
         magic_resist=float(st.session_state.target_mr),
         bonus_hp=float(st.session_state.target_bonus_hp),
+        grievous_wounds=float(st.session_state.target_grievous_wounds),
     )
     sim_options = SimulationOptions(
         crit_mode=crit_mode,
@@ -1805,14 +2329,29 @@ def main() -> None:
         st.error(f"Build validation error: {exc}")
         eff_snapshot = None
 
-    tab_lab, tab_opt, tab_lb, tab_ref = st.tabs(
+    tab_dash, tab_lab, tab_opt, tab_cmp, tab_lb, tab_ref = st.tabs(
         [
+            "Dashboard",
             "Build & Combo Lab",
             "Auto Build Optimizer",
+            "Build Comparison",
             "Strongest Champion Finder (All 144)",
             "Damage Curves & Patch Notes",
         ]
     )
+
+    with tab_dash:
+        _render_dashboard_tab(
+            db,
+            kits,
+            repo,
+            champion_id=champion_id,
+            level=level,
+            active_item_ids=active_item_ids,
+            active_rune_ids=active_rune_ids,
+            sim_strip=strip_sim,
+            eff_snapshot=eff_snapshot,
+        )
 
     with tab_lab:
         _render_loadout_and_shop(db, prefers_ap=prefers_ap)
@@ -1882,6 +2421,20 @@ def main() -> None:
             sim_options=sim_options,
         )
 
+    with tab_cmp:
+        _render_comparison_tab(
+            db,
+            sim_strip=strip_sim,
+            eff_snapshot=eff_snapshot,
+            active_item_ids=active_item_ids,
+            active_rune_ids=active_rune_ids,
+            level=level,
+            kit=kit,
+            champion_id=champion_id,
+            ranks=ranks,
+            sim_options=sim_options,
+        )
+
     with tab_lb:
         _render_leaderboard_tab(
             db,
@@ -1895,7 +2448,7 @@ def main() -> None:
         if eff_snapshot is not None:
             st.subheader("Single-Hit Damage vs. Target Resistance")
             curve_df = resistance_sweep_dataframe(eff_snapshot, crit_mode=crit_mode)
-            st.line_chart(curve_df)
+            st.plotly_chart(resistance_curve_figure(curve_df), use_container_width=True)
 
         st.subheader("Practice Tool & Formula Calibration Bench")
         bench_df = run_practice_tool_benchmarks(db, kits)

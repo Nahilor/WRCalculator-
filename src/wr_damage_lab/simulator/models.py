@@ -27,6 +27,7 @@ class ComboActionType(str, Enum):
     EW = "ew"
     EE = "ee"
     PASSIVE = "passive"
+    DOT_TICK = "dot_tick"
 
 
 class ComboStep(BaseModel):
@@ -81,3 +82,8 @@ class ComboSimulationResult(BaseModel):
     damage_type_shares: dict[str, float]
     breakdown_by_action: dict[str, DamageBreakdownTotals]
     events: list[DamageEvent]
+    healing_done: float = 0.0
+    shielding_done: float = 0.0
+    dot_damage: float = 0.0
+    mana_spent: float = 0.0
+    mana_remaining: float = 0.0

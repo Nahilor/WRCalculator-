@@ -1,6 +1,7 @@
 """Phase 4 (Champion #2): Chronological combo & timed-fight simulator for Hwei."""
 
 from collections.abc import Sequence
+import random
 
 from wr_damage_lab.champions import (
     HweiCalculator,
@@ -8,7 +9,7 @@ from wr_damage_lab.champions import (
     HweiSkillRanks,
     TargetProfile,
 )
-from wr_damage_lab.engine import DamageModifiers, DamageType, calculate_damage
+from wr_damage_lab.engine import DamageModifiers, DamageType, EnemyDefenseTracker, calculate_damage
 from wr_damage_lab.models import (
     ChampionDefinition,
     ItemDefinition,
@@ -28,6 +29,7 @@ from wr_damage_lab.simulator.yone_simulator import (
     _level_scale,
     enchantment_active_burst_damage,
     prestacked_item_bonus_stats,
+    resolve_stochastic_crit_mode,
     static_build_bonus_stats,
 )
 
@@ -195,11 +197,18 @@ class _HweiComboExecutor:
         )
         self.elapsed = 0.0
         self.initial_hp = target.resolved_current_hp()
+        self.enemy_tracker = EnemyDefenseTracker(
+            initial_hp=self.initial_hp,
+            enemy_heal_per_sec=target.enemy_heal_per_sec,
+            enemy_shield_amount=target.enemy_shield_amount,
+            enemy_shield_cooldown=target.enemy_shield_cooldown,
+        )
         self.current_hp = self.initial_hp
         self.time_to_kill: float | None = None
         self.total_gold_cost = sum(i.cost for i in items)
         self._validated_once = False
         self._calc_cache: dict[tuple[int, bool], HweiCalculator] = {}
+        self._rng = random.Random(options.crit_rng_seed) if options.crit_rng_seed is not None else None
 
         self.totals = DamageBreakdownTotals()
         self.by_action: dict[str, DamageBreakdownTotals] = {}
@@ -253,11 +262,16 @@ class _HweiComboExecutor:
         true_dmg: float,
     ) -> None:
         total = phys + mag + true_dmg
-        hp_before = self.current_hp
-        hp_after = max(0.0, hp_before - total)
-        if hp_after == 0.0 and hp_before > 0.0 and self.time_to_kill is None:
-            self.time_to_kill = at_time
-        self.current_hp = hp_after
+        hp_before, hp_after = self.enemy_tracker.apply_hit(
+            at_time,
+            phys,
+            mag,
+            true_dmg,
+            item_ids=self.item_ids,
+            is_ranged=True,
+        )
+        self.current_hp = self.enemy_tracker.current_hp
+        self.time_to_kill = self.enemy_tracker.time_to_kill
 
         if self.collect_events:
             self.events.append(
@@ -504,7 +518,12 @@ class _HweiComboExecutor:
             mods = self.state.build_damage_modifiers(
                 target, self.current_hp, elapsed_time=self.elapsed, is_ability=False, is_ultimate=False
             )
-            res = calc.basic_attack(target, crit_mode=self.options.crit_mode, modifiers=mods)
+            aa_crit = resolve_stochastic_crit_mode(
+                self.options.crit_mode,
+                calc.effective_stats.base_stats.crit_chance,
+                self._rng,
+            )
+            res = calc.basic_attack(target, crit_mode=aa_crit, modifiers=mods)
             phys, mag, true_d = self._apply_hit_procs(
                 calc, target, mods, res.physical_damage, res.magical_damage, res.true_damage, is_aa=True, is_ability=False, did_cc=False
             )
