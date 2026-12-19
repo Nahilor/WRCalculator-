@@ -1,5 +1,11 @@
 """Import all Wild Rift champions from Tencent official lrlib API + Riot Data Dragon EN.
 
+Two steps (``python scripts/import_wr_champions.py [fetch|build|all]``):
+- ``fetch`` downloads the raw responses byte-for-byte into
+  ``data/raw/tencent_lrlib/<api version>/`` with a sha256 manifest (needs network);
+- ``build`` regenerates ``data/champions`` and ``data/kits`` from the latest raw
+  snapshot, fully offline and reproducible.
+
 Known limitations (see docs/KNOWN_ISSUES.md and docs/KIT_DATA_QUALITY.md):
 - At most one damage component is extracted per ability.
 - Mana costs are not parsed (written as 0); cast times are a constant placeholder.
@@ -299,38 +305,126 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
     }
 
 
-def main() -> None:
-    import requests  # imported lazily so the parsing helpers are testable offline
+TENCENT_BASE = "https://game.gtimg.cn/images/lgamem/act/lrlib/js"
+DDRAGON_BASE = "https://ddragon.leagueoflegends.com"
+RAW_ROOT = DATA_DIR / "raw" / "tencent_lrlib"
 
+
+def _http_get(url: str, *, attempts: int = 4, timeout: float = 20.0) -> bytes:
+    """GET with retries using only the standard library."""
+    import urllib.error
+    import urllib.request
+
+    req = urllib.request.Request(url, headers={"User-Agent": "wr-damage-lab-importer"})
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (fixed https hosts)
+                return resp.read()
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.5 * (attempt + 1))
+    raise RuntimeError(f"Unreachable retry failure for {url}")
+
+
+def fetch_raw(raw_root: Path = RAW_ROOT) -> Path:
+    """Download the raw Tencent + Data Dragon responses into ``raw_root/<api version>/``.
+
+    Bytes are stored exactly as served, with a manifest recording URL, UTC fetch time
+    and sha256 per file, so every kit field can be traced back to an API response and
+    the build step can be re-run (and tested) offline.
+    """
+    import hashlib
+
+    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    files: dict[str, bytes] = {}
+    urls: dict[str, str] = {}
+
+    def _get(name: str, url: str) -> bytes:
+        body = _http_get(url)
+        files[name], urls[name] = body, url
+        return body
+
+    dd_ver = json.loads(_get("ddragon_versions.json", f"{DDRAGON_BASE}/api/versions.json"))[0]
+    _get("ddragon_champion.json", f"{DDRAGON_BASE}/cdn/{dd_ver}/data/en_US/champion.json")
+    hero_list = json.loads(_get("hero_list.js", f"{TENCENT_BASE}/heroList/hero_list.js"))["heroList"]
+
+    def _detail(hid: str) -> tuple[str, bytes]:
+        return hid, _http_get(f"{TENCENT_BASE}/hero/{hid}.js")
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for hid, body in pool.map(_detail, sorted(hero_list)):
+            files[f"hero/{hid}.js"], urls[f"hero/{hid}.js"] = body, f"{TENCENT_BASE}/hero/{hid}.js"
+
+    api_versions = sorted({str(json.loads(files[f"hero/{h}.js"]).get("version", "unknown")) for h in hero_list})
+    out_dir = raw_root / "+".join(api_versions)
+    for name, body in files.items():
+        dest = out_dir / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(body)
+    manifest = {
+        "fetched_at_utc": fetched_at,
+        "api_versions": api_versions,
+        "ddragon_version": dd_ver,
+        "files": {
+            name: {"url": urls[name], "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
+            for name, body in sorted(files.items())
+        },
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Fetched {len(hero_list)} heroes (API version(s) {api_versions}, Data Dragon {dd_ver}) into {out_dir}")
+    return out_dir
+
+
+def latest_raw_dir(raw_root: Path = RAW_ROOT) -> Path:
+    """Most recently fetched raw snapshot (by manifest fetch time)."""
+    candidates = [p for p in raw_root.glob("*/manifest.json")]
+    if not candidates:
+        raise FileNotFoundError(f"No raw snapshot under {raw_root}; run with `fetch` first.")
+    return max(candidates, key=lambda p: json.loads(p.read_text(encoding="utf-8"))["fetched_at_utc"]).parent
+
+
+def load_raw(raw_dir: Path) -> tuple[str, dict[str, dict[str, object]], dict[str, dict[str, object]]]:
+    """Load (ddragon version, ddragon champions keyed by lower-case id, hero details keyed by hero id)."""
+    manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
+    dd_champs = json.loads((raw_dir / "ddragon_champion.json").read_text(encoding="utf-8"))["data"]
+    details = {
+        p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((raw_dir / "hero").glob("*.js"))
+    }
+    return str(manifest["ddragon_version"]), {k.lower(): v for k, v in dd_champs.items()}, details
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument(
+        "command",
+        nargs="?",
+        default="all",
+        choices=("fetch", "build", "all"),
+        help="fetch = download raw API data; build = regenerate data/ from the latest raw snapshot (offline); "
+        "all = fetch then build (default)",
+    )
+    ap.add_argument("--raw-dir", type=Path, default=None, help="raw snapshot to build from (default: latest)")
+    ap.add_argument("--no-icons", action="store_true", help="skip downloading missing champion icons")
+    args = ap.parse_args(argv)
+
+    if args.command in ("fetch", "all"):
+        raw_dir = fetch_raw()
+        if args.command == "fetch":
+            return
+    else:
+        raw_dir = args.raw_dir or latest_raw_dir()
+    build(raw_dir, download_icons=not args.no_icons)
+
+
+def build(raw_dir: Path, *, download_icons: bool = True) -> None:
+    """Regenerate champion stat files and kits from a raw snapshot without network access."""
     history_root = DATA_DIR / "history" / PATCH_VERSION / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     preserved = 0
-    sess = requests.Session()
-    versions = sess.get("https://ddragon.leagueoflegends.com/api/versions.json", timeout=15).json()
-    dd_ver = versions[0]
-    dd_champs = sess.get(
-        f"https://ddragon.leagueoflegends.com/cdn/{dd_ver}/data/en_US/champion.json",
-        timeout=15,
-    ).json()["data"]
-    dd_by_lower = {k.lower(): v for k, v in dd_champs.items()}
-
-    hl = sess.get(
-        "https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js",
-        timeout=15,
-    ).json()["heroList"]
-
-    def _fetch_detail(hid: str) -> tuple[str, dict[str, object]]:
-        for attempt in range(4):
-            try:
-                r = sess.get(f"https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/{hid}.js", timeout=20)
-                r.raise_for_status()
-                return hid, r.json()
-            except requests.RequestException:
-                if attempt == 3:
-                    raise
-                time.sleep(0.5 * (attempt + 1))
-        raise RuntimeError(f"Unreachable retry failure for {hid}")
-
-    details = dict(ThreadPoolExecutor(max_workers=8).map(_fetch_detail, hl.keys()))
+    skipped_verified: list[str] = []
+    dd_ver, dd_by_lower, details = load_raw(raw_dir)
 
     CHAMP_DIR.mkdir(parents=True, exist_ok=True)
     KIT_DIR.mkdir(parents=True, exist_ok=True)
@@ -345,7 +439,10 @@ def main() -> None:
         dd_entry = dd_by_lower.get(poster_key.lower())
 
         slug = _to_snake(dd_entry["id"]) if dd_entry else _to_snake(poster_key or hid)
-        if slug in PRESERVED_IDS or _is_hand_verified_kit(KIT_DIR / f"{slug}.json"):
+        if slug in PRESERVED_IDS:
+            continue
+        if _is_hand_verified_kit(KIT_DIR / f"{slug}.json"):
+            skipped_verified.append(slug)
             continue
 
         en_name = dd_entry["name"] if dd_entry else (poster_key or str(hero["name"]))
@@ -454,16 +551,19 @@ def main() -> None:
     def _dl_icon(pair: tuple[str, Path]) -> None:
         url, dest = pair
         try:
-            resp = requests.get(url, timeout=15)
-            if resp.status_code == 200:
-                dest.write_bytes(resp.content)
-        except requests.RequestException:
+            dest.write_bytes(_http_get(url, attempts=2, timeout=15))
+        except Exception:  # noqa: BLE001 - icons are cosmetic
             pass
 
-    if icons_to_fetch:
+    if icons_to_fetch and download_icons:
         list(ThreadPoolExecutor(max_workers=16).map(_dl_icon, icons_to_fetch))
 
-    print(f"Imported {imported} champions (+2 hand-verified = {imported + 2}), downloaded {len(icons_to_fetch)} icons.")
+    print(
+        f"Imported {imported} champions from {raw_dir.relative_to(ROOT) if raw_dir.is_relative_to(ROOT) else raw_dir} "
+        f"(+{len(PRESERVED_IDS)} dedicated kits untouched); {len(icons_to_fetch)} missing icon(s)."
+    )
+    if skipped_verified:
+        print(f"Skipped {len(skipped_verified)} hand-verified kit(s): {', '.join(sorted(skipped_verified))}")
     if preserved:
         print(f"Preserved {preserved} previous file version(s) under {history_root.relative_to(ROOT)}")
     print("Re-run `python scripts/audit_kit_data.py` to refresh the data-quality report.")

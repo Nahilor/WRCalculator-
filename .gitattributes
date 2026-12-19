@@ -1,0 +1,2 @@
+# Raw API snapshots are stored byte-for-byte (manifest holds sha256).
+data/raw/** -text

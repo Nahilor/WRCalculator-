@@ -1,0 +1,744 @@
+{
+  "fetched_at_utc": "2026-12-19T10:50:50Z",
+  "api_versions": [
+    "7.3"
+  ],
+  "ddragon_version": "16.24.1",
+  "files": {
+    "ddragon_champion.json": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
+      "sha256": "c47e02b044da40345fe32c66333c1784fc0c6a7ac95e114a70ef732f3ee9f540",
+      "bytes": 159011
+    },
+    "ddragon_versions.json": {
+      "url": "https://ddragon.leagueoflegends.com/api/versions.json",
+      "sha256": "fe8d5a851924f3f2f23a4d06917a646a9b8ad4d949fbc3d8b5c60837691d87dc",
+      "bytes": 5259
+    },
+    "hero/10001.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10001.js",
+      "sha256": "8788a77ee3bb3a0832c4b31c83e79692088c37a4132e923e7195c0b8a7b8f4c1",
+      "bytes": 19916
+    },
+    "hero/10002.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10002.js",
+      "sha256": "1406569ec9be4279674e751d85dd66445a0f159b1d0ebf232d303005a9fa8f56",
+      "bytes": 16677
+    },
+    "hero/10003.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10003.js",
+      "sha256": "5efbf92b076ea6db96cd6c81902e6d64ee9b7b3319625e963988a2ba816555d8",
+      "bytes": 15652
+    },
+    "hero/10004.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10004.js",
+      "sha256": "42ecda395470e694ebb42f61135c834edd512a8f0ba3b38091532cbf52e4c41b",
+      "bytes": 14288
+    },
+    "hero/10005.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10005.js",
+      "sha256": "173a0e0fb7f0b2c132174d6e2f54cadeabecd9d45b113fa9f7da96344a121903",
+      "bytes": 20883
+    },
+    "hero/10006.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10006.js",
+      "sha256": "6f5f3ebbd6ae23ee9cfc78a22448509c954d436130e51910b3e3448876940f02",
+      "bytes": 22247
+    },
+    "hero/10007.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10007.js",
+      "sha256": "8f0b9464856518ffa1ba23716e805228809505356e200714403b431f05682a20",
+      "bytes": 23652
+    },
+    "hero/10008.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10008.js",
+      "sha256": "1ff445d86e0ae96d0986b2cd726ece4f63e336b211f885949621001c2fba4fc3",
+      "bytes": 21803
+    },
+    "hero/10009.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10009.js",
+      "sha256": "a0f4ad9f3aca3902a88490aa69ac66a97f67d09b718ec4725879bb4f2b62e2aa",
+      "bytes": 19215
+    },
+    "hero/10010.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10010.js",
+      "sha256": "e44a7d664a02d091ff0f66b26aeb582fde4b8bbaf1c525eca21abfaf6cc9b758",
+      "bytes": 15248
+    },
+    "hero/10011.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10011.js",
+      "sha256": "0e763144d625deee0bcae715a0c065d70a35864a8fe9f0870147a99b6febf461",
+      "bytes": 17551
+    },
+    "hero/10012.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10012.js",
+      "sha256": "08460bc79ca8ca994aef63a08c4adb00121f394f8b65acfc1f6c15632dd3f544",
+      "bytes": 15375
+    },
+    "hero/10013.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10013.js",
+      "sha256": "c3a4b7c49147fd352cac21cdd81515dafd0072f193fa59603804a437776fe808",
+      "bytes": 16937
+    },
+    "hero/10014.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10014.js",
+      "sha256": "cd13c61575691df86683901ba417fe3f5b773c65286d8ad55da881227d9ecdbe",
+      "bytes": 21127
+    },
+    "hero/10015.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10015.js",
+      "sha256": "10af9e321235dc0fb41d2650c160fc4f032bc00ea9a72dc5698104921b24575a",
+      "bytes": 14532
+    },
+    "hero/10016.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10016.js",
+      "sha256": "01b5b763ce1d07431069109503d61dad83d22164e39eacf03d1ec4e573c5c8eb",
+      "bytes": 18100
+    },
+    "hero/10017.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10017.js",
+      "sha256": "95f5226f78b31e22caa6db0bf244a5b6f6070e26132a281e41026af34ef1f7ce",
+      "bytes": 16991
+    },
+    "hero/10018.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10018.js",
+      "sha256": "cad84ff0bc372a8efe097a240c1bdd768a9e8f338db15a50139a38df0b5a97d6",
+      "bytes": 17931
+    },
+    "hero/10019.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10019.js",
+      "sha256": "e0ea8dda9c8c13216f5c2b55fbc2833d2c9a0bf3f74119ab5e8e60a611e87c8f",
+      "bytes": 18769
+    },
+    "hero/10020.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10020.js",
+      "sha256": "d66c85f62b905c75e5c9256d45ae8fa56a8b5a7c3ef402e702166b5034eaef4a",
+      "bytes": 24067
+    },
+    "hero/10021.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10021.js",
+      "sha256": "0e9e740d7ce56cb131e80239003f6526fa2255445666265e4f2215bd299cbc1b",
+      "bytes": 14653
+    },
+    "hero/10022.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10022.js",
+      "sha256": "3e7bc5aa30ab9938cd9d9649cf75cc03c6e37fdb39e1fa136a2b4a5e1f0d6df4",
+      "bytes": 20761
+    },
+    "hero/10023.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10023.js",
+      "sha256": "934dbde463afb153d5517ad78e4d174681968308c433cd56a0c0af855de25b74",
+      "bytes": 26488
+    },
+    "hero/10024.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10024.js",
+      "sha256": "69955b8ecc867842126c0528bac91650863b78b392cb17c3ac9ac613921381e2",
+      "bytes": 21390
+    },
+    "hero/10025.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10025.js",
+      "sha256": "0b3d82adae07acd2d16ac323b13e852fb48715d986dc7522ca96e943ea70dfd6",
+      "bytes": 15772
+    },
+    "hero/10026.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10026.js",
+      "sha256": "7ed971a58f4ee8b5dee02efcd46f67ed58b5eb99850ba7155fc49d37734693ae",
+      "bytes": 18001
+    },
+    "hero/10027.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10027.js",
+      "sha256": "a17e336259c3dd0dea1104b568adfd231933af72c895a85a9f83fb0406e2bb91",
+      "bytes": 22993
+    },
+    "hero/10028.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10028.js",
+      "sha256": "e279d872926811dc19ac5e20cccae48a070772643f47a7c435f440dfe6fef69c",
+      "bytes": 16622
+    },
+    "hero/10029.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10029.js",
+      "sha256": "71ac4d8fc6c08dfa51bae5692c7f5a1dd4e6a7d3d74d84db3c898862fc3ce9a2",
+      "bytes": 18979
+    },
+    "hero/10030.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10030.js",
+      "sha256": "851bdcca57fd10b1b13d943af0f230eae6ef9ad5994a38148728e876763b8abe",
+      "bytes": 20144
+    },
+    "hero/10031.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10031.js",
+      "sha256": "7422b1b6944e1a7ff900b8b37d22326d3e7bb9650ccfb84718abf8063cf9df86",
+      "bytes": 17636
+    },
+    "hero/10032.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10032.js",
+      "sha256": "51db0328d4df02014ad68725fae96dd527b8c6d8d6c668a35d1b59527e9c0222",
+      "bytes": 20463
+    },
+    "hero/10033.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10033.js",
+      "sha256": "0a92eb33dde6cef8088f0482647d4ca24ec75b65c222cc7a4f23d03469626f2e",
+      "bytes": 14543
+    },
+    "hero/10034.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10034.js",
+      "sha256": "3f4d8f777ccadc166337623529fc5ee4c1c103c5e2759375758aacfd37be20e0",
+      "bytes": 15896
+    },
+    "hero/10035.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10035.js",
+      "sha256": "98a0fadbc737339c12529d8e11b84e6e22095c1b3dd9b9d645703dc8bd1a9d12",
+      "bytes": 18533
+    },
+    "hero/10036.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10036.js",
+      "sha256": "63f534a166f44852dfffbc01cee788c160ccf647202af8738f133060433fe0e4",
+      "bytes": 15409
+    },
+    "hero/10037.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10037.js",
+      "sha256": "65e80fdca8294eb41938f3498d5cad4aaa5e79d8ae702d3576236ebedbcff577",
+      "bytes": 18112
+    },
+    "hero/10038.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10038.js",
+      "sha256": "a92035f2667d7a167204e0330ad3dd43bd095d24a2bb2126d308877773402f25",
+      "bytes": 16802
+    },
+    "hero/10039.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10039.js",
+      "sha256": "227f4249eed6e83a4cab53ec367efffb761b5d60568ec5b3bd18214bc08d2840",
+      "bytes": 19734
+    },
+    "hero/10040.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10040.js",
+      "sha256": "957e6a9c2833bf2e091fb412eae12f0ef7a1e1d6a29ef0d65e51963162b9df07",
+      "bytes": 18694
+    },
+    "hero/10041.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10041.js",
+      "sha256": "8d38ec95bd23d2ae7ef8f54d6c4f4fa18686223853cbcfa4af3fd3dc46c267c1",
+      "bytes": 16046
+    },
+    "hero/10042.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10042.js",
+      "sha256": "7363ffedd9904e5e2426b49c765e964dd6d0749be5d40bd48abb53d20cc24925",
+      "bytes": 17397
+    },
+    "hero/10044.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10044.js",
+      "sha256": "b9a40beef2bb9af62788f78c3fc4ade18c59ff863f28e1c4d244de928bf7418a",
+      "bytes": 13096
+    },
+    "hero/10045.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10045.js",
+      "sha256": "2e2dc4bf4e7b129a5b096586db0b2009dc995733c02c30b7e205a6d06f2f87d4",
+      "bytes": 16533
+    },
+    "hero/10046.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10046.js",
+      "sha256": "363e5bc8af7781eac437d63aa9bcbfce823a988c978fb64db6759f35bd083d83",
+      "bytes": 15618
+    },
+    "hero/10047.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10047.js",
+      "sha256": "964c4ae2d9a07f98cd9263fed83caabd61c1e3ce6fb3d415865c8473821be5f8",
+      "bytes": 18903
+    },
+    "hero/10048.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10048.js",
+      "sha256": "663834783152faceb77df081173fb5228c86bde176a1454bd23cd7332bd09fae",
+      "bytes": 18573
+    },
+    "hero/10049.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10049.js",
+      "sha256": "3ed138283ed5c3a99c0ce46d90e11d8153a8a508547e6f67bda7288c174b3e9e",
+      "bytes": 24908
+    },
+    "hero/10050.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10050.js",
+      "sha256": "4b942e502fe19dc418f6e5bf532037dbb1fac70a4c9abe35eee68fbf0de6c474",
+      "bytes": 19879
+    },
+    "hero/10051.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10051.js",
+      "sha256": "1a85a523f232133a0a989e2771fca202cab3858782a73efcd7a31ee8583060f2",
+      "bytes": 15351
+    },
+    "hero/10052.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10052.js",
+      "sha256": "94d120edde7e77fd042f5df4f29eecdb399eb486655a189cd7ab98aa6f793039",
+      "bytes": 15173
+    },
+    "hero/10053.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10053.js",
+      "sha256": "2a4d91c2959473b4ff8a10229623768fc8436af38b6fa9b82ef8a56b2652d95a",
+      "bytes": 20089
+    },
+    "hero/10054.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10054.js",
+      "sha256": "3bfa7d71c8e380818469ee9d5d25524ebbe46b25ac580d413bbc302309cce7a8",
+      "bytes": 19633
+    },
+    "hero/10055.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10055.js",
+      "sha256": "43c3f72515aca51b6296c77332c26b400e07a39305b5bde5a64a98c549dc1611",
+      "bytes": 19424
+    },
+    "hero/10056.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10056.js",
+      "sha256": "641df161f7c7e115fe4e4c9ca6c42e0ef2021979df320e875e3d8ecff717268f",
+      "bytes": 17013
+    },
+    "hero/10057.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10057.js",
+      "sha256": "6c2e15ebf822081931e8550e3ad97174331b6da0930a7e591d5365027ff89634",
+      "bytes": 24618
+    },
+    "hero/10058.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10058.js",
+      "sha256": "421d847824f990c04ff3c80ce74f3f6308741101ed5851236a3ba4110740b6c1",
+      "bytes": 19791
+    },
+    "hero/10059.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10059.js",
+      "sha256": "e3e5e8aebeea860d6dc937dedc5b24a9eb5f8bc6ed026a804b3ec3000bc35172",
+      "bytes": 19138
+    },
+    "hero/10060.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10060.js",
+      "sha256": "80fd057dd54dd39c117181f1af92b1d4c57cd630a3520467194b9e0306339c6f",
+      "bytes": 16336
+    },
+    "hero/10061.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10061.js",
+      "sha256": "0b67a2b1595b291cc89309a51c4379931e9d3917d8708daa187f08bc65d6ae54",
+      "bytes": 17352
+    },
+    "hero/10062.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10062.js",
+      "sha256": "2d572fe10a01a87f71e7f4b9881768c2a30506349a59a881a670321231facde4",
+      "bytes": 19505
+    },
+    "hero/10063.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10063.js",
+      "sha256": "7f5b1eaacc756f26ae3e107bab98005b1cfa33dc6c3ab9b5a6b0be0159bee863",
+      "bytes": 16244
+    },
+    "hero/10064.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10064.js",
+      "sha256": "8ec8841b9fe9f7eb9136b714babeec818ec3e33bb869b1be555cfa37e3f444c7",
+      "bytes": 19124
+    },
+    "hero/10065.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10065.js",
+      "sha256": "56692187ec8a006525bbd10dfbb479af15500ab49b8c479218cf6ba567864dc8",
+      "bytes": 15037
+    },
+    "hero/10066.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10066.js",
+      "sha256": "545daf2e2b82e72a3ad859573dca0ca78c4b057ebe2317ab889c48f34cfa53e4",
+      "bytes": 17442
+    },
+    "hero/10067.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10067.js",
+      "sha256": "dbbeec2c10eda15602e021b07035a9319cbb58399906df4984728a97f421af6b",
+      "bytes": 21918
+    },
+    "hero/10068.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10068.js",
+      "sha256": "d49426603a7a2acddb136b0d61d231ff98695fc5b3192116f7e87eb92e9e0512",
+      "bytes": 18943
+    },
+    "hero/10069.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10069.js",
+      "sha256": "bfce0e2bc24cd0973e1138ef081b784ef9503e8e55a8f86d56501bb55f66172d",
+      "bytes": 21144
+    },
+    "hero/10070.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10070.js",
+      "sha256": "3ee8399ac9d3dc5c8b67fba1e93de3c39616f039cad4d60b94113d651f50e3fd",
+      "bytes": 16237
+    },
+    "hero/10071.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10071.js",
+      "sha256": "50e1c7eb261f80e5b368152a11efeac73fbc61072aba425b4d5ffb5b997b9cbe",
+      "bytes": 16596
+    },
+    "hero/10072.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10072.js",
+      "sha256": "2022aa4a99b0673877d6db6e3b16fef9ecfa604b0e216a16adb118d8f82e9609",
+      "bytes": 19713
+    },
+    "hero/10073.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10073.js",
+      "sha256": "62277073643c1587ac0867f0f033d3fbce706158226286f73d3c6ae5c1ac7e41",
+      "bytes": 24345
+    },
+    "hero/10074.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10074.js",
+      "sha256": "1900fdd7641f942a3d95e717fe557875e88b1f14734737161be9286b82e10395",
+      "bytes": 19304
+    },
+    "hero/10075.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10075.js",
+      "sha256": "2883e2f5224bceb979e7fd6a2c82d5b18ff08db64097e97e93e285edafb56cbd",
+      "bytes": 14833
+    },
+    "hero/10076.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10076.js",
+      "sha256": "a1320851421b82fe3a3cc28d6a74db8b0b3ca57e0b6dd903ace3a2bc79034f2b",
+      "bytes": 20450
+    },
+    "hero/10077.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10077.js",
+      "sha256": "ea39e2c810269c1eb57081cedc5d9cc033c524cb380d840938ffffc707772365",
+      "bytes": 15777
+    },
+    "hero/10078.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10078.js",
+      "sha256": "2244162479b1bc8f20d1266759837a0caba7a46184f90e765b02b16d5cceac60",
+      "bytes": 29320
+    },
+    "hero/10079.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10079.js",
+      "sha256": "0046e2c62a148f5c84b16e2db83d6b5c3f4b47f690d828568cfe9939a12ac859",
+      "bytes": 17655
+    },
+    "hero/10080.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10080.js",
+      "sha256": "d1d8e897800521a66924b4ca95ef3a840491240d05bb65392c854a8fdc58db38",
+      "bytes": 21115
+    },
+    "hero/10081.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10081.js",
+      "sha256": "b0bdc53953b7902aa47dba59789fbf19b9ec377fe7f3b218d95aa0f74a5eb466",
+      "bytes": 14096
+    },
+    "hero/10082.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10082.js",
+      "sha256": "57256f9e1057f5f5865aaa83f47d3b31ac907b648bdee4f6a74cffbff525dead",
+      "bytes": 27257
+    },
+    "hero/10083.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10083.js",
+      "sha256": "9bed472058355642640dbe529df995b634a2b8dce34b5fc588884d54e89ce092",
+      "bytes": 13317
+    },
+    "hero/10084.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10084.js",
+      "sha256": "351f75c493a54a493ffff07b77142070ff9d196f51cb537701e0407115f2be8d",
+      "bytes": 18910
+    },
+    "hero/10085.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10085.js",
+      "sha256": "45751b0b8c0730648ec2c6a0aaa1fcce271e1bfdaaab7c8da5a752cdf9137406",
+      "bytes": 21289
+    },
+    "hero/10086.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10086.js",
+      "sha256": "5ecc475b4d731e050a501b3a9555b95e1d11e51a13ac344b9d832460e5cb4e91",
+      "bytes": 18792
+    },
+    "hero/10087.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10087.js",
+      "sha256": "aea69df02935e7e4ed94fc63d61352973620396478865047cadd790e9647f307",
+      "bytes": 15075
+    },
+    "hero/10088.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10088.js",
+      "sha256": "4e69fc6369d3c0c6cbfead8e3d4b842db218a32c994aa064651d25f8d6425ce5",
+      "bytes": 16447
+    },
+    "hero/10089.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10089.js",
+      "sha256": "1bf79c9a9a955cbfc63f5df9bf29277274b64a79a25f26b7b618258f647af95e",
+      "bytes": 17946
+    },
+    "hero/10090.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10090.js",
+      "sha256": "2aa83ab19c480c34bd706a67684a90d24c63a03c692d8fc75d4b6df94942f1fb",
+      "bytes": 23491
+    },
+    "hero/10091.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10091.js",
+      "sha256": "3c455ed6c3d2641ba9b00c95cfe479bc5331aa846c5e0de52a8f64df70eaec78",
+      "bytes": 15261
+    },
+    "hero/10092.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10092.js",
+      "sha256": "9a50f4640d5a6fbd9aa199f907b5c9744d3ab89f75cec48f735935ad96d15416",
+      "bytes": 14271
+    },
+    "hero/10093.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10093.js",
+      "sha256": "38e4cf0c8d713ab2993aac61cbf12fc062d0cd3c9aae972f321b05d94b663130",
+      "bytes": 20541
+    },
+    "hero/10094.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10094.js",
+      "sha256": "8628946a1d8abecccb30813fecb05330a98b3384d80d748686c49adeb5c2c4f3",
+      "bytes": 18711
+    },
+    "hero/10095.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10095.js",
+      "sha256": "428863bb9f785bb36ffa337261513c6b54b525c33d6f321ea7a59e5bfb584ab5",
+      "bytes": 15175
+    },
+    "hero/10096.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10096.js",
+      "sha256": "c550b900a9cc979f7f2adb578c7b8dbb86c99f2eaa063bf0e1d4aec4a1cc7670",
+      "bytes": 16897
+    },
+    "hero/10097.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10097.js",
+      "sha256": "c34e642e64563390576ee36e12ace805a7456f1fd317c17d2abd1a13bea678d9",
+      "bytes": 16152
+    },
+    "hero/10098.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10098.js",
+      "sha256": "cd5488ea331d314f248e39e8dfde169739ae756750f53d8466223deb2b13299b",
+      "bytes": 14486
+    },
+    "hero/10099.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10099.js",
+      "sha256": "7e1780ba367f8acadd9182f6c548fb72e3efb61a0fb048988ca81a3959cc9504",
+      "bytes": 19228
+    },
+    "hero/10100.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10100.js",
+      "sha256": "ba707492bcebf8f182526585eb1dbd01dfcb864dcbe2a8ebc74009017b882dfe",
+      "bytes": 23555
+    },
+    "hero/10101.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10101.js",
+      "sha256": "280c64ded1bd8f7bf0e7ca5fa097855021e928e448f9d1c58d768f81ffa1ef90",
+      "bytes": 14343
+    },
+    "hero/10102.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10102.js",
+      "sha256": "5d5845fc17db65fa7d63d3b69d7b524659fee36a045d25406fcba93a99178946",
+      "bytes": 17779
+    },
+    "hero/10103.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10103.js",
+      "sha256": "ef7db67f9a129ea39a959e30ac991095d05724175d8f97fc98182d05e0cbb370",
+      "bytes": 14451
+    },
+    "hero/10104.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10104.js",
+      "sha256": "bd58794a0143b5444c3cd5878029aac06f1f3201d45137a39d81b631251d4a74",
+      "bytes": 18810
+    },
+    "hero/10105.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10105.js",
+      "sha256": "63e0a216d067f5dc897e2a4af629d2d332f2ec5e348e07928b4a971a18370f81",
+      "bytes": 21146
+    },
+    "hero/10106.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10106.js",
+      "sha256": "8b36f65a1c39f21bcce16addb373c5338df8d2bc0d941a1a7ab3e27bb757124a",
+      "bytes": 17203
+    },
+    "hero/10107.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10107.js",
+      "sha256": "427926f14fef7594c2b0f030e2c9b0ef483e8a507e0c8c77a6aaaa670763296b",
+      "bytes": 17280
+    },
+    "hero/10108.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10108.js",
+      "sha256": "27069fc90af7a30ba1e70c9177938091e554cf1513d6b6e3da0211f3b5cbe8b3",
+      "bytes": 20042
+    },
+    "hero/10109.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10109.js",
+      "sha256": "cab8860c662f2dabff2e05d64344ffb3afb5f8b6dad41463948c2656f476ec4d",
+      "bytes": 16911
+    },
+    "hero/10110.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10110.js",
+      "sha256": "b4752d5a6f40d603008f68861e9b628c9394dce09311f5dc0a57b83ee986d0cb",
+      "bytes": 16754
+    },
+    "hero/10112.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10112.js",
+      "sha256": "fb45d02947af00f3690c14859dc05d3913521c792fc6815159e671025188e371",
+      "bytes": 16805
+    },
+    "hero/10116.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10116.js",
+      "sha256": "bcb2526b4b94ee3200abf14e92a01c4f6acad6d62a415ff4f1757a93174377b1",
+      "bytes": 18265
+    },
+    "hero/10117.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10117.js",
+      "sha256": "ba119920dea220262464b038381e5470835d02cf059b56fb7a8591bd35502509",
+      "bytes": 23652
+    },
+    "hero/10118.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10118.js",
+      "sha256": "a4a884f36133812e562dc7f384dc7e73b13455d339dc630a48658b2d7a89d8be",
+      "bytes": 16398
+    },
+    "hero/10119.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10119.js",
+      "sha256": "28e8bce0948f43e7d1e8c3f683cf5b35b7df05414e1d38d0ad2c06e15f4db602",
+      "bytes": 16081
+    },
+    "hero/10120.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10120.js",
+      "sha256": "0b8bc66ee66aafddaace11fbb3997e446aae3ef69cf9b2c319b1fc0b18ece26c",
+      "bytes": 25054
+    },
+    "hero/10121.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10121.js",
+      "sha256": "cdc3c4e2b430a8577938be91614014df278bcf9966cb80b07a8d4df8c82c2e94",
+      "bytes": 22381
+    },
+    "hero/10122.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10122.js",
+      "sha256": "fede58c5ab31916f73cfe10bfbf59cf52e2cbb098ea95e19dc4a1603409b2dd7",
+      "bytes": 13674
+    },
+    "hero/10123.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10123.js",
+      "sha256": "c1ac5b64eb0b876ab83b17b43d1776db5c5d8bc0022e260907fb1a7102a596e2",
+      "bytes": 21602
+    },
+    "hero/10124.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10124.js",
+      "sha256": "72ad253ae8d706f7c9d5e182cb3a1e89164854342881b80e9e9da445b721af0c",
+      "bytes": 20497
+    },
+    "hero/10125.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10125.js",
+      "sha256": "772bbed7cc82188d946cad811788ae44e744087ec6dd6ec6263ca8179cfae2e7",
+      "bytes": 22462
+    },
+    "hero/10126.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10126.js",
+      "sha256": "7a970fd0335f80e7a98fda49975c64f68c246666d0f3e98ed843cd6eddd0515c",
+      "bytes": 20363
+    },
+    "hero/10127.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10127.js",
+      "sha256": "73c2b851a6e3cceaf835a8ef748858d0e8d32024605a653924d0c3d1af4b16ae",
+      "bytes": 27591
+    },
+    "hero/10128.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10128.js",
+      "sha256": "f187ab4787c0fa6a75aafebb0eae8fe4e91059c4baa92f1976add78ed8ede6cd",
+      "bytes": 21760
+    },
+    "hero/10129.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10129.js",
+      "sha256": "f46ce3d7b285099373219ea4aa6af787d2bc342544ef75ee787a1e411448eeb9",
+      "bytes": 18992
+    },
+    "hero/10130.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10130.js",
+      "sha256": "61f1bdfc79c1fb0c17eb1fdc9c7b15daf73cd64ae27784639f65caead8371bdb",
+      "bytes": 17628
+    },
+    "hero/10131.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10131.js",
+      "sha256": "c06e90e96de53990a36d48f2022d94e675a4b0a254f04779c9c8a860deab6ae3",
+      "bytes": 22711
+    },
+    "hero/10132.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10132.js",
+      "sha256": "cb25e72c977cef36bdd3b09160df622b233a488f6af00e39a70a2013bc4c2390",
+      "bytes": 16167
+    },
+    "hero/10133.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10133.js",
+      "sha256": "3c85ba83c78818aed4be759ac0d9116cd2ca7aaa6d0b63048fbaa7b52114b2d3",
+      "bytes": 20421
+    },
+    "hero/10134.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10134.js",
+      "sha256": "07b173b68d3b8e31e82e6c0d0ed3055779c4b88766ff67add3d2c255d13c1009",
+      "bytes": 22868
+    },
+    "hero/10135.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10135.js",
+      "sha256": "94fd1628a592571773213c9600609c9285ee4428e484c7d3b0145778d15665d5",
+      "bytes": 18461
+    },
+    "hero/10136.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10136.js",
+      "sha256": "aa0248ea6d72973182973530676d276f7e0ab197e49525233d872219270e988e",
+      "bytes": 22013
+    },
+    "hero/10137.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10137.js",
+      "sha256": "5614e8ad099bef14262a8b2ba4ebfc0ccf70b90e3fd9ab8099227b72bd3756fd",
+      "bytes": 20099
+    },
+    "hero/10138.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10138.js",
+      "sha256": "e27b709da24f9675d060f0a9eb988713485a0861d89f2975dc67b68f8463dce9",
+      "bytes": 25328
+    },
+    "hero/10139.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10139.js",
+      "sha256": "e982f891797be5b0794c3fdb910280d7d187af3d7fdd11d6a8967084dd176ed0",
+      "bytes": 22321
+    },
+    "hero/10140.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10140.js",
+      "sha256": "2dcdd5e8969922d33ce867488f83b23a3296e3c4aec035feb3baf5c8d0641763",
+      "bytes": 23990
+    },
+    "hero/10141.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10141.js",
+      "sha256": "2f7aa07c6970422498c7759f27d017bfa9f81f3125d2debdffd6f91ad7aa121e",
+      "bytes": 17577
+    },
+    "hero/10144.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10144.js",
+      "sha256": "afe1a9eb2977d725724ef91d3232ee42e7a4cbeffad2b295456d73b021b31abb",
+      "bytes": 28061
+    },
+    "hero/10145.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10145.js",
+      "sha256": "435228a38e283e5277af71aa4a1c46cd99c306138bacc7131310e3ab3ed8d693",
+      "bytes": 23168
+    },
+    "hero/10146.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10146.js",
+      "sha256": "baec836fcb1f42c98c5a46e413ecb2a4149d9e5f8827f1ee04f6a96055351955",
+      "bytes": 23233
+    },
+    "hero/10147.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10147.js",
+      "sha256": "38f5d707e752718139d73603b68404f151c8eaab9fadcefd61e5180f8e3277a4",
+      "bytes": 33453
+    },
+    "hero/10148.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10148.js",
+      "sha256": "25532cc9918c4d3b4e003adff4c4fbf1ddbf53e01ee6c8292d577aa1fad8edcf",
+      "bytes": 29505
+    },
+    "hero/10151.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10151.js",
+      "sha256": "14ffa2dc1427486cfed4a02d16049c7dabe3eb5b2f25de998615a47b6f73b98d",
+      "bytes": 19438
+    },
+    "hero/10152.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10152.js",
+      "sha256": "b90bb88d443f0054cf9bae15415c3b0aa5779866cfa701cdf79e79d1d975bf90",
+      "bytes": 26038
+    },
+    "hero/10166.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10166.js",
+      "sha256": "49bd5f339525affcdc7042cb989d3cf17112c7380cc9fed052c835123f782781",
+      "bytes": 26578
+    },
+    "hero_list.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js",
+      "sha256": "c2723e831f283291977e8280a06f5c4d10b333d5e230f19befea8ded5331b44d",
+      "bytes": 113628
+    }
+  }
+}
