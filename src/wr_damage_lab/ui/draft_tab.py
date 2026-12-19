@@ -8,6 +8,7 @@ import streamlit as st
 from wr_damage_lab.draft import POSITIONS, ChampionDraftTraits, load_draft_traits, score_composition
 from wr_damage_lab.ui.charts import draft_dimension_comparison_figure
 from wr_damage_lab.ui.lane_tab import render_lane_mode
+from wr_damage_lab.ui.next_pick_tab import render_next_pick_mode
 from wr_damage_lab.ui.draft_helpers import (
     KNOWN_LIMITATIONS,
     POSITION_LABELS,
@@ -26,7 +27,7 @@ from wr_damage_lab.ui.draft_helpers import (
     validate_draft_inputs,
 )
 
-_MODES = ("Full draft optimization", "Lane counter-pick")
+_MODES = ("Full draft optimization", "Lane counter-pick", "Best next pick")
 
 _DISCLAIMER = (
     "**Heuristic composition score (0–100).** Rule-based and transparent. It is **not a win probability** "
@@ -202,10 +203,13 @@ def render_draft_tab() -> None:
     traits = _draft_traits()
     st.radio("Mode", _MODES, horizontal=True, key="draft_mode",
              help="Full draft optimization scores whole team compositions; Lane counter-pick assesses one lane "
-                  "matchup. They are separate evaluations.")
+                  "matchup; Best next pick recommends the next single pick. They are separate evaluations.")
     _render_transparency()
     if st.session_state.get("draft_mode") == _MODES[1]:
         render_lane_mode(traits)
+        return
+    if st.session_state.get("draft_mode") == _MODES[2]:
+        render_next_pick_mode(traits)
         return
     _render_full_draft(traits)
 

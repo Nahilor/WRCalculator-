@@ -378,3 +378,57 @@ def test_every_engine_dimension_is_shown_and_enemy_rules_are_tabulated() -> None
     df = enemy_rules_dataframe(run.options[0].score)
     assert len(df) == 8 and set(df["Active"]) <= {"yes", "no"}
     assert set(df.loc[df["Rule"].str.contains("Anti"), "Contribution"]) == {"advisory, 0 points"}
+
+
+# ---- M4.3 Best Next Pick mode -------------------------------------------------------------------
+
+from wr_damage_lab.ui.next_pick_helpers import (  # noqa: E402
+    build_state,
+    check_state,
+    next_pick_ranking_dataframe,
+    perspective_dataframe,
+    run_ui_next_pick,
+)
+
+
+def test_next_pick_helpers_build_validate_and_tabulate() -> None:
+    t = load_draft_traits()
+    s = build_state({"support": "janna", "mid": None}, [("zed", "mid"), ("garen", None), (None, "baron")], ["ahri"],
+                    None, None, "auto")
+    assert s.allies == {"support": "janna"} and [(e.champion, e.position) for e in s.enemies] == [("zed", "mid"), ("garen", None)]
+    assert check_state(s, t, pool_mode=False).ok
+    assert not check_state(s.model_copy(update={"pool": []}), t, pool_mode=True).ok
+    bad = build_state({"mid": "zed"}, [("zed", None)], [], None, None, "auto")
+    assert any("picked twice" in e for e in check_state(bad, t, pool_mode=False).errors)
+    res = run_ui_next_pick(s, "balanced", 3)
+    assert run_ui_next_pick(s, "balanced", 3) is res  # memoised
+    df = next_pick_ranking_dataframe(res, t)
+    assert list(df.columns)[:4] == ["Rank", "Champion", "Position", "Next-pick score (0-100)"]
+    p = perspective_dataframe(res.candidates[0])
+    assert "unknown (left out, not counted as low)" in set(p["Status"]) or p["Score (0-100)"].notna().all()
+
+
+def test_next_pick_mode_flow_and_other_modes_still_work() -> None:
+    at = AppTest.from_function(_draft_page, default_timeout=240)
+    at.run()
+    at.radio(key="draft_mode").set_value("Best next pick").run()
+    assert not at.exception
+    assert "Recommend next pick" in [b.label for b in at.button]
+    at.selectbox(key="np_ally_support").select("janna")
+    at.selectbox(key="np_enemy_0").select("janna")
+    at.button(key="np_generate").click().run()
+    assert any("picked twice" in e.value for e in at.error)
+    at.selectbox(key="np_enemy_0").select("zed")
+    at.selectbox(key="np_enemy_pos_0").select("mid")
+    at.selectbox(key="np_my_position").select("mid")
+    at.selectbox(key="np_priority").select("lane")
+    at.button(key="np_generate").click().run()
+    assert not at.exception and not at.error
+    text = _texts(at)
+    assert "not a win rate or a win probability" in text
+    labels = [e.label for e in at.expander]
+    assert any(x.startswith("#1") and "Mid" in x and "confidence" in x for x in labels)
+    at.radio(key="draft_mode").set_value("Lane counter-pick").run()
+    assert not at.exception and any(b.key == "lane_generate" for b in at.button)
+    at.radio(key="draft_mode").set_value("Full draft optimization").run()
+    assert not at.exception and any(b.key == "draft_generate" for b in at.button)
