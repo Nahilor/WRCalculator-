@@ -36,6 +36,29 @@ Game-mechanics records (items, runes, kits) must carry `sources` and `last_verif
 - **Official global patch notes** (wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-<x-y>/) are the authority for which sub-patch a value belongs to. They are not snapshotted; decisions cite them by URL and quote.
 - **Official site champion pages:** ability descriptions are not maintained per patch (Corki's still describes his pre-6.0c kit). They are display text only, never a mechanics source.
 
+## Patch overlays (effective data)
+
+Committed records in `data/champions`, `data/kits`, `data/items`, `data/runes` and `data/mechanics` are **baseline** data. The loader applies `data/patches/` to produce effective data at `target_patch`.
+
+| Baseline | Records | Effective patch | Evidence |
+|---|---|---|---|
+| `tencent_lrlib_7.3` (raw snapshot `data/raw/tencent_lrlib/7.3`, release "7.3", generated 2026-12-03, collected 2026-12-19) | champions and kits except Hwei and Yone | 7.3f | 7.3b/d/f changes present, 7.3g/h absent (D21) |
+| `project_records_7.3h` | items, runes, Hwei, Yone; BotRK, Shieldbow and Absolute Focus constants | 7.3h | hand-entered; every 7.3g/7.3h value verified against the overlays |
+| `mechanic_parameters_7.3f` | Vayne and Garen mechanic constants | 7.3f | Tencent tooltip values |
+
+- **Overlays:** each `data/patches/<patch>.json` holds every reviewed change of one official patch: field, old and new value, a quote from the notes, the official URL and a status. Only changes stated in official notes are applied. Changes with no data field are recorded as `not_represented`, and changes that cannot be mapped reliably as `unresolved`.
+- **Coverage:** `docs/PATCH_COVERAGE.md` (generated) lists applied changes, verified hand-entered values, unapplied changes and the effective patch per entity.
+- **Provenance:** `GameDatabase.patch_provenance` and `load_patch_provenance()` give field-level provenance for each record.
+- **History:** `load_game_database(target_patch="7.3f")` reconstructs historical data.
+
+**Adding a patch:**
+1. Write `data/patches/<patch>.json` from the official notes.
+2. Add it to the manifest's `overlays` and `patch_sequence`.
+3. Set `target_patch` and `data/metadata.json` `patch_version`.
+4. Run `scripts/build_patch_report.py` and the tests.
+
+**Re-importing a newer Tencent snapshot:** add a baseline with its evidenced effective patch first; the importer reads the label from the manifest.
+
 ## Localization source hierarchy
 
 English text is taken from the first available source. Nothing is machine-translated, and PC League of Legends text is never substituted.

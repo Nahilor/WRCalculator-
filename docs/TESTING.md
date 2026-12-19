@@ -11,7 +11,7 @@ uv run python scripts/audit_kit_data.py --check   # data-quality ratchet only
 
 Without Streamlit/Plotly installed, the core suite still runs. UI-dependent tests **skip**; they don't error.
 
-## Suite layout (221 tests after the data-integrity investigation)
+## Suite layout (245 tests after the patch overlays)
 
 | Area | Location | Notes |
 |---|---|---|
@@ -20,6 +20,7 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 | Data loading | `tests/data_loader/` | |
 | Data quality | `tests/data_quality/` | **New in M1.** Detector unit tests, roster ratchet, importer offline tests, confidence integration. **M2:** `test_wr_tooltip_parser.py`: clause parser on real API tooltips, provenance (every component's `source_text` is in the raw API record), byte-level reproducibility of committed kits from `data/raw/`, override validation |
 | Profiles | `tests/profiles/` | **M3.** `test_profile_regression.py`: the pre-migration baseline (`tests/fixtures/profile_baseline.json`, from `scripts/snapshot_profile_baseline.py`) must be reproduced exactly. `test_profile_service.py`: data validity, quoted tooltip evidence, status model, new-champion handling, and proof that both consumers read through the service |
+| Patch overlays | `tests/patching/test_patch_overlays.py` | Raw Tencent snapshot byte-identical (and its manifest checksum recorded in the baseline); overlays apply in patch order; earlier patches cannot overwrite later corrections; one field per patch; only listed fields change (deep diff of all 449 records); every set entry is applied or verified; valid provenance and rejection of invalid entries and untrusted sources; historical 7.3f/7.3g reconstruction and reverse/forward round trip; unapplied changes reported; every champion in the notes covered; effective 7.3h values; report reproducible |
 | Data integrity | `tests/data_quality/test_data_integrity.py` | Tencent snapshot balance state (7.3f markers); sourced item corrections; Infinity Edge conflict stays flagged; project items follow 7.3g; linked items agree with official stats (second pass also price); outdated official descriptions are flagged, hidden and require evidence |
 | Localization | `tests/localization/` | Champion, ability, item and rune coverage; missing-translation rules; duplicate ids and invalid mappings rejected; patch/source versions; byte-level reproducibility of the layer and coverage report; both raw snapshots match their manifests; EN/ZH slot cross-check; simulator events in English while kit data is unchanged |
 | Tooltip-only plugins | `tests/champions/test_passive_plugins.py` | **M2.** Corki 16% true on attacks; Amumu curse (10% of later magic damage, 3 s, not the cursing attack) |
@@ -31,6 +32,8 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 | UI | `tests/ui/`, parts of `tests/test_phase1_*` | need streamlit + plotly |
 
 ## Last recorded result
+
+2026-12-19 (patch overlays), Windows, full UI stack: **245 passed, 0 skipped, 0 failed** (~205 s).
 
 2026-12-19 (data-integrity investigation), Windows, full UI stack: **221 passed, 0 skipped, 0 failed** (~170 s).
 

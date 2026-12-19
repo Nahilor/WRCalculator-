@@ -1819,7 +1819,7 @@
     "physical_share": 0.25,
     "priority_weight": 1.2,
     "target_profile": {
-     "armor": 122.0,
+     "armor": 126.0,
      "bonus_hp": 220.0,
      "current_hp": null,
      "enemy_heal_per_sec": 0.0,
@@ -1843,7 +1843,7 @@
     "physical_share": 0.25,
     "priority_weight": 1.2,
     "target_profile": {
-     "armor": 82.6,
+     "armor": 86.6,
      "bonus_hp": 125.7,
      "current_hp": null,
      "enemy_heal_per_sec": 0.0,
@@ -1923,7 +1923,7 @@
   "garen": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 0.651,
+    "ad_ratio_sum": 0.701,
     "ap_ratio_sum": 0.0,
     "damage_output": "Physical",
     "magical_components": 0,
@@ -3972,7 +3972,7 @@
    "combat_style": "artillery_mage",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 0.85,
+    "ap_ratio_sum": 1.05,
     "damage_output": "Magic",
     "magical_components": 3,
     "physical_components": 0,
@@ -4931,7 +4931,7 @@
   "nocturne": {
    "combat_style": "auto_dps_carry",
    "damage_profile": {
-    "ad_ratio_sum": 3.25,
+    "ad_ratio_sum": 3.15,
     "ap_ratio_sum": 1.0,
     "damage_output": "Physical",
     "magical_components": 1,
@@ -4951,8 +4951,8 @@
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": false,
-    "magical_share": 0.19,
-    "physical_share": 0.81,
+    "magical_share": 0.194,
+    "physical_share": 0.806,
     "priority_weight": 1.2,
     "target_profile": {
      "armor": 128.0,
@@ -4975,8 +4975,8 @@
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": false,
-    "magical_share": 0.19,
-    "physical_share": 0.81,
+    "magical_share": 0.194,
+    "physical_share": 0.806,
     "priority_weight": 1.2,
     "target_profile": {
      "armor": 91.6,
@@ -5635,7 +5635,7 @@
   "rek_sai": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 2.2,
+    "ad_ratio_sum": 2.3,
     "ap_ratio_sum": 0.0,
     "damage_output": "Physical",
     "magical_components": 0,
@@ -8219,7 +8219,7 @@
     "physical_share": 0.0,
     "priority_weight": 1.25,
     "target_profile": {
-     "armor": 125.0,
+     "armor": 122.0,
      "bonus_hp": 350.0,
      "current_hp": null,
      "enemy_heal_per_sec": 55.0,
@@ -8243,7 +8243,7 @@
     "physical_share": 0.0,
     "priority_weight": 1.25,
     "target_profile": {
-     "armor": 87.3,
+     "armor": 84.3,
      "bonus_hp": 200.0,
      "current_hp": null,
      "enemy_heal_per_sec": 31.4,

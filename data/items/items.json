@@ -1662,7 +1662,7 @@
         {
           "id": "censer",
           "name": "Censer",
-          "description": "Healing or shielding an ally grants +30% AS and 25 magic on-hit for 6s."
+          "description": "Healing or shielding an ally grants +25% AS (Patch 7.3g: 30% -> 25%) and 25 magic on-hit for 6s."
         }
       ]
     },

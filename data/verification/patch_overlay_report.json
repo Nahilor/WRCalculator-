@@ -1,0 +1,776 @@
+{
+ "target_patch": "7.3h",
+ "patch_sequence": [
+  "7.3",
+  "7.3a",
+  "7.3b",
+  "7.3c",
+  "7.3d",
+  "7.3e",
+  "7.3f",
+  "7.3g",
+  "7.3h"
+ ],
+ "baselines": {
+  "tencent_lrlib_7.3": {
+   "id": "tencent_lrlib_7.3",
+   "description": "Champion records (data/champions) and kits (data/kits) imported by scripts/import_wr_champions.py from the official Tencent Wild Rift lrlib snapshot.",
+   "effective_patch": "7.3f",
+   "effective_patch_evidence": [
+    "Contains global 7.3b/7.3d/7.3f changes: Statikk Shiv 2900, Youmuu's Ghostblade 2900, Locket 2500 (7.3b); Divine Sunderer 3300, Essence Reaver 55 AD (7.3d); Rod of Ages 2600, Morellonomicon 2550, Hextech Rocketbelt 2650 (7.3f).",
+    "Contains none of the 7.3g/7.3h changes: Berserker's Greaves 35% AS, Gunmetal Greaves 50% AS, Irelia 58 AD (7.3g); Viego 60 AD, Hwei 630 HP, Nocturne 54 AD, Tristana 5 AD/level, Vladimir 37 armor, Fizz 30 armor (7.3h).",
+    "Pinned by tests/data_quality/test_data_integrity.py::test_tencent_snapshot_reflects_global_7_3f_balance; KNOWN_ISSUES D21."
+   ],
+   "source_release": "7.3 (the API's own version field; it carries no sub-patch letter)",
+   "source_generated": "2026-12-03T15:39 (fileTime of hero_list.js, hero/*.js, equip.js, rune.js)",
+   "collected_utc": "2026-12-19T11:43:48Z",
+   "snapshot": "data/raw/tencent_lrlib/7.3",
+   "snapshot_manifest_sha256": "38cfea599109d093bda86fbe0b7d6bb94e15f62c6f2291ed816692d3828e5c74"
+  },
+  "project_records_7.3h": {
+   "id": "project_records_7.3h",
+   "description": "Hand-entered project records declared at 7.3h: items (data/items), runes (data/runes), Hwei and Yone champion records and kits. Their 7.3g/7.3h values are checked against the overlays (baseline verification).",
+   "effective_patch": "7.3h",
+   "effective_patch_evidence": [
+    "Records are labelled 7.3h and cite 7.3g/7.3h notes (e.g. Berserker's Greaves 30%, Harmonic Echo 25 AP, Hwei 600 HP); every 7.3g/7.3h value is verified by the baseline check in tests/patching."
+   ],
+   "source_release": null,
+   "source_generated": null,
+   "collected_utc": null,
+   "snapshot": null,
+   "snapshot_manifest_sha256": null
+  },
+  "mechanic_parameters_7.3f": {
+   "id": "mechanic_parameters_7.3f",
+   "description": "Champion mechanic constants in data/mechanics/parameters.json taken from the Tencent 7.3 snapshot tooltips.",
+   "effective_patch": "7.3f",
+   "effective_patch_evidence": [
+    "Values are the Tencent tooltip values (snapshot = global 7.3f, see tencent_lrlib_7.3)."
+   ],
+   "source_release": null,
+   "source_generated": null,
+   "collected_utc": null,
+   "snapshot": "data/raw/tencent_lrlib/7.3",
+   "snapshot_manifest_sha256": null
+  }
+ },
+ "overlays": {
+  "7.3g": {
+   "published": "2026-11-25",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+   "scope": "Every Summoner's Rift champion, item and rune change in the official 7.3g notes. AAA ARAM-only changes (Easter egg, season-exclusive Bard/Irelia buffs, ARAM damage modifiers and ARAM item adjustments) are out of scope: the project does not model ARAM.",
+   "entries": 26,
+   "set": 17
+  },
+  "7.3h": {
+   "published": "2026-12-09",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+   "scope": "Every Summoner's Rift champion, item and summoner-spell change in the official 7.3h notes. AAA ARAM-only changes and skin VFX updates are out of scope.",
+   "entries": 36,
+   "set": 21
+  }
+ },
+ "effective_patch_by_type": {
+  "champion": {
+   "7.3h": 144
+  },
+  "item": {
+   "7.3h": 103
+  },
+  "kit": {
+   "7.3h": 144
+  },
+  "mechanic": {
+   "7.3h": 5
+  },
+  "rune": {
+   "7.3h": 53
+  }
+ },
+ "applied_changes": [
+  {
+   "entity": "champion:fizz",
+   "field": "base_stats.level_1.armor",
+   "patch": "7.3h",
+   "before": 30.0,
+   "after": 34.0,
+   "status": "official_explicit",
+   "notes_text": "Base Stats - Base Armor: 30 → 34",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "champion:irelia",
+   "field": "base_stats.level_1.attack_damage",
+   "patch": "7.3g",
+   "before": 58.0,
+   "after": 62.0,
+   "status": "official_explicit",
+   "notes_text": "Base Stats - Base Attack Damage: 58 → 62",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "champion:nocturne",
+   "field": "base_stats.level_1.attack_damage",
+   "patch": "7.3h",
+   "before": 54.0,
+   "after": 56.0,
+   "status": "official_explicit",
+   "notes_text": "Base Stats - Base Attack Damage: 54 → 56",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "champion:nocturne",
+   "field": "base_stats.per_level.attack_damage",
+   "patch": "7.3h",
+   "before": 5.0,
+   "after": 4.0,
+   "status": "official_explicit",
+   "notes_text": "Base Stats - Attack Damage per Level: 5 → 4",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "champion:rek_sai",
+   "field": "base_stats.level_1.move_speed",
+   "patch": "7.3h",
+   "before": 345.0,
+   "after": 350.0,
+   "status": "official_converted",
+   "notes_text": "Base Stats - Movement Speed: 3.45 → 3.5",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "champion:tristana",
+   "field": "base_stats.per_level.attack_damage",
+   "patch": "7.3h",
+   "before": 5.0,
+   "after": 4.5,
+   "status": "official_explicit",
+   "notes_text": "Base Stats - Attack Damage per Level: 5 → 4.5",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "champion:viego",
+   "field": "base_stats.level_1.attack_damage",
+   "patch": "7.3h",
+   "before": 60.0,
+   "after": 64.0,
+   "status": "official_explicit",
+   "notes_text": "Base Stats - Base Attack Damage: 60 → 64",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "champion:vladimir",
+   "field": "base_stats.level_1.armor",
+   "patch": "7.3h",
+   "before": 37.0,
+   "after": 34.0,
+   "status": "official_explicit",
+   "notes_text": "Base Stats - Base Armor: 37 → 34",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:fizz",
+   "field": "w.cooldown",
+   "patch": "7.3h",
+   "before": [
+    10.0,
+    9.0,
+    9.0,
+    8.0
+   ],
+   "after": [
+    8.0,
+    7.0,
+    6.0,
+    5.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Rending Wave - Cooldown: 10/9.5/9/8.5s → 8/7/6/5s",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:fizz",
+   "field": "r.components[label=r_primary].base_damage",
+   "patch": "7.3h",
+   "before": [
+    150.0,
+    250.0,
+    350.0
+   ],
+   "after": [
+    175.0,
+    275.0,
+    375.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Chum the Waters - Base Damage: 150/250/350 ~ 300/400/500 (Based on Distance) → 175/275/375 ~350/450/550 (Based on Distance)",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:garen",
+   "field": "e.components[label=e_primary].base_damage",
+   "patch": "7.3g",
+   "before": [
+    13.0,
+    17.0,
+    21.0,
+    25.0
+   ],
+   "after": [
+    10.0,
+    13.0,
+    16.0,
+    19.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Judgement - Damage per spin: 13/17/21/25 + 25%/30%/35%/40% Attack Damage → 10/13/16/19 + 30%/36%/42%/48% Attack Damage",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "kit:garen",
+   "field": "e.components[label=e_primary].total_ad_ratio",
+   "patch": "7.3g",
+   "before": 0.25,
+   "after": 0.3,
+   "status": "official_converted",
+   "notes_text": "Judgement - Damage per spin: 13/17/21/25 + 25%/30%/35%/40% Attack Damage → 10/13/16/19 + 30%/36%/42%/48% Attack Damage",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "kit:irelia",
+   "field": "q.cooldown",
+   "patch": "7.3g",
+   "before": [
+    9.0,
+    8.0,
+    7.0,
+    6.0
+   ],
+   "after": [
+    8.0,
+    7.0,
+    6.0,
+    5.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Bladesurge - Cooldown: 9/8/7/6s → 8/7/6/5s",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "kit:lulu",
+   "field": "q.components[label=q_primary].base_damage",
+   "patch": "7.3h",
+   "before": [
+    50.0,
+    85.0,
+    120.0,
+    155.0
+   ],
+   "after": [
+    60.0,
+    105.0,
+    150.0,
+    195.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Glitterlance - Damage: 50 / 85 / 120 / 155 + 30% Ability Power → 60 / 105 / 150 / 195 + 50% Ability Power",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:lulu",
+   "field": "q.components[label=q_primary].ap_ratio",
+   "patch": "7.3h",
+   "before": 0.3,
+   "after": 0.5,
+   "status": "official_explicit",
+   "notes_text": "Glitterlance - Damage: 50 / 85 / 120 / 155 + 30% Ability Power → 60 / 105 / 150 / 195 + 50% Ability Power",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:lulu",
+   "field": "e.cooldown",
+   "patch": "7.3h",
+   "before": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "after": [
+    10.0,
+    9.5,
+    9.0,
+    8.5
+   ],
+   "status": "official_explicit",
+   "notes_text": "Help, Pix! - Cooldown: 10 / 10 / 10 / 10s → 10 / 9.5 / 9 / 8.5s",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:nocturne",
+   "field": "r.components[label=r_primary].bonus_ad_ratio",
+   "patch": "7.3h",
+   "before": 1.2,
+   "after": 1.1,
+   "status": "official_explicit",
+   "notes_text": "Paranoia - Bonus Attack Damage Ratio: 120% → 110%",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:rek_sai",
+   "field": "q.cooldown",
+   "patch": "7.3h",
+   "before": [
+    4.0,
+    3.0,
+    3.0,
+    2.0
+   ],
+   "after": [
+    3.5,
+    3.0,
+    2.5,
+    2.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Queen's Wrath (Unburrowed) - Cooldown: 4 / 3.5 / 3 / 2.5s → 3.5 / 3 / 2.5 / 2s",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:rek_sai",
+   "field": "r.components[label=r_primary].base_damage",
+   "patch": "7.3h",
+   "before": [
+    150.0,
+    250.0,
+    350.0
+   ],
+   "after": [
+    175.0,
+    275.0,
+    375.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Void Rush - Damage: 150 / 250 / 350 + 100% bonus Attack Damage + 15% / 17.5% / 20% of the target's Max Health → 175 / 275 / 375 + 110% bonus Attack Damage + 15% / 20% / 25% of the target's Max Health",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:rek_sai",
+   "field": "r.components[label=r_primary].bonus_ad_ratio",
+   "patch": "7.3h",
+   "before": 1.0,
+   "after": 1.1,
+   "status": "official_explicit",
+   "notes_text": "Void Rush - Damage: 150 / 250 / 350 + 100% bonus Attack Damage + 15% / 17.5% / 20% of the target's Max Health → 175 / 275 / 375 + 110% bonus Attack Damage + 15% / 20% / 25% of the target's Max Health",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:rek_sai",
+   "field": "r.components[label=r_primary].target_max_hp_ratio",
+   "patch": "7.3h",
+   "before": [],
+   "after": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "status": "official_explicit",
+   "notes_text": "Void Rush - Damage: 150 / 250 / 350 + 100% bonus Attack Damage + 15% / 17.5% / 20% of the target's Max Health → 175 / 275 / 375 + 110% bonus Attack Damage + 15% / 20% / 25% of the target's Max Health",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:smolder",
+   "field": "w.cooldown",
+   "patch": "7.3g",
+   "before": [
+    12.0,
+    11.0,
+    10.0,
+    9.0
+   ],
+   "after": [
+    13.0,
+    12.0,
+    11.0,
+    10.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Achooo! - Cooldown: 12 / 11 / 10 / 9s → 13 / 12 / 11 / 10s",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "kit:smolder",
+   "field": "e.cooldown",
+   "patch": "7.3g",
+   "before": [
+    18.0,
+    16.0,
+    14.0,
+    12.0
+   ],
+   "after": [
+    22.0,
+    19.0,
+    16.0,
+    13.0
+   ],
+   "status": "official_explicit",
+   "notes_text": "Flap, Flap, Flap - Cooldown: 18 / 16 / 14 / 12s → 22 / 19 / 16 / 13s",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "kit:tryndamere",
+   "field": "q.cooldown",
+   "patch": "7.3h",
+   "before": [
+    12.0
+   ],
+   "after": [
+    10.5
+   ],
+   "status": "official_explicit",
+   "notes_text": "Bloodlust - Cooldown: 12s → 10.5s",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "kit:vayne",
+   "field": "w.conditional_components[label=w_true_1].target_max_hp_ratio",
+   "patch": "7.3g",
+   "before": [
+    0.06
+   ],
+   "after": [
+    0.055,
+    0.07,
+    0.085,
+    0.1
+   ],
+   "status": "official_explicit",
+   "notes_text": "Silver Bolts - Passive Damage: 6%/7%/8%/9% → 5.5%/7%/8.5%/10%",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "kit:vladimir",
+   "field": "e.components[label=e_primary].target_max_hp_ratio",
+   "patch": "7.3h",
+   "before": [
+    0.03
+   ],
+   "after": [
+    0.02
+   ],
+   "status": "official_explicit",
+   "notes_text": "Tides of Blood - Max Health Damage Ratio: 3% → 2%",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+  },
+  {
+   "entity": "mechanic:garen",
+   "field": "values.judgment_armor_shred",
+   "patch": "7.3g",
+   "before": 0.1,
+   "after": 0.15,
+   "status": "official_explicit",
+   "notes_text": "Judgement - Armor Shred: 10% → 15%",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  },
+  {
+   "entity": "mechanic:vayne",
+   "field": "values.silver_bolts_max_hp_ratio",
+   "patch": "7.3g",
+   "before": [
+    0.06,
+    0.07,
+    0.08,
+    0.09
+   ],
+   "after": [
+    0.055,
+    0.07,
+    0.085,
+    0.1
+   ],
+   "status": "official_explicit",
+   "notes_text": "Silver Bolts - Passive Damage: 6%/7%/8%/9% → 5.5%/7%/8.5%/10%",
+   "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+  }
+ ],
+ "baseline_verified": [
+  {
+   "entity": "champion:hwei",
+   "field": "base_stats.level_1.health",
+   "patch": "7.3h",
+   "value": 600.0,
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "item:berserkers_greaves",
+   "field": "stats.attack_speed",
+   "patch": "7.3g",
+   "value": 0.3,
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "item:gunmetal_greaves",
+   "field": "stats.attack_speed",
+   "patch": "7.3g",
+   "value": 0.45,
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "item:harmonic_echo",
+   "field": "stats.ability_power",
+   "patch": "7.3g",
+   "value": 25.0,
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "mechanic:blade_of_the_ruined_king",
+   "field": "values.ruined_strike_melee_current_hp",
+   "patch": "7.3h",
+   "value": 0.09,
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "mechanic:immortal_shieldbow",
+   "field": "values.lifeline_shield_melee",
+   "patch": "7.3g",
+   "value": [
+    380.0,
+    700.0
+   ],
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "mechanic:immortal_shieldbow",
+   "field": "values.lifeline_shield_ranged",
+   "patch": "7.3g",
+   "value": [
+    320.0,
+    550.0
+   ],
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "mechanic:absolute_focus",
+   "field": "values.hp_threshold",
+   "patch": "7.3g",
+   "value": 0.7,
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "mechanic:absolute_focus",
+   "field": "values.ad_range",
+   "patch": "7.3g",
+   "value": [
+    2.0,
+    18.0
+   ],
+   "baseline": "project_records_7.3h"
+  },
+  {
+   "entity": "mechanic:absolute_focus",
+   "field": "values.ap_range",
+   "patch": "7.3g",
+   "value": [
+    3.3,
+    30.0
+   ],
+   "baseline": "project_records_7.3h"
+  }
+ ],
+ "baseline_conflicts": [],
+ "documented_not_applied": [
+  {
+   "patch": "7.3g",
+   "entity": "kit:vayne",
+   "field": "r",
+   "action": "not_represented",
+   "notes_text": "Final Hour - Bonus Attack Damage: 30/40/50 → 40/50/60",
+   "explanation": "The kit has no flat bonus-AD buff field and the simulator does not model Final Hour's AD."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "kit:irelia",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Bladesurge - Healing: 9%/11%/13%/15% → 11%/13%/15%/17%",
+   "explanation": "The kit has no healing field for Bladesurge; healing is not simulated for Irelia Q."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "kit:aurora",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Twofold Hex - Projectile width reduced on the initial cast, and increased on the return after recasting.",
+   "explanation": "Projectile geometry is not modelled."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "kit:sylas",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Chain Lash - Explosion Damage to Minions: 30% → 35%",
+   "explanation": "Damage to minions is not modelled."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "kit:sylas",
+   "field": "w",
+   "action": "not_represented",
+   "notes_text": "Kingslayer - Healing Ratio from Bonus Health: 5% → 6.5%",
+   "explanation": "The kit has no healing field for Kingslayer."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "item:berserkers_greaves",
+   "field": "passives",
+   "action": "not_represented",
+   "notes_text": "Berserker's Greaves - Blessed Blade On-hit Healing: 10 → 5",
+   "explanation": "On-hit healing is not simulated; the item's passive text already states 5."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "item:gunmetal_greaves",
+   "field": "passives",
+   "action": "not_represented",
+   "notes_text": "Gunmetal Greaves - Blessed Blade On-hit Healing: 12 → 5",
+   "explanation": "On-hit healing is not simulated or described in the item record."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "item:ardent_censer",
+   "field": "passives",
+   "action": "not_represented",
+   "notes_text": "Ardent Censer - Censer Attack Speed gained: 30% → 25%",
+   "explanation": "The ally attack-speed grant is not simulated (support utility is a flat estimate). The passive text was corrected to 25% in the baseline (DECISIONS D-016)."
+  },
+  {
+   "patch": "7.3g",
+   "entity": "item:guinsoos_rageblade",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Guinsoo's Rageblade - Base Stats Attack Speed: 30% → 25%",
+   "explanation": "Guinsoo's Rageblade is not in the project's item records (KNOWN_ISSUES D17)."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:tryndamere",
+   "field": "e",
+   "action": "not_represented",
+   "notes_text": "Spinning Slash - Fury Gained per Enemy Hit: 2 → 4",
+   "explanation": "Fury generation is not modelled."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:lulu",
+   "field": "w",
+   "action": "not_represented",
+   "notes_text": "Whimsy - Projectile Speed: 12 → 16",
+   "explanation": "Projectile speed is not modelled."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "champion:tristana",
+   "field": "base_stats",
+   "action": "not_represented",
+   "notes_text": "Base Stats - Base Attack Range: 5.45 → 5.75",
+   "explanation": "Champion records have no attack-range field."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:yunara",
+   "field": "passive",
+   "action": "not_represented",
+   "notes_text": "Vow of the First Lands - Bonus Damage on Critical Strike: 8% → 10%",
+   "explanation": "Yunara's passive is not represented in the kit or a plugin (KNOWN_ISSUES unresolved kit findings)."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:yunara",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Cultivation of Spirit - Attack Speed: 25% / 35% / 45% / 55% → 30% / 40% / 50% / 60%",
+   "explanation": "The importer did not capture Cultivation of Spirit's attack-speed buff (buff_attack_speed is empty), so there is no field to correct."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:nasus",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Siphoning Strike - Stacks: 5 → 6",
+   "explanation": "Siphoning Strike stack gain is not modelled (Q damage excludes stacks)."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "champion:hwei",
+   "field": "base_stats",
+   "action": "not_represented",
+   "notes_text": "Base Stats - Base Mana Regen: 12 → 10",
+   "explanation": "Champion records have no mana-regeneration field."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:nocturne",
+   "field": "w",
+   "action": "not_represented",
+   "notes_text": "Shroud of Darkness - Slow: 20% / 25% / 30% / 35% → 20% at all levels",
+   "explanation": "Slow strength is not modelled."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "champion:rek_sai",
+   "field": "base_stats.per_level.attack_speed",
+   "action": "unresolved",
+   "notes_text": "Base Stats - Attack Speed per Level: 0.1 → 0.2",
+   "explanation": "Unit mismatch: the baseline stores 0.01 (Tencent attackspeedperlevel 100), while the same scale gives Corki 0.032 exactly as the 7.3 notes state. The notes' 0.1 cannot be mapped to the data without guessing."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:rek_sai",
+   "field": "passive",
+   "action": "not_represented",
+   "notes_text": "Fury of the Xer'Sai - Healing: 9% ~ 18% (based on level) → 10% ~ 21% (based on level); Out-of-Combat Fury Decay: 5s → 10s",
+   "explanation": "Passive healing and Fury decay are not modelled."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:rek_sai",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Queen's Wrath (Unburrowed) - Attack Speed: 35% → 40%",
+   "explanation": "The importer did not capture Queen's Wrath's attack-speed buff, so there is no field to correct."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "kit:rek_sai",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Prey Seeker (Burrowed) - Damage: 55 / 90 / 125 / 160 + 25% bonus Attack Damage → 55 / 95 / 135 / 175 + 30% bonus Attack Damage",
+   "explanation": "The kit has no component for the burrowed Q (only unburrowed Queen's Wrath)."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "item:fated_ashes",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Fated Ashes - Base Stats Price: 900 → 800, Ability Power: 40 → 30",
+   "explanation": "Fated Ashes is not in the project's item records (KNOWN_ISSUES D17)."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "system:teleport",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Teleport - Cooldown: 150s → 180s",
+   "explanation": "Summoner spells are not modelled."
+  },
+  {
+   "patch": "7.3h",
+   "entity": "system:battlefield_bounty",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Battlefield Bounty System - bounty gold thresholds raised",
+   "explanation": "The gold/bounty system is not modelled."
+  }
+ ]
+}

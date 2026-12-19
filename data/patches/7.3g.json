@@ -1,0 +1,349 @@
+{
+ "patch": "7.3g",
+ "previous_patch": "7.3f",
+ "published": "2026-11-25",
+ "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+ "scope": "Every Summoner's Rift champion, item and rune change in the official 7.3g notes. AAA ARAM-only changes (Easter egg, season-exclusive Bard/Irelia buffs, ARAM damage modifiers and ARAM item adjustments) are out of scope: the project does not model ARAM.",
+ "entries": [
+  {
+   "entity_type": "kit",
+   "entity_id": "vayne",
+   "field": "w.conditional_components[label=w_true_1].target_max_hp_ratio",
+   "action": "set",
+   "previous": [
+    0.06
+   ],
+   "value": [
+    0.055,
+    0.07,
+    0.085,
+    0.1
+   ],
+   "notes_text": "Silver Bolts - Passive Damage: 6%/7%/8%/9% → 5.5%/7%/8.5%/10%",
+   "status": "official_explicit",
+   "notes_previous": [
+    0.06,
+    0.07,
+    0.08,
+    0.09
+   ],
+   "explanation": "The baseline kit stored only the rank-1 value (0.06); the per-rank list is taken from the notes."
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "vayne",
+   "field": "values.silver_bolts_max_hp_ratio",
+   "action": "set",
+   "previous": [
+    0.06,
+    0.07,
+    0.08,
+    0.09
+   ],
+   "value": [
+    0.055,
+    0.07,
+    0.085,
+    0.1
+   ],
+   "notes_text": "Silver Bolts - Passive Damage: 6%/7%/8%/9% → 5.5%/7%/8.5%/10%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "vayne",
+   "field": "r",
+   "action": "not_represented",
+   "notes_text": "Final Hour - Bonus Attack Damage: 30/40/50 → 40/50/60",
+   "status": "documented_only",
+   "explanation": "The kit has no flat bonus-AD buff field and the simulator does not model Final Hour's AD."
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "irelia",
+   "field": "base_stats.level_1.attack_damage",
+   "action": "set",
+   "previous": 58.0,
+   "value": 62.0,
+   "notes_text": "Base Stats - Base Attack Damage: 58 → 62",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "irelia",
+   "field": "q.cooldown",
+   "action": "set",
+   "previous": [
+    9.0,
+    8.0,
+    7.0,
+    6.0
+   ],
+   "value": [
+    8.0,
+    7.0,
+    6.0,
+    5.0
+   ],
+   "notes_text": "Bladesurge - Cooldown: 9/8/7/6s → 8/7/6/5s",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "irelia",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Bladesurge - Healing: 9%/11%/13%/15% → 11%/13%/15%/17%",
+   "status": "documented_only",
+   "explanation": "The kit has no healing field for Bladesurge; healing is not simulated for Irelia Q."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "garen",
+   "field": "e.components[label=e_primary].base_damage",
+   "action": "set",
+   "previous": [
+    13.0,
+    17.0,
+    21.0,
+    25.0
+   ],
+   "value": [
+    10.0,
+    13.0,
+    16.0,
+    19.0
+   ],
+   "notes_text": "Judgement - Damage per spin: 13/17/21/25 + 25%/30%/35%/40% Attack Damage → 10/13/16/19 + 30%/36%/42%/48% Attack Damage",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "garen",
+   "field": "e.components[label=e_primary].total_ad_ratio",
+   "action": "set",
+   "previous": 0.25,
+   "value": 0.3,
+   "notes_text": "Judgement - Damage per spin: 13/17/21/25 + 25%/30%/35%/40% Attack Damage → 10/13/16/19 + 30%/36%/42%/48% Attack Damage",
+   "status": "official_converted",
+   "explanation": "The kit schema stores one AD ratio per component (the importer keeps rank 1). Rank 1 is 25% → 30%; the per-rank growth (36/42/48%) is not representable (pre-existing limitation, KNOWN_ISSUES D21)."
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "garen",
+   "field": "values.judgment_armor_shred",
+   "action": "set",
+   "previous": 0.1,
+   "value": 0.15,
+   "notes_text": "Judgement - Armor Shred: 10% → 15%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "aurora",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Twofold Hex - Projectile width reduced on the initial cast, and increased on the return after recasting.",
+   "status": "documented_only",
+   "explanation": "Projectile geometry is not modelled."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "smolder",
+   "field": "w.cooldown",
+   "action": "set",
+   "previous": [
+    12.0,
+    11.0,
+    10.0,
+    9.0
+   ],
+   "value": [
+    13.0,
+    12.0,
+    11.0,
+    10.0
+   ],
+   "notes_text": "Achooo! - Cooldown: 12 / 11 / 10 / 9s → 13 / 12 / 11 / 10s",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "smolder",
+   "field": "e.cooldown",
+   "action": "set",
+   "previous": [
+    18.0,
+    16.0,
+    14.0,
+    12.0
+   ],
+   "value": [
+    22.0,
+    19.0,
+    16.0,
+    13.0
+   ],
+   "notes_text": "Flap, Flap, Flap - Cooldown: 18 / 16 / 14 / 12s → 22 / 19 / 16 / 13s",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "sylas",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Chain Lash - Explosion Damage to Minions: 30% → 35%",
+   "status": "documented_only",
+   "explanation": "Damage to minions is not modelled."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "sylas",
+   "field": "w",
+   "action": "not_represented",
+   "notes_text": "Kingslayer - Healing Ratio from Bonus Health: 5% → 6.5%",
+   "status": "documented_only",
+   "explanation": "The kit has no healing field for Kingslayer."
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "immortal_shieldbow",
+   "field": "values.lifeline_shield_melee",
+   "action": "set",
+   "previous": [
+    350.0,
+    650.0
+   ],
+   "value": [
+    380.0,
+    700.0
+   ],
+   "notes_text": "Immortal Shieldbow - Life Line Shield Value: 350 - 650 (melee) / 300 - 550 (Ranged) → 380 - 700 (melee) / 320 - 550 (Ranged)",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "immortal_shieldbow",
+   "field": "values.lifeline_shield_ranged",
+   "action": "set",
+   "previous": [
+    300.0,
+    550.0
+   ],
+   "value": [
+    320.0,
+    550.0
+   ],
+   "notes_text": "Immortal Shieldbow - Life Line Shield Value: 350 - 650 (melee) / 300 - 550 (Ranged) → 380 - 700 (melee) / 320 - 550 (Ranged)",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "berserkers_greaves",
+   "field": "stats.attack_speed",
+   "action": "set",
+   "previous": 0.35,
+   "value": 0.3,
+   "notes_text": "Berserker's Greaves - Base Stats Attack Speed: 35% → 30%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "berserkers_greaves",
+   "field": "passives",
+   "action": "not_represented",
+   "notes_text": "Berserker's Greaves - Blessed Blade On-hit Healing: 10 → 5",
+   "status": "documented_only",
+   "explanation": "On-hit healing is not simulated; the item's passive text already states 5."
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "gunmetal_greaves",
+   "field": "stats.attack_speed",
+   "action": "set",
+   "previous": 0.5,
+   "value": 0.45,
+   "notes_text": "Gunmetal Greaves - Base Stats Attack Speed: 50% → 45%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "gunmetal_greaves",
+   "field": "passives",
+   "action": "not_represented",
+   "notes_text": "Gunmetal Greaves - Blessed Blade On-hit Healing: 12 → 5",
+   "status": "documented_only",
+   "explanation": "On-hit healing is not simulated or described in the item record."
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "ardent_censer",
+   "field": "passives",
+   "action": "not_represented",
+   "notes_text": "Ardent Censer - Censer Attack Speed gained: 30% → 25%",
+   "status": "documented_only",
+   "explanation": "The ally attack-speed grant is not simulated (support utility is a flat estimate). The passive text was corrected to 25% in the baseline (DECISIONS D-016)."
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "harmonic_echo",
+   "field": "stats.ability_power",
+   "action": "set",
+   "previous": 40.0,
+   "value": 25.0,
+   "notes_text": "Harmonic Echo - Base Stats: Ability Power: 40 → 25",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "guinsoos_rageblade",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Guinsoo's Rageblade - Base Stats Attack Speed: 30% → 25%",
+   "status": "documented_only",
+   "explanation": "Guinsoo's Rageblade is not in the project's item records (KNOWN_ISSUES D17)."
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "absolute_focus",
+   "field": "values.hp_threshold",
+   "action": "set",
+   "previous": 0.65,
+   "value": 0.7,
+   "notes_text": "Absolute Focus - Health threshold required to trigger: 65% → 70%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "absolute_focus",
+   "field": "values.ad_range",
+   "action": "set",
+   "previous": [
+    2.0,
+    20.0
+   ],
+   "value": [
+    2.0,
+    18.0
+   ],
+   "notes_text": "Absolute Focus - Attack Damage: 2 - 20 (based on level) → 2 - 18 (based on level)",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "absolute_focus",
+   "field": "values.ap_range",
+   "action": "set",
+   "previous": [
+    4.0,
+    40.0
+   ],
+   "value": [
+    3.3,
+    30.0
+   ],
+   "notes_text": "Absolute Focus - Ability Power: 4 - 40 (based on level) → 3.3 - 30 (based on level)",
+   "status": "official_explicit"
+  }
+ ]
+}

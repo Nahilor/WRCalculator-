@@ -18,6 +18,7 @@ from wr_damage_lab.engine import (
     calculate_damage,
     calculate_mixed_damage,
 )
+from wr_damage_lab.patching import mechanic_param
 from wr_damage_lab.models import AggregatedStats, ItemDefinition, RuneDefinition
 
 
@@ -193,7 +194,8 @@ class YoneCalculator:
         mods = modifiers or DamageModifiers()
 
         if "blade_of_the_ruined_king" in self.item_ids:
-            botrk_raw = max(15.0, 0.09 * target.resolved_current_hp())
+            melee_pct = float(mechanic_param("blade_of_the_ruined_king", "ruined_strike_melee_current_hp"))
+            botrk_raw = max(15.0, melee_pct * target.resolved_current_hp())
             components.append(
                 self._component(
                     "onhit_blade_of_the_ruined_king",

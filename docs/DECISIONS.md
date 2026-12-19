@@ -2,6 +2,29 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-016 (2026-12-19): Versioned patch overlays; Tencent data is a 7.3f baseline
+
+**Context.** D21: the Tencent snapshot is global 7.3f balance, but the records imported from it were labelled 7.3h. Relabelling alone would make the application run 7.3f data while claiming 7.3h.
+**Decision.**
+- **Baseline vs effective data:** committed records are *baseline* data, labelled with the patch they really reflect. `data/patches/manifest.json` records each baseline:
+  - its source release, generation and collection dates, effective patch with evidence, and the raw snapshot's manifest checksum;
+  - which records use it: Tencent-derived champions and kits at 7.3f; hand-entered items, runes, Hwei and Yone at 7.3h; mechanic constants at 7.3f, or 7.3h for item and rune constants.
+- **Overlay files:** each overlay (`7.3g.json`, `7.3h.json`) lists every reviewed Summoner's Rift change of one patch, with entity, field path, previous value, new value, a verbatim quote from the notes, the official URL and a status:
+  - `official_explicit` or `official_converted`, the latter with an explanation;
+  - or `not_represented` / `unresolved`, which are documented but not applied.
+- **Engine and loader:** `wr_damage_lab.patching` applies overlays on load in patch order, checking each field's previous value; going back in time it reverts them. `load_game_database(target_patch=...)` and the kit loaders reconstruct historical patches. Records whose baseline is already at or after a patch are *verified* against it, not changed.
+- **Mechanic constants:** values hard-coded in code that 7.3g/7.3h changed now live in `data/mechanics/parameters.json`, read through `mechanic_param`.
+- **Corrections along the way:**
+  - Vayne W used the unsourced 4/6/8/10%; the baseline is now Tencent's 6/7/8/9%, which 7.3g changes to 5.5/7/8.5/10%.
+  - Absolute Focus used 1.8–18 AD / 3–30 AP; it is now 2–18 / 3.3–30 (7.3g).
+  - Ardent Censer's text now says 25% attack speed (7.3g).
+- **Importer:** it labels records with the baseline's effective patch.
+- **Raw snapshots:** not modified.
+**Consequence.**
+- Effective data is 7.3h for all 449 records. 28 field changes across 19 records (12 champions: champion records, kits and Vayne/Garen mechanic constants); 24 documented changes are not representable or are unresolved. All of this is listed in `docs/PATCH_COVERAGE.md`.
+- `tests/fixtures/profile_baseline.json` was regenerated: 12 values changed (armor, ratio sums, Nocturne's damage split), each traceable to an overlay entry. No archetype, combat style, classification or optimizer recommendation changed.
+- New patch: add `data/patches/<patch>.json`, list it in the manifest, update `target_patch` and `metadata.patch_version`, run `scripts/build_patch_report.py`. No code change is needed unless a patch touches a hard-coded constant (D23).
+
 ## D-015 (2026-12-19): Item corrections from official patch notes; Tencent snapshot is 7.3f
 
 **Context.** The localization matching exposed conflicts between hand-entered item data and the Tencent snapshot (KNOWN_ISSUES D18), and between the official English site and Tencent on Corki's passive (D19).

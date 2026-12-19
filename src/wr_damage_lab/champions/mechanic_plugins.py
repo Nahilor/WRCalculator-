@@ -7,6 +7,7 @@ from wr_damage_lab.champions.mechanic_registry import (
     MechanicContext,
     register_champion_mechanic,
 )
+from wr_damage_lab.patching import mechanic_param
 
 
 def _lvl_scale(start: float, end: float, level: int) -> float:
@@ -16,15 +17,19 @@ def _lvl_scale(start: float, end: float, level: int) -> float:
 
 @register_champion_mechanic("vayne")
 class VayneMechanic(ChampionMechanic):
-    """Silver Bolts (W): Every 3rd basic attack deals bonus True damage."""
+    """Silver Bolts (W): Every 3rd basic attack deals bonus True damage.
+
+    Minimum damage and max-Health ratio per rank come from data/mechanics/parameters.json
+    (patch overlays apply, e.g. 7.3g 6/7/8/9% -> 5.5/7/8.5/10%).
+    """
 
     def after_attack(self, ctx: MechanicContext) -> None:
         rings = ctx.counters.get("vayne_rings", 0) + 1
         if rings >= 3:
             ctx.counters["vayne_rings"] = 0
             w_rank = max(1, min(4, ctx.ability_ranks[1]))
-            base = (50.0, 65.0, 80.0, 95.0)[w_rank - 1]
-            max_hp_pct = (0.04, 0.06, 0.08, 0.10)[w_rank - 1]
+            base = mechanic_param("vayne", "silver_bolts_min_true")[w_rank - 1]
+            max_hp_pct = mechanic_param("vayne", "silver_bolts_max_hp_ratio")[w_rank - 1]
             ctx.bonus_raw_true += max(base, max_hp_pct * ctx.target_max_hp)
         else:
             ctx.counters["vayne_rings"] = rings
@@ -485,7 +490,10 @@ class AatroxMechanic(ChampionMechanic):
 
 @register_champion_mechanic("garen")
 class GarenMechanic(ChampionMechanic):
-    """Judgment (E): 8-11 spin hits by level (+20% closest-target bonus) + 10% armor shred."""
+    """Judgment (E): 8-11 spin hits by level (+20% closest-target bonus) + armor shred.
+
+    The shred comes from data/mechanics/parameters.json (7.3g: 10% -> 15%).
+    """
 
     def provides_utility_cast(self, slot: str) -> bool:
         return slot == "w"
@@ -494,7 +502,9 @@ class GarenMechanic(ChampionMechanic):
         if ctx.ability_slot == "e":
             spins = min(11, 8 + (ctx.level // 4))
             ctx.damage_multiplier = float(spins)
-            ctx.bonus_target_armor_shred = max(ctx.bonus_target_armor_shred, 0.10)
+            ctx.bonus_target_armor_shred = max(
+                ctx.bonus_target_armor_shred, float(mechanic_param("garen", "judgment_armor_shred"))
+            )
 
     def after_ability(self, ctx: MechanicContext) -> None:
         if ctx.ability_slot == "w":

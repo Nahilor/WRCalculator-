@@ -2,7 +2,7 @@
   "id": "master_yi",
   "name": "Master Yi",
   "title": "the Wuju Bladesman",
-  "patch_version": "7.3h",
+  "patch_version": "7.3f",
   "range_type": "melee",
   "resource_type": "mana",
   "base_stats": {
@@ -31,6 +31,6 @@
     "Riot Data Dragon 16.24.1 EN metadata & Base Attack Speed"
   ],
   "unverified_notes": [
-    "Auto-imported from Tencent Wild Rift API v7.3; verify any Patch 7.3h micro-adjustments and exact base AS ratio in Practice Tool."
+    "Auto-imported from Tencent Wild Rift API v7.3; baseline patch 7.3f, later patches applied from data/patches overlays; verify exact base AS ratio in Practice Tool."
   ]
 }

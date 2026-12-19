@@ -29,6 +29,7 @@ from wr_damage_lab.engine import (
     combine_multiplicative_percentages,
     effective_hp,
 )
+from wr_damage_lab.patching import mechanic_param
 from wr_damage_lab.models import (
     AggregatedStats,
     BuildValidationError,
@@ -365,7 +366,8 @@ def compute_build_ehp(
     mag_shield = 0.0
 
     if "immortal_shieldbow" in item_ids:
-        shieldbow = 380.0 + (320.0 / 14.0) * (level - 1)
+        lo, hi = mechanic_param("immortal_shieldbow", "lifeline_shield_melee")  # Yone is melee
+        shieldbow = lo + ((hi - lo) / 14.0) * (level - 1)
         phys_shield += shieldbow
         mag_shield += shieldbow
     elif "steraks_gage" in item_ids:

@@ -629,7 +629,7 @@
         {
           "id": "absolute_focus_buff",
           "name": "Absolute Focus",
-          "description": "Above 70% HP, grants 1.8-18 AD or 3-30 AP (adaptive)."
+          "description": "Above 70% HP, grants 2-18 AD or 3.3-30 AP (adaptive) (Patch 7.3g)."
         }
       ]
     },

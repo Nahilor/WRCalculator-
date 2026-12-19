@@ -13,6 +13,7 @@ ChampionKit = YoneKitDefinition | HweiKitDefinition | GenericChampionKitDefiniti
 from wr_damage_lab.models.champion import ChampionDefinition
 from wr_damage_lab.models.item import ItemCatalog, ItemDefinition
 from wr_damage_lab.models.rune import RuneCatalog, RuneDefinition
+from wr_damage_lab.patching import EntityProvenance, patch_set_for
 
 
 def default_data_dir() -> Path:
@@ -48,6 +49,10 @@ class GameDatabase(BaseModel):
     champions: dict[str, ChampionDefinition]
     items: dict[str, ItemDefinition]
     runes: dict[str, RuneDefinition]
+    patch_provenance: dict[str, EntityProvenance] = Field(
+        default_factory=dict,
+        description="'<entity_type>:<id>' -> how the effective record was built from its baseline (data/patches).",
+    )
 
     def get_champion(self, champion_id: str) -> ChampionDefinition:
         """Return champion definition by ID or raise KeyError."""
@@ -81,21 +86,43 @@ def _read_json(path: Path) -> dict[str, object]:
         return json.load(handle)  # type: ignore[no-any-return]
 
 
+def _effective(root: Path, entity_type: str, entity_id: str, record: dict[str, object], target: str | None,
+               provenance: dict[str, EntityProvenance] | None = None) -> dict[str, object]:
+    """Apply the data directory's patch overlays (data/patches) to one baseline record."""
+    eff, prov = patch_set_for(root).apply(entity_type, entity_id, record, target=target)
+    if prov is not None and provenance is not None:
+        provenance[f"{entity_type}:{entity_id}"] = prov
+    return eff
+
+
 def load_game_database(
     data_dir: Path | None = None,
     *,
     strict_patch_match: bool = True,
+    target_patch: str | None = None,
 ) -> GameDatabase:
-    """Load and validate champions, items, runes, and metadata from JSON files."""
+    """Load and validate champions, items, runes, and metadata from JSON files.
+
+    Records are baseline data; the patch overlays in ``data/patches`` are applied on load to
+    produce effective data at ``target_patch`` (default: the manifest's target, which must
+    equal ``metadata.patch_version``). Pass an earlier patch to reconstruct historical data.
+    """
     root = data_dir or default_data_dir()
     metadata = GameMetadata.model_validate(_read_json(root / "metadata.json"))
-    expected_patch = metadata.patch_version
+    ps = patch_set_for(root)
+    if ps.target_patch is not None and target_patch is None and ps.target_patch != metadata.patch_version:
+        raise ValueError(f"patch manifest target {ps.target_patch} != metadata {metadata.patch_version}")
+    expected_patch = target_patch or metadata.patch_version
+    provenance: dict[str, EntityProvenance] = {}
 
     champions: dict[str, ChampionDefinition] = {}
     champions_dir = root / "champions"
     if champions_dir.exists():
         for champ_file in sorted(champions_dir.glob("*.json")):
-            champ = ChampionDefinition.model_validate(_read_json(champ_file))
+            raw = _read_json(champ_file)
+            champ = ChampionDefinition.model_validate(
+                _effective(root, "champion", str(raw.get("id", champ_file.stem)), raw, target_patch, provenance)
+            )
             if strict_patch_match and champ.patch_version != expected_patch:
                 raise ValueError(
                     f"Champion '{champ.id}' patch {champ.patch_version} != metadata {expected_patch}"
@@ -104,7 +131,11 @@ def load_game_database(
                 raise ValueError(f"Duplicate champion id '{champ.id}'")
             champions[champ.id] = champ
 
-    item_catalog = ItemCatalog.model_validate(_read_json(root / "items" / "items.json"))
+    item_raw = _read_json(root / "items" / "items.json")
+    item_raw["items"] = [_effective(root, "item", str(i["id"]), i, target_patch, provenance) for i in item_raw["items"]]  # type: ignore[index,union-attr]
+    if target_patch:
+        item_raw["patch_version"] = target_patch
+    item_catalog = ItemCatalog.model_validate(item_raw)
     if strict_patch_match and item_catalog.patch_version != expected_patch:
         raise ValueError(
             f"Items catalog patch {item_catalog.patch_version} != metadata {expected_patch}"
@@ -119,7 +150,11 @@ def load_game_database(
             raise ValueError(f"Duplicate item id '{item.id}'")
         items[item.id] = item
 
-    rune_catalog = RuneCatalog.model_validate(_read_json(root / "runes" / "runes.json"))
+    rune_raw = _read_json(root / "runes" / "runes.json")
+    rune_raw["runes"] = [_effective(root, "rune", str(r["id"]), r, target_patch, provenance) for r in rune_raw["runes"]]  # type: ignore[index,union-attr]
+    if target_patch:
+        rune_raw["patch_version"] = target_patch
+    rune_catalog = RuneCatalog.model_validate(rune_raw)
     if strict_patch_match and rune_catalog.patch_version != expected_patch:
         raise ValueError(
             f"Runes catalog patch {rune_catalog.patch_version} != metadata {expected_patch}"
@@ -139,6 +174,7 @@ def load_game_database(
         champions=champions,
         items=items,
         runes=runes,
+        patch_provenance=provenance,
     )
 
 
@@ -149,7 +185,9 @@ def load_yone_kit(
 ) -> YoneKitDefinition:
     """Load and validate Yone's ability/passive kit JSON from `data/kits/yone.json`."""
     root = data_dir or default_data_dir()
-    kit = YoneKitDefinition.model_validate(_read_json(root / "kits" / "yone.json"))
+    kit = YoneKitDefinition.model_validate(
+        _effective(root, "kit", "yone", _read_json(root / "kits" / "yone.json"), expected_patch)
+    )
     if expected_patch is not None and kit.patch_version != expected_patch:
         raise ValueError(
             f"Yone kit patch {kit.patch_version} != expected {expected_patch}"
@@ -164,7 +202,9 @@ def load_hwei_kit(
 ) -> HweiKitDefinition:
     """Load and validate Hwei's ability/passive kit JSON from `data/kits/hwei.json`."""
     root = data_dir or default_data_dir()
-    kit = HweiKitDefinition.model_validate(_read_json(root / "kits" / "hwei.json"))
+    kit = HweiKitDefinition.model_validate(
+        _effective(root, "kit", "hwei", _read_json(root / "kits" / "hwei.json"), expected_patch)
+    )
     if expected_patch is not None and kit.patch_version != expected_patch:
         raise ValueError(
             f"Hwei kit patch {kit.patch_version} != expected {expected_patch}"
@@ -180,7 +220,9 @@ def load_generic_kit(
 ) -> GenericChampionKitDefinition:
     """Load and validate a data-driven champion kit JSON from `data/kits/<champion_id>.json`."""
     root = data_dir or default_data_dir()
-    kit = GenericChampionKitDefinition.model_validate(_read_json(root / "kits" / f"{champion_id}.json"))
+    kit = GenericChampionKitDefinition.model_validate(
+        _effective(root, "kit", champion_id, _read_json(root / "kits" / f"{champion_id}.json"), expected_patch)
+    )
     if expected_patch is not None and kit.patch_version != expected_patch:
         raise ValueError(
             f"Kit '{champion_id}' patch {kit.patch_version} != expected {expected_patch}"
@@ -217,3 +259,24 @@ def load_all_kits(
         cid = kit_file.stem
         kits[cid] = load_champion_kit(cid, root, expected_patch=expected_patch)
     return kits
+
+
+def load_patch_provenance(data_dir: Path | None = None, *, target_patch: str | None = None) -> dict[str, EntityProvenance]:
+    """Provenance of every effective record (champions, kits, items, runes, mechanic constants)."""
+    root = data_dir or default_data_dir()
+    ps = patch_set_for(root)
+    out: dict[str, EntityProvenance] = {}
+    for etype, folder in (("champion", "champions"), ("kit", "kits")):
+        for f in sorted((root / folder).glob("*.json")):
+            _effective(root, etype, f.stem, _read_json(f), target_patch, out)
+    for etype, rel, key in (("item", "items/items.json", "items"), ("rune", "runes/runes.json", "runes")):
+        for rec in _read_json(root / rel)[key]:  # type: ignore[union-attr]
+            _effective(root, etype, str(rec["id"]), rec, target_patch, out)  # type: ignore[index]
+    params = root / "mechanics" / "parameters.json"
+    if params.exists():
+        for eid, rec in _read_json(params).items():
+            if isinstance(rec, dict) and "values" in rec:
+                _effective(root, "mechanic", eid, rec, target_patch, out)
+    if ps.manifest is None:
+        return {}
+    return out

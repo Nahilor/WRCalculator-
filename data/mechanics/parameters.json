@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "_doc": "Numeric constants used by champion/item/rune mechanic code. Values are baseline values (see data/patches/manifest.json baseline_assignment.mechanic); patch overlays update them per patch. Read through wr_damage_lab.patching.mechanic_param, never directly.",
+ "vayne": {
+  "values": {
+   "silver_bolts_min_true": [
+    50.0,
+    65.0,
+    80.0,
+    95.0
+   ],
+   "silver_bolts_max_hp_ratio": [
+    0.06,
+    0.07,
+    0.08,
+    0.09
+   ]
+  },
+  "sources": {
+   "silver_bolts_min_true": "Tencent hero/10010.js Silver Bolts tooltip '伤害下限为50/65/80/95真实伤害' (Tencent 7.3 = 7.3f)",
+   "silver_bolts_max_hp_ratio": "Tencent Silver Bolts tooltip 6%/7%/8%/9% max Health (Tencent 7.3 = 7.3f). Replaces the unsourced plugin constants 0.04/0.06/0.08/0.10 (DECISIONS D-016)."
+  }
+ },
+ "garen": {
+  "values": {
+   "judgment_armor_shred": 0.1
+  },
+  "sources": {
+   "judgment_armor_shred": "Tencent Judgment tooltip '10%护甲击碎' (Tencent 7.3 = 7.3f)"
+  }
+ },
+ "blade_of_the_ruined_king": {
+  "values": {
+   "ruined_strike_melee_current_hp": 0.09,
+   "ruined_strike_ranged_current_hp": 0.06
+  },
+  "sources": {
+   "ruined_strike_melee_current_hp": "WR patch notes 7.3h 'Ruined Strikes Melee Damage: 8% → 9%'",
+   "ruined_strike_ranged_current_hp": "Tencent equip.js 7.3 (6% ranged); no later change in 7.3g/7.3h notes (DECISIONS D-015)"
+  }
+ },
+ "immortal_shieldbow": {
+  "values": {
+   "lifeline_shield_melee": [
+    380.0,
+    700.0
+   ],
+   "lifeline_shield_ranged": [
+    320.0,
+    550.0
+   ]
+  },
+  "sources": {
+   "lifeline_shield_melee": "WR patch notes 7.3g",
+   "lifeline_shield_ranged": "WR patch notes 7.3g"
+  }
+ },
+ "absolute_focus": {
+  "values": {
+   "hp_threshold": 0.7,
+   "ad_range": [
+    2.0,
+    18.0
+   ],
+   "ap_range": [
+    3.3,
+    30.0
+   ]
+  },
+  "sources": {
+   "hp_threshold": "WR patch notes 7.3g",
+   "ad_range": "WR patch notes 7.3g; replaces the code constant 1.8-18 (DECISIONS D-016)",
+   "ap_range": "WR patch notes 7.3g; replaces the code constant 3-30 (DECISIONS D-016)"
+  }
+ }
+}

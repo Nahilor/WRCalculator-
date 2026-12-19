@@ -36,7 +36,19 @@ CHAMP_DIR = DATA_DIR / "champions"
 KIT_DIR = DATA_DIR / "kits"
 ICON_DIR = ROOT / "assets" / "icons" / "champions"
 
-PATCH_VERSION = "7.3h"
+def _baseline_patch() -> str:
+    """Effective game patch of the Tencent baseline, from data/patches/manifest.json.
+
+    Imported records are *baseline* data: they are labelled with the patch the snapshot actually
+    reflects (e.g. 7.3f), not the target patch. The loader applies the overlays in data/patches
+    to reach the target. Importing a new snapshot: add or update its baseline entry first.
+    """
+    manifest = json.loads((DATA_DIR / "patches" / "manifest.json").read_text(encoding="utf-8"))
+    baseline_id = manifest["baseline_assignment"]["champion"]["default"]
+    return str(manifest["baselines"][baseline_id]["effective_patch"])
+
+
+PATCH_VERSION = _baseline_patch()
 PRESERVED_IDS = {"yone", "hwei"}
 
 ROLE_MAP = {
@@ -469,7 +481,7 @@ def build(
                 f"Riot Data Dragon {dd_ver} EN metadata & Base Attack Speed",
             ],
             "unverified_notes": [
-                f"Auto-imported from Tencent Wild Rift API v{src_ver}; verify any Patch {PATCH_VERSION} micro-adjustments and exact base AS ratio in Practice Tool."
+                f"Auto-imported from Tencent Wild Rift API v{src_ver}; baseline patch {PATCH_VERSION}, later patches applied from data/patches overlays; verify exact base AS ratio in Practice Tool."
             ],
         }
         champ_text = json.dumps(champ_json, ensure_ascii=False, indent=2)

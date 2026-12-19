@@ -12,6 +12,8 @@ data/ (JSON, patch-stamped)
   kit_overrides.json             cited field-level manual corrections applied on import
   profiles/champion_classifications.json   manual champion classifications (status, rationale, evidence)
   localization/en_us.json        generated English display text per stable id (status, source, Chinese original)
+  patches/manifest.json, <patch>.json   baselines (effective patch + evidence) and per-patch overlays with provenance
+  mechanics/parameters.json      patch-sensitive mechanic constants (read via patching.mechanic_param)
   raw/wildrift_site/<locale>/<date>/   official English champion/ability text snapshot (immutable)
   history/<patch>/<timestamp>/   local safety copies made by the importer (git-ignored)
 
@@ -31,6 +33,9 @@ src/wr_damage_lab/
   simulator/     yone_simulator, hwei_simulator, generic_simulator (event queue), timing, Monte Carlo.
   optimizer/     optimize_champion_build (in yone_optimizer.py), rune optimization, Pareto,
                  team-comp item weighting, sequence search, attribution, leaderboard.
+  patching/      NEW. Versioned patch overlays: baseline records + data/patches -> effective data at a target
+                 patch (forward or reverse, previous-value checked), field-level provenance, mechanic constants.
+                 Imports no game-mechanics package; used by data_loader (all champion/kit/item/rune loading).
   localization/  NEW. English display text keyed by stable ids (champions, abilities, items, runes).
                  Pure data + display helpers; imports no game-mechanics package. Used by the UI, CLI,
                  simulator event descriptions and ChampionProfile.display_name/display_title.

@@ -22,6 +22,7 @@ from wr_damage_lab.engine import (
     calculate_shield_amount,
     calculate_vamp_healing,
 )
+from wr_damage_lab.patching import mechanic_param
 from wr_damage_lab.models import (
     ChampionDefinition,
     ItemDefinition,
@@ -252,11 +253,11 @@ def static_build_bonus_stats(
             ap += 2.0 * float(opts.eyeball_stacks) + (20.0 if opts.eyeball_stacks >= 10 else 0.0)
         else:
             ad += float(opts.eyeball_stacks) + (10.0 if opts.eyeball_stacks >= 10 else 0.0)
-    if "absolute_focus" in rune_ids and opts.attacker_hp_pct > 0.70:
+    if "absolute_focus" in rune_ids and opts.attacker_hp_pct > mechanic_param("absolute_focus", "hp_threshold"):
         if is_ap:
-            ap += _level_scale(3.0, 30.0, level)
+            ap += _level_scale(*mechanic_param("absolute_focus", "ap_range"), level)
         else:
-            ad += _level_scale(1.8, 18.0, level)
+            ad += _level_scale(*mechanic_param("absolute_focus", "ad_range"), level)
     if "gathering_storm" in rune_ids and opts.game_minutes >= 3.0:
         gs_ad = _gathering_storm_ad(opts.game_minutes)
         if is_ap:

@@ -1,0 +1,444 @@
+{
+ "patch": "7.3h",
+ "previous_patch": "7.3g",
+ "published": "2026-12-09",
+ "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+ "scope": "Every Summoner's Rift champion, item and summoner-spell change in the official 7.3h notes. AAA ARAM-only changes and skin VFX updates are out of scope.",
+ "entries": [
+  {
+   "entity_type": "kit",
+   "entity_id": "tryndamere",
+   "field": "q.cooldown",
+   "action": "set",
+   "previous": [
+    12.0
+   ],
+   "value": [
+    10.5
+   ],
+   "notes_text": "Bloodlust - Cooldown: 12s → 10.5s",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "tryndamere",
+   "field": "e",
+   "action": "not_represented",
+   "notes_text": "Spinning Slash - Fury Gained per Enemy Hit: 2 → 4",
+   "status": "documented_only",
+   "explanation": "Fury generation is not modelled."
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "fizz",
+   "field": "base_stats.level_1.armor",
+   "action": "set",
+   "previous": 30.0,
+   "value": 34.0,
+   "notes_text": "Base Stats - Base Armor: 30 → 34",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "fizz",
+   "field": "w.cooldown",
+   "action": "set",
+   "previous": [
+    10.0,
+    9.0,
+    9.0,
+    8.0
+   ],
+   "value": [
+    8.0,
+    7.0,
+    6.0,
+    5.0
+   ],
+   "notes_text": "Rending Wave - Cooldown: 10/9.5/9/8.5s → 8/7/6/5s",
+   "status": "official_explicit",
+   "notes_previous": [
+    10.0,
+    9.5,
+    9.0,
+    8.5
+   ],
+   "explanation": "The Tencent per-rank list (variValue 10/9/9/8) is rounded to whole seconds; the notes give the exact old values. The new values are applied as stated."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "fizz",
+   "field": "r.components[label=r_primary].base_damage",
+   "action": "set",
+   "previous": [
+    150.0,
+    250.0,
+    350.0
+   ],
+   "value": [
+    175.0,
+    275.0,
+    375.0
+   ],
+   "notes_text": "Chum the Waters - Base Damage: 150/250/350 ~ 300/400/500 (Based on Distance) → 175/275/375 ~350/450/550 (Based on Distance)",
+   "status": "official_explicit",
+   "explanation": "The kit models the minimum-distance damage; the maximum-distance values (350/450/550) are not represented."
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "viego",
+   "field": "base_stats.level_1.attack_damage",
+   "action": "set",
+   "previous": 60.0,
+   "value": 64.0,
+   "notes_text": "Base Stats - Base Attack Damage: 60 → 64",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "lulu",
+   "field": "q.components[label=q_primary].base_damage",
+   "action": "set",
+   "previous": [
+    50.0,
+    85.0,
+    120.0,
+    155.0
+   ],
+   "value": [
+    60.0,
+    105.0,
+    150.0,
+    195.0
+   ],
+   "notes_text": "Glitterlance - Damage: 50 / 85 / 120 / 155 + 30% Ability Power → 60 / 105 / 150 / 195 + 50% Ability Power",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "lulu",
+   "field": "q.components[label=q_primary].ap_ratio",
+   "action": "set",
+   "previous": 0.3,
+   "value": 0.5,
+   "notes_text": "Glitterlance - Damage: 50 / 85 / 120 / 155 + 30% Ability Power → 60 / 105 / 150 / 195 + 50% Ability Power",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "lulu",
+   "field": "w",
+   "action": "not_represented",
+   "notes_text": "Whimsy - Projectile Speed: 12 → 16",
+   "status": "documented_only",
+   "explanation": "Projectile speed is not modelled."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "lulu",
+   "field": "e.cooldown",
+   "action": "set",
+   "previous": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "value": [
+    10.0,
+    9.5,
+    9.0,
+    8.5
+   ],
+   "notes_text": "Help, Pix! - Cooldown: 10 / 10 / 10 / 10s → 10 / 9.5 / 9 / 8.5s",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "tristana",
+   "field": "base_stats",
+   "action": "not_represented",
+   "notes_text": "Base Stats - Base Attack Range: 5.45 → 5.75",
+   "status": "documented_only",
+   "explanation": "Champion records have no attack-range field."
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "tristana",
+   "field": "base_stats.per_level.attack_damage",
+   "action": "set",
+   "previous": 5.0,
+   "value": 4.5,
+   "notes_text": "Base Stats - Attack Damage per Level: 5 → 4.5",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "yunara",
+   "field": "passive",
+   "action": "not_represented",
+   "notes_text": "Vow of the First Lands - Bonus Damage on Critical Strike: 8% → 10%",
+   "status": "documented_only",
+   "explanation": "Yunara's passive is not represented in the kit or a plugin (KNOWN_ISSUES unresolved kit findings)."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "yunara",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Cultivation of Spirit - Attack Speed: 25% / 35% / 45% / 55% → 30% / 40% / 50% / 60%",
+   "status": "documented_only",
+   "explanation": "The importer did not capture Cultivation of Spirit's attack-speed buff (buff_attack_speed is empty), so there is no field to correct."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "nasus",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Siphoning Strike - Stacks: 5 → 6",
+   "status": "documented_only",
+   "explanation": "Siphoning Strike stack gain is not modelled (Q damage excludes stacks)."
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "hwei",
+   "field": "base_stats.level_1.health",
+   "action": "set",
+   "previous": 630.0,
+   "value": 600.0,
+   "notes_text": "Base Stats - Base Health: 630 → 600",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "hwei",
+   "field": "base_stats",
+   "action": "not_represented",
+   "notes_text": "Base Stats - Base Mana Regen: 12 → 10",
+   "status": "documented_only",
+   "explanation": "Champion records have no mana-regeneration field."
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "vladimir",
+   "field": "base_stats.level_1.armor",
+   "action": "set",
+   "previous": 37.0,
+   "value": 34.0,
+   "notes_text": "Base Stats - Base Armor: 37 → 34",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "vladimir",
+   "field": "e.components[label=e_primary].target_max_hp_ratio",
+   "action": "set",
+   "previous": [
+    0.03
+   ],
+   "value": [
+    0.02
+   ],
+   "notes_text": "Tides of Blood - Max Health Damage Ratio: 3% → 2%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "nocturne",
+   "field": "base_stats.level_1.attack_damage",
+   "action": "set",
+   "previous": 54.0,
+   "value": 56.0,
+   "notes_text": "Base Stats - Base Attack Damage: 54 → 56",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "nocturne",
+   "field": "base_stats.per_level.attack_damage",
+   "action": "set",
+   "previous": 5.0,
+   "value": 4.0,
+   "notes_text": "Base Stats - Attack Damage per Level: 5 → 4",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "nocturne",
+   "field": "w",
+   "action": "not_represented",
+   "notes_text": "Shroud of Darkness - Slow: 20% / 25% / 30% / 35% → 20% at all levels",
+   "status": "documented_only",
+   "explanation": "Slow strength is not modelled."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "nocturne",
+   "field": "r.components[label=r_primary].bonus_ad_ratio",
+   "action": "set",
+   "previous": 1.2,
+   "value": 1.1,
+   "notes_text": "Paranoia - Bonus Attack Damage Ratio: 120% → 110%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "rek_sai",
+   "field": "base_stats.level_1.move_speed",
+   "action": "set",
+   "previous": 345.0,
+   "value": 350.0,
+   "notes_text": "Base Stats - Movement Speed: 3.45 → 3.5",
+   "status": "official_converted",
+   "explanation": "The notes give movement speed in units of 100 (3.45 = 345, the value stored in the baseline)."
+  },
+  {
+   "entity_type": "champion",
+   "entity_id": "rek_sai",
+   "field": "base_stats.per_level.attack_speed",
+   "action": "unresolved",
+   "notes_text": "Base Stats - Attack Speed per Level: 0.1 → 0.2",
+   "status": "documented_only",
+   "explanation": "Unit mismatch: the baseline stores 0.01 (Tencent attackspeedperlevel 100), while the same scale gives Corki 0.032 exactly as the 7.3 notes state. The notes' 0.1 cannot be mapped to the data without guessing."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "rek_sai",
+   "field": "passive",
+   "action": "not_represented",
+   "notes_text": "Fury of the Xer'Sai - Healing: 9% ~ 18% (based on level) → 10% ~ 21% (based on level); Out-of-Combat Fury Decay: 5s → 10s",
+   "status": "documented_only",
+   "explanation": "Passive healing and Fury decay are not modelled."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "rek_sai",
+   "field": "q.cooldown",
+   "action": "set",
+   "previous": [
+    4.0,
+    3.0,
+    3.0,
+    2.0
+   ],
+   "value": [
+    3.5,
+    3.0,
+    2.5,
+    2.0
+   ],
+   "notes_text": "Queen's Wrath (Unburrowed) - Cooldown: 4 / 3.5 / 3 / 2.5s → 3.5 / 3 / 2.5 / 2s",
+   "status": "official_explicit",
+   "notes_previous": [
+    4.0,
+    3.5,
+    3.0,
+    2.5
+   ],
+   "explanation": "The Tencent per-rank list is rounded to whole seconds; the notes give the exact old values. The new values are applied as stated."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "rek_sai",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Queen's Wrath (Unburrowed) - Attack Speed: 35% → 40%",
+   "status": "documented_only",
+   "explanation": "The importer did not capture Queen's Wrath's attack-speed buff, so there is no field to correct."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "rek_sai",
+   "field": "q",
+   "action": "not_represented",
+   "notes_text": "Prey Seeker (Burrowed) - Damage: 55 / 90 / 125 / 160 + 25% bonus Attack Damage → 55 / 95 / 135 / 175 + 30% bonus Attack Damage",
+   "status": "documented_only",
+   "explanation": "The kit has no component for the burrowed Q (only unburrowed Queen's Wrath)."
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "rek_sai",
+   "field": "r.components[label=r_primary].base_damage",
+   "action": "set",
+   "previous": [
+    150.0,
+    250.0,
+    350.0
+   ],
+   "value": [
+    175.0,
+    275.0,
+    375.0
+   ],
+   "notes_text": "Void Rush - Damage: 150 / 250 / 350 + 100% bonus Attack Damage + 15% / 17.5% / 20% of the target's Max Health → 175 / 275 / 375 + 110% bonus Attack Damage + 15% / 20% / 25% of the target's Max Health",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "rek_sai",
+   "field": "r.components[label=r_primary].bonus_ad_ratio",
+   "action": "set",
+   "previous": 1.0,
+   "value": 1.1,
+   "notes_text": "Void Rush - Damage: 150 / 250 / 350 + 100% bonus Attack Damage + 15% / 17.5% / 20% of the target's Max Health → 175 / 275 / 375 + 110% bonus Attack Damage + 15% / 20% / 25% of the target's Max Health",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "kit",
+   "entity_id": "rek_sai",
+   "field": "r.components[label=r_primary].target_max_hp_ratio",
+   "action": "set",
+   "previous": [],
+   "value": [
+    0.15,
+    0.2,
+    0.25
+   ],
+   "notes_text": "Void Rush - Damage: 150 / 250 / 350 + 100% bonus Attack Damage + 15% / 17.5% / 20% of the target's Max Health → 175 / 275 / 375 + 110% bonus Attack Damage + 15% / 20% / 25% of the target's Max Health",
+   "status": "official_explicit",
+   "notes_previous": [
+    0.15,
+    0.175,
+    0.2
+   ],
+   "explanation": "The baseline importer did not capture Void Rush's max-health ratio (stored empty; the Tencent text '+15%目标最大' is truncated). The 7.3h values are stated in full, so they are applied."
+  },
+  {
+   "entity_type": "mechanic",
+   "entity_id": "blade_of_the_ruined_king",
+   "field": "values.ruined_strike_melee_current_hp",
+   "action": "set",
+   "previous": 0.08,
+   "value": 0.09,
+   "notes_text": "Blade of the Ruined King - Ruined Strikes Melee Damage: 8% → 9%",
+   "status": "official_explicit"
+  },
+  {
+   "entity_type": "item",
+   "entity_id": "fated_ashes",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Fated Ashes - Base Stats Price: 900 → 800, Ability Power: 40 → 30",
+   "status": "documented_only",
+   "explanation": "Fated Ashes is not in the project's item records (KNOWN_ISSUES D17)."
+  },
+  {
+   "entity_type": "system",
+   "entity_id": "teleport",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Teleport - Cooldown: 150s → 180s",
+   "status": "documented_only",
+   "explanation": "Summoner spells are not modelled."
+  },
+  {
+   "entity_type": "system",
+   "entity_id": "battlefield_bounty",
+   "field": null,
+   "action": "not_represented",
+   "notes_text": "Battlefield Bounty System - bounty gold thresholds raised",
+   "status": "documented_only",
+   "explanation": "The gold/bounty system is not modelled."
+  }
+ ]
+}

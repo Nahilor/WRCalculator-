@@ -24,6 +24,7 @@ from wr_damage_lab.engine import (
     PenetrationProfile,
     calculate_mixed_damage,
 )
+from wr_damage_lab.patching import mechanic_param
 from wr_damage_lab.models import AggregatedStats, ItemDefinition, RuneDefinition
 
 
@@ -224,9 +225,12 @@ class GenericChampionCalculator:
         comps: list[DamageComponentInput] = []
 
         if "blade_of_the_ruined_king" in self.item_ids:
-            # Wild Rift BotRK: 9% melee / 6% ranged current HP physical damage
+            # Wild Rift BotRK current-HP physical damage, melee / ranged (data/mechanics/parameters.json)
             is_ranged = s.move_speed < 340 or self.kit.archetype in ("marksman", "mage", "support")
-            pct = 0.06 if is_ranged else 0.09
+            pct = float(mechanic_param(
+                "blade_of_the_ruined_king",
+                "ruined_strike_ranged_current_hp" if is_ranged else "ruined_strike_melee_current_hp",
+            ))
             botrk_raw = max(15.0, pct * target.resolved_current_hp())
             comps.append(
                 DamageComponentInput.model_construct(

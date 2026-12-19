@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "target_patch": "7.3h",
+ "patch_sequence": [
+  "7.3",
+  "7.3a",
+  "7.3b",
+  "7.3c",
+  "7.3d",
+  "7.3e",
+  "7.3f",
+  "7.3g",
+  "7.3h"
+ ],
+ "trusted_source_prefixes": [
+  "https://wildrift.leagueoflegends.com/"
+ ],
+ "baselines": {
+  "tencent_lrlib_7.3": {
+   "id": "tencent_lrlib_7.3",
+   "description": "Champion records (data/champions) and kits (data/kits) imported by scripts/import_wr_champions.py from the official Tencent Wild Rift lrlib snapshot.",
+   "source_release": "7.3 (the API's own version field; it carries no sub-patch letter)",
+   "source_generated": "2026-12-03T15:39 (fileTime of hero_list.js, hero/*.js, equip.js, rune.js)",
+   "collected_utc": "2026-12-19T11:43:48Z",
+   "snapshot": "data/raw/tencent_lrlib/7.3",
+   "snapshot_manifest_sha256": "38cfea599109d093bda86fbe0b7d6bb94e15f62c6f2291ed816692d3828e5c74",
+   "effective_patch": "7.3f",
+   "effective_patch_evidence": [
+    "Contains global 7.3b/7.3d/7.3f changes: Statikk Shiv 2900, Youmuu's Ghostblade 2900, Locket 2500 (7.3b); Divine Sunderer 3300, Essence Reaver 55 AD (7.3d); Rod of Ages 2600, Morellonomicon 2550, Hextech Rocketbelt 2650 (7.3f).",
+    "Contains none of the 7.3g/7.3h changes: Berserker's Greaves 35% AS, Gunmetal Greaves 50% AS, Irelia 58 AD (7.3g); Viego 60 AD, Hwei 630 HP, Nocturne 54 AD, Tristana 5 AD/level, Vladimir 37 armor, Fizz 30 armor (7.3h).",
+    "Pinned by tests/data_quality/test_data_integrity.py::test_tencent_snapshot_reflects_global_7_3f_balance; KNOWN_ISSUES D21."
+   ]
+  },
+  "project_records_7.3h": {
+   "id": "project_records_7.3h",
+   "description": "Hand-entered project records declared at 7.3h: items (data/items), runes (data/runes), Hwei and Yone champion records and kits. Their 7.3g/7.3h values are checked against the overlays (baseline verification).",
+   "effective_patch": "7.3h",
+   "effective_patch_evidence": [
+    "Records are labelled 7.3h and cite 7.3g/7.3h notes (e.g. Berserker's Greaves 30%, Harmonic Echo 25 AP, Hwei 600 HP); every 7.3g/7.3h value is verified by the baseline check in tests/patching."
+   ]
+  },
+  "mechanic_parameters_7.3f": {
+   "id": "mechanic_parameters_7.3f",
+   "description": "Champion mechanic constants in data/mechanics/parameters.json taken from the Tencent 7.3 snapshot tooltips.",
+   "snapshot": "data/raw/tencent_lrlib/7.3",
+   "effective_patch": "7.3f",
+   "effective_patch_evidence": [
+    "Values are the Tencent tooltip values (snapshot = global 7.3f, see tencent_lrlib_7.3)."
+   ]
+  }
+ },
+ "baseline_assignment": {
+  "champion": {
+   "default": "tencent_lrlib_7.3",
+   "hwei": "project_records_7.3h",
+   "yone": "project_records_7.3h"
+  },
+  "kit": {
+   "default": "tencent_lrlib_7.3",
+   "hwei": "project_records_7.3h",
+   "yone": "project_records_7.3h"
+  },
+  "item": {
+   "default": "project_records_7.3h"
+  },
+  "rune": {
+   "default": "project_records_7.3h"
+  },
+  "mechanic": {
+   "default": "mechanic_parameters_7.3f",
+   "blade_of_the_ruined_king": "project_records_7.3h",
+   "immortal_shieldbow": "project_records_7.3h",
+   "absolute_focus": "project_records_7.3h"
+  }
+ },
+ "overlays": [
+  "7.3g.json",
+  "7.3h.json"
+ ]
+}
