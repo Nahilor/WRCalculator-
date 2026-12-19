@@ -300,3 +300,69 @@ def test_full_app_keeps_build_optimizer_and_adds_draft_tab() -> None:
     find = next(b for b in at.button if b.label == "Find Best Builds")
     find.click().run()
     assert not at.exception
+
+
+# ---- M4.2 Lane Counter-Pick mode ----------------------------------------------------------------
+
+from wr_damage_lab.draft import load_draft_traits  # noqa: E402
+from wr_damage_lab.ui.lane_helpers import (  # noqa: E402
+    lane_explanation,
+    lane_factor_dataframe,
+    run_ui_lane,
+    score_rank_labels,
+    validate_lane_inputs,
+)
+
+
+def test_lane_validation_errors_and_warnings() -> None:
+    t = load_draft_traits()
+    assert not validate_lane_inputs(None, None, None, [], t, use_pool=False).ok
+    assert not validate_lane_inputs("mid", "ahri", [], [], t, use_pool=True).ok
+    assert not validate_lane_inputs("mid", "ahri", None, ["ahri"], t, use_pool=False).ok
+    v = validate_lane_inputs("mid", "ahri", ["ahri", "lux", "zed"], ["zed"], t, use_pool=True)
+    assert v.ok and any("enemy laner is in your pool" in w for w in v.warnings) and any("Zed" in w for w in v.warnings)
+    assert any("official position" in w for w in validate_lane_inputs("dragon", "malphite", None, [], t, use_pool=False).warnings)
+
+
+def test_lane_tables_come_from_the_evaluator() -> None:
+    t = load_draft_traits()
+    res = run_ui_lane("baron", "darius", None, [], [], results=3)
+    m = res.recommendations[0]
+    df = lane_factor_dataframe(m)
+    assert df["Points"].sum() == pytest.approx(m.score, abs=0.05)  # points sum to the lane score
+    assert set(df.loc[df["Dimension"].str.contains("Wave"), "Status"]) == {"unknown"}
+    ex = lane_explanation(m, t)
+    assert any("Confidence" in k for k in ex) and any("Team value" in k for k in ex)
+    assert score_rank_labels([60.0, 55.5, 55.5, 50.0]) == ["1", "=2", "=2", "4"]
+    assert run_ui_lane("baron", "darius", None, [], []) is run_ui_lane("baron", "darius", None, [], [])  # memoised
+
+
+def test_lane_mode_flow_in_the_draft_tab() -> None:
+    at = AppTest.from_function(_draft_page, default_timeout=180)
+    at.run()
+    assert not at.exception
+    assert "Nothing generated yet" in _texts(at)  # full draft mode is the default
+    at.radio(key="draft_mode").set_value("Lane counter-pick").run()
+    assert not at.exception
+    assert "Choose your lane and the enemy laner" in _texts(at)
+    assert not any(b.key == "draft_generate" for b in at.button)  # modes are separate
+
+    at.button(key="lane_generate").click().run()
+    assert any("enemy champion" in e.value for e in at.error)
+
+    at.selectbox(key="lane_position").select("mid").run()
+    at.selectbox(key="lane_enemy").select("zed")
+    at.radio(key="lane_pool_mode").set_value("My champion pool").run()
+    at.multiselect(key="lane_pool").select("lux").select("ahri").select("yasuo")
+    at.slider(key="lane_compare").set_value(2)
+    at.checkbox(key="lane_pref_safe").check()
+    at.button(key="lane_generate").click().run()
+    assert not at.exception and not at.error
+    text = _texts(at)
+    assert "not a win rate or a win probability" in text
+    assert "Outside your pool (comparison only)" in text
+    metrics = {m.label: m.value for m in at.metric}
+    assert metrics["Candidates assessed"] == "3" and metrics["Preferences"] == "safe"
+    labels = [e.label for e in at.expander]
+    assert sum("In your pool" in x for x in labels) == 3 and sum("Comparison only" in x for x in labels) == 2
+    assert not any("%" in x and "win" in x.lower() for x in labels)

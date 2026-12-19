@@ -61,3 +61,33 @@ official Riot description (en) ─┴─ build_draft_data.py ─ derived ─┐ 
   E, R) reviewed for hard CC and mobility; defense and soft CC are keyword-derived only. The reviewer
   is an AI reading the official texts; **no record is human-confirmed yet**. Four abilities where the
   two official languages disagree are flagged (the patch-versioned Tencent text is kept).
+
+## 3. Lane Counter-Pick Engine (Part 2)
+
+Code is in `src/wr_damage_lab/draft/lane.py`, numbers in `data/draft/lane_heuristics.json` (all assumed), and the decision in D-020.
+
+| Dimension | Input (status) | Baron | Mid | Dragon | Support | Jungle |
+|---|---|---|---|---|---|---|
+| Early trade (lvl 3, 3 s, no R) | simulator (derived) + snapshot (assumed) | 1.5 | 1.25 | 1.25 | 0.75 | 1.25 |
+| All-in (lvl 9, 6 s, R) | same | 1.5 | 1.25 | 1.0 | 0.5 | 1.0 |
+| Range and spacing | melee/ranged (assumed), gap closers (verified) | 1.0 | 1.0 | 1.25 | 0.75 | 0.25 |
+| Sustain | durability (official), heal/shield/defensive (derived) | 1.0 | 0.75 | 0.75 | 0.5 | 0.75 |
+| Kill threat | reviewed CC + engage + gap closers | 1.0 | 1.0 | 0.75 | 1.5 | 0.75 |
+| Escape tools | reviewed reposition/disengage + mobility | 1.0 | 1.0 | 1.25 | 1.5 | 0.75 |
+| Counter mechanics | named rules over ability records | 1.0 | 1.0 | 1.0 | 1.0 | 0.75 |
+| Gank threat | own threat (absolute) | – | – | – | – | 1.5 |
+| Wave management, late game | **unknown, never scored** | – | – | – | – | – |
+
+The effective weights live in `lane_heuristics.json`, and the tests assert the engine uses exactly those. Preferences only multiply or add weights: aggressive, safe, early, late (kit level curve) and easy (official difficulty).
+
+Each recommendation carries:
+- the factor table, whose points sum to the score;
+- why the pick is good;
+- what it punishes, quoting ability names;
+- which enemy mechanics threaten it;
+- its vulnerabilities;
+- execution conditions (skillshot or conditional CC, difficulty 3/3);
+- confidence (Low or Medium, never High) and coverage;
+- a team-value note kept out of the score.
+
+In-pool picks and comparison-only picks are listed separately.

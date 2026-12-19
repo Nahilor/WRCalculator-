@@ -7,6 +7,7 @@ import streamlit as st
 
 from wr_damage_lab.draft import POSITIONS, ChampionDraftTraits, load_draft_traits, score_composition
 from wr_damage_lab.ui.charts import draft_dimension_comparison_figure
+from wr_damage_lab.ui.lane_tab import render_lane_mode
 from wr_damage_lab.ui.draft_helpers import (
     KNOWN_LIMITATIONS,
     POSITION_LABELS,
@@ -23,6 +24,8 @@ from wr_damage_lab.ui.draft_helpers import (
     team_traits_dataframe,
     validate_draft_inputs,
 )
+
+_MODES = ("Full draft optimization", "Lane counter-pick")
 
 _DISCLAIMER = (
     "**Heuristic composition score (0–100).** Rule-based and transparent. It is **not a win probability** "
@@ -191,15 +194,25 @@ def render_draft_tab() -> None:
     A fragment: widget changes here rerun only this tab, not the whole app (whose full run
     recomputes the simulator and optimizer tabs, ~35 s on first load).
     """
-    st.subheader("Draft Optimizer (heuristic composition score)")
+    st.subheader("Draft Optimizer")
+    traits = _draft_traits()
+    st.radio("Mode", _MODES, horizontal=True, key="draft_mode",
+             help="Full draft optimization scores whole team compositions; Lane counter-pick assesses one lane "
+                  "matchup. They are separate evaluations.")
+    _render_transparency()
+    if st.session_state.get("draft_mode") == _MODES[1]:
+        render_lane_mode(traits)
+        return
+    _render_full_draft(traits)
+
+
+def _render_full_draft(traits: dict[str, ChampionDraftTraits]) -> None:
     st.caption("Pick allies and enemies by position, leave positions open, add bans, and generate recommended "
                "compositions. " + "Scores are heuristics, never win probabilities.")
     for key, default in (("draft_run", None), ("draft_run_sig", None), ("draft_run_warnings", []),
                          ("draft_method", "exhaustive"), ("draft_candidates", 6), ("draft_results", 5),
                          ("draft_beam", 25), ("draft_off_position", False), ("draft_bans", [])):
         st.session_state.setdefault(key, default)
-    traits = _draft_traits()
-    _render_transparency()
     _render_inputs(traits)
     settings = _render_settings()
     allies, enemy = _picks_from_state("ally"), _picks_from_state("enemy")

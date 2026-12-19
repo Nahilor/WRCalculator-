@@ -37,6 +37,9 @@ src/wr_damage_lab/
   ui/draft_tab.py, ui/draft_helpers.py   NEW (M4.1). "Draft Optimizer" tab (st.fragment) and pure helpers
                  (validation, memoised engine call, tie ranks, dimension points, comparison, explanations).
                  The engine in draft/ stays the only scoring/search implementation.
+  draft/lane.py  NEW (M4.2). Lane counter-pick engine: simulator trade snapshots, range, sustain, threat,
+                 escape and named counter rules -> heuristic lane assessment (0-100, 50 = even; never a win rate),
+                 lane-specific weights in data/draft/lane_heuristics.json (D-020). UI: ui/lane_tab.py + lane_helpers.py.
   draft/abilities.py  NEW (M4.2). Ability-level trait records: keyword-derived (zh + en official text) resolved
                  against reviewed records (data/draft/ability_reviews, quoted evidence, validator); champion
                  summaries are computed from them (D-019). Report: scripts/report_trait_review.py.

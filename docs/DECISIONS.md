@@ -2,6 +2,41 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-020 (2026-12-19): Lane counter-pick is a separate heuristic engine, not a mode of the composition score
+
+**Context.** M4.2 asks for "which champion has the best lane matchup against this enemy", kept separate
+from the team-composition score. No Wild Rift matchup statistics exist in the project and none may be invented.
+
+**Decision.** `draft/lane.py` evaluates one candidate against one enemy on documented dimensions, all from
+data already in the repo:
+
+* Trades: the existing damage simulator (Yone and Hwei through their own simulators), each champion
+  hitting the other's real base stats. Two snapshots, level 3 with no ultimate for 3 s and level 9 with
+  the ultimate for 6 s. There are no items or runes, and the snapshots are assumed. The edge is the
+  candidate's share of enemy health removed minus the reverse.
+* Range: melee or ranged category (assumed), with a melee candidate credited for reviewed gap closers.
+* Sustain: official durability plus derived heal, shield and defensive effects.
+* Kill threat and escape tools: reviewed CC, mobility and role traits, weighted by reliability.
+* Counter rules, each firing only on recorded traits and each named in the explanation:
+  peel/disengage vs engage, reliable CC vs no escape, CC avoidance vs CC, poke vs melee.
+* Jungle only: gank threat. With a preference only: kit level curve and official difficulty.
+* Wave management and late game: no data, so always shown as unknown and never scored.
+
+Each edge passes through `0.5 + 0.5·tanh(edge/scale)`, which gives diminishing returns with no hard cap.
+Scales were set from the measured spread over all 9,226 same-lane pairs, so a 90th-percentile edge maps
+to about 0.8-0.9. The lane score is the weighted mean on 0-100, where 50 means no edge found. Weights differ
+per lane (support stresses kill threat and escape, jungle adds gank threat). Kill threat and escape are
+compared like for like (threat vs threat, escape vs escape), so the pair scores sum to 100 when range
+types match. Confidence is at most Medium and drops to Low on low kit-data quality or low coverage.
+Team-composition value is printed next to the lane score, never inside it.
+
+**Why.** Kit facts and simulations are what the project can stand behind. Calling the result a win rate
+would be fabrication.
+
+**Consequences.** The UI's Draft tab now has two modes. The results inherit kit-simulation gaps (see
+D30) and the AI-reviewed trait status from D-019. All numbers live in `data/draft/lane_heuristics.json`
+and are marked assumed.
+
 ## D-019 (2026-12-19): Ability-level trait records; reviewed CC and mobility replace keyword counts
 
 **Context.** M4 counted crowd control and engage with keyword rules over the Chinese tooltip of active abilities only (D24). The rules mis-read conditions and other abilities' names as effects (D28) and could not grade reliability.
