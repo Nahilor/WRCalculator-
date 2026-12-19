@@ -6,9 +6,9 @@ Last updated: 2026-12-19 (Milestone 2 in progress). Severity: **High** distorts 
 
 | # | Severity | Issue | Status |
 |---|---|---|---|
-| D1 | High | Imported kits modelled at most **one damage component per ability**. | **Mostly fixed (M2).** Clause-level parser (DECISIONS D-006): 517 summed components plus 172 recorded `conditional_components`. `mixed_damage_types_collapsed` is down from 24 to 10. The remainder are clauses with no parseable number (e.g. "附加30% &Smolder& 的魔法伤害", "将伤害的40%转化为真实伤害"); these need cited manual modelling. |
+| D1 | High | Imported kits modelled at most **one damage component per ability**. | **Mostly fixed (M2).** Clause-level parser (DECISIONS D-006): 517 summed components plus 172 recorded `conditional_components`. `mixed_damage_types_collapsed` 24 → 4 (cited conditional overrides, D-011). Remaining: K'Santé W (10–80% bonus true by channel time) and Smolder Q/W/E (stack-scaled "&Smolder&" parts). |
 | D2 | High | The old importer typed a whole ability as `true` whenever true damage appeared in the tooltip (Ahri Q). | **Fixed (M2).** Each component takes the type of its own clause. The M1 "first-mentioned type" rule was itself wrong for e.g. Pantheon R and was replaced. |
-| D3 | High | Ability slots describe damage but model none (`damage_described_no_component`). | 14 → 11. The remaining ones have no number in the tooltip (e.g. Pyke R: "相当于该生命值50%的物理伤害") or are level-scaling passives. |
+| D3 | High | Ability slots describe damage but model none (`damage_described_no_component`). | 14 → 8. Remaining are percent-of-damage riders or stack/level-scaled effects with no flat number: Amumu P, Aurelion Sol P, Corki P, Kayn P, Mel W (reflect), Smolder P, Yunara P. They need plugins. |
 | D4 | Medium | Imported abilities had mana cost 0; the simulator substituted 65/100. | **Fixed (M2, D-005).** Per-rank MP costs from the API for 464 abilities. `mana_cost_missing` went from 119 to 0. |
 | D5 | Medium | Components with base damage but no scaling ratio (`no_scaling_ratio`). | 31 → 26. Many are tooltips that write "(40+45%)" without naming the stat. The parser does not guess AP vs AD. |
 | D6 | Medium | Cast times are a constant 0.25 s placeholder in all imported kits. | Open (info). The API has no cast-time field. |
@@ -20,6 +20,7 @@ Last updated: 2026-12-19 (Milestone 2 in progress). Severity: **High** distorts 
 | D12 | High | The "Practice Tool" benchmarks are **formula-derived**, not in-game observations; there is **no** validation against real Wild Rift numbers. | Open. Needs real measurements. |
 | D13 | High | **The official API disagrees with itself.** In 82 kits, the tooltip text's base damage differs from the same response's `基础伤害` field (e.g. Lux Q 60/120/180/240 vs 70/130/190/250). Which matches live 7.3 is unknown. | Open. The tooltip value is kept (as before) and the conflict is written into the kit's `unverified_notes`. Needs in-game measurement of a sample to learn which source is current. |
 | D14 | Medium | Damage from the passive part of an active ability (Twisted Fate E every-4th-attack, Rammus W on-hit; Varus/Ekko/Zoe/Kalista W) used to be dealt on cast. Since M2 it is recorded as `passive_effect` and not dealt. TF and Rammus have no plugin to model it as on-hit damage. | Open. Needs a data-driven on-hit/every-N-attacks mechanism for active slots. |
+| D16 | Medium | Conditional / alternate-form components (Rek'Sai E full Fury, Vel'Koz R Researched, Shyvana E Inferno, Pyke R non-execute, Sett W off-centre, Gwen Q centre) are recorded but never dealt. There is no scenario toggle to use them. | Open. |
 | D15 | Low | "%-of-% per stat" scalings such as Fiora passive "4%（4%+0.055%额外攻击力）" are read as tiny AD ratios (0.0006). | Open (inherited from the old importer). |
 
 Full per-champion detail: `docs/KIT_DATA_QUALITY.md` and `data/verification/kit_quality_report.json`.

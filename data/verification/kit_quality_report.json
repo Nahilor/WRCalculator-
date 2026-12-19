@@ -4,13 +4,13 @@
  "kits_audited": 144,
  "kits_by_confidence": {
   "high": 2,
-  "medium": 125,
-  "low": 17
+  "medium": 134,
+  "low": 8
  },
  "issue_counts": {
-  "mixed_damage_types_collapsed": 10,
+  "mixed_damage_types_collapsed": 4,
   "damage_type_mismatch": 0,
-  "damage_described_no_component": 11,
+  "damage_described_no_component": 8,
   "no_scaling_ratio": 26,
   "rank_length_mismatch": 5,
   "mana_cost_missing": 0,
@@ -19,7 +19,7 @@
   "non_english_name": 710
  },
  "severity_counts": {
-  "error": 20,
+  "error": 11,
   "warning": 43,
   "info": 852
  },
@@ -239,22 +239,6 @@
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
    "issues": [
-    {
-     "champion_id": "camille",
-     "slot": "q",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions physical, true damage but the kit models only physical damage (missing: true). A mechanic plugin exists for this champion and may model part of it.",
-     "evidence": {
-      "described": [
-       "physical",
-       "true"
-      ],
-      "modeled": [
-       "physical"
-      ]
-     }
-    },
     {
      "champion_id": "camille",
      "slot": "r",
@@ -477,24 +461,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "gwen",
-     "slot": "q",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only magical damage (missing: true). A mechanic plugin exists for this champion and may model part of it.",
-     "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "hecarim",
@@ -1079,20 +1046,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "pyke",
-     "slot": "r",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions physical damage but the kit models no damage component.",
-     "evidence": {
-      "described": [
-       "physical"
-      ]
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "rakan",
@@ -1113,24 +1067,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "rek_sai",
-     "slot": "e",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions physical, true damage but the kit models only physical damage (missing: true).",
-     "evidence": {
-      "described": [
-       "physical",
-       "true"
-      ],
-      "modeled": [
-       "physical"
-      ]
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "rell",
@@ -1209,24 +1146,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "sett",
-     "slot": "w",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions true, physical damage but the kit models only true damage (missing: physical). A mechanic plugin exists for this champion and may model part of it.",
-     "evidence": {
-      "described": [
-       "true",
-       "physical"
-      ],
-      "modeled": [
-       "true"
-      ]
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "shen",
@@ -1251,24 +1171,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "shyvana",
-     "slot": "e",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only magical damage (missing: true).",
-     "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "singed",
@@ -1284,18 +1187,6 @@
      "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
      "evidence": {
       "component": "q_primary"
-     }
-    },
-    {
-     "champion_id": "singed",
-     "slot": "r",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions magical damage but the kit models no damage component.",
-     "evidence": {
-      "described": [
-       "magical"
-      ]
      }
     }
    ]
@@ -1319,20 +1210,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "skarner",
-     "slot": "passive",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions magical damage but the kit models no damage component.",
-     "evidence": {
-      "described": [
-       "magical"
-      ]
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "smolder",
@@ -1539,24 +1417,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "velkoz",
-     "slot": "r",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only magical damage (missing: true).",
-     "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "vex",

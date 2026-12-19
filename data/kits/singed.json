@@ -216,7 +216,6 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "E: tooltip base damage [40.0, 60.0, 80.0, 100.0] differs from the API field 基础伤害 [60.0, 80.0, 100.0, 120.0]; tooltip value kept, needs in-game verification.",
-    "[audit:no_scaling_ratio] Q: Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-    "[audit:damage_described_no_component] R: Description mentions magical damage but the kit models no damage component."
+    "[audit:no_scaling_ratio] Q: Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed."
   ]
 }

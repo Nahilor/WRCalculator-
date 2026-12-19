@@ -2,6 +2,17 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-011 (2026-12-19): Error-level kit fixes are recorded as conditional, cited and unverified
+
+**Context.** M2 step 4 targets error-level findings. Most remaining errors were alternate-form or situational clauses that the parser could not number (Rek'Sai E full Fury, Shyvana E Inferno burn, Vel'Koz R vs Researched, Sett W off-centre, Pyke R above threshold, Gwen Q centre, Skarner passive).
+**Decision.**
+- Add them through `kit_overrides.json` `append.conditional_components`, each with the tooltip sentence as `source_text`.
+- Numbers are either quoted from that champion's own API record or derived from it by stated arithmetic (e.g. 150% × base).
+- All are `verified: false`. None are summed. They document the damage type and amount and close the audit gap without changing simulated damage.
+- Camille Q's true damage is real, but it lives in the plugin. Plugins now declare `kit_damage_types` for slots where their code deals a type. A test requires every declared type to actually be dealt.
+- Singed R ("造成的魔法伤害附带重伤") describes a property of other damage. The parser and detector now skip "造成的<type>伤害".
+**Consequence.** Errors 20 → 11. These clauses do not yet affect simulated damage. Using them needs a scenario switch (e.g. "target Researched", "full Fury"), which is future work. The remaining 11 have no flat numbers (percent-of-damage riders, stack- or level-scaled passives) and need plugins.
+
 ## D-010 (2026-12-19): Plugins declare slots whose scaling they model (`kit_scaling_slots`)
 
 **Context.** Removing Sett W's misread "0.275% bonus AD" ratio left the kit W component with no ratio, so `no_scaling_ratio` grew by one, even though the plugin models W's Grit scaling in code.

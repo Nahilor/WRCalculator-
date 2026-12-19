@@ -84,3 +84,18 @@ def test_camille_q2_does_not_empower_the_attack_right_after_q(game) -> None:
 
     late = _sim(game, "camille", "Q, wait:1.6, AA")
     assert late.totals.true > 0.0
+
+
+def test_declared_plugin_damage_types_are_really_dealt(game) -> None:
+    """A plugin's `kit_damage_types` lets the audit treat a type as modelled; it must not be a claim
+    the hooks do not back up."""
+    from wr_damage_lab.champions.mechanic_registry import MECHANICS
+
+    combos = {("camille", "q", "true"): "Q, wait:1.6, AA"}
+    declared = {
+        (cid, slot, t) for cid, cls in MECHANICS.items() for slot, ts in cls.kit_damage_types.items() for t in ts
+    }
+    assert declared == set(combos), "add a combo that exercises every declared plugin damage type"
+    for (cid, _slot, dtype), combo in combos.items():
+        sim = _sim(game, cid, combo)
+        assert getattr(sim.totals, dtype) > 0.0

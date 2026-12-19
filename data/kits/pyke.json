@@ -179,7 +179,32 @@
     ],
     "cast_time": 0.25,
     "components": [],
-    "conditional_components": [],
+    "conditional_components": [
+      {
+        "label": "r_physical_non_execute",
+        "damage_type": "physical",
+        "base_damage": [
+          125.0,
+          200.0,
+          275.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.4,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "condition": "conditional",
+        "source_text": "非英雄单位以及高于该生命值的英雄将受到相当于该生命值50%的物理伤害"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -194,6 +219,6 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "[audit:damage_described_no_component] R: Description mentions physical damage but the kit models no damage component."
+    "Manual override (unverified) R conditional_components: Tooltip: non-champions and champions above the execute threshold take 50% of the threshold as physical damage. Threshold 250/400/550 (API field 生命值) + 80% bonus AD, halved (arithmetic only). The threshold's unlabelled '+250%' term is omitted because its stat is not stated. Source: Tencent Wild Rift lrlib hero/10124.js (version 7.3), R tooltip; data/raw/tencent_lrlib/7.3."
   ]
 }

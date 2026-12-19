@@ -135,8 +135,12 @@ def apply_overrides(kit_json: dict[str, object], overrides: dict[str, dict[str, 
             )
         spell = kit_json[slot]
         assert isinstance(spell, dict)
-        fields = dict(entry["fields"])  # type: ignore[arg-type]
+        fields = dict(entry.get("fields") or {})  # type: ignore[arg-type]
         spell.update(fields)
+        appended = dict(entry.get("append") or {})  # type: ignore[arg-type]
+        for key, items in appended.items():
+            spell[key] = list(spell.get(key) or []) + list(items)  # type: ignore[operator]
+        fields.update(appended)
         status = "verified" if entry.get("verified") else "unverified"
         notes.append(
             f"Manual override ({status}) {slot.upper()} {', '.join(sorted(fields))}: {entry['reason']} "

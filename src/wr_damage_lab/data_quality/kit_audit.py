@@ -40,6 +40,8 @@ _DAMAGE_TYPE_KEYWORDS: dict[str, str] = {
 # damage reduction or immunity rather than damage the ability deals.
 _DEFENSIVE_CONTEXT_WORDS: tuple[str, ...] = ("吸收", "所受", "受到的", "降低", "减少", "免疫")
 _DEFENSIVE_WINDOW = 10
+# "<verb>的<type>伤害" directly after the verb refers to damage dealt elsewhere (Singed R).
+_REFERENCE_SUFFIXES: tuple[str, ...] = ("造成的",)
 _CJK_RE = re.compile(r"[\u3400-\u9fff]")
 _ACTIVE_SLOTS: tuple[str, ...] = ("q", "w", "e", "r")
 _ALL_SLOTS: tuple[str, ...] = ("passive", "q", "w", "e", "r")
@@ -153,6 +155,8 @@ def damage_types_in_text(text: str) -> list[str]:
             window = text[max(0, m.start() - _DEFENSIVE_WINDOW) : m.start()]
             if any(w in window for w in _DEFENSIVE_CONTEXT_WORDS):
                 continue
+            if window.endswith(_REFERENCE_SUFFIXES):
+                continue  # "造成的魔法伤害附带重伤" refers to other damage; it is not dealt here
             first_seen.setdefault(dtype, m.start())
             break
     return [d for d, _ in sorted(first_seen.items(), key=lambda kv: kv[1])]
@@ -215,6 +219,7 @@ def audit_kit(
     champion_id: str | None = None,
     has_mechanic_plugin: bool = False,
     plugin_scaling_slots: Iterable[str] = (),
+    plugin_damage_types: Mapping[str, Iterable[str]] | None = None,
 ) -> KitAudit:
     """Audit one kit. Dedicated (hand-built) kits are recorded but not text-audited.
 
@@ -222,6 +227,8 @@ def audit_kit(
     (``ChampionMechanic.kit_scaling_slots``); `no_scaling_ratio` is not reported for those.
     """
     plugin_scaling_slots = frozenset(plugin_scaling_slots)
+    # Damage types a mechanic plugin deals in code for a slot (``ChampionMechanic.kit_damage_types``).
+    plugin_damage_types = {k: frozenset(v) for k, v in (plugin_damage_types or {}).items()}
     cid = str(champion_id or getattr(kit, "champion_id", None) or getattr(champion, "id", "unknown"))
     patch = str(getattr(kit, "patch_version", None) or getattr(champion, "patch_version", "unknown"))
 
@@ -246,7 +253,7 @@ def audit_kit(
         # cast. They count as *modelling* a damage type: the data no longer hides that part.
         cond_comps = list(getattr(ab, "conditional_components", []) or [])
         described = damage_types_in_text(desc)
-        modeled = sorted({_dtype_value(c) for c in comps + cond_comps})
+        modeled = sorted({_dtype_value(c) for c in comps + cond_comps} | set(plugin_damage_types.get(slot, ())))
         missing_types = [d for d in described if d not in modeled]
         max_rank = int(getattr(ab, "max_rank", 1) or 1)
 
@@ -390,6 +397,18 @@ def _plugin_scaling_slots() -> dict[str, frozenset[str]]:
         return {}
 
 
+def _plugin_damage_types() -> dict[str, dict[str, frozenset[str]]]:
+    """Registered mechanic plugins -> {slot: damage types the plugin deals in code}."""
+    try:
+        from wr_damage_lab.champions.mechanic_registry import MECHANICS
+
+        import wr_damage_lab.champions.mechanic_plugins  # noqa: F401  (registers plugins)
+
+        return {cid: dict(getattr(cls, "kit_damage_types", {}) or {}) for cid, cls in MECHANICS.items()}
+    except Exception:  # pragma: no cover
+        return {}
+
+
 def _plugin_ids() -> set[str]:
     return set(_plugin_scaling_slots())
 
@@ -403,6 +422,7 @@ def audit_all_kits(
     """Audit every kit and return a roster-wide report with summary counts."""
     champions = champions or {}
     plugins = _plugin_scaling_slots()
+    plugin_types = _plugin_damage_types()
     audits = [
         audit_kit(
             kit,
@@ -410,6 +430,7 @@ def audit_all_kits(
             champion_id=cid,
             has_mechanic_plugin=cid in plugins,
             plugin_scaling_slots=plugins.get(cid, ()),
+            plugin_damage_types=plugin_types.get(cid),
         )
         for cid, kit in sorted(kits.items())
     ]
@@ -455,6 +476,7 @@ def cached_kit_audit(kit: object, champion: object | None = None, *, has_mechani
             champion_id=cid,
             has_mechanic_plugin=has_mechanic_plugin,
             plugin_scaling_slots=_plugin_scaling_slots().get(cid, ()) if has_mechanic_plugin else (),
+            plugin_damage_types=_plugin_damage_types().get(cid) if has_mechanic_plugin else None,
         )
         _AUDIT_CACHE[key] = hit
     return hit

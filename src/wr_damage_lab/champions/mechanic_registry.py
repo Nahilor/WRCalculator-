@@ -62,6 +62,9 @@ class ChampionMechanic:
     # Slots whose damage *scaling* this plugin models in code because the kit schema cannot express
     # it (e.g. Sett W scales with Grit). The kit audit does not flag `no_scaling_ratio` for them.
     kit_scaling_slots: frozenset[str] = frozenset()
+    # Damage types this plugin deals *in code* for a slot (e.g. Camille Q2's true damage). The kit
+    # audit counts them as modelled. Declare only what the plugin's hooks really add.
+    kit_damage_types: dict[str, frozenset[str]] = {}
 
     def on_combat_start(self, ctx: MechanicContext) -> None:
         """Called once when simulation begins."""

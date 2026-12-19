@@ -239,6 +239,7 @@ class CamilleMechanic(ChampionMechanic):
     """
 
     Q2_DELAY_SECONDS = 1.6
+    kit_damage_types = {"q": frozenset({"true"})}  # Q2 conversion, added in before_attack
 
     def after_ability(self, ctx: MechanicContext) -> None:
         if ctx.ability_slot == "q":

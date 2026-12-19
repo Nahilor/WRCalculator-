@@ -139,6 +139,31 @@
         "applies_on_hit": false,
         "source_text": "最后一次剪切造成70魔法伤害（70+30%法术强度）",
         "condition": "unclassified"
+      },
+      {
+        "label": "q_true_center",
+        "damage_type": "true",
+        "base_damage": [
+          14.0,
+          18.0,
+          22.0,
+          26.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.06,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "condition": "conditional",
+        "source_text": "每次攻击的中心都可造成真实伤害"
       }
     ],
     "buff_attack_speed": [],
@@ -339,6 +364,6 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "R: tooltip base damage [35.0, 50.0, 65.0] differs from the API field 基础伤害 [30.0, 45.0, 60.0]; tooltip value kept, needs in-game verification.",
-    "[audit:mixed_damage_types_collapsed] Q: Description mentions magical, true damage but the kit models only magical damage (missing: true)."
+    "Manual override (unverified) Q conditional_components: Tooltip: the centre of each snip deals true damage. Recorded with the per-snip numbers (14/18/22/26 + 6% AP), typed true; whether the centre converts or adds is not stated, so it is conditional and not summed. Source: Tencent Wild Rift lrlib hero/10054.js (version 7.3), Q tooltip; data/raw/tencent_lrlib/7.3."
   ]
 }

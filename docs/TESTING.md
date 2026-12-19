@@ -28,6 +28,8 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 
 ## Last recorded result
 
+2026-12-19 (M2 step 4, error fixes), Windows, full UI stack: **170 passed, 0 skipped, 0 failed** (~170 s).
+
 2026-12-19 (M2 kit corrections), Windows, full UI stack: **166 passed, 0 skipped, 0 failed** (~110 s).
 
 2026-12-19 (start of M2), Windows, full UI stack installed: **149 passed, 0 skipped, 0 failed** (~135 s).

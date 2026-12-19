@@ -20,7 +20,7 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ Parser bugs removed: "130%攻击力" read as base 13; shields parsed as damage (Morgana E, Kassadin P); monster damage caps used as base damage; passive parts of actives dealt on cast
 - ✅ D10 double counting confirmed and fixed (Sett W, Xayah E, Camille Q2), with tests
 - ✅ `data/kit_overrides.json` for cited field-level corrections that survive re-imports
-- 🔄 Error-level findings: **37 → 20**. Remaining: clauses without parseable numbers (Smolder, Camille/Gwen/K'Santé/Rek'Sai/Shyvana/Vel'Koz true-damage parts, level-scaling passives). Each needs a cited manual model or an explicit "not modelled" decision.
+- 🔄 Error-level findings: **37 → 20 → 11**. Cited conditional overrides (D-011), plugin-declared damage types, Singed R false positive removed. Remaining 11 are percent/stack/level-scaled effects that need plugins (Corki P, Amumu P, Yunara P, Kayn P, Aurelion Sol P, Mel W, K'Santé W, Smolder ×4).
 - ⏳ Resolve D13 (tooltip vs `基础伤害` conflicts in 82 kits). Needs in-game measurements; cannot be settled from the API alone.
 
 ## M3: Shared champion-profile service ⏳

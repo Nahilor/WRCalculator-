@@ -276,7 +276,32 @@
         "source_text": "在2.5秒内持续造成共450魔法伤害（450+125%法术强度）"
       }
     ],
-    "conditional_components": [],
+    "conditional_components": [
+      {
+        "label": "r_true_researched",
+        "damage_type": "true",
+        "base_damage": [
+          450.0,
+          625.0,
+          800.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.25,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "condition": "conditional",
+        "source_text": "若目标为被研究个体，此技能转而对其造成同等数值的真实伤害"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -292,6 +317,6 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "Q: tooltip base damage [80.0, 135.0, 190.0, 245.0] differs from the API field 基础伤害 [80.0, 130.0, 180.0, 230.0]; tooltip value kept, needs in-game verification.",
-    "[audit:mixed_damage_types_collapsed] R: Description mentions magical, true damage but the kit models only magical damage (missing: true)."
+    "Manual override (unverified) R conditional_components: Tooltip: against a Researched target the ray deals the same amount as true damage instead. Source: Tencent Wild Rift lrlib hero/10129.js (version 7.3), R tooltip; data/raw/tencent_lrlib/7.3."
   ]
 }

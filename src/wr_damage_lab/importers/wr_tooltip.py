@@ -146,8 +146,8 @@ def find_damage_clauses(text: str) -> list[Clause]:
     prev_end = 0  # a clause never reaches back into the previous one ("20魔法伤害（…）和58物理伤害")
     for m in _KEYWORD_RE.finditer(text):
         window = text[max(0, m.start() - _DEFENSIVE_WINDOW) : m.start()]
-        if any(w in window for w in _DEFENSIVE_WORDS):
-            prev_end = m.end()
+        if any(w in window for w in _DEFENSIVE_WORDS) or window.endswith("造成的"):
+            prev_end = m.end()  # shield wording, or a reference to damage dealt elsewhere
             continue
         start = min(max(_clause_start(text, m.start()), prev_end), m.start())
         pre = text[start : m.start()]

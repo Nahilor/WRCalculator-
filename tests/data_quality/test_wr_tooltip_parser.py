@@ -195,3 +195,32 @@ def test_overrides_must_cite_reason_source_and_the_right_hero(tmp_path: Path) ->
     kit = {"champion_id": "sett", "sources": ["Tencent Official Wild Rift API hero/10068.js (version 7.3)"], "w": {}}
     with pytest.raises(ValueError, match="cites hero"):
         mod.apply_overrides(kit, {"w": {"fields": {}, "reason": "r", "source": "hero/10132.js"}})
+
+
+def test_damage_reference_wording_is_not_a_damage_clause() -> None:
+    """Singed R deals no damage: "造成的魔法伤害附带…重伤" refers to damage dealt by other abilities."""
+    from wr_damage_lab.data_quality import damage_types_in_text
+
+    text = _spell("singed", "r")["detail"][0]
+    assert damage_types_in_text(text) == []
+    assert find_damage_clauses(text) == []
+
+
+def test_cited_overrides_append_conditional_components() -> None:
+    """Derived clauses from data/kit_overrides.json are typed, sourced and never summed."""
+    kit = GenericChampionKitDefinition.model_validate_json((KIT_DIR / "rek_sai.json").read_text(encoding="utf-8"))
+    full_fury = [c for c in kit.e.conditional_components if c.label == "e_true_full_fury"]
+    assert len(full_fury) == 1 and full_fury[0].damage_type.value == "true"
+    assert full_fury[0].base_damage == [120.0, 165.0, 210.0, 255.0]  # 1.5 x tooltip 80/110/140/170
+    assert [c.damage_type.value for c in kit.e.components] == ["physical"]
+    assert any("Manual override (unverified) E" in n for n in kit.unverified_notes)
+
+
+def test_plugin_declared_damage_types_count_as_modelled() -> None:
+    from wr_damage_lab.data_quality import KitIssueCode, audit_kit
+
+    kit = GenericChampionKitDefinition.model_validate_json((KIT_DIR / "camille.json").read_text(encoding="utf-8"))
+    codes = {(i.slot, i.code) for i in audit_kit(kit).issues}
+    assert ("q", KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED) in codes  # true damage not in the kit itself
+    codes = {(i.slot, i.code) for i in audit_kit(kit, plugin_damage_types={"q": {"true"}}).issues}
+    assert ("q", KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED) not in codes
