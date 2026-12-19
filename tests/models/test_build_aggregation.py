@@ -57,7 +57,8 @@ def test_aggregate_yone_patch_7_3_build_and_bridge_to_engine() -> None:
     assert stats.crit_chance == pytest.approx(0.75)
     assert stats.bonus_crit_damage == pytest.approx(0.30)
     assert stats.pct_armor_pen == [0.30]
-    assert stats.total_gold_cost == 1200 + 3000 + 3500 + 3000 + 3000
+    # BotRK 3100 (corrected from 3000 in DECISIONS D-015: WR patch notes 7.3 + Tencent equip.js)
+    assert stats.total_gold_cost == 1200 + 3100 + 3500 + 3000 + 3000
 
     # AS: base_bonus 0.28 + 14*0.032 (0.448) + Greaves 0.30 + BotRK 0.30 + Alacrity base 0.03 + extra 0.63 = 1.988
     expected_uncapped_as = 0.625 + 0.625 * (0.28 + 0.448 + 0.30 + 0.30 + 0.03 + 0.63)

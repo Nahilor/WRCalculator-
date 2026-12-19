@@ -58,6 +58,9 @@ class LocalizedEntry(BaseModel):
     en_name: str | None = None
     en_title: str | None = None
     en_description: str | None = None
+    en_description_outdated: bool = Field(
+        False, description="Reviewed: the official English description no longer matches the game (kept, not displayed)."
+    )
     status: LocStatus
     source: str
     source_version: str
@@ -75,6 +78,8 @@ class LocalizedEntry(BaseModel):
             raise ValueError(f"{self.id}: status {self.status.value} needs an English name")
         if self.status == LocStatus.MATCHED_UNVERIFIED and not (self.tencent_id and self.internal_id and self.evidence):
             raise ValueError(f"{self.id}: a match needs the Tencent id, the internal id and its evidence")
+        if self.en_description_outdated and not (self.en_description and len(self.evidence) >= 2):
+            raise ValueError(f"{self.id}: an outdated-description flag needs the description and reviewed evidence")
         if self.kind == "ability" and (self.internal_id or "").split(".")[-1] not in ABILITY_SLOTS:
             raise ValueError(f"{self.id}: ability internal_id must be '<champion>.<slot>'")
         return self
@@ -178,10 +183,15 @@ def ability_display_name(champion_id: str, slot: str, fallback: str) -> str:
 
 
 def ability_display_description(champion_id: str, slot: str) -> str | None:
-    """Official English description (no numbers) or None. The Chinese tooltip stays in the kit."""
+    """Official English description (no numbers) or None. The Chinese tooltip stays in the kit.
+
+    Descriptions reviewed as outdated (``en_description_outdated``) are not shown.
+    """
     loc = default_localization()
     entry = loc.ability(champion_id, slot) if loc else None
-    return entry.en_description if entry else None
+    if entry is None or entry.en_description_outdated:
+        return None
+    return entry.en_description
 
 
 def item_display_name(item_id: str, fallback: str) -> str:

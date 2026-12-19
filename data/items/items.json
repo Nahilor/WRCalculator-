@@ -302,7 +302,7 @@
       "id": "blade_of_the_ruined_king",
       "name": "Blade of the Ruined King",
       "patch_version": "7.3h",
-      "cost": 3000,
+      "cost": 3100,
       "is_boots": false,
       "category": "physical",
       "exclusive_group": null,
@@ -315,7 +315,7 @@
         {
           "id": "ruined_strike",
           "name": "Ruined Strike",
-          "description": "On-hit physical damage equal to 9% (melee, Patch 7.3h) or 7% (ranged) of target's current Health (min 15)."
+          "description": "On-hit physical damage equal to 9% (melee, Patch 7.3h) or 6% (ranged) of target's current Health (min 15). Ranged 6% per the official Tencent 7.3 item text (matches the simulator); see DECISIONS D-015."
         },
         {
           "id": "drain",
@@ -324,7 +324,8 @@
         }
       ],
       "unverified_notes": [
-        "Verify exact Patch 7.3h gold cost of BotRK in-game (3000-3200g)."
+        "Cost 3100 (corrected from 3000, 2026-12-19): official WR patch notes 7.3 list Price 3200 -> 3100 with no later change through 7.3h; the official Tencent equip.js (7.3) also lists 3100. See DECISIONS D-015.",
+        "Ranged Ruined Strike: patch notes 7.3 state 7%; Tencent 7.3 data states 6% (melee 8%, consistent with the 7.3h note 'Melee 8% -> 9%'), implying an undocumented change after 7.3. 6% is used; not confirmed in-game."
       ]
     },
     {
@@ -346,6 +347,9 @@
           "name": "Critical Strike Damage",
           "description": "Increases ordinary critical strike damage from 200% to 230% (Patch 7.3)."
         }
+      ],
+      "unverified_notes": [
+        "Cost conflict (2026-12-19, unresolved): official WR patch notes 7.3 give the build path B. F. Sword (1500) + Pickaxe (800) + Brawler's Gloves (500) + 700 = 3500 but list no Price line; the official Tencent equip.js (7.3) lists 3400 (combine cost 600). Kept at 3500 until confirmed in-game. See KNOWN_ISSUES D18."
       ]
     },
     {
@@ -717,7 +721,7 @@
       "category": "physical",
       "exclusive_group": null,
       "stats": {
-        "attack_damage": 50.0,
+        "attack_damage": 55.0,
         "crit_chance": 0.25,
         "ability_haste": 20.0
       },
@@ -727,6 +731,9 @@
           "name": "Spellblade",
           "description": "After an ability cast, next attack deals 135% base AD (+ Crit Rate scaling) bonus physical damage."
         }
+      ],
+      "unverified_notes": [
+        "Attack Damage 55 (corrected from 50, 2026-12-19): official WR patch notes 7.3d 'Attack Damage: 50 -> 55', no later change through 7.3h; the official Tencent equip.js (7.3) also lists 55. See DECISIONS D-015."
       ]
     },
     {

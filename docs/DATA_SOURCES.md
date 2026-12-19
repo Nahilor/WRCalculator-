@@ -30,6 +30,12 @@ Every new statistics record (matchups, synergies, champion win rates) must carry
 
 Game-mechanics records (items, runes, kits) must carry `sources` and `last_verified_date`, and must not use `verification_status: verified` unless a human checked them against the game or an official patch note.
 
+## Patch state of the sources (checked 2026-12-19)
+
+- **Tencent snapshot `data/raw/tencent_lrlib/7.3/`** (files generated 2026-12-03) = **global balance 7.3f**. It contains the checked 7.3b/7.3d/7.3f changes and none of 7.3g/7.3h (KNOWN_ISSUES D21). Its own version field only says "7.3".
+- **Official global patch notes** (wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-<x-y>/) are the authority for which sub-patch a value belongs to. They are not snapshotted; decisions cite them by URL and quote.
+- **Official site champion pages:** ability descriptions are not maintained per patch (Corki's still describes his pre-6.0c kit). They are display text only, never a mechanics source.
+
 ## Localization source hierarchy
 
 English text is taken from the first available source. Nothing is machine-translated, and PC League of Legends text is never substituted.
@@ -40,14 +46,16 @@ English text is taken from the first available source. Nothing is machine-transl
    - Runes: the rune name appears in the official icon file name, unique on both sides.
    The English wording is the project's own (hand-entered, unsourced).
 3. **Project records with no link to an official record.** Status `unverified`.
+   Items: a second pass also requires an identical price; same-stat candidates that remain ambiguous are listed for review, never linked.
 4. **Nothing found.** Status `missing`: the original Chinese is kept and shown, and the entry is listed in the coverage report.
 
 ### Updating translations for a new patch
 
 1. `uv run python scripts/import_wr_champions.py fetch` creates a new Tencent snapshot folder.
 2. `uv run python scripts/fetch_wr_localization.py` creates a new dated English snapshot. Existing folders are never overwritten.
-3. `uv run python scripts/build_localization.py` uses the newest snapshots and writes the layer and the coverage report.
-4. Review the coverage diff (new `missing` entries, changed names, new EN/ZH notes), run the tests and commit. Internal ids never change, so calculations and saved builds are unaffected by a renamed display string.
+3. Review `data/localization/reviews.json` (hand-maintained, evidence required): it flags official descriptions known to be outdated.
+4. `uv run python scripts/build_localization.py` uses the newest snapshots and writes the layer and the coverage report.
+5. Review the coverage diff (new `missing` entries, changed names, new EN/ZH notes), run the tests and commit. Internal ids never change, so calculations and saved builds are unaffected by a renamed display string.
 
 ## Snapshot policy
 

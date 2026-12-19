@@ -18,6 +18,10 @@ Source hierarchy (first available wins; nothing is machine-translated):
    (status ``matched_unverified``): items by identical stat signature, runes by the English
    words in the official icon file name. Only one-to-one matches are accepted.
 3. Otherwise ``missing``: the original Chinese is kept and shown.
+
+Reviewed annotations (hand-maintained, each with official evidence) are read from
+data/localization/reviews.json: official English descriptions known to be outdated are kept
+but flagged (``en_description_outdated``) and are not displayed.
 """
 
 from __future__ import annotations
@@ -240,6 +244,17 @@ def build(
             continue
         cand[str(it["id"])] = [e["equipId"] for e in equip if _equip_signature(e) == isig]
     item_match = _one_to_one(cand)
+    # Second pass: the stat signature alone is ambiguous for several items (e.g. three 2650-gold
+    # 25% crit / 40% AS / 4% MS items). Adding the price as a second independent field resolves
+    # some of them; still one-to-one, and only among records the first pass left unlinked.
+    equip_by_id = {e["equipId"]: e for e in equip}
+    taken = set(item_match.values())
+    cand2 = {
+        iid: [t for t in ts if t not in taken and equip_by_id[t]["price"] == str(item_by_id[iid].get("cost"))]
+        for iid, ts in cand.items() if iid not in item_match
+    }
+    item_match2 = _one_to_one({k: v for k, v in cand2.items() if v})
+    item_match.update(item_match2)
     equip_to_item = {v: k for k, v in item_match.items()}
     loc_items: dict[str, dict[str, object]] = {}
     for e in equip:
@@ -258,7 +273,10 @@ def build(
                 "status": "matched_unverified",
                 "source": "data/items/items.json (hand-entered English, unsourced) linked to " + t_src,
                 "source_version": f"{patch} / {t_version}",
-                "evidence": [f"identical comparable stats {_equip_signature(e)}; unique on both sides"],
+                "evidence": [
+                    f"identical comparable stats {_equip_signature(e)} and price {e['price']}; unique on both sides only with the price (second pass)"
+                    if iid in item_match2 else f"identical comparable stats {_equip_signature(e)}; unique on both sides"
+                ],
                 "notes": notes,
             }
         else:
@@ -273,10 +291,21 @@ def build(
         reason = "no comparable stats" if not cand.get(iid) and not _item_signature(it) else (
             "ambiguous stat match" if len(cand.get(iid, [])) > 1 or iid in cand and cand[iid] and iid not in item_match else "no stat match"
         )
+        notes = [f"not linked to an official record: {reason}"]
+        # Review queue only (never a mapping): unlinked official records with the same stat fields.
+        isig = _item_signature(it)
+        near = sorted(
+            (e for e in equip if f"tencent_equip_{e['equipId']}" in loc_items and isig and set(_equip_signature(e)) == set(isig)),
+            key=lambda e: (sum(_equip_signature(e)[k] != isig[k] for k in isig), e["price"] != str(it.get("cost")), e["equipId"]),
+        )[:3]
+        if near:
+            notes.append("review candidates (same stat fields, not linked): " + ", ".join(
+                f"{e['name']} [{e['equipId']}] {e['price']}g {_equip_signature(e)}" for e in near
+            ))
         loc_items[iid] = {
             "id": iid, "kind": "item", "internal_id": iid, "tencent_id": None, "en_name": it["name"],
             "status": "unverified", "source": "data/items/items.json (hand-entered English, unsourced)",
-            "source_version": patch, "notes": [f"not linked to an official record: {reason}"],
+            "source_version": patch, "notes": notes,
         }
 
     # ---- runes ----------------------------------------------------------------------------
@@ -329,6 +358,15 @@ def build(
                 "source_version": patch, "notes": ["not linked to an official record"],
             }
 
+    # ---- reviewed annotations (hand-maintained, evidence required) ---------------------------
+    reviews_path = data_dir / "localization" / "reviews.json"
+    reviews = _read(reviews_path) if reviews_path.exists() else {}
+    for key, rv in dict(reviews.get("ability_description_outdated", {})).items():  # type: ignore[union-attr]
+        entry = loc_abilities[key]  # KeyError = a review for an unknown ability: fail loudly
+        entry["en_description_outdated"] = True
+        entry["evidence"] = list(entry.get("evidence", [])) + list(rv["evidence"])  # type: ignore[arg-type]
+        entry["notes"].append("official EN description is outdated (not displayed): " + str(rv["summary"]))  # type: ignore[union-attr]
+
     loc = {
         "schema_version": 1,
         "locale": "en-US",
@@ -357,7 +395,7 @@ def coverage(loc: dict[str, object]) -> dict[str, object]:
         counts = Counter(e["status"] for e in entries.values())  # type: ignore[union-attr]
         groups[group] = {"total": len(entries), **{s: counts.get(s, 0) for s in ("official", "matched_unverified", "unverified", "missing")}}  # type: ignore[arg-type]
         for key, e in entries.items():  # type: ignore[union-attr]
-            if e["status"] in ("missing", "unverified") or e.get("notes"):
+            if e["status"] in ("missing", "unverified") or e.get("notes") or e.get("en_description_outdated"):
                 missing_rows.append({"group": group, "id": key, "status": e["status"], "zh_name": e.get("zh_name"),
                                      "en_name": e.get("en_name"), "notes": e.get("notes", [])})
     return {"patch_version": loc["patch_version"], "groups": groups, "findings": missing_rows}

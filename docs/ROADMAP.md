@@ -41,6 +41,13 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ UI, CLI, simulator event descriptions and profiles show English names
 - Open: official English item/rune text (D17), item data vs official records (D18), partial slot-order verification (D19)
 
+## Data-integrity investigation (before M4) ✅
+
+- ✅ D18: BotRK cost and Essence Reaver AD corrected from official patch notes; Infinity Edge conflict flagged; Berserker's confirmed
+- ✅ D19: Corki discrepancy resolved (stale official English text); outdated descriptions flagged and hidden
+- ✅ Item mapping: second pass (stat signature + price) links 8 more; ambiguous candidates listed for review
+- Open, needs a decision before M4: D21, 17 champions carry 7.3f values labelled 7.3h
+
 ## M4: Draft engine v0, heuristic and transparent ⏳
 
 - Enemy 5 (by position) → composition analysis: damage split, frontline, CC, engage/peel, burst/DPS, scaling.

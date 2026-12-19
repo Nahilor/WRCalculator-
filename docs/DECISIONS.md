@@ -2,6 +2,25 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-015 (2026-12-19): Item corrections from official patch notes; Tencent snapshot is 7.3f
+
+**Context.** The localization matching exposed conflicts between hand-entered item data and the Tencent snapshot (KNOWN_ISSUES D18), and between the official English site and Tencent on Corki's passive (D19).
+**Evidence.** The official global patch notes 7.1–7.3h (wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-x/) and 6.0c/6.2c (Corki).
+- The Tencent equip/hero data contains every checked 7.3b/7.3d/7.3f change and no 7.3g/7.3h change, so it is global 7.3f balance (D21).
+- Where Tencent is older than 7.3h, the patch notes decide. Where both official sources agree and contradict the project, the project is corrected.
+**Decision.**
+- **Blade of the Ruined King:** cost 3000 → 3100 (notes 7.3 + Tencent). Its description now says 6% ranged, matching the simulator and Tencent.
+- **Essence Reaver:** AD 50 → 55 (notes 7.3d + Tencent).
+- **Infinity Edge:** cost not changed (the sources conflict); a conflict note was added.
+- **Berserker's Greaves:** unchanged (30% is the 7.3g value).
+- Each change is recorded in the item's `unverified_notes`.
+- **Corki:** the simulator is unchanged; the official English descriptions of Corki's passive and W are flagged outdated and hidden. They are not rewritten.
+- **Localization matching:** a second one-to-one pass on stat signature + price links 8 more items. Unlinked items get same-stat review candidates in the report, never mappings.
+**Consequence.**
+- `tests/fixtures/profile_baseline.json` was regenerated. Only optimizer scores changed (by +0.4% to +0.8%, from Essence Reaver's +5 AD); every recommended build, profile and matchup output is identical.
+- `test_build_aggregation` expects a gold total of 13800 (BotRK 3100; was 13700).
+- Champion data still carries 7.3f values for 17 champions; that is a separate decision (D21).
+
 ## D-014 (2026-12-19): English localization is a separate, generated, display-only layer
 
 **Context.** Ability names and descriptions reached the UI and the simulator event log in Chinese, and Norra's title was Chinese. Items and runes had English names with no source or link to the official ids. English champion names came from PC Data Dragon.

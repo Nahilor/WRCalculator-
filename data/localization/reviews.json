@@ -1,0 +1,20 @@
+{
+ "_doc": "Hand-maintained review annotations for scripts/build_localization.py. Each entry needs official evidence. Never put replacement game text here.",
+ "ability_description_outdated": {
+  "corki.passive": {
+   "summary": "describes the pre-rework passive (part of the attack converted to magic damage); since WR patch 6.0c the passive deals 100% physical + bonus true damage (16% since 6.2c), matching the Tencent tooltip",
+   "evidence": [
+    "WR patch notes 6.0c (wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0c/): 'Hextech Shrapnel: deal 20% Physical Damage + 80% Magic Damage -> 100% Physical Damage + 20% True Damage'",
+    "WR patch notes 6.2c (wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2c-1/): 'Basic Attack and spellblade deals 20% Bonus True Damage -> 16% Bonus True Damage'",
+    "Tencent hero/10060.js (7.3) passive: '普通攻击和咒刃效果造成16%额外真实伤害'"
+   ]
+  },
+  "corki.w": {
+   "summary": "still describes Special Delivery (empowered Valkyrie from The Package), removed in the 6.0c rework; The Package now grants Big Ones for Missile Barrage",
+   "evidence": [
+    "WR patch notes 6.0c: 'Valkyrie [Removed] Special Delivery'; The Package '[New] ... He can pick it up to gain 4 Big Ones'",
+    "Tencent hero/10060.js (7.3) passive: picking up The Package grants 4 Big Ones (超级导弹); W tooltip has no Special Delivery"
+   ]
+  }
+ }
+}
