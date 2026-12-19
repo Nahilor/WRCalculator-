@@ -146,3 +146,64 @@ See D-023:
 1. Human spot-check of `docs/ABILITY_REVIEW_SPOTCHECK.md`, starting with the 4 language disagreements and the 64 conditional grades.
 2. Per-rank damage ratios in the kit schema and importer (D32), then work down `docs/TRADE_RELIABILITY.md` from the top.
 3. Pick-order awareness from the Wild Rift ranked sequence. Enemy "next pick" prediction only once a permitted statistics source exists (M5).
+
+## 10. Pre-push validation
+
+### Shortlist accuracy
+
+Script: `scripts/validate_next_pick_shortlist.py`; full table in `docs/NEXT_PICK_SHORTLIST_VALIDATION.md`.
+
+**Setup.**
+- 18 states: the 10 benchmark scenarios plus 8 seeded random partial drafts.
+- **Reference:** stage 2 for every eligible champion.
+- The reference is exhaustive over *candidates* but not over completions. Each completion is still the configured beam search, which matches exhaustive completion for one open position (tested) and is approximate for more.
+
+| Shortlist | Misses the reference best pick | Worst score loss | Median time (warm) |
+|---|---|---|---|
+| 6 | 2/18 | 0.81 | 0.35 s |
+| **12 (default)** | **1/18** | **0.25** | 0.60 s |
+| 24 | 0/18 | 0.00 | 1.11 s |
+| all | n/a | 0 | 4.86 s |
+
+The default shortlist of 12 missed once: random_2, where Pantheon (77.50) was picked over Maokai (77.75). Maokai ranked 18th at stage 1, and the completion search lifted him. The default is unchanged. The trade-off is documented here; a larger shortlist would cost about 2× time for a measured worst loss of 0.25 points.
+
+**The search is approximate twice over, and is not described as exhaustive:**
+- a shortlist of candidates;
+- a beam completion.
+
+### Maokai dominance (7/10 benchmark top picks)
+
+Per-perspective breakdown against the best other champion at the same position:
+
+| Scenario | Maokai (team / lane / strategic) | Best other at that position | Gap |
+|---|---|---|---|
+| engage_enemy, support | 93 / 68 / 95 | Nautilus 93 / 59 / 88 | +6.1 |
+| dive_enemy, support | 87 / 71 / 95 | Galio 84 / 54 / 90 | +9.9 |
+| poke_enemy, support | 95 / 84 / ? | Thresh 92 / 81 / ? | +3.1 |
+| mobile_enemy, baron | 84 / 70 / 100 | Poppy 93 / 65 / 96 | +1.0 |
+| low_cc_allies, jungle | 91 / ? / ?, blind 70 | Nautilus 88 / ? / ?, blind 63 | +4.3 |
+| balanced_late, support | 91 / 75 / 95 | Rakan 91 / 57 / 92 | +8.9 |
+| first_pick, baron | 86 / ? / ?, flexibility 100 | Yone 84, flexibility 100 | +3.4 |
+
+**Where the edge comes from: the lane perspective.** Team value is close to other engage supports.
+
+Against Thresh, Maokai scores 74.7 vs Nautilus 59.7. The factors:
+- *Early trade:* 0.83, the second-highest mean early-trade damage among supports. This comes from the official Q (60 + 2.5% max HP), W and E numbers.
+- *Escape tools:* 0.88 vs Nautilus 0.18. The reviews grade Maokai Q (knockback) and R as *disengage*.
+
+**Overlap check** (counterfactual runs; the engine was not changed):
+
+| Variant (analysis only) | Maokai top picks |
+|---|---|
+| Current rules | 7/10 |
+| A: kill threat counts each ability once instead of summing CC, engage and gap-closer credit for the same ability | 7/10 |
+| B: A, and an ability already credited as threat is not also credited as escape | 5/10 |
+| C: flexibility scored 0 for everyone | 6/10 (first pick goes to Poppy) |
+
+**Conclusion.**
+- **Within-threat overlap.** Summing CC, engage and gap-closer credit for the same ability is real double counting. It affects every engage support about equally (Nautilus 5.0 → 3.25 like Maokai), so it does not explain Maokai.
+- **Threat-and-escape reuse.** The same Q and R count as kill threat and as escape in the lane engine. This accounts for 2 of the 7 wins.
+- **Flexibility.** Accounts for 1 win.
+- **The rest** follows from the official kit numbers and reliable CC.
+
+This is a legitimate consequence of the current assumptions, and the weights are unchanged. Whether a disengage tool should also count as the user's own escape is a modelling decision for the next milestone (KNOWN_ISSUES D34).

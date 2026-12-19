@@ -24,10 +24,18 @@ Newest first. Each entry records the context, the decision, and its consequences
 **Why.** Fix only what the official text supports, rank the rest instead of guessing, and never let an AI review pass as a human one.
 
 **Regression fixture.** `tests/fixtures/profile_baseline.json` was regenerated for this deliberate change. Only two Darius values differ:
-- the profile `damage_profile.ad_ratio_sum`, from the blade's 100% AD;
-- the Build Optimizer's top-build score for Darius (5100.3 → 5481.3), with the same items, enchant and combo.
+- the profile `damage_profile.ad_ratio_sum` (1.8 → 2.45), from the blade's 100% AD;
+- the Build Optimizer's Darius recommendations.
 
-No other champion changed.
+All three recommended builds keep the same item sets, combo (E, AA, W, Q, AA, R) and enchant (Stasis). Their scores rise 6.6-7.6%:
+
+| Build | Before | After | Change |
+|---|---|---|---|
+| 1 | 5240.1 | 5609.2 | last two items swap order: Infinity Edge and Duskblade |
+| 2 | 5177.3 | 5518.0 | none |
+| 3 | 5100.3 | 5481.3 | none |
+
+An earlier summary quoted build 3's score as the top build's and missed the order swap. No other champion changed. Regenerating the fixture reproduces the committed file exactly.
 
 ## D-022 (2026-12-19): Best next pick orchestrates existing evaluators; perspectives stay separate
 
