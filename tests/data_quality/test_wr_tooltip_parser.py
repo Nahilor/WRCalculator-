@@ -224,3 +224,19 @@ def test_plugin_declared_damage_types_count_as_modelled() -> None:
     assert ("q", KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED) in codes  # true damage not in the kit itself
     codes = {(i.slot, i.code) for i in audit_kit(kit, plugin_damage_types={"q": {"true"}}).issues}
     assert ("q", KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED) not in codes
+
+
+def test_raw_snapshot_files_match_manifest_including_items_and_runes() -> None:
+    """Every snapshot file (heroes, items, runes) is the exact byte stream recorded in the manifest."""
+    import hashlib
+
+    raw_dir = RAW_DIR
+    manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
+    files = manifest["files"]
+    assert {"equip/equip.js", "rune/rune.js"} <= set(files)
+    for name, meta in files.items():
+        assert hashlib.sha256((raw_dir / name).read_bytes()).hexdigest() == meta["sha256"], name
+    equip = json.loads((raw_dir / "equip/equip.js").read_text(encoding="utf-8"))
+    rune = json.loads((raw_dir / "rune/rune.js").read_text(encoding="utf-8"))
+    assert len(equip["equipList"]) > 100 and len(rune["runeList"]) > 40
+    assert equip["version"] in manifest["api_versions"] and rune["version"] in manifest["api_versions"]

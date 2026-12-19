@@ -247,6 +247,8 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
 
 TENCENT_BASE = "https://game.gtimg.cn/images/lgamem/act/lrlib/js"
 DDRAGON_BASE = "https://ddragon.leagueoflegends.com"
+# Official Wild Rift item ("equip") and rune lists, snapshotted alongside the heroes.
+TENCENT_EXTRA_FILES: tuple[str, ...] = ("equip/equip.js", "rune/rune.js")
 RAW_ROOT = DATA_DIR / "raw" / "tencent_lrlib"
 
 
@@ -288,6 +290,10 @@ def fetch_raw(raw_root: Path = RAW_ROOT) -> Path:
     dd_ver = json.loads(_get("ddragon_versions.json", f"{DDRAGON_BASE}/api/versions.json"))[0]
     _get("ddragon_champion.json", f"{DDRAGON_BASE}/cdn/{dd_ver}/data/en_US/champion.json")
     hero_list = json.loads(_get("hero_list.js", f"{TENCENT_BASE}/heroList/hero_list.js"))["heroList"]
+    # Items and runes: not used by `build` yet; preserved so item/rune records can cite an
+    # official response (KNOWN_ISSUES D8). Same API, same version field.
+    for name in TENCENT_EXTRA_FILES:
+        _get(name, f"{TENCENT_BASE}/{name}")
 
     def _detail(hid: str) -> tuple[str, bytes]:
         return hid, _http_get(f"{TENCENT_BASE}/hero/{hid}.js")
@@ -312,6 +318,9 @@ def fetch_raw(raw_root: Path = RAW_ROOT) -> Path:
         },
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    extra_versions = {n: str(json.loads(files[n]).get("version", "unknown")) for n in TENCENT_EXTRA_FILES}
+    if any(v not in api_versions for v in extra_versions.values()):
+        print(f"WARNING: item/rune API version(s) {extra_versions} differ from hero version(s) {api_versions}")
     print(f"Fetched {len(hero_list)} heroes (API version(s) {api_versions}, Data Dragon {dd_ver}) into {out_dir}")
     return out_dir
 

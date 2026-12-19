@@ -1,5 +1,5 @@
 {
-  "fetched_at_utc": "2026-12-19T10:50:50Z",
+  "fetched_at_utc": "2026-12-19T11:43:48Z",
   "api_versions": [
     "7.3"
   ],
@@ -14,6 +14,11 @@
       "url": "https://ddragon.leagueoflegends.com/api/versions.json",
       "sha256": "fe8d5a851924f3f2f23a4d06917a646a9b8ad4d949fbc3d8b5c60837691d87dc",
       "bytes": 5259
+    },
+    "equip/equip.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/equip/equip.js",
+      "sha256": "af7f23b73ae92987d09f2828a840b78ab002aa2c0cb1d68604e46d516b8c4f56",
+      "bytes": 208171
     },
     "hero/10001.js": {
       "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/hero/10001.js",
@@ -739,6 +744,11 @@
       "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js",
       "sha256": "c2723e831f283291977e8280a06f5c4d10b333d5e230f19befea8ded5331b44d",
       "bytes": 113628
+    },
+    "rune/rune.js": {
+      "url": "https://game.gtimg.cn/images/lgamem/act/lrlib/js/rune/rune.js",
+      "sha256": "e70c2884f94c7b61858a392b125fe3ae51979bacac4447e82447869fafd36daa",
+      "bytes": 49301
     }
   }
 }

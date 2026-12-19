@@ -11,6 +11,7 @@ Rule: never fabricate statistics, mechanics, matchup rates or predictions. Unkno
 | Ability kits (142) | Same Tencent API: Chinese rank tooltips parsed clause by clause (`wr_damage_lab.importers.wr_tooltip`) | `import_wr_champions.py build` from the committed raw snapshot | `sources` per kit; `source_text` per component quotes the exact tooltip clause; open issues in KNOWN_ISSUES D1, D3, D5, D13 |
 | Mana costs | Same Tencent API: `costtype` + per-rank `variType=MP` | same importer (since M2) | via kit `sources` |
 | Raw API snapshot | `data/raw/tencent_lrlib/<version>/` (byte-for-byte responses + `manifest.json` with URL, UTC fetch time, sha256) | `import_wr_champions.py fetch` | Yes |
+| Official item / rune lists (snapshot only) | Tencent lrlib `equip/equip.js` (186 entries: stats, price, build path, Chinese description) and `rune/rune.js` (55 entries: Chinese description with numbers) in the same snapshot | `import_wr_champions.py fetch` | Yes. **Not yet used:** `data/items` and `data/runes` are still hand-entered (D8) |
 | Manual kit corrections | `data/kit_overrides.json` (field-level; `reason` + `source` required) | applied by the importer | Yes, copied into the kit's `unverified_notes` |
 | Yone, Hwei kits | Hand-built | manual | Patch-stamped; notes in `docs/formulas.md` |
 | Items (103), runes (53) | Hand-entered | manual | Patch stamp only; **no source URL or date per record** |
@@ -40,7 +41,7 @@ Game-mechanics records (items, runes, kits) must carry `sources` and `last_verif
 These must be checked for Wild Rift specificity, terms of use and sample sizes before use:
 
 - The official Wild Rift patch notes (wildrift.leagueoflegends.com), for mechanics changes.
-- The Tencent lrlib API (already used). Its item/rune endpoints, if any, should be investigated for item and rune provenance.
+- Item/rune endpoints of the Tencent lrlib API were found (`equip/equip.js`, `rune/rune.js`, discovered 2026-12-19) and are snapshotted. Next step: an offline item/rune importer or cross-check against the hand-entered records. Stat fields use scaled integers (e.g. `magicAttack: "200000"` for +20 AP), which must be calibrated per field before use.
 - Community Wild Rift statistics sites, for matchup and win rates. **Only if their terms permit automated collection.** Any figures must store sample size and be shrunk toward priors.
 
 Do not substitute PC League of Legends statistics for Wild Rift statistics.
