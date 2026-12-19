@@ -302,8 +302,9 @@ def test_report_is_reproducible() -> None:
     mod = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
     spec.loader.exec_module(mod)  # type: ignore[union-attr]
     report = mod.build()
-    assert (DATA / "verification" / "patch_overlay_report.json").read_bytes() == mod._dump(report).encode("utf-8")
-    assert (ROOT / "docs" / "PATCH_COVERAGE.md").read_bytes() == mod.render_markdown(report).encode("utf-8")
+    # read_text normalises line endings, so a CRLF checkout (git autocrlf) still compares equal.
+    assert (DATA / "verification" / "patch_overlay_report.json").read_text(encoding="utf-8") == mod._dump(report)
+    assert (ROOT / "docs" / "PATCH_COVERAGE.md").read_text(encoding="utf-8") == mod.render_markdown(report)
 
 
 # ---- 8. effective 7.3h values ------------------------------------------------------------------
