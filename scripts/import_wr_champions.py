@@ -7,8 +7,10 @@ Two steps (``python scripts/import_wr_champions.py [fetch|build|all]``):
   snapshot, fully offline and reproducible.
 
 Known limitations (see docs/KNOWN_ISSUES.md and docs/KIT_DATA_QUALITY.md):
-- At most one damage component is extracted per ability.
-- Mana costs are not parsed (written as 0); cast times are a constant placeholder.
+- Every damage clause becomes a component (wr_damage_lab.importers.wr_tooltip); only
+  clauses clearly dealt on every cast are summed, the rest are kept as
+  ``conditional_components`` with a ``condition`` tag.
+- Mana costs come from the API's MP fields; cast times are a constant placeholder.
 - Base attack speed comes from PC Data Dragon, not Wild Rift data.
 
 Before overwriting any existing champion/kit file whose content changes, the
@@ -28,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from wr_damage_lab.data_quality.kit_audit import damage_types_in_text  # noqa: E402
+from wr_damage_lab.importers.wr_tooltip import extract_damage_components, parse_mana_costs  # noqa: E402
 DATA_DIR = ROOT / "data"
 CHAMP_DIR = DATA_DIR / "champions"
 KIT_DIR = DATA_DIR / "kits"
@@ -98,6 +101,51 @@ def _is_hand_verified_kit(path: Path) -> bool:
         return False
 
 
+OVERRIDES_PATH = DATA_DIR / "kit_overrides.json"
+
+
+def load_overrides(path: Path = OVERRIDES_PATH) -> dict[str, dict[str, dict[str, object]]]:
+    """Manual field-level corrections (see data/kit_overrides.json). Every entry needs reason + source."""
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    out: dict[str, dict[str, dict[str, object]]] = {}
+    for cid, slots in raw.items():
+        if cid.startswith("_"):
+            continue
+        for slot, entry in slots.items():
+            if not entry.get("reason") or not entry.get("source"):
+                raise ValueError(f"kit_overrides.json {cid}.{slot}: 'reason' and 'source' are required")
+            if slot not in ("passive", "q", "w", "e", "r"):
+                raise ValueError(f"kit_overrides.json {cid}.{slot}: unknown slot")
+        out[cid] = slots
+    return out
+
+
+def apply_overrides(kit_json: dict[str, object], overrides: dict[str, dict[str, object]]) -> list[str]:
+    """Apply one champion's overrides in place and return provenance notes for the kit."""
+    notes: list[str] = []
+    own_ids = set(re.findall(r"hero/(\d+)\.js", " ".join(kit_json.get("sources", []))))  # type: ignore[arg-type]
+    for slot, entry in overrides.items():
+        cited = set(re.findall(r"hero/(\d+)\.js", str(entry["source"])))
+        if cited and not cited <= own_ids:
+            raise ValueError(
+                f"kit_overrides.json {kit_json['champion_id']}.{slot}: cites hero {sorted(cited)} "
+                f"but this champion's API record is {sorted(own_ids)}"
+            )
+        spell = kit_json[slot]
+        assert isinstance(spell, dict)
+        fields = dict(entry["fields"])  # type: ignore[arg-type]
+        spell.update(fields)
+        status = "verified" if entry.get("verified") else "unverified"
+        notes.append(
+            f"Manual override ({status}) {slot.upper()} {', '.join(sorted(fields))}: {entry['reason']} "
+            f"Source: {entry['source']}."
+        )
+        notes.extend(str(n) for n in entry.get("kit_notes", []) or [])  # type: ignore[union-attr]
+    return notes
+
+
 def _audit_notes_for_kit(kit_json: dict[str, object]) -> list[str]:
     """Run the kit data-quality audit on a freshly parsed kit and return error/warning notes."""
     from wr_damage_lab.champions.generic_kit import GenericChampionKitDefinition
@@ -112,149 +160,31 @@ def _audit_notes_for_kit(kit_json: dict[str, object]) -> list[str]:
     ]
 
 
-def _extract_spell_component(detail_ranks: list[str], cd_vals: list[float], spell_slot: str, vari_map: dict[str, str]) -> list[dict[str, object]]:
-    """Extract primary damage component across all rank tooltips without inventing numbers."""
-    if not detail_ranks:
-        return []
+def _extract_spell_component(
+    detail_ranks: list[str], cd_vals: list[float], spell_slot: str, vari_map: dict[str, str]
+) -> list[dict[str, object]]:
+    """Components dealt on every cast (kept for backward compatibility; see extract_damage_components)."""
+    return extract_damage_components(detail_ranks, spell_slot, vari_map)[0]
 
-    first_text = detail_ranks[0]
-    has_damage = any(k in first_text for k in ("物理伤害", "魔法伤害", "真实伤害"))
-    if not has_damage:
-        return []
 
-    dmg_type = _detect_damage_type(first_text)
+def _base_damage_conflict(components: list[dict[str, object]], vari_map: dict[str, str], slot: str) -> str | None:
+    """Note when the tooltip's base damage disagrees with the API's own '基础伤害' field.
 
-    # Check paren scaling blocks first: (base + X%攻击力 + Y%法术强度 ...)
-    paren_pattern = re.compile(r"[（(]([^（）()\n]{2,120})[)）]")
-    base_by_rank: list[float] = []
-    total_ad_ratio = 0.0
-    bonus_ad_ratio = 0.0
-    ap_ratio = 0.0
-    target_max_hp_by_rank: list[float] = []
-    target_current_hp_ratio = 0.0
-    target_missing_hp_ratio = 0.0
-    bonus_hp_ratio = 0.0
-    armor_ratio = 0.0
-    mr_ratio = 0.0
-    mana_ratio = 0.0
-    can_crit = any(k in first_text for k in ("暴击", "视为普通攻击", "可视为普攻"))
-    applies_on_hit = any(k in first_text for k in ("攻击特效", "施加普攻特效", "强化下一次普攻", "下一次普攻"))
-
-    for r_idx, text in enumerate(detail_ranks):
-        matched_paren = None
-        for m in paren_pattern.finditer(text):
-            inner = m.group(1)
-            if any(tok in inner for tok in ("攻击力", "法术强度", "生命值", "护甲", "魔抗", "魔法抗性", "法力值", "+")):
-                # Avoid shield/heal parens unless no damage phrase nearby
-                ctx_before = text[max(0, m.start() - 20) : m.start()]
-                if any(w in ctx_before for w in ("护盾", "治疗", "回复")) and "伤害" not in ctx_before:
-                    continue
-                matched_paren = inner
-                break
-
-        base_val: float | None = None
-        if matched_paren is not None:
-            # Parse leading flat base or level range like "9-128随等级成长"
-            m_range = re.match(r"^\s*(\d+(?:\.\d+)?)\s*[-~—至]\s*(\d+(?:\.\d+)?)", matched_paren)
-            m_lead = re.match(r"^\s*(\d+(?:\.\d+)?)(?!\s*[%％])", matched_paren)
-            if spell_slot == "passive" and m_range:
-                base_val = float(m_range.group(1))
-                if len(detail_ranks) == 1:
-                    base_by_rank = [float(m_range.group(1)), float(m_range.group(2))]
-            elif m_lead:
-                base_val = float(m_lead.group(1))
-
-            if r_idx == 0:
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*额外\s*攻击力", matched_paren):
-                    bonus_ad_ratio = float(m.group(1)) / 100.0
-                elif m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:总\s*)?攻击力", matched_paren):
-                    total_ad_ratio = float(m.group(1)) / 100.0
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*法术强度", matched_paren):
-                    ap_ratio = float(m.group(1)) / 100.0
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:额外|总)?\s*生命值", matched_paren):
-                    bonus_hp_ratio = float(m.group(1)) / 100.0
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:额外)?护甲", matched_paren):
-                    armor_ratio = float(m.group(1)) / 100.0
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:额外)?魔法抗性", matched_paren):
-                    mr_ratio = float(m.group(1)) / 100.0
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:最大)?法力值", matched_paren):
-                    mana_ratio = float(m.group(1)) / 100.0
-        else:
-            # Look for inline flat damage before Physical/Magical/True damage word
-            m_flat = re.search(r"(?:造成(?:额外)?|承受(?:额外)?)\s*(\d+(?:\.\d+)?)\s*(?:点)?(?:物理|魔法|真实)伤害", text)
-            if m_flat:
-                base_val = float(m_flat.group(1))
-            if r_idx == 0:
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:额外\s*)?攻击力", text):
-                    val = float(m.group(1)) / 100.0
-                    if "额外" in m.group(0):
-                        bonus_ad_ratio = val
-                    else:
-                        total_ad_ratio = val
-                elif m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*物理伤害", text):
-                    total_ad_ratio = float(m.group(1)) / 100.0
-                if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*法术强度", text):
-                    ap_ratio = float(m.group(1)) / 100.0
-
-        # Percentage HP on target (per-rank)
-        m_tmax = re.search(r"目标(?:最大)?生命值(?:的)?\s*(\d+(?:\.\d+)?)\s*[%％]|(\d+(?:\.\d+)?)\s*[%％]\s*(?:的)?目标最大生命值", text)
-        if m_tmax:
-            pct = float(m_tmax.group(1) or m_tmax.group(2)) / 100.0
-            target_max_hp_by_rank.append(pct)
-        elif r_idx == 0:
-            if m := re.search(r"目标(?:当前)生命值(?:的)?\s*(\d+(?:\.\d+)?)\s*[%％]|(\d+(?:\.\d+)?)\s*[%％]\s*目标当前生命值", text):
-                target_current_hp_ratio = float(m.group(1) or m.group(2)) / 100.0
-            if "~" not in text and "对应" not in text:
-                if m := re.search(r"目标已损失生命值(?:的)?\s*(\d+(?:\.\d+)?)\s*[%％]|(\d+(?:\.\d+)?)\s*[%％]\s*目标已损失生命值", text):
-                    target_missing_hp_ratio = float(m.group(1) or m.group(2)) / 100.0
-
-        if base_val is not None and not (spell_slot == "passive" and len(base_by_rank) == 2):
-            base_by_rank.append(base_val)
-
-    # Fallback: check variType/variValue for base damage if tooltip parsing missed it
-    if not base_by_rank:
-        for v_label, v_raw in vari_map.items():
-            if "伤害" in v_label and "/" in v_raw and "%" not in v_raw and "％" not in v_raw:
-                nums = _parse_slash_nums(v_raw)
-                if nums:
-                    base_by_rank = nums
-                    break
-
-    if (
-        not base_by_rank
-        and total_ad_ratio == 0.0
-        and bonus_ad_ratio == 0.0
-        and ap_ratio == 0.0
-        and not target_max_hp_by_rank
-        and target_current_hp_ratio == 0.0
-        and target_missing_hp_ratio == 0.0
-        and bonus_hp_ratio == 0.0
-        and armor_ratio == 0.0
-        and mr_ratio == 0.0
-        and mana_ratio == 0.0
-    ):
-        return []
-
-    return [
-        {
-            "label": f"{spell_slot}_primary",
-            "damage_type": dmg_type,
-            "base_damage": base_by_rank,
-            "total_ad_ratio": round(total_ad_ratio, 4),
-            "bonus_ad_ratio": round(bonus_ad_ratio, 4),
-            "ap_ratio": round(ap_ratio, 4),
-            "target_max_hp_ratio": [round(x, 4) for x in target_max_hp_by_rank],
-            "target_current_hp_ratio": round(target_current_hp_ratio, 4),
-            "target_missing_hp_ratio": round(target_missing_hp_ratio, 4),
-            "max_missing_hp_multiplier": 1.0,
-            "bonus_hp_ratio": round(bonus_hp_ratio, 4),
-            "armor_ratio": round(armor_ratio, 4),
-            "magic_resist_ratio": round(mr_ratio, 4),
-            "mana_ratio": round(mana_ratio, 4),
-            "can_crit": can_crit,
-            "applies_on_hit": applies_on_hit,
-        }
-    ]
+    Both come from the same official response (e.g. Lux Q tooltip 60/120/180/240 vs
+    基础伤害 70/130/190/250). Neither is silently preferred: the tooltip value is kept and
+    the conflict is recorded for manual verification.
+    """
+    field = vari_map.get("基础伤害")
+    if not field or not components:
+        return None
+    api_vals = _parse_slash_nums(field)
+    tip_vals = [float(x) for x in components[0].get("base_damage", [])]  # type: ignore[union-attr]
+    if api_vals and tip_vals and len(api_vals) == len(tip_vals) and api_vals != tip_vals:
+        return (
+            f"{slot.upper()}: tooltip base damage {tip_vals} differs from the API field 基础伤害 {api_vals}; "
+            "tooltip value kept, needs in-game verification."
+        )
+    return None
 
 
 def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, object]:
@@ -277,6 +207,10 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
     max_rank = 1 if slot == "passive" else (3 if slot == "r" else 4)
     first = details[0] if details else str(spell.get("description") or "")
 
+    components, conditional = extract_damage_components(details, slot, vari_map)
+    mana = parse_mana_costs(spell, max_rank) if slot != "passive" else None
+    conflict = _base_damage_conflict(components, vari_map, slot)
+
     as_buffs: list[float] = []
     ad_pct_buffs: list[float] = []
     for txt in details:
@@ -291,9 +225,10 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
         "slot": slot,
         "max_rank": max_rank,
         "cooldown": cds[:max_rank] if len(cds) >= max_rank else cds,
-        "mana_cost": [0.0],
+        "mana_cost": mana if mana else [0.0],
         "cast_time": 0.0 if slot == "passive" else 0.25,
-        "components": _extract_spell_component(details, cds, slot, vari_map),
+        "components": components,
+        "conditional_components": conditional,
         "buff_attack_speed": as_buffs[:max_rank],
         "buff_ad_pct": ad_pct_buffs[:max_rank],
         "buff_ap_pct": [],
@@ -302,6 +237,7 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
         "is_dash": bool(re.search(r"突进|冲刺|闪烁|位移|跃向", first)),
         "cooldown_scales_with_as": bool(slot == "q" and re.search(r"(?:攻击速度|攻速).*(?:缩短|减少).*(?:冷却)", first)),
         "description": str(spell.get("description") or "").strip(),
+        "_import_notes": [conflict] if conflict else [],
     }
 
 
@@ -419,16 +355,28 @@ def main(argv: list[str] | None = None) -> None:
     build(raw_dir, download_icons=not args.no_icons)
 
 
-def build(raw_dir: Path, *, download_icons: bool = True) -> None:
-    """Regenerate champion stat files and kits from a raw snapshot without network access."""
-    history_root = DATA_DIR / "history" / PATCH_VERSION / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+def build(
+    raw_dir: Path,
+    *,
+    out_root: Path = DATA_DIR,
+    icon_dir: Path | None = ICON_DIR,
+    download_icons: bool = True,
+    overrides_path: Path = OVERRIDES_PATH,
+) -> None:
+    """Regenerate champion stat files and kits from a raw snapshot without network access.
+
+    ``out_root`` receives ``champions/``, ``kits/`` and ``history/``; tests point it at a temp
+    directory to check that committed data is exactly reproducible. ``icon_dir=None`` skips icons.
+    """
+    champ_dir, kit_dir = out_root / "champions", out_root / "kits"
+    history_root = out_root / "history" / PATCH_VERSION / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     preserved = 0
     skipped_verified: list[str] = []
     dd_ver, dd_by_lower, details = load_raw(raw_dir)
+    overrides = load_overrides(overrides_path)
 
-    CHAMP_DIR.mkdir(parents=True, exist_ok=True)
-    KIT_DIR.mkdir(parents=True, exist_ok=True)
-    ICON_DIR.mkdir(parents=True, exist_ok=True)
+    champ_dir.mkdir(parents=True, exist_ok=True)
+    kit_dir.mkdir(parents=True, exist_ok=True)
 
     imported = 0
     icons_to_fetch: list[tuple[str, Path]] = []
@@ -441,7 +389,7 @@ def build(raw_dir: Path, *, download_icons: bool = True) -> None:
         slug = _to_snake(dd_entry["id"]) if dd_entry else _to_snake(poster_key or hid)
         if slug in PRESERVED_IDS:
             continue
-        if _is_hand_verified_kit(KIT_DIR / f"{slug}.json"):
+        if _is_hand_verified_kit(kit_dir / f"{slug}.json"):
             skipped_verified.append(slug)
             continue
 
@@ -512,8 +460,8 @@ def build(raw_dir: Path, *, download_icons: bool = True) -> None:
             ],
         }
         champ_text = json.dumps(champ_json, ensure_ascii=False, indent=2)
-        preserved += _preserve_previous(CHAMP_DIR / f"{slug}.json", champ_text, history_root)
-        (CHAMP_DIR / f"{slug}.json").write_text(champ_text, encoding="utf-8")
+        preserved += _preserve_previous(champ_dir / f"{slug}.json", champ_text, history_root)
+        (champ_dir / f"{slug}.json").write_text(champ_text, encoding="utf-8")
 
         spells = list(raw_detail.get("spells", []))  # type: ignore[arg-type]
         slots = ("passive", "q", "w", "e", "r")
@@ -521,6 +469,7 @@ def build(raw_dir: Path, *, download_icons: bool = True) -> None:
         for idx, slot in enumerate(slots):
             sp = spells[idx] if idx < len(spells) else {"name": slot.upper(), "detail": []}
             parsed_spells[slot] = _parse_spell(sp, slot, slug)
+        import_notes = [n for sp in parsed_spells.values() for n in sp.pop("_import_notes")]  # type: ignore[union-attr]
 
         kit_json = {
             "champion_id": slug,
@@ -532,13 +481,16 @@ def build(raw_dir: Path, *, download_icons: bool = True) -> None:
                 "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
             ],
         }
+        kit_json["unverified_notes"].extend(import_notes)  # type: ignore[union-attr]
+        if slug in overrides:
+            kit_json["unverified_notes"].extend(apply_overrides(kit_json, overrides[slug]))  # type: ignore[union-attr]
         kit_json["unverified_notes"].extend(_audit_notes_for_kit(kit_json))  # type: ignore[union-attr]
         kit_text = json.dumps(kit_json, ensure_ascii=False, indent=2)
-        preserved += _preserve_previous(KIT_DIR / f"{slug}.json", kit_text, history_root)
-        (KIT_DIR / f"{slug}.json").write_text(kit_text, encoding="utf-8")
+        preserved += _preserve_previous(kit_dir / f"{slug}.json", kit_text, history_root)
+        (kit_dir / f"{slug}.json").write_text(kit_text, encoding="utf-8")
 
-        icon_path = ICON_DIR / f"{slug}.png"
-        if not icon_path.exists():
+        icon_path = icon_dir / f"{slug}.png" if icon_dir is not None else None
+        if icon_path is not None and not icon_path.exists():
             if dd_entry:
                 url = f"https://ddragon.leagueoflegends.com/cdn/{dd_ver}/img/champion/{dd_entry['image']['full']}"
             else:
@@ -555,7 +507,8 @@ def build(raw_dir: Path, *, download_icons: bool = True) -> None:
         except Exception:  # noqa: BLE001 - icons are cosmetic
             pass
 
-    if icons_to_fetch and download_icons:
+    if icons_to_fetch and download_icons and icon_dir is not None:
+        icon_dir.mkdir(parents=True, exist_ok=True)
         list(ThreadPoolExecutor(max_workers=16).map(_dl_icon, icons_to_fetch))
 
     print(
@@ -565,7 +518,7 @@ def build(raw_dir: Path, *, download_icons: bool = True) -> None:
     if skipped_verified:
         print(f"Skipped {len(skipped_verified)} hand-verified kit(s): {', '.join(sorted(skipped_verified))}")
     if preserved:
-        print(f"Preserved {preserved} previous file version(s) under {history_root.relative_to(ROOT)}")
+        print(f"Preserved {preserved} previous file version(s) under {history_root}")
     print("Re-run `python scripts/audit_kit_data.py` to refresh the data-quality report.")
 
 

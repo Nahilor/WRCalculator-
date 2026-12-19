@@ -18,24 +18,24 @@
       {
         "label": "passive_primary",
         "damage_type": "physical",
-        "base_damage": [
-          1.0
-        ],
+        "base_damage": [],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
-        "target_missing_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.12,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并额外造成相当于目标12%已损失生命值的物理伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +57,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      45.0,
+      50.0,
+      55.0,
+      60.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +85,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "手雷在命中目标后会造成66物理伤害（45+35%攻击力+60%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,7 +111,10 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      60.0,
+      65.0,
+      70.0,
+      75.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -131,9 +139,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并对其造成84物理伤害（60+40%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,7 +165,10 @@
       2.0
     ],
     "mana_cost": [
-      0.0
+      35.0,
+      40.0,
+      45.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -180,9 +193,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "然后造成92魔法伤害（20+120%攻击力+100%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -203,7 +218,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -227,9 +244,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成90物理伤害（75+25%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

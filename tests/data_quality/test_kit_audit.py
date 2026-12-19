@@ -147,13 +147,27 @@ def test_dedicated_kits_are_not_text_audited(roster) -> None:
         assert audits[cid].confidence == ConfidenceLevel.HIGH
 
 
-def test_known_ahri_q_import_error_is_flagged(roster) -> None:
+def test_known_ahri_q_import_error_is_flagged_and_fixed(roster) -> None:
+    """Ahri Q: magic outbound + true on return. M1 detected the collapsed pre-M2 kit (one *true*
+    component); since M2 the clause parser models both clauses, so the audit is clean for Q."""
     _, kits, report = roster
+    ahri_kit = kits["ahri"]
+    assert [c.damage_type.value for c in ahri_kit.q.components] == ["magical", "true"]
+    assert "返程造成40真实伤害" in ahri_kit.q.components[1].source_text
     ahri = report.by_champion()["ahri"]
-    assert any(i.slot == "q" and i.code == KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED for i in ahri.issues)
-    assert ahri.confidence == ConfidenceLevel.LOW
-    # The underlying data defect is still present (fixing it is a data task, not an audit task).
-    assert kits["ahri"].q.components[0].damage_type.value == "true"
+    assert not any(i.slot == "q" and i.code == KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED for i in ahri.issues)
+
+    # The detector still catches the pre-M2 shape of the same real kit.
+    old_q = ahri_kit.q.model_copy(
+        update={
+            "components": [ahri_kit.q.components[1]],  # the single true component the old importer kept
+            "conditional_components": [],
+        }
+    )
+    old_kit = ahri_kit.model_copy(update={"q": old_q})
+    old_audit = audit_kit(old_kit)
+    assert any(i.slot == "q" and i.code == KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED for i in old_audit.issues)
+    assert old_audit.confidence == ConfidenceLevel.LOW
 
 
 def test_roster_counts_never_exceed_committed_report(roster) -> None:
@@ -179,7 +193,13 @@ def test_roster_counts_never_exceed_committed_report(roster) -> None:
 def test_simulation_confidence_report_includes_kit_quality(roster) -> None:
     db, kits, report = roster
     target = TargetProfile(max_hp=2200.0, armor=80.0, magic_resist=50.0)
-    sim = simulate_generic_timed_fight(db.get_champion("ahri"), kits["ahri"], 4.0, target=target)
+    # Ahri with her pre-M2 (collapsed, true-only) Q: a real defect shape that stays available
+    # even when every committed kit is clean.
+    ahri = kits["ahri"]
+    broken = ahri.model_copy(
+        update={"q": ahri.q.model_copy(update={"components": [ahri.q.components[1]], "conditional_components": []})}
+    )
+    sim = simulate_generic_timed_fight(db.get_champion("ahri"), broken, 4.0, target=target)
     assert sim.verification is not None
     comp = {c.component: c for c in sim.verification.components}["Ability kit data quality"]
     assert comp.confidence == ConfidenceLevel.LOW

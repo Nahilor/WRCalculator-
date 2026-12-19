@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -43,12 +44,7 @@
       {
         "label": "q_primary",
         "damage_type": "physical",
-        "base_damage": [
-          10.0,
-          10.0,
-          10.0,
-          10.0
-        ],
+        "base_damage": [],
         "total_ad_ratio": 1.0,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
@@ -61,9 +57,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": true
+        "applies_on_hit": true,
+        "source_text": "对目标造成62（100%攻击力）和13（20%攻击力）的双重物理伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -110,9 +108,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对附近敌人造成每秒35魔法伤害（35+30%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -140,7 +140,7 @@
     "components": [
       {
         "label": "e_primary",
-        "damage_type": "true",
+        "damage_type": "magical",
         "base_damage": [
           60.0,
           110.0,
@@ -159,7 +159,60 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对命中的敌人造成91魔法伤害（60+50%攻击力+80%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "e_magical_3",
+        "damage_type": "magical",
+        "base_damage": [
+          110.0,
+          160.0,
+          210.0,
+          260.0
+        ],
+        "total_ad_ratio": 1.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "在范围内造成172魔法伤害（110+100%攻击力+100%法术强度）",
+        "condition": "unclassified"
+      },
+      {
+        "label": "e_magical_4",
+        "damage_type": "magical",
+        "base_damage": [
+          28.0,
+          28.0,
+          28.0,
+          28.0
+        ],
+        "total_ad_ratio": 0.15,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "每秒对区域内敌人造成38魔法伤害（28+15%攻击力+20%法术强度）",
+        "condition": "per_tick"
       }
     ],
     "buff_attack_speed": [],
@@ -206,9 +259,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "沿途的敌人会受到150魔法伤害（150+80%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -222,6 +277,8 @@
     "Tencent Official Wild Rift API hero/10049.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "W: tooltip base damage [35.0, 50.0, 65.0, 80.0] differs from the API field 基础伤害 [40.0, 55.0, 70.0, 85.0]; tooltip value kept, needs in-game verification.",
+    "[audit:mixed_damage_types_collapsed] E: Description mentions magical, true damage but the kit models only magical damage (missing: true)."
   ]
 }

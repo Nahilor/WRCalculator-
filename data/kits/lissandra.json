@@ -33,9 +33,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成110魔法伤害（110+40%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +59,10 @@
       4.0
     ],
     "mana_cost": [
-      0.0
+      55.0,
+      60.0,
+      65.0,
+      70.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +87,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成70魔法伤害（70+70%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,7 +113,10 @@
       8.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      40.0,
+      40.0,
+      40.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -131,9 +141,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "范围内的敌人将被禁锢1.25秒并受到55魔法伤害（55+55%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,7 +167,10 @@
       11.0
     ],
     "mana_cost": [
-      0.0
+      85.0,
+      90.0,
+      95.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -180,9 +195,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对它触碰到的敌人造成50魔法伤害（50+40%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -203,7 +220,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -227,9 +246,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对触及的敌人造成150魔法伤害（150+75%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

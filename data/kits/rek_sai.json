@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -43,12 +44,7 @@
       {
         "label": "q_primary",
         "damage_type": "physical",
-        "base_damage": [
-          4.0,
-          4.0,
-          5.0,
-          5.0
-        ],
+        "base_damage": [],
         "total_ad_ratio": 0.4,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
@@ -61,9 +57,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "命中时对目标及其周围敌人造成25物理伤害（40%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -89,6 +87,7 @@
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -116,7 +115,7 @@
     "components": [
       {
         "label": "e_primary",
-        "damage_type": "true",
+        "damage_type": "physical",
         "base_damage": [
           80.0,
           110.0,
@@ -135,9 +134,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成80物理伤害（80+80%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -182,9 +183,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成150物理伤害（150+100%额外攻击力+15%目标最大）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -198,6 +201,7 @@
     "Tencent Official Wild Rift API hero/10145.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "[audit:mixed_damage_types_collapsed] E: Description mentions physical, true damage but the kit models only physical damage (missing: true)."
   ]
 }

@@ -33,9 +33,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每第三次普攻会对附近的敌人造成额外35魔法伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +59,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      55.0,
+      60.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +87,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对弧形范围内的敌人造成60魔法伤害（60+70%）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,7 +113,10 @@
       8.0
     ],
     "mana_cost": [
-      0.0
+      70.0,
+      70.0,
+      70.0,
+      70.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -131,9 +141,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成20魔法伤害（20+20%）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,7 +167,10 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      20.0,
+      20.0,
+      20.0,
+      20.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -180,9 +195,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对落点范围内的所有敌人造成40魔法伤害（40+30%）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -203,7 +220,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -227,7 +246,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并基于蓄力时长对其造成100魔法伤害（100+40%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          200.0,
+          320.0,
+          440.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "~ 200魔法伤害（200+80%法术强度）",
+        "condition": "upper_bound"
       }
     ],
     "buff_attack_speed": [],
@@ -243,6 +289,13 @@
     "Tencent Official Wild Rift API hero/10013.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "W: tooltip base damage [20.0, 35.0, 50.0, 65.0] differs from the API field 基础伤害 [25.0, 40.0, 55.0, 70.0]; tooltip value kept, needs in-game verification.",
+    "E: tooltip base damage [40.0, 80.0, 120.0, 160.0] differs from the API field 基础伤害 [40.0, 75.0, 110.0, 145.0]; tooltip value kept, needs in-game verification.",
+    "R: tooltip base damage [100.0, 160.0, 220.0] differs from the API field 基础伤害 [300.0, 400.0, 500.0]; tooltip value kept, needs in-game verification.",
+    "[audit:no_scaling_ratio] PASSIVE: Component 'passive_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
+    "[audit:no_scaling_ratio] Q: Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
+    "[audit:no_scaling_ratio] W: Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
+    "[audit:no_scaling_ratio] E: Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed."
   ]
 }

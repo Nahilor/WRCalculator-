@@ -11,14 +11,15 @@ uv run python scripts/audit_kit_data.py --check   # data-quality ratchet only
 
 Without Streamlit/Plotly installed, the core suite still runs. UI-dependent tests **skip**; they don't error.
 
-## Suite layout (146 test functions after M1)
+## Suite layout (166 tests after M2 step 1-2)
 
 | Area | Location | Notes |
 |---|---|---|
 | Engine math | `tests/engine/` | mitigation, penetration, crit, damage pipeline |
 | Models / stat aggregation | `tests/models/` | |
 | Data loading | `tests/data_loader/` | |
-| Data quality | `tests/data_quality/` | **New in M1.** Detector unit tests, roster ratchet, importer offline tests, confidence integration |
+| Data quality | `tests/data_quality/` | **New in M1.** Detector unit tests, roster ratchet, importer offline tests, confidence integration. **M2:** `test_wr_tooltip_parser.py`: clause parser on real API tooltips, provenance (every component's `source_text` is in the raw API record), byte-level reproducibility of committed kits from `data/raw/`, override validation |
+| Plugin/kit overlap | `tests/champions/test_plugin_kit_overlap.py` | **M2.** Isolates each plugin's contribution (sim minus kit-only cast) to prove there is no double counting (KNOWN_ISSUES D10) |
 | Champions | `tests/champions/` | Yone, generic roster, CLI |
 | Simulators | `tests/simulator/`, `tests/test_phase3_*` | |
 | Optimizer | `tests/optimizer/`, `tests/test_phase4_*`, `tests/test_champion_dependent_optimizer.py`, `tests/test_rune_*` | |
@@ -26,6 +27,8 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 | UI | `tests/ui/`, parts of `tests/test_phase1_*` | need streamlit + plotly |
 
 ## Last recorded result
+
+2026-12-19 (M2 kit corrections), Windows, full UI stack: **166 passed, 0 skipped, 0 failed** (~110 s).
 
 2026-12-19 (start of M2), Windows, full UI stack installed: **149 passed, 0 skipped, 0 failed** (~135 s).
 One stale UI assertion (verification-matrix row count) was fixed first; see DECISIONS D-002.
@@ -39,7 +42,8 @@ Before M1, the same environment collected only 115 tests, because 4 modules fail
 
 `tests/data_quality/test_kit_audit.py::test_roster_counts_never_exceed_committed_report` compares current audit counts with `data/verification/kit_quality_report.json`.
 
-- If you **fixed** kit data, run `python scripts/audit_kit_data.py` and commit the regenerated report and `docs/KIT_DATA_QUALITY.md`.
+- If you **fixed** kit data, run `python scripts/audit_kit_data.py` and commit the regenerated report and `docs/KIT_DATA_QUALITY.md`. Regenerate only at commit time, and compare per-code counts with the report in `HEAD`; an intermediate regeneration can hide a growth.
+- Kits are generated: change `src/wr_damage_lab/importers/`, `scripts/import_wr_champions.py` or `data/kit_overrides.json`, then run `uv run python scripts/import_wr_champions.py build`. Hand-editing `data/kits/*.json` fails `test_committed_kits_are_reproducible_from_the_raw_snapshot`. Kits marked `verification_status: verified` are skipped by the importer and by that test.
 - If a count **grew**, the test fails. Treat it as a regression; don't regenerate the report to hide it.
 
 ## Gaps (planned)

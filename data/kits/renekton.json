@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -58,7 +59,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对附近敌人造成80物理伤害（80+100%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          120.0,
+          195.0,
+          270.0,
+          345.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.35,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "伤害提升至120物理伤害（120+135%额外攻击力）",
+        "condition": "upper_bound"
       }
     ],
     "buff_attack_speed": [],
@@ -107,7 +136,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "击晕目标0.75秒并造成119物理伤害（20+150%攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "w_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          30.0,
+          90.0,
+          150.0,
+          210.0
+        ],
+        "total_ad_ratio": 2.25,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "同时击晕目标1.5秒并造成179物理伤害（30+225%攻击力）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -156,7 +213,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对路径上敌人造成40物理伤害（40+90%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "e_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          70.0,
+          130.0,
+          190.0,
+          250.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.35,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "第二段冲刺伤害提升至70物理伤害（70+135%额外攻击力）",
+        "condition": "upper_bound"
       }
     ],
     "buff_attack_speed": [],
@@ -203,9 +288,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并对附近敌人造成70魔法伤害（70+20%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -219,6 +306,7 @@
     "Tencent Official Wild Rift API hero/10121.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "W: tooltip base damage [20.0, 60.0, 100.0, 140.0] differs from the API field 基础伤害 [20.0, 50.0, 80.0, 110.0]; tooltip value kept, needs in-game verification."
   ]
 }

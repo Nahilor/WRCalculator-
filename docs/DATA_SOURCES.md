@@ -8,7 +8,10 @@ Rule: never fabricate statistics, mechanics, matchup rates or predictions. Unkno
 |---|---|---|---|
 | Champion base stats (142) | Tencent official Wild Rift lrlib API `game.gtimg.cn/images/lgamem/act/lrlib/js/hero/<id>.js` (version 7.3) | `scripts/import_wr_champions.py` | Yes: `sources` per champion file |
 | Champion base attack speed, English names/titles | Riot Data Dragon 16.24.1 (**PC League**) | same importer | Yes, but this is PC data, not Wild Rift |
-| Ability kits (142) | Same Tencent API: Chinese rank tooltips parsed by regex | same importer | `sources` per kit; known parser defects (see KNOWN_ISSUES D1–D6) |
+| Ability kits (142) | Same Tencent API: Chinese rank tooltips parsed clause by clause (`wr_damage_lab.importers.wr_tooltip`) | `import_wr_champions.py build` from the committed raw snapshot | `sources` per kit; `source_text` per component quotes the exact tooltip clause; open issues in KNOWN_ISSUES D1, D3, D5, D13 |
+| Mana costs | Same Tencent API: `costtype` + per-rank `variType=MP` | same importer (since M2) | via kit `sources` |
+| Raw API snapshot | `data/raw/tencent_lrlib/<version>/` (byte-for-byte responses + `manifest.json` with URL, UTC fetch time, sha256) | `import_wr_champions.py fetch` | Yes |
+| Manual kit corrections | `data/kit_overrides.json` (field-level; `reason` + `source` required) | applied by the importer | Yes, copied into the kit's `unverified_notes` |
 | Yone, Hwei kits | Hand-built | manual | Patch-stamped; notes in `docs/formulas.md` |
 | Items (103), runes (53) | Hand-entered | manual | Patch stamp only; **no source URL or date per record** |
 | System constants (crit 200%, AS cap 3.0, flat pen) | `data/metadata.json` | manual | Notes field; verified date 2026-12-17 |
@@ -26,7 +29,9 @@ Game-mechanics records (items, runes, kits) must carry `sources` and `last_verif
 
 ## Snapshot policy
 
-- The importer preserves any champion/kit file it is about to change under `data/history/<patch>/<UTC timestamp>/`.
+- Raw API responses are committed under `data/raw/tencent_lrlib/<version>/`. Every kit must be reproducible from the raw snapshot plus `data/kit_overrides.json` (test-enforced).
+- The API can contradict itself: tooltip text vs the `基础伤害` field (KNOWN_ISSUES D13). Neither side is silently preferred. The tooltip is kept and the conflict is recorded.
+- The importer copies any champion/kit file it is about to change to `data/history/<patch>/<UTC timestamp>/` (a local safety net, git-ignored; git holds the committed history).
 - The importer never overwrites a kit whose `verification_status` is `verified`, so manual corrections win.
 - Statistics ingestion (future) must be append-only by `(source, patch, collected_at)`.
 

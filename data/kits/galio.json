@@ -33,9 +33,11 @@
         "magic_resist_ratio": 0.6,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": true
+        "applies_on_hit": true,
+        "source_text": "并对附近敌人造成73魔法伤害（15+10 * 随等级成长 +100%攻击力+45%法术强度+60%额外魔法抗性）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +59,10 @@
       7.0
     ],
     "mana_cost": [
-      0.0
+      75.0,
+      75.0,
+      75.0,
+      75.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,7 +87,37 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每道罡风可造成70魔法伤害（70+75%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          8.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.02,
+        "target_max_hp_ratio": [
+          0.08
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对其造成相当于8%最大生命值的魔法伤害（8+2%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -106,7 +141,10 @@
       15.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      50.0,
+      50.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -114,26 +152,28 @@
         "label": "w_primary",
         "damage_type": "magical",
         "base_damage": [
-          25.0,
-          30.0,
-          35.0,
-          40.0
+          40.0,
+          80.0,
+          120.0,
+          160.0
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.04,
+        "ap_ratio": 0.55,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
         "armor_ratio": 0.0,
-        "magic_resist_ratio": 0.08,
+        "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对其造成40魔法伤害（40+55%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,7 +195,10 @@
       7.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      50.0,
+      50.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -180,9 +223,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对敌人造成90魔法伤害（90+80%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -203,7 +248,9 @@
       70.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -227,9 +274,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对范围内的所有敌人造成150魔法伤害（150+70%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

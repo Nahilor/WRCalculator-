@@ -19,11 +19,12 @@
         "label": "passive_primary",
         "damage_type": "magical",
         "base_damage": [
-          5.0
+          12.0,
+          12.0
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.04,
+        "ap_ratio": 0.4,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
@@ -33,9 +34,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "使普攻对目标和相距最近的4名敌人额外造成12（12 - 12随等级成长+40%法术强度）魔法伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +60,10 @@
       10.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      50.0,
+      50.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +88,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "下次攻击会造成15（15+100%额外攻击力）物理伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,7 +114,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      35.0,
+      40.0,
+      45.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -131,7 +142,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": true
+        "applies_on_hit": true,
+        "source_text": "造成74物理伤害（5+110%攻击力+6.5%额外）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "w_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          8.0,
+          48.0,
+          88.0,
+          128.0
+        ],
+        "total_ad_ratio": 1.76,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "将对英雄或大型野怪造成118（8+176%攻击力+10.4%额外）物理伤害",
+        "condition": "non_champion"
       }
     ],
     "buff_attack_speed": [],
@@ -155,7 +194,10 @@
       13.0
     ],
     "mana_cost": [
-      0.0
+      60.0,
+      60.0,
+      60.0,
+      60.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -185,9 +227,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成80魔法伤害（80+50%法术强度+11%目标最大生命值）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -208,7 +252,9 @@
       70.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -232,7 +278,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并受到300（300 + 100%法术强度 + 210%额外攻击力）物理伤害"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          300.0,
+          500.0,
+          700.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 2.1,
+        "ap_ratio": 1.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "被直接压住的敌人将受到300（300 + 100%法术强度 + 210%额外攻击力）物理伤害",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],

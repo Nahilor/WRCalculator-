@@ -214,8 +214,14 @@ def audit_kit(
     *,
     champion_id: str | None = None,
     has_mechanic_plugin: bool = False,
+    plugin_scaling_slots: Iterable[str] = (),
 ) -> KitAudit:
-    """Audit one kit. Dedicated (hand-built) kits are recorded but not text-audited."""
+    """Audit one kit. Dedicated (hand-built) kits are recorded but not text-audited.
+
+    ``plugin_scaling_slots``: slots whose scaling a mechanic plugin declares it models in code
+    (``ChampionMechanic.kit_scaling_slots``); `no_scaling_ratio` is not reported for those.
+    """
+    plugin_scaling_slots = frozenset(plugin_scaling_slots)
     cid = str(champion_id or getattr(kit, "champion_id", None) or getattr(champion, "id", "unknown"))
     patch = str(getattr(kit, "patch_version", None) or getattr(champion, "patch_version", "unknown"))
 
@@ -236,11 +242,15 @@ def audit_kit(
             continue
         desc = str(getattr(ab, "description", "") or "")
         comps = list(getattr(ab, "components", []) or [])
+        # Conditional components (M2) are typed, sourced clauses that are not summed on every
+        # cast. They count as *modelling* a damage type: the data no longer hides that part.
+        cond_comps = list(getattr(ab, "conditional_components", []) or [])
         described = damage_types_in_text(desc)
-        modeled = sorted({_dtype_value(c) for c in comps})
+        modeled = sorted({_dtype_value(c) for c in comps + cond_comps})
+        missing_types = [d for d in described if d not in modeled]
         max_rank = int(getattr(ab, "max_rank", 1) or 1)
 
-        if described and not comps:
+        if described and not comps and not cond_comps:
             issues.append(
                 _issue(
                     cid,
@@ -254,14 +264,14 @@ def audit_kit(
                     described=described,
                 )
             )
-        elif len(described) >= 2 and len(comps) < len(described):
+        elif len(described) >= 2 and missing_types:
             issues.append(
                 _issue(
                     cid,
                     slot,
                     KitIssueCode.MIXED_DAMAGE_TYPES_COLLAPSED,
                     f"Description mentions {', '.join(described)} damage but the kit models only "
-                    f"{len(comps)} component(s) ({', '.join(modeled)})." + plugin_note,
+                    f"{', '.join(modeled) or 'no'} damage (missing: {', '.join(missing_types)})." + plugin_note,
                     described=described,
                     modeled=modeled,
                 )
@@ -281,7 +291,7 @@ def audit_kit(
         for c in comps:
             label = str(getattr(c, "label", "") or slot)
             base = list(getattr(c, "base_damage", []) or [])
-            if base and any(b > 0 for b in base) and not _has_scaling(c):
+            if base and any(b > 0 for b in base) and not _has_scaling(c) and slot not in plugin_scaling_slots:
                 issues.append(
                     _issue(
                         cid,
@@ -368,15 +378,20 @@ def audit_kit(
     )
 
 
-def _plugin_ids() -> set[str]:
+def _plugin_scaling_slots() -> dict[str, frozenset[str]]:
+    """Registered mechanic plugins -> slots whose scaling they model in code."""
     try:
         from wr_damage_lab.champions.mechanic_registry import MECHANICS
 
         import wr_damage_lab.champions.mechanic_plugins  # noqa: F401  (registers plugins)
 
-        return set(MECHANICS)
+        return {cid: frozenset(getattr(cls, "kit_scaling_slots", frozenset())) for cid, cls in MECHANICS.items()}
     except Exception:  # pragma: no cover - registry import should not break auditing
-        return set()
+        return {}
+
+
+def _plugin_ids() -> set[str]:
+    return set(_plugin_scaling_slots())
 
 
 def audit_all_kits(
@@ -387,9 +402,15 @@ def audit_all_kits(
 ) -> KitDataQualityReport:
     """Audit every kit and return a roster-wide report with summary counts."""
     champions = champions or {}
-    plugins = _plugin_ids()
+    plugins = _plugin_scaling_slots()
     audits = [
-        audit_kit(kit, champions.get(cid), champion_id=cid, has_mechanic_plugin=cid in plugins)
+        audit_kit(
+            kit,
+            champions.get(cid),
+            champion_id=cid,
+            has_mechanic_plugin=cid in plugins,
+            plugin_scaling_slots=plugins.get(cid, ()),
+        )
         for cid, kit in sorted(kits.items())
     ]
     return build_report(audits, patch_version=patch_version)
@@ -428,7 +449,13 @@ def cached_kit_audit(kit: object, champion: object | None = None, *, has_mechani
     if hit is None:
         if len(_AUDIT_CACHE) > 1024:
             _AUDIT_CACHE.clear()
-        hit = audit_kit(kit, champion, champion_id=cid, has_mechanic_plugin=has_mechanic_plugin)
+        hit = audit_kit(
+            kit,
+            champion,
+            champion_id=cid,
+            has_mechanic_plugin=has_mechanic_plugin,
+            plugin_scaling_slots=_plugin_scaling_slots().get(cid, ()) if has_mechanic_plugin else (),
+        )
         _AUDIT_CACHE[key] = hit
     return hit
 

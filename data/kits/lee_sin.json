@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -61,7 +62,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对目标造成60物理伤害（60+90%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对其造成60到120物理伤害（60+90%额外攻击力到120+180%额外攻击力）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -93,14 +122,14 @@
         "label": "w_primary",
         "damage_type": "magical",
         "base_damage": [
-          100.0,
-          160.0,
-          220.0,
-          280.0
+          26.0,
+          39.0,
+          52.0,
+          65.0
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 1.0,
+        "ap_ratio": 0.4,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
@@ -110,9 +139,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "使其附带额外26魔法伤害（26+40%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -156,9 +187,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对周围敌人造成95魔法伤害（35+90%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -203,7 +236,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成150物理伤害（150+190%额外攻击力+12%额外）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          125.0,
+          350.0,
+          575.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.9,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "并承受150物理伤害（125+190%额外攻击力+12%额外）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -219,6 +279,8 @@
     "Tencent Official Wild Rift API hero/10059.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [60.0, 100.0, 140.0, 180.0] differs from the API field 基础伤害 [55.0, 90.0, 125.0, 160.0]; tooltip value kept, needs in-game verification.",
+    "R: tooltip base damage [150.0, 375.0, 600.0] differs from the API field 基础伤害 [100.0, 250.0, 400.0]; tooltip value kept, needs in-game verification."
   ]
 }

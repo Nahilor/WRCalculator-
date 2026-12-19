@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -33,7 +34,7 @@
       1.0
     ],
     "mana_cost": [
-      0.0
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -58,9 +59,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "蓄力0.75秒以召唤一股对沿途敌人造成50魔法伤害(50+50%法术强度)"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -82,7 +85,10 @@
       7.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      55.0,
+      60.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -107,9 +113,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对敌方目标造成50魔法伤害(50+50%法术强度+20%额外移动速度)"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -131,10 +139,14 @@
       10.0
     ],
     "mana_cost": [
-      0.0
+      70.0,
+      80.0,
+      90.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,10 +167,13 @@
       70.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

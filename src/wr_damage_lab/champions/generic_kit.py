@@ -30,6 +30,24 @@ class DamageComponentSpec(BaseModel):
     mana_ratio: float = 0.0
     can_crit: bool = False
     applies_on_hit: bool = False
+    # Why the damage only applies in some situations (see ComponentCondition). ``None`` means
+    # it is dealt on every cast; that is the only kind the calculator sums from ``components``.
+    condition: str | None = None
+    # The exact tooltip clause the numbers were parsed from (provenance; empty for hand-built data).
+    source_text: str = ""
+
+
+class ComponentCondition:
+    """Vocabulary for ``DamageComponentSpec.condition`` (plain strings keep kit JSON simple)."""
+
+    NON_CHAMPION = "non_champion"  # value applies to minions / monsters / structures only
+    RECAST = "recast"  # dealt by a second cast ("再次施放")
+    PASSIVE_EFFECT = "passive_effect"  # the "被动：" part of an active ability
+    CONDITIONAL = "conditional"  # "若/如果/当…时": needs a situation the simulator does not model
+    UPPER_BOUND = "upper_bound"  # "最多/最高/~": a maximum or a total of other clauses
+    PER_TICK = "per_tick"  # damage per second / per interval
+    ALTERNATE_FORM = "alternate_form"  # empowered or transformed variant of the same ability
+    UNCLASSIFIED = "unclassified"  # described separately; additive or alternative is not determined
 
 
 class GenericAbilitySpec(BaseModel):
@@ -43,6 +61,10 @@ class GenericAbilitySpec(BaseModel):
     mana_cost: list[float] = Field(default_factory=lambda: [0.0])
     cast_time: float = Field(default=0.25, ge=0.0)
     components: list[DamageComponentSpec] = Field(default_factory=list)
+    # Damage clauses the tooltip describes but that are not dealt on every cast. They are kept
+    # (typed, with numbers and source text) for auditing and future modelling, but no simulator
+    # adds them. Optional: kits written before M2 simply omit it.
+    conditional_components: list[DamageComponentSpec] = Field(default_factory=list)
     buff_attack_speed: list[float] = Field(default_factory=list)
     buff_ad_pct: list[float] = Field(default_factory=list)
     buff_ap_pct: list[float] = Field(default_factory=list)

@@ -31,9 +31,11 @@
         "magic_resist_ratio": 0.05,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "普攻额外附带5魔法伤害（5%护甲+5%魔法抗性）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -55,7 +57,10 @@
       8.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      50.0,
+      50.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -80,9 +85,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成70魔法伤害（70+50%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -104,7 +111,10 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      40.0,
+      40.0,
+      40.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -129,9 +139,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对敌人造成70魔法伤害（70+50%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -153,17 +165,17 @@
       13.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      40.0,
+      40.0,
+      40.0
     ],
     "cast_time": 0.25,
     "components": [
       {
         "label": "e_primary",
         "damage_type": "magical",
-        "base_damage": [
-          5.0,
-          6.0
-        ],
+        "base_damage": [],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0003,
@@ -176,9 +188,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成5.5%（5.5%+0.03%法术强度）目标最大生命值的魔法伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -199,7 +213,9 @@
       65.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -223,9 +239,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并在2秒内持续造成共计120魔法伤害（120+100%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

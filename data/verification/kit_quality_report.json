@@ -4,23 +4,23 @@
  "kits_audited": 144,
  "kits_by_confidence": {
   "high": 2,
-  "medium": 109,
-  "low": 33
+  "medium": 125,
+  "low": 17
  },
  "issue_counts": {
-  "mixed_damage_types_collapsed": 24,
+  "mixed_damage_types_collapsed": 10,
   "damage_type_mismatch": 0,
-  "damage_described_no_component": 14,
-  "no_scaling_ratio": 31,
-  "rank_length_mismatch": 8,
-  "mana_cost_missing": 119,
+  "damage_described_no_component": 11,
+  "no_scaling_ratio": 26,
+  "rank_length_mismatch": 5,
+  "mana_cost_missing": 0,
   "zero_cooldown_active": 11,
   "cast_time_placeholder": 142,
   "non_english_name": 710
  },
  "severity_counts": {
-  "error": 37,
-  "warning": 170,
+  "error": 20,
+  "warning": 43,
   "info": 852
  },
  "audits": [
@@ -40,17 +40,11 @@
     {
      "champion_id": "ahri",
      "slot": "q",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true).",
+     "code": "no_scaling_ratio",
+     "severity": "warning",
+     "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
      "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "true"
-      ]
+      "component": "q_primary"
      }
     },
     {
@@ -58,9 +52,9 @@
      "slot": "q",
      "code": "no_scaling_ratio",
      "severity": "warning",
-     "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
+     "message": "Component 'q_true_2' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
      "evidence": {
-      "component": "q_primary"
+      "component": "q_true_2"
      }
     },
     {
@@ -72,14 +66,6 @@
      "evidence": {
       "component": "w_primary"
      }
-    },
-    {
-     "champion_id": "ahri",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -95,48 +81,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "akshan",
-     "slot": "passive",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, physical damage but the kit models only 1 component(s) (magical).",
-     "evidence": {
-      "described": [
-       "magical",
-       "physical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "akshan",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "alistar",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "alistar",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "ambessa",
@@ -163,14 +115,6 @@
        "true"
       ]
      }
-    },
-    {
-     "champion_id": "amumu",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -179,16 +123,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "annie",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "ashe",
@@ -202,14 +137,6 @@
      "code": "zero_cooldown_active",
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
-     "evidence": {}
-    },
-    {
-     "champion_id": "ashe",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
      "evidence": {}
     }
    ]
@@ -231,14 +158,6 @@
        "magical"
       ]
      }
-    },
-    {
-     "champion_id": "aurelion_sol",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -247,64 +166,28 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "aurora",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "bard",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "bard",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "blitzcrank",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "blitzcrank",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "brand",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "brand",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "braum",
@@ -331,14 +214,6 @@
      "evidence": {
       "component": "q_primary"
      }
-    },
-    {
-     "champion_id": "braum",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -355,14 +230,6 @@
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
      "evidence": {}
-    },
-    {
-     "champion_id": "caitlyn",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -377,14 +244,14 @@
      "slot": "q",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions physical, true damage but the kit models only 1 component(s) (true). A mechanic plugin exists for this champion and may model part of it.",
+     "message": "Description mentions physical, true damage but the kit models only physical damage (missing: true). A mechanic plugin exists for this champion and may model part of it.",
      "evidence": {
       "described": [
        "physical",
        "true"
       ],
       "modeled": [
-       "true"
+       "physical"
       ]
      }
     },
@@ -397,14 +264,6 @@
      "evidence": {
       "component": "r_primary"
      }
-    },
-    {
-     "champion_id": "camille",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -413,16 +272,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "chogath",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "corki",
@@ -441,14 +291,6 @@
        "true"
       ]
      }
-    },
-    {
-     "champion_id": "corki",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -457,16 +299,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "darius",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "diana",
@@ -513,14 +346,6 @@
      "evidence": {
       "component": "e_primary"
      }
-    },
-    {
-     "champion_id": "diana",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -530,18 +355,6 @@
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
    "issues": [
-    {
-     "champion_id": "dr_mundo",
-     "slot": "q",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions magical damage but the kit models no damage component.",
-     "evidence": {
-      "described": [
-       "magical"
-      ]
-     }
-    },
     {
      "champion_id": "dr_mundo",
      "slot": "w",
@@ -569,154 +382,56 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "draven",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "ekko",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "ekko",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "evelynn",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "evelynn",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "ezreal",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "ezreal",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "fiddlesticks",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "fiddlesticks",
-     "slot": "q",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "q_primary"
-     }
-    },
-    {
-     "champion_id": "fiddlesticks",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "fiora",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "fiora",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "fizz",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "fizz",
-     "slot": "q",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, physical damage but the kit models only 1 component(s) (magical).",
-     "evidence": {
-      "described": [
-       "magical",
-       "physical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "fizz",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "galio",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "galio",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "garen",
@@ -731,22 +446,6 @@
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
    "issues": [
-    {
-     "champion_id": "gnar",
-     "slot": "w",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, physical damage but the kit models only 1 component(s) (magical).",
-     "evidence": {
-      "described": [
-       "magical",
-       "physical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
     {
      "champion_id": "gnar",
      "slot": "e",
@@ -764,32 +463,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "gragas",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "graves",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "graves",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "gwen",
@@ -802,24 +483,16 @@
      "slot": "q",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true). A mechanic plugin exists for this champion and may model part of it.",
+     "message": "Description mentions magical, true damage but the kit models only magical damage (missing: true). A mechanic plugin exists for this champion and may model part of it.",
      "evidence": {
       "described": [
        "magical",
        "true"
       ],
       "modeled": [
-       "true"
+       "magical"
       ]
      }
-    },
-    {
-     "champion_id": "gwen",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -828,32 +501,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "hecarim",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "heimerdinger",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "heimerdinger",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "hwei",
@@ -867,60 +522,21 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "irelia",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "janna",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "janna",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "jarvan_iv",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "jarvan_iv",
-     "slot": "passive",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions physical damage but the kit models no damage component.",
-     "evidence": {
-      "described": [
-       "physical"
-      ]
-     }
-    },
-    {
-     "champion_id": "jarvan_iv",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "jax",
@@ -940,14 +556,6 @@
       "length": 4,
       "max_rank": 3
      }
-    },
-    {
-     "champion_id": "jax",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -982,27 +590,6 @@
       "length": 5,
       "max_rank": 4
      }
-    },
-    {
-     "champion_id": "jayce",
-     "slot": "e",
-     "code": "rank_length_mismatch",
-     "severity": "warning",
-     "message": "Component 'e_primary' base_damage has 5 values for 4 ranks.",
-     "evidence": {
-      "component": "e_primary",
-      "field": "base_damage",
-      "length": 5,
-      "max_rank": 4
-     }
-    },
-    {
-     "champion_id": "jayce",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1011,106 +598,42 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "jhin",
-     "slot": "passive",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'passive_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "passive_primary"
-     }
-    },
-    {
-     "champion_id": "jhin",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "jinx",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "jinx",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "kaisa",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "kaisa",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "kalista",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "kalista",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "karma",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "karma",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "kassadin",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "kassadin",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "katarina",
@@ -1124,16 +647,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "kayle",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "kayn",
@@ -1160,14 +674,6 @@
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
      "evidence": {}
-    },
-    {
-     "champion_id": "kayn",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1183,32 +689,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "khazix",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "kindred",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "kindred",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "kog_maw",
@@ -1225,14 +713,6 @@
      "evidence": {
       "component": "passive_primary"
      }
-    },
-    {
-     "champion_id": "kog_maw",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1255,14 +735,14 @@
      "slot": "w",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions physical, true damage but the kit models only 1 component(s) (true).",
+     "message": "Description mentions physical, true damage but the kit models only physical damage (missing: true).",
      "evidence": {
       "described": [
        "physical",
        "true"
       ],
       "modeled": [
-       "true"
+       "physical"
       ]
      }
     },
@@ -1275,14 +755,6 @@
      "evidence": {
       "component": "r_primary"
      }
-    },
-    {
-     "champion_id": "ksante",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1302,13 +774,11 @@
     {
      "champion_id": "leona",
      "slot": "passive",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions magical damage but the kit models no damage component.",
+     "code": "no_scaling_ratio",
+     "severity": "warning",
+     "message": "Component 'passive_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
      "evidence": {
-      "described": [
-       "magical"
-      ]
+      "component": "passive_primary"
      }
     },
     {
@@ -1350,14 +820,6 @@
      "evidence": {
       "component": "r_primary"
      }
-    },
-    {
-     "champion_id": "leona",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1366,160 +828,56 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "lillia",
-     "slot": "q",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true).",
-     "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "true"
-      ]
-     }
-    },
-    {
-     "champion_id": "lillia",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "lissandra",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "lissandra",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "lucian",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "lucian",
-     "slot": "passive",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions physical, magical damage but the kit models only 1 component(s) (magical). A mechanic plugin exists for this champion and may model part of it.",
-     "evidence": {
-      "described": [
-       "physical",
-       "magical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "lucian",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "lulu",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "lulu",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "lux",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "lux",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "malphite",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "malphite",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "maokai",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "maokai",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "master_yi",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "master_yi",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "mel",
@@ -1538,14 +896,6 @@
        "magical"
       ]
      }
-    },
-    {
-     "champion_id": "mel",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1562,14 +912,6 @@
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
      "evidence": {}
-    },
-    {
-     "champion_id": "milio",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1578,22 +920,13 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "miss_fortune",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "mordekaiser",
    "patch_version": "7.3h",
    "kit_kind": "generic",
-   "has_mechanic_plugin": false,
+   "has_mechanic_plugin": true,
    "issues": []
   },
   {
@@ -1601,32 +934,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "morgana",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "nami",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "nami",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "nasus",
@@ -1643,14 +958,6 @@
      "evidence": {
       "component": "q_primary"
      }
-    },
-    {
-     "champion_id": "nasus",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1669,24 +976,6 @@
      "evidence": {
       "component": "passive_primary"
      }
-    },
-    {
-     "champion_id": "nautilus",
-     "slot": "w",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "w_primary"
-     }
-    },
-    {
-     "champion_id": "nautilus",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1695,16 +984,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "nidalee",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "nilah",
@@ -1724,14 +1004,6 @@
       "length": 4,
       "max_rank": 3
      }
-    },
-    {
-     "champion_id": "nilah",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1740,154 +1012,49 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "nocturne",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "norra",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "norra",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "nunu",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "nunu",
-     "slot": "q",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true).",
-     "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "true"
-      ]
-     }
-    },
-    {
-     "champion_id": "nunu",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "olaf",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "olaf",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "orianna",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "orianna",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "ornn",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "ornn",
-     "slot": "w",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "w_primary"
-     }
-    },
-    {
-     "champion_id": "ornn",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "pantheon",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "pantheon",
-     "slot": "r",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions physical, magical damage but the kit models only 1 component(s) (magical).",
-     "evidence": {
-      "described": [
-       "physical",
-       "magical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "pantheon",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "poppy",
@@ -1904,14 +1071,6 @@
      "evidence": {
       "component": "passive_primary"
      }
-    },
-    {
-     "champion_id": "poppy",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -1923,11 +1082,15 @@
    "issues": [
     {
      "champion_id": "pyke",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
+     "slot": "r",
+     "code": "damage_described_no_component",
+     "severity": "error",
+     "message": "Description mentions physical damage but the kit models no damage component.",
+     "evidence": {
+      "described": [
+       "physical"
+      ]
+     }
     }
    ]
   },
@@ -1936,32 +1099,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "rakan",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "rammus",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "rammus",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "rek_sai",
@@ -1974,14 +1119,14 @@
      "slot": "e",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions physical, true damage but the kit models only 1 component(s) (true).",
+     "message": "Description mentions physical, true damage but the kit models only physical damage (missing: true).",
      "evidence": {
       "described": [
        "physical",
        "true"
       ],
       "modeled": [
-       "true"
+       "physical"
       ]
      }
     }
@@ -1992,29 +1137,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "rell",
-     "slot": "e",
-     "code": "rank_length_mismatch",
-     "severity": "warning",
-     "message": "Component 'e_primary' base_damage has 2 values for 4 ranks.",
-     "evidence": {
-      "component": "e_primary",
-      "field": "base_damage",
-      "length": 2,
-      "max_rank": 4
-     }
-    },
-    {
-     "champion_id": "rell",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "renekton",
@@ -2058,74 +1181,28 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "ryze",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "samira",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "samira",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "senna",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "senna",
-     "slot": "passive",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'passive_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "passive_primary"
-     }
-    },
-    {
-     "champion_id": "senna",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "seraphine",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "seraphine",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "sett",
@@ -2138,7 +1215,7 @@
      "slot": "w",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions true, physical damage but the kit models only 1 component(s) (true). A mechanic plugin exists for this champion and may model part of it.",
+     "message": "Description mentions true, physical damage but the kit models only true damage (missing: physical). A mechanic plugin exists for this champion and may model part of it.",
      "evidence": {
       "described": [
        "true",
@@ -2180,14 +1257,14 @@
      "slot": "e",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true).",
+     "message": "Description mentions magical, true damage but the kit models only magical damage (missing: true).",
      "evidence": {
       "described": [
        "magical",
        "true"
       ],
       "modeled": [
-       "true"
+       "magical"
       ]
      }
     }
@@ -2220,14 +1297,6 @@
        "magical"
       ]
      }
-    },
-    {
-     "champion_id": "singed",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -2236,44 +1305,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "sion",
-     "slot": "passive",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions magical damage but the kit models no damage component.",
-     "evidence": {
-      "described": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "sion",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "sivir",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "sivir",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "skarner",
@@ -2292,14 +1331,6 @@
        "magical"
       ]
      }
-    },
-    {
-     "champion_id": "skarner",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -2326,7 +1357,7 @@
      "slot": "q",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions physical, magical, true damage but the kit models only 1 component(s) (true).",
+     "message": "Description mentions physical, magical, true damage but the kit models only physical, true damage (missing: magical).",
      "evidence": {
       "described": [
        "physical",
@@ -2334,6 +1365,7 @@
        "true"
       ],
       "modeled": [
+       "physical",
        "true"
       ]
      }
@@ -2343,14 +1375,14 @@
      "slot": "w",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions physical, magical damage but the kit models only 1 component(s) (magical).",
+     "message": "Description mentions physical, magical damage but the kit models only physical damage (missing: magical).",
      "evidence": {
       "described": [
        "physical",
        "magical"
       ],
       "modeled": [
-       "magical"
+       "physical"
       ]
      }
     },
@@ -2359,34 +1391,16 @@
      "slot": "e",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions physical, magical damage but the kit models only 1 component(s) (magical).",
+     "message": "Description mentions physical, magical damage but the kit models only physical damage (missing: magical).",
      "evidence": {
       "described": [
        "physical",
        "magical"
       ],
       "modeled": [
-       "magical"
+       "physical"
       ]
      }
-    },
-    {
-     "champion_id": "smolder",
-     "slot": "e",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "e_primary"
-     }
-    },
-    {
-     "champion_id": "smolder",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -2395,192 +1409,70 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "sona",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "soraka",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "soraka",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "swain",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "swain",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "sylas",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "sylas",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "syndra",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "syndra",
-     "slot": "w",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true).",
-     "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "true"
-      ]
-     }
-    },
-    {
-     "champion_id": "syndra",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "taliyah",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "taliyah",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "talon",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "talon",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "teemo",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "teemo",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "thresh",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "thresh",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "tristana",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "tristana",
-     "slot": "e",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, physical damage but the kit models only 1 component(s) (magical). A mechanic plugin exists for this champion and may model part of it.",
-     "evidence": {
-      "described": [
-       "magical",
-       "physical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "tristana",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "tryndamere",
@@ -2594,80 +1486,28 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "twisted_fate",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "twitch",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "twitch",
-     "slot": "e",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions physical, magical damage but the kit models only 1 component(s) (magical).",
-     "evidence": {
-      "described": [
-       "physical",
-       "magical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "twitch",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "urgot",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "urgot",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "varus",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "varus",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "vayne",
@@ -2684,14 +1524,6 @@
      "evidence": {
       "component": "w_primary"
      }
-    },
-    {
-     "champion_id": "vayne",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -2700,16 +1532,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "veigar",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "velkoz",
@@ -2722,24 +1545,16 @@
      "slot": "r",
      "code": "mixed_damage_types_collapsed",
      "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true).",
+     "message": "Description mentions magical, true damage but the kit models only magical damage (missing: true).",
      "evidence": {
       "described": [
        "magical",
        "true"
       ],
       "modeled": [
-       "true"
+       "magical"
       ]
      }
-    },
-    {
-     "champion_id": "velkoz",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -2748,167 +1563,70 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "vex",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "vi",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "vi",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "viego",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "viego",
-     "slot": "r",
-     "code": "rank_length_mismatch",
-     "severity": "warning",
-     "message": "Component 'r_primary' base_damage has 4 values for 3 ranks.",
-     "evidence": {
-      "component": "r_primary",
-      "field": "base_damage",
-      "length": 4,
-      "max_rank": 3
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "viktor",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "viktor",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "vladimir",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "vladimir",
-     "slot": "w",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "w_primary"
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "volibear",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "volibear",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "warwick",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "warwick",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "wukong",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "wukong",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "xayah",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": true,
-   "issues": [
-    {
-     "champion_id": "xayah",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "xin_zhao",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "xin_zhao",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "yasuo",
@@ -2954,33 +1672,9 @@
     {
      "champion_id": "yunara",
      "slot": "q",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, physical damage but the kit models only 1 component(s) (magical).",
-     "evidence": {
-      "described": [
-       "magical",
-       "physical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "yunara",
-     "slot": "q",
      "code": "zero_cooldown_active",
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
-     "evidence": {}
-    },
-    {
-     "champion_id": "yunara",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
      "evidence": {}
     }
    ]
@@ -3011,14 +1705,6 @@
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
      "evidence": {}
-    },
-    {
-     "champion_id": "yuumi",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -3047,48 +1733,14 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "zeri",
-     "slot": "r",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, physical damage but the kit models only 1 component(s) (magical).",
-     "evidence": {
-      "described": [
-       "magical",
-       "physical"
-      ],
-      "modeled": [
-       "magical"
-      ]
-     }
-    },
-    {
-     "champion_id": "zeri",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "ziggs",
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "ziggs",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "zilean",
@@ -3102,14 +1754,6 @@
      "code": "zero_cooldown_active",
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
-     "evidence": {}
-    },
-    {
-     "champion_id": "zilean",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
      "evidence": {}
     }
    ]
@@ -3127,30 +1771,6 @@
      "severity": "warning",
      "message": "Active ability has no positive cooldown.",
      "evidence": {}
-    },
-    {
-     "champion_id": "zoe",
-     "slot": "e",
-     "code": "mixed_damage_types_collapsed",
-     "severity": "error",
-     "message": "Description mentions magical, true damage but the kit models only 1 component(s) (true).",
-     "evidence": {
-      "described": [
-       "magical",
-       "true"
-      ],
-      "modeled": [
-       "true"
-      ]
-     }
-    },
-    {
-     "champion_id": "zoe",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
     }
    ]
   },
@@ -3159,16 +1779,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "zyra",
-     "slot": "kit",
-     "code": "mana_cost_missing",
-     "severity": "warning",
-     "message": "Mana champion with every ability costing 0 mana in data; the generic simulator substitutes placeholder costs, so mana-limited fights are estimates.",
-     "evidence": {}
-    }
-   ]
+   "issues": []
   }
  ]
 }

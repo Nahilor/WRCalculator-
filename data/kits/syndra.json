@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      55.0,
+      60.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -61,9 +65,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对敌人造成80魔法伤害（80+65%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -85,13 +91,16 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      70.0,
+      80.0,
+      90.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
       {
         "label": "w_primary",
-        "damage_type": "true",
+        "damage_type": "magical",
         "base_damage": [
           60.0,
           100.0,
@@ -110,7 +119,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对区域内敌人造成60魔法伤害（60+50%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "w_true_2",
+        "damage_type": "true",
+        "base_damage": [
+          12.0,
+          12.0,
+          12.0,
+          12.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.02,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "此技能造成额外12%真实伤害（12+2%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -131,7 +168,7 @@
       15.0
     ],
     "mana_cost": [
-      0.0
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -156,7 +193,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "同时对敌人造成70魔法伤害（70+50%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "e_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          110.0,
+          150.0,
+          190.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "并对其造成70魔法伤害（70+50%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -179,7 +244,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -203,7 +270,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每颗法球造成60魔法伤害（60+15%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          60.0,
+          110.0,
+          160.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.15,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对周围敌方英雄造成60魔法伤害（60+15%法术强度）",
+        "condition": "conditional"
       }
     ],
     "buff_attack_speed": [],
@@ -219,6 +313,7 @@
     "Tencent Official Wild Rift API hero/10024.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [80.0, 130.0, 180.0, 230.0] differs from the API field 基础伤害 [70.0, 115.0, 160.0, 205.0]; tooltip value kept, needs in-game verification."
   ]
 }

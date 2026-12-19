@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [
       0.0
     ],
@@ -38,7 +39,10 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      35.0,
+      35.0,
+      35.0,
+      35.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -63,9 +67,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成50物理伤害（50+70%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [
       0.25,
       0.25,
@@ -92,7 +98,10 @@
       14.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      40.0,
+      40.0,
+      40.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -117,9 +126,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "狼灵的撕咬造成魔法伤害，伤害等同于（25+20%额外攻击力+20%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -141,7 +152,10 @@
       10.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      50.0,
+      50.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -149,14 +163,14 @@
         "label": "e_primary",
         "damage_type": "physical",
         "base_damage": [
-          50.0,
-          50.0,
-          50.0,
-          50.0
+          90.0,
+          115.0,
+          140.0,
+          165.0
         ],
         "total_ad_ratio": 0.0,
-        "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.05,
+        "bonus_ad_ratio": 0.8,
+        "ap_ratio": 0.0,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
@@ -166,9 +180,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成物理伤害，伤害等同于（90+80%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -189,10 +205,13 @@
       75.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -206,6 +225,7 @@
     "Tencent Official Wild Rift API hero/10073.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "E: tooltip base damage [90.0, 115.0, 140.0, 165.0] differs from the API field 基础伤害 [80.0, 105.0, 130.0, 155.0]; tooltip value kept, needs in-game verification."
   ]
 }

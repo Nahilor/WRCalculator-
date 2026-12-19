@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [
       0.13
     ],
@@ -38,7 +39,10 @@
       4.0
     ],
     "mana_cost": [
-      0.0
+      30.0,
+      35.0,
+      40.0,
+      45.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -63,9 +67,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": true
+        "applies_on_hit": true,
+        "source_text": "对命中的首个敌人造成106物理伤害（25+135%攻击力+30%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -87,7 +93,10 @@
       10.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      50.0,
+      50.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -112,9 +121,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对目标造成80魔法伤害（80+60%额外攻击力+75%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -136,7 +147,10 @@
       13.0
     ],
     "mana_cost": [
-      0.0
+      70.0,
+      70.0,
+      70.0,
+      70.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -161,9 +175,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对目标造成80魔法伤害（80+50%额外攻击力+75%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -184,7 +200,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -208,9 +226,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对穿过的敌人造成300魔法伤害（300+100%额外攻击力+100%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -224,6 +244,8 @@
     "Tencent Official Wild Rift API hero/10098.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [25.0, 55.0, 85.0, 115.0] differs from the API field 基础伤害 [50.0, 85.0, 120.0, 155.0]; tooltip value kept, needs in-game verification.",
+    "R: tooltip base damage [300.0, 500.0, 700.0] differs from the API field 基础伤害 [350.0, 500.0, 650.0]; tooltip value kept, needs in-game verification."
   ]
 }

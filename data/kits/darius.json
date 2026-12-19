@@ -33,9 +33,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "5秒间造成18物理伤害（18 + 40%额外 攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +59,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      35.0,
+      40.0,
+      45.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,7 +87,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对周围敌人造成43物理伤害（18+35%攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          50.0,
+          90.0,
+          130.0,
+          170.0
+        ],
+        "total_ad_ratio": 1.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "会受到120物理伤害（50+100%攻击力）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -103,19 +136,14 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      30.0
     ],
     "cast_time": 0.25,
     "components": [
       {
         "label": "w_primary",
         "damage_type": "physical",
-        "base_damage": [
-          3.0,
-          4.0,
-          5.0,
-          6.0
-        ],
+        "base_damage": [],
         "total_ad_ratio": 0.3,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
@@ -128,9 +156,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对命中目标造成额外21物理伤害（30%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -152,10 +182,14 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      45.0,
+      45.0,
+      45.0,
+      45.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -176,6 +210,8 @@
       60.0
     ],
     "mana_cost": [
+      100.0,
+      100.0,
       0.0
     ],
     "cast_time": 0.25,
@@ -200,9 +236,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对其造成125真实伤害（125+75%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -216,6 +254,7 @@
     "Tencent Official Wild Rift API hero/10071.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [18.0, 32.0, 46.0, 60.0] differs from the API field 基础伤害 [50.0, 90.0, 130.0, 170.0]; tooltip value kept, needs in-game verification."
   ]
 }

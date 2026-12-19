@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -61,9 +62,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "以造成额外66物理伤害（40+40%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -89,6 +92,7 @@
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -132,9 +136,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每次对其造成29物理伤害（13+25%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -163,9 +169,9 @@
         "label": "r_primary",
         "damage_type": "true",
         "base_damage": [
-          1.0,
-          2.0,
-          2.0
+          150.0,
+          250.0,
+          350.0
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0012,
@@ -179,7 +185,30 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对敌方英雄造成相当于150加上目标已损失生命值15%（15%+0.12%额外攻击力）的真实伤害"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_true_2",
+        "damage_type": "true",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0006,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "附近的敌人则承受相当于75加上其已损失生命值7.5%（7.5%+0.06%额外攻击力）的真实伤害",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],

@@ -33,9 +33,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对同个目标每使用三次普攻或伤害性技能可额外造成30魔法伤害（30+80%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +59,10 @@
       6.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      60.0,
+      70.0,
+      80.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,7 +87,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成90魔法伤害（90+30%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          70.0,
+          105.0,
+          140.0,
+          175.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.6,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "并对敌人造成70魔法伤害（70+60%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -106,12 +139,16 @@
       14.0
     ],
     "mana_cost": [
-      0.0
+      35.0,
+      40.0,
+      45.0,
+      50.0
     ],
     "cast_time": 0.25,
-    "components": [
+    "components": [],
+    "conditional_components": [
       {
-        "label": "w_primary",
+        "label": "w_magical_1",
         "damage_type": "magical",
         "base_damage": [],
         "total_ad_ratio": 0.0,
@@ -126,7 +163,9 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "针对低生命值目标的普攻可额外造成相当于已损失生命值3%的魔法伤害（3%+0.025%法术强度）",
+        "condition": "passive_effect"
       }
     ],
     "buff_attack_speed": [],
@@ -150,7 +189,10 @@
       6.0
     ],
     "mana_cost": [
-      0.0
+      45.0,
+      50.0,
+      55.0,
+      60.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -175,9 +217,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "额外造成60魔法伤害（60+40%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -198,7 +242,9 @@
       40.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -222,9 +268,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对附近敌人造成200魔法伤害（200+150%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

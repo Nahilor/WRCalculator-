@@ -33,7 +33,34 @@
         "magic_resist_ratio": 0.0001,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "自身的普通攻击、主动与被动技能造成额外1%（1%+0.01%额外护甲+0.01%额外魔法抗性）目标最大生命值的物理伤害"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "passive_physical_1",
+        "damage_type": "physical",
+        "base_damage": [
+          12.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.01
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "攻击被标记的目标将造成12外加1%目标最大生命值的物理伤害（1% ~ 2% 随等级成长）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -57,7 +84,10 @@
       0.0
     ],
     "mana_cost": [
-      0.0
+      20.0,
+      20.0,
+      20.0,
+      20.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +112,11 @@
         "magic_resist_ratio": 0.35,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对敌人造成80物理伤害（80+35%额外护甲+35%额外魔法抗性）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,13 +138,16 @@
       10.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      45.0,
+      50.0,
+      55.0
     ],
     "cast_time": 0.25,
     "components": [
       {
         "label": "w_primary",
-        "damage_type": "true",
+        "damage_type": "physical",
         "base_damage": [
           50.0,
           80.0,
@@ -131,9 +166,11 @@
         "magic_resist_ratio": 0.0002,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "50+8%（8%+0.02%额外护甲+0.02%额外魔法抗性）目标最大生命值的物理伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,10 +192,14 @@
       8.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      45.0,
+      50.0,
+      55.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -179,7 +220,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -203,7 +246,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并对其再次造成80物理伤害（80+5%额外）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_physical_1",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          115.0,
+          150.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对其造成80物理伤害",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -219,6 +289,9 @@
     "Tencent Official Wild Rift API hero/10152.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "[audit:zero_cooldown_active] Q: Active ability has no positive cooldown.",
+    "[audit:mixed_damage_types_collapsed] W: Description mentions physical, true damage but the kit models only physical damage (missing: true).",
+    "[audit:no_scaling_ratio] R: Component 'r_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed."
   ]
 }

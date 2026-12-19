@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      55.0,
+      60.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -61,7 +65,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对命中目标造成90魔法伤害（90+50%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          225.0,
+          300.0,
+          375.0,
+          450.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 1.25,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "最高可达225魔法伤害（225+125%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -85,7 +117,10 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      30.0,
+      35.0,
+      40.0,
+      45.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -110,9 +145,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每秒受到120魔法伤害（10+4%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -134,10 +171,14 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      55.0,
+      60.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -160,6 +201,7 @@
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

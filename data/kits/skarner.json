@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       3.0
     ],
     "mana_cost": [
-      0.0
+      45.0,
+      45.0,
+      45.0,
+      45.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -66,7 +70,59 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并对附近敌人造成15物理伤害（15+100%额外攻击力+4%额外）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_physical_2",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.11
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "第三次普攻将额外造成11%目标最大生命值的物理伤害",
+        "condition": "unclassified"
+      },
+      {
+        "label": "q_physical_3",
+        "damage_type": "physical",
+        "base_damage": [
+          15.0,
+          30.0,
+          45.0,
+          60.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.11
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对其及周围敌人造成15（15+100%额外攻击力+4%额外）外加11%目标最大生命值的物理伤害",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -90,7 +146,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      60.0,
+      65.0,
+      70.0,
+      75.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -115,9 +174,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对附近敌人造成50魔法伤害（50+80%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -139,7 +200,10 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      55.0,
+      60.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -164,9 +228,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "将对其造成100物理伤害（60+120%额外攻击力+6%最大）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -187,7 +253,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -211,9 +279,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成150魔法伤害（150+100%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -227,6 +297,7 @@
     "Tencent Official Wild Rift API hero/10117.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "[audit:damage_described_no_component] PASSIVE: Description mentions magical damage but the kit models no damage component."
   ]
 }

@@ -33,7 +33,32 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "魔偶能让普攻附带额外13魔法伤害（13+15%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "passive_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          3.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.03,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "还将额外造成3魔法伤害（3+3%法术强度）",
+        "condition": "conditional"
       }
     ],
     "buff_attack_speed": [],
@@ -57,7 +82,10 @@
       3.0
     ],
     "mana_cost": [
-      0.0
+      30.0,
+      35.0,
+      40.0,
+      45.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +110,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对沿途目标造成60魔法伤害（60+45%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,7 +136,10 @@
       7.0
     ],
     "mana_cost": [
-      0.0
+      70.0,
+      80.0,
+      90.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -131,9 +164,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对附近敌人造成60魔法伤害（60+70%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -152,7 +187,7 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      60.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -160,14 +195,14 @@
         "label": "e_primary",
         "damage_type": "magical",
         "base_damage": [
-          60.0,
-          110.0,
-          160.0,
-          210.0
+          50.0,
+          90.0,
+          130.0,
+          170.0
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.4,
+        "ap_ratio": 0.3,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
@@ -177,9 +212,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并对魔偶沿途触及的敌人造成50魔法伤害（50+30%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -200,7 +237,9 @@
       55.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -224,9 +263,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "短暂延迟后将附近敌人拉向魔偶并造成250魔法伤害（250+85%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

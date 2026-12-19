@@ -230,14 +230,23 @@ class FioraMechanic(ChampionMechanic):
 
 @register_champion_mechanic("camille")
 class CamilleMechanic(ChampionMechanic):
-    """Precision Protocol: Q casts arm Q2 bonus AD true-damage strike on next basic attack."""
+    """Precision Protocol: the Q cast is the empowered first attack (kit Q component, 130% AD).
+
+    WR tooltip: "第一次攻击的1.6秒后，精准礼仪会自动强化下一次普通攻击，将伤害的40%（随等级成长）转化为真实伤害"
+    -> Q2 empowers the first basic attack at least 1.6 s after the Q1 attack (not the attack right
+    after Q). The Q2 damage amount is not in the WR tooltip; the constants below are an
+    unsourced assumption (KNOWN_ISSUES D9).
+    """
+
+    Q2_DELAY_SECONDS = 1.6
 
     def after_ability(self, ctx: MechanicContext) -> None:
         if ctx.ability_slot == "q":
             ctx.counters["q2_ready"] = 1
+            ctx.floats["q2_at"] = ctx.time + self.Q2_DELAY_SECONDS
 
     def before_attack(self, ctx: MechanicContext) -> None:
-        if ctx.counters.get("q2_ready", 0) > 0:
+        if ctx.counters.get("q2_ready", 0) > 0 and ctx.time + 1e-9 >= ctx.floats.get("q2_at", 0.0):
             ctx.counters["q2_ready"] = 0
             q_rank = max(1, min(4, ctx.ability_ranks[0]))
             true_frac = min(1.0, 0.40 + 0.04 * (ctx.level - 1))
@@ -541,8 +550,9 @@ class XayahMechanic(ChampionMechanic):
             per_feather = ((55.0, 65.0, 75.0, 85.0)[e_rank - 1] + 0.60 * ctx.effective_bonus_ad) * (
                 1.0 + 0.75 * min(1.0, ctx.effective_crit_chance)
             )
-            # Wild Rift multi-feather falloff (~60% effective average across 3-6 feathers)
-            ctx.bonus_raw_physical += per_feather * (1.0 + 0.55 * (feathers - 1))
+            # The kit E component already deals the first feather (tooltip numbers); add only the
+            # others. Falloff/crit constants are unsourced assumptions (KNOWN_ISSUES D9).
+            ctx.bonus_raw_physical += per_feather * 0.55 * (feathers - 1)
 
     def after_attack(self, ctx: MechanicContext) -> None:
         if ctx.counters.get("feathers", 0) < 8:
@@ -641,6 +651,8 @@ class VladimirMechanic(ChampionMechanic):
 class SettMechanic(ChampionMechanic):
     """Knuckle Down (2x Q max-HP AAs), Showstopper, and Haymaker Grit true-damage + shield override."""
 
+    kit_scaling_slots = frozenset({"w"})  # Haymaker scales with Grit spent, modelled below
+
     def after_ability(self, ctx: MechanicContext) -> None:
         if ctx.ability_slot == "q":
             ctx.counters["q_punches"] = 2
@@ -654,12 +666,12 @@ class SettMechanic(ChampionMechanic):
 
     def before_ability(self, ctx: MechanicContext) -> None:
         if ctx.ability_slot == "w":
-            # Model 65% stacked Grit (~350-900 Grit in brawls) replacing malformed JSON stub
-            w_rank = max(1, min(4, ctx.ability_ranks[1]))
+            # The kit W component carries the tooltip's flat base (80/105/130/155 true damage); this
+            # hook adds only the Grit part. WR tooltip: "80加上相当于豪意消耗25%（25%+0.275%额外攻击力）
+            # 的真实伤害". The Grit pool itself is an assumption (KNOWN_ISSUES D9), not WR data.
             grit = 240.0 + 18.0 * ctx.level
-            w_base = (80.0, 110.0, 140.0, 170.0)[w_rank - 1]
-            grit_ratio = 0.25 + 0.002 * ctx.effective_bonus_ad
-            ctx.bonus_raw_true += w_base + grit * grit_ratio
+            grit_ratio = 0.25 + 0.00275 * ctx.effective_bonus_ad
+            ctx.bonus_raw_true += grit * grit_ratio
             ctx.shielding_done += grit
 
 

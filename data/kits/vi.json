@@ -18,13 +18,13 @@
       {
         "label": "passive_primary",
         "damage_type": "physical",
-        "base_damage": [
-          4.0
-        ],
+        "base_damage": [],
         "total_ad_ratio": 0.0003,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
-        "target_max_hp_ratio": [],
+        "target_max_hp_ratio": [
+          0.048
+        ],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
@@ -33,9 +33,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对同一敌人连续进行的第3次普通攻击会造成相当于其最大生命值4.8%的额外物理伤害（4.8%+额外0.03%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +59,10 @@
       6.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      60.0,
+      70.0,
+      80.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +87,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对所有命中的敌人造成60至120物理伤害 （60+60%额外攻击力至120+120%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,10 +113,14 @@
       7.0
     ],
     "mana_cost": [
+      30.0,
+      20.0,
+      10.0,
       0.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -131,7 +142,10 @@
       1.0
     ],
     "mana_cost": [
-      0.0
+      20.0,
+      30.0,
+      40.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -156,9 +170,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "以对目标及目标身后的敌人造成额外30物理伤害（20+15%攻击力+70%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -179,7 +195,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -203,9 +221,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "将目标击飞1.25秒并造成150物理伤害（150+140%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -219,6 +239,7 @@
     "Tencent Official Wild Rift API hero/10050.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [60.0, 95.0, 130.0, 165.0] differs from the API field 基础伤害 [55.0, 90.0, 125.0, 160.0]; tooltip value kept, needs in-game verification."
   ]
 }

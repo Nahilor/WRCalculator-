@@ -33,7 +33,30 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": true
+        "applies_on_hit": true,
+        "source_text": "下两次普攻造成额外26魔法伤害（20+10%攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "passive_physical_1",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 0.45,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "第二发子弹将对目标造成45%（随等级成长）物理伤害",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -57,7 +80,10 @@
       5.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      60.0,
+      70.0,
+      80.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +108,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对一条直线上的敌人造成75物理伤害（75+120%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,7 +134,10 @@
       8.0
     ],
     "mana_cost": [
-      0.0
+      70.0,
+      70.0,
+      70.0,
+      70.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -131,9 +162,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "爆炸会造成75魔法伤害（75+90%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,10 +188,14 @@
       13.0
     ],
     "mana_cost": [
+      45.0,
+      30.0,
+      15.0,
       0.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -179,7 +216,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -203,9 +242,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每发子弹对命中的首个敌人造成35物理伤害（20+25%攻击力+15%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -219,6 +260,8 @@
     "Tencent Official Wild Rift API hero/10042.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [75.0, 125.0, 175.0, 225.0] differs from the API field 基础伤害 [90.0, 135.0, 180.0, 225.0]; tooltip value kept, needs in-game verification.",
+    "R: tooltip base damage [20.0, 25.0, 30.0] differs from the API field 基础伤害 [20.0, 40.0, 60.0]; tooltip value kept, needs in-game verification."
   ]
 }

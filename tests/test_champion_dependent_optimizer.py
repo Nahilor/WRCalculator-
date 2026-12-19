@@ -64,10 +64,15 @@ def test_expanded_champion_mechanic_plugins_all_execute_cleanly() -> None:
     assert fiora_ad.totals.true > fiora_base.totals.true > 0.0
     assert fiora_ad.healing_done > 0.0
 
-    # Camille: Q -> AA converts Q2 into True Damage
+    # Camille: Q2 converts part of the first attack >= 1.6 s after Q into True Damage (WR tooltip;
+    # the attack right after Q is the Q1 attack, see test_plugin_kit_overlap / DECISIONS D-007)
     cam_q_aa = simulate_generic_combo(
         champs["camille"], kits["camille"],
-        [ComboStep(action=ComboActionType.Q), ComboStep(action=ComboActionType.AA)],
+        [
+            ComboStep(action=ComboActionType.Q),
+            ComboStep(action=ComboActionType.WAIT, delay_seconds=1.6),
+            ComboStep(action=ComboActionType.AA),
+        ],
         items=db.get_items(["trinity_force"]), ranks=ranks, target=target,
     )
     assert cam_q_aa.breakdown_by_action["aa"].true > 0.0

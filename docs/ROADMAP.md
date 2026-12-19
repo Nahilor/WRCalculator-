@@ -11,14 +11,17 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ Core tests no longer need streamlit/plotly
 - ✅ Takeover audit and project docs
 
-## M2: Kit corrections, highest impact first ⏳
+## M2: Kit corrections, highest impact first 🔄
 
-- Re-run the fixed importer on a machine with network access. Compare the diff with the audit (expect fewer `damage_type` errors; mixed abilities remain).
-- Extend the importer and schema to emit **multiple components** per ability when the tooltip has several damage clauses.
-- Parse real mana costs, if the Tencent API exposes them. Otherwise keep the placeholders flagged.
-- Hand-correct the error-level kits (33 champions), with cited sources, and mark them `verified`.
-- Investigate possible plugin double counting (Sett W, Camille Q).
-- Target: error-level findings 37 → 0.
+- ✅ Importer split into `fetch` (raw snapshot, committed) and offline `build`; kits are reproducible from `data/raw/` (test-enforced)
+- ✅ Re-import reviewed field by field. The M1 "first-mentioned type" rule was itself wrong, so it was replaced by clause-level parsing.
+- ✅ Multiple components per ability: summed `components` + recorded `conditional_components` with `condition` tags; schema backward compatible
+- ✅ Real mana costs from the API (`mana_cost_missing` 119 → 0)
+- ✅ Parser bugs removed: "130%攻击力" read as base 13; shields parsed as damage (Morgana E, Kassadin P); monster damage caps used as base damage; passive parts of actives dealt on cast
+- ✅ D10 double counting confirmed and fixed (Sett W, Xayah E, Camille Q2), with tests
+- ✅ `data/kit_overrides.json` for cited field-level corrections that survive re-imports
+- 🔄 Error-level findings: **37 → 20**. Remaining: clauses without parseable numbers (Smolder, Camille/Gwen/K'Santé/Rek'Sai/Shyvana/Vel'Koz true-damage parts, level-scaling passives). Each needs a cited manual model or an explicit "not modelled" decision.
+- ⏳ Resolve D13 (tooltip vs `基础伤害` conflicts in 82 kits). Needs in-game measurements; cannot be settled from the API alone.
 
 ## M3: Shared champion-profile service ⏳
 

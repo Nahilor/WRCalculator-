@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       0.0
     ],
     "mana_cost": [
-      0.0
+      30.0,
+      30.0,
+      30.0,
+      30.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -56,9 +60,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对目标造成115%物理伤害"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -80,7 +86,10 @@
       6.0
     ],
     "mana_cost": [
-      0.0
+      65.0,
+      60.0,
+      55.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -105,9 +114,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每支箭矢造成70物理伤害（70+100%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -133,6 +144,7 @@
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -153,7 +165,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -177,9 +191,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对范围内所有目标造成200魔法伤害（200+40%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -193,6 +209,8 @@
     "Tencent Official Wild Rift API hero/10079.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "W: tooltip base damage [70.0, 110.0, 150.0, 190.0] differs from the API field 基础伤害 [20.0, 40.0, 60.0, 80.0]; tooltip value kept, needs in-game verification.",
+    "[audit:zero_cooldown_active] Q: Active ability has no positive cooldown."
   ]
 }

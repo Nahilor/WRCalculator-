@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       7.0
     ],
     "mana_cost": [
-      0.0
+      65.0,
+      70.0,
+      75.0,
+      80.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -61,7 +65,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对直线上的敌人造成70物理伤害（70+80%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.1,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "还会造成额外80物理伤害（80+110%额外攻击力）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -85,7 +117,10 @@
       14.0
     ],
     "mana_cost": [
-      0.0
+      75.0,
+      80.0,
+      85.0,
+      90.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -110,9 +145,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "被烟幕弹初始冲击所命中的敌人会受到60魔法伤害（60+60%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -134,10 +171,14 @@
       13.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      40.0,
+      40.0,
+      40.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -158,7 +199,9 @@
       45.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -182,7 +225,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对直线上的敌人造成300物理伤害（300+150%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          200.0,
+          320.0,
+          440.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "并对锥形范围内的敌人造成200物理伤害（200+120%额外攻击力）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],

@@ -192,6 +192,7 @@ def test_vladimir_sett_rumble_morgana_riven_swain_fiddlesticks_mechanics() -> No
     assert sett_sim.totals.true > 150.0
     assert sett_sim.shielding_done > 200.0
 
+    assert kits["morgana"].e.components == []  # shield only, no damage
     # Rumble, Morgana, Riven, Swain, Fiddlesticks, Vladimir all execute rich multi-tick/heal/shield simulations
     for cid in ("rumble", "morgana", "riven", "swain", "fiddlesticks", "vladimir"):
         sim = simulate_generic_timed_fight(
@@ -200,7 +201,9 @@ def test_vladimir_sett_rumble_morgana_riven_swain_fiddlesticks_mechanics() -> No
             7.0,
             target=target,
         )
-        assert sim.totals.total > 650.0
+        # Morgana E (Black Shield) is a shield; until M2 the importer turned "可吸收70魔法伤害"
+        # into 70-310 magic *damage* per cast, which is what lifted her above 650 (DECISIONS D-007).
+        assert sim.totals.total > (450.0 if cid == "morgana" else 650.0)
         if cid in ("morgana", "swain", "fiddlesticks", "vladimir"):
             assert sim.healing_done > 50.0
         if cid in ("rumble", "riven"):
@@ -214,5 +217,8 @@ def test_vladimir_sett_rumble_morgana_riven_swain_fiddlesticks_mechanics() -> No
         items=db.get_items(["ludens_echo", "rabadons_deathcap"]),
         target=target,
     )
-    assert morgana_ap.totals.total > 1200.0
+    # Floor was 1200 while Black Shield dealt phantom damage (D-007); assert the AP scaling directly.
+    morgana_naked = simulate_generic_timed_fight(db.get_champion("morgana"), kits["morgana"], 7.0, target=target)
+    assert morgana_ap.totals.total > 900.0
+    assert morgana_ap.totals.total > 1.5 * morgana_naked.totals.total
     assert morgana_ap.healing_done > 150.0

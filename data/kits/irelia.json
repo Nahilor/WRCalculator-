@@ -33,9 +33,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "普攻命中英雄和小兵将对其造成额外10魔法伤害（10+20%额外攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -57,7 +59,10 @@
       6.0
     ],
     "mana_cost": [
-      0.0
+      20.0,
+      20.0,
+      20.0,
+      20.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -82,9 +87,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对其造成57物理伤害（10+80%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -106,7 +113,10 @@
       11.0
     ],
     "mana_cost": [
-      0.0
+      75.0,
+      80.0,
+      85.0,
+      90.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -114,14 +124,14 @@
         "label": "w_primary",
         "damage_type": "physical",
         "base_damage": [
-          60.0,
-          60.0,
-          60.0,
-          60.0
+          20.0,
+          35.0,
+          50.0,
+          65.0
         ],
-        "total_ad_ratio": 0.0,
+        "total_ad_ratio": 0.5,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.07,
+        "ap_ratio": 0.4,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
@@ -131,9 +141,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "以造成49物理伤害（20+50%攻击力+40%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,7 +167,10 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      50.0,
+      50.0,
+      50.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -180,9 +195,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成80魔法伤害（80+80%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -203,7 +220,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -227,7 +246,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "会造成125魔法伤害（125+70%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          100.0,
+          225.0,
+          350.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.7,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "穿过刃墙的敌人会受到100魔法伤害 （100+70%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -243,6 +289,7 @@
     "Tencent Official Wild Rift API hero/10094.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [10.0, 40.0, 70.0, 100.0] differs from the API field 基础伤害 [15.0, 45.0, 75.0, 105.0]; tooltip value kept, needs in-game verification."
   ]
 }

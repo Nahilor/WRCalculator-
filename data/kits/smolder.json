@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,13 +37,16 @@
       4.0
     ],
     "mana_cost": [
-      0.0
+      30.0,
+      30.0,
+      30.0,
+      30.0
     ],
     "cast_time": 0.25,
     "components": [
       {
         "label": "q_primary",
-        "damage_type": "true",
+        "damage_type": "physical",
         "base_damage": [
           45.0,
           80.0,
@@ -66,7 +70,32 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成45物理伤害（45+110%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_true_3",
+        "damage_type": "true",
+        "base_damage": [],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0003,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.0
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "3秒内持续造成共0%目标最大生命值的真实伤害（0.025%额外攻击力+0.005% &Smolder& ）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -90,13 +119,16 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      55.0,
+      60.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
       {
         "label": "w_primary",
-        "damage_type": "magical",
+        "damage_type": "physical",
         "base_damage": [
           65.0,
           85.0,
@@ -115,7 +147,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对目标造成65物理伤害（65+60%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "w_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          10.0,
+          35.0,
+          60.0,
+          85.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.55,
+        "ap_ratio": 0.8,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对周围敌人造成10物理伤害（10+55%额外攻击力+80%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -139,20 +199,23 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      65.0,
+      65.0,
+      65.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
       {
         "label": "e_primary",
-        "damage_type": "magical",
+        "damage_type": "physical",
         "base_damage": [
-          5.0,
-          5.0,
-          5.0,
-          5.0
+          15.0,
+          20.0,
+          25.0,
+          30.0
         ],
-        "total_ad_ratio": 0.0,
+        "total_ad_ratio": 0.3,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
         "target_max_hp_ratio": [],
@@ -164,9 +227,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每次命中造成32物理伤害（15+30%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -187,7 +252,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -211,7 +278,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对范围内敌人造成200物理伤害（200+110%额外攻击力+100%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          300.0,
+          450.0,
+          600.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.65,
+        "ap_ratio": 1.5,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "烈焰范围中心的敌人将受到300物理伤害（300+165%额外攻击力+150%法术强度）",
+        "condition": "conditional"
       }
     ],
     "buff_attack_speed": [],
@@ -227,6 +321,11 @@
     "Tencent Official Wild Rift API hero/10138.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "R: tooltip base damage [200.0, 300.0, 400.0] differs from the API field 基础伤害 [300.0, 450.0, 600.0]; tooltip value kept, needs in-game verification.",
+    "[audit:damage_described_no_component] PASSIVE: Description mentions magical damage but the kit models no damage component.",
+    "[audit:mixed_damage_types_collapsed] Q: Description mentions physical, magical, true damage but the kit models only physical, true damage (missing: magical).",
+    "[audit:mixed_damage_types_collapsed] W: Description mentions physical, magical damage but the kit models only physical damage (missing: magical).",
+    "[audit:mixed_damage_types_collapsed] E: Description mentions physical, magical damage but the kit models only physical damage (missing: magical)."
   ]
 }

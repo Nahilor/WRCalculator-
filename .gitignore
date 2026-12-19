@@ -12,3 +12,6 @@ build/
 *.sqlite
 *.sqlite3
 demo_results.json
+
+# Importer safety copies (git already holds history)
+data/history/

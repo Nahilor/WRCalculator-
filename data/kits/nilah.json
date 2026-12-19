@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       4.0
     ],
     "mana_cost": [
-      0.0
+      30.0,
+      30.0,
+      30.0,
+      30.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -61,7 +65,30 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对所选方向直线路径上的敌人造成63物理伤害（10+90%攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_physical_2",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 1.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "同时普攻将对锥形范围内的敌人造成100%物理伤害",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -85,10 +112,14 @@
       18.0
     ],
     "mana_cost": [
+      45.0,
+      30.0,
+      15.0,
       0.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -110,7 +141,10 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      40.0,
+      40.0,
+      40.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -135,9 +169,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对沿途的敌人造成82物理伤害（70+20%攻击力）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -158,7 +194,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      80.0,
+      80.0,
+      80.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -183,7 +221,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "在1秒内持续造成60物理伤害（60+50%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          125.0,
+          225.0,
+          325.0,
+          425.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "收回鞭刃时还会造成125物理伤害（125+120%额外攻击力）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -199,6 +265,8 @@
     "Tencent Official Wild Rift API hero/10027.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "R: tooltip base damage [60.0, 110.0, 160.0, 210.0] differs from the API field 基础伤害 [125.0, 225.0, 325.0, 425.0]; tooltip value kept, needs in-game verification.",
+    "[audit:rank_length_mismatch] R: Component 'r_primary' base_damage has 4 values for 3 ranks."
   ]
 }

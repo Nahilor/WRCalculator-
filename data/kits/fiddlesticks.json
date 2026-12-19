@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      65.0,
+      65.0,
+      65.0,
+      65.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -53,7 +57,7 @@
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
         "target_max_hp_ratio": [],
-        "target_current_hp_ratio": 0.0,
+        "target_current_hp_ratio": 0.04,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
@@ -61,9 +65,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "并造成相当于其4%当前生命值的魔法伤害（每100法术强度提升1.5%）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -85,7 +91,10 @@
       8.0
     ],
     "mana_cost": [
-      0.0
+      60.0,
+      65.0,
+      70.0,
+      75.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -110,9 +119,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每秒造成60魔法伤害（60+30%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -134,7 +145,10 @@
       6.0
     ],
     "mana_cost": [
-      0.0
+      40.0,
+      45.0,
+      50.0,
+      55.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -159,9 +173,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对目标区域内敌人造成70魔法伤害（70+50%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -182,7 +198,9 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -206,7 +224,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对范围内的敌人每0.25秒造成30魔法伤害（30+10%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          600.0,
+          1000.0,
+          1400.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "最多造成600魔法伤害",
+        "condition": "upper_bound"
       }
     ],
     "buff_attack_speed": [],
@@ -222,6 +267,8 @@
     "Tencent Official Wild Rift API hero/10133.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "W: tooltip base damage [60.0, 90.0, 120.0, 150.0] differs from the API field 基础伤害 [50.0, 80.0, 110.0, 140.0]; tooltip value kept, needs in-game verification.",
+    "R: tooltip base damage [30.0, 50.0, 70.0] differs from the API field 基础伤害 [25.0, 42.5, 60.0]; tooltip value kept, needs in-game verification."
   ]
 }

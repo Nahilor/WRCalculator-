@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -33,7 +34,7 @@
       0.0
     ],
     "mana_cost": [
-      0.0
+      30.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -58,7 +59,55 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": true
+        "applies_on_hit": true,
+        "source_text": "普通攻击额外造成5魔法伤害（5+20%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0,
+          10.0,
+          15.0,
+          20.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.2,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "额外造成5魔法伤害（5+20%法术强度）",
+        "condition": "alternate_form"
+      },
+      {
+        "label": "q_physical_3",
+        "damage_type": "physical",
+        "base_damage": [],
+        "total_ad_ratio": 0.3,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "造成18物理伤害（30%攻击力）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -82,7 +131,10 @@
       10.0
     ],
     "mana_cost": [
-      0.0
+      60.0,
+      60.0,
+      60.0,
+      60.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -107,7 +159,60 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成60魔法伤害（60+85%额外攻击力+50%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "w_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          8.0,
+          14.0,
+          20.0,
+          26.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.12,
+        "ap_ratio": 0.075,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "每0.25秒对附近敌人额外造成9魔法伤害（8+12%额外攻击力+7.5%法术强度）",
+        "condition": "per_tick"
+      },
+      {
+        "label": "w_magical_3",
+        "damage_type": "magical",
+        "base_damage": [
+          160.0,
+          320.0,
+          480.0,
+          640.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.2,
+        "ap_ratio": 0.75,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对命中的敌人造成160魔法伤害（160+120%额外攻击力+75%法术强度）",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -128,10 +233,11 @@
       9.0
     ],
     "mana_cost": [
-      0.0
+      40.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -152,10 +258,13 @@
       60.0
     ],
     "mana_cost": [
-      0.0
+      100.0,
+      100.0,
+      100.0
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -169,6 +278,8 @@
     "Tencent Official Wild Rift API hero/10148.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "[audit:damage_described_no_component] PASSIVE: Description mentions magical damage but the kit models no damage component.",
+    "[audit:zero_cooldown_active] Q: Active ability has no positive cooldown."
   ]
 }

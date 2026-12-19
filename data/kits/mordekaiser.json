@@ -35,7 +35,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "负能量场每秒造成5法术强度（随等级成长）加上1%目标最大生命值（随等级成长）的魔法伤害"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "passive_magical_2",
+        "damage_type": "magical",
+        "base_damage": [
+          5.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [
+          0.01
+        ],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "负能量场每秒造成5法术强度（随等级成长）加上1%目标最大生命值（随等级成长）的魔法伤害",
+        "condition": "per_tick"
       }
     ],
     "buff_attack_speed": [],
@@ -84,7 +111,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "造成122魔法伤害（122+101.5%法术强度+174%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "q_magical_1",
+        "damage_type": "magical",
+        "base_damage": [
+          84.0,
+          114.0,
+          144.0,
+          174.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "造成84魔法伤害",
+        "condition": "unclassified"
       }
     ],
     "buff_attack_speed": [],
@@ -112,6 +167,7 @@
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -158,9 +214,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对其造成60魔法伤害（60+55%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -185,6 +243,7 @@
     ],
     "cast_time": 0.25,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -198,6 +257,9 @@
     "Tencent Official Wild Rift API hero/10035.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips (all abilities & passive deal 100% magical damage; Q has both 101.5% AP and 174% bonus AD isolated ratios). Bespoke MordekaiserMechanic plugin models 3-15% passive % Magic Pen, +30% AP AA on-hit, 1s Darkness Rise aura ticks, and W shield/heal; Practice Tool validation still pending."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [122.0, 171.0, 224.0, 279.0] differs from the API field 基础伤害 [80.0, 110.0, 140.0, 170.0]; tooltip value kept, needs in-game verification.",
+    "Manual override (unverified) PASSIVE components: Owner's manual interpretation of the Darkness Rise aura (5 + 30% AP + 1% target max HP per second at level 1). The tooltip wording '5法术强度' is ambiguous and the 30% AP figure is not stated in the API text. Source: Repository owner edit, commit e8f5409 (2026-12-19); not independently verified.",
+    "Owner note (e8f5409): all abilities & passive deal magical damage; Q has both 101.5% AP and 174% bonus AD isolated ratios. Bespoke MordekaiserMechanic plugin models 3-15% passive % Magic Pen, +30% AP AA on-hit, 1s Darkness Rise aura ticks, and W shield/heal; Practice Tool validation still pending."
   ]
 }

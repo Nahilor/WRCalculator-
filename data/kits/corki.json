@@ -15,6 +15,7 @@
     ],
     "cast_time": 0.0,
     "components": [],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -36,7 +37,10 @@
       6.0
     ],
     "mana_cost": [
-      0.0
+      60.0,
+      65.0,
+      70.0,
+      75.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -61,9 +65,11 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对区域内的敌人造成60魔法伤害（60+110%额外攻击力+100%法术强度）"
       }
     ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -85,7 +91,10 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      80.0,
+      85.0,
+      90.0,
+      95.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -110,7 +119,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每秒造成60魔法伤害（60+60%额外攻击力+60%法术强度）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "w_magical_1",
+        "damage_type": "magical",
+        "base_damage": [
+          150.0,
+          250.0,
+          350.0,
+          450.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "并对区域内的敌人造成最多150魔法伤害",
+        "condition": "upper_bound"
       }
     ],
     "buff_attack_speed": [],
@@ -134,7 +171,10 @@
       12.0
     ],
     "mana_cost": [
-      0.0
+      50.0,
+      60.0,
+      70.0,
+      80.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -159,7 +199,35 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "每秒造成20物理伤害（20+55%额外 攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "e_physical_1",
+        "damage_type": "physical",
+        "base_damage": [
+          80.0,
+          140.0,
+          200.0,
+          260.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "对目标造成最多80物理伤害",
+        "condition": "upper_bound"
       }
     ],
     "buff_attack_speed": [],
@@ -182,7 +250,9 @@
       2.0
     ],
     "mana_cost": [
-      0.0
+      20.0,
+      20.0,
+      20.0
     ],
     "cast_time": 0.25,
     "components": [
@@ -206,7 +276,34 @@
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": true,
-        "applies_on_hit": false
+        "applies_on_hit": false,
+        "source_text": "对目标区域造成70物理伤害（70+65%额外攻击力）"
+      }
+    ],
+    "conditional_components": [
+      {
+        "label": "r_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          140.0,
+          210.0,
+          280.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 1.3,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "并造成140物理伤害（140+130%额外攻击力）",
+        "condition": "alternate_form"
       }
     ],
     "buff_attack_speed": [],
@@ -222,6 +319,10 @@
     "Tencent Official Wild Rift API hero/10060.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "Q: tooltip base damage [60.0, 120.0, 180.0, 240.0] differs from the API field 基础伤害 [70.0, 115.0, 160.0, 205.0]; tooltip value kept, needs in-game verification.",
+    "W: tooltip base damage [60.0, 100.0, 140.0, 180.0] differs from the API field 基础伤害 [150.0, 250.0, 350.0, 450.0]; tooltip value kept, needs in-game verification.",
+    "E: tooltip base damage [20.0, 35.0, 50.0, 65.0] differs from the API field 基础伤害 [80.0, 140.0, 200.0, 260.0]; tooltip value kept, needs in-game verification.",
+    "[audit:damage_described_no_component] PASSIVE: Description mentions true damage but the kit models no damage component."
   ]
 }

@@ -130,9 +130,10 @@
       "level": 15,
       "items": ["trinity_force"],
       "kind": "generic_true_min",
-      "combo": "Q, AA",
-      "expected_min_true": 150.0,
-      "tolerance": 0.01
+      "combo": "Q, wait:1.6, AA",
+      "expected_min_true": 130.0,
+      "tolerance": 0.01,
+      "notes": "Formula-derived, not an in-game observation (KNOWN_ISSUES D12). M2: Q2 arms 1.6 s after the Q1 attack per the WR tooltip, so the combo waits 1.6 s; the previous 150 floor relied on the importer mislabelling Camille Q as true damage (D2/D10)."
     },
     {
       "id": "fiora_vital_ad_true_damage",

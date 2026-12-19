@@ -2,6 +2,53 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-010 (2026-12-19): Plugins declare slots whose scaling they model (`kit_scaling_slots`)
+
+**Context.** Removing Sett W's misread "0.275% bonus AD" ratio left the kit W component with no ratio, so `no_scaling_ratio` grew by one, even though the plugin models W's Grit scaling in code.
+**Decision.** `ChampionMechanic.kit_scaling_slots` lets a plugin claim a slot's scaling explicitly. The audit skips `no_scaling_ratio` only for claimed slots. Sett claims `w`; nothing else does.
+**Consequence.** A narrow, reviewable exemption instead of a fake ratio that hid the warning.
+
+## D-009 (2026-12-19): `data/kit_overrides.json` for field-level manual corrections
+
+**Context.** Re-importing overwrites hand edits (Mordekaiser passive by the owner in `e8f5409`; Kog'Maw R in `97f2d4c`). Marking a whole kit `verified` is too coarse for a one-field fix.
+**Decision.** Field-level overrides are applied after parsing and survive re-imports. Each needs `reason` and `source`. A cited `hero/<id>.js` must be the champion's own API record (the loader rejects mismatches). `verified: true` only after a human check. Kog'Maw R needed no override: the parser now reads its "0% ~ 50% based on missing HP" amplifier from the tooltip.
+**Consequence.** The Mordekaiser passive (owner's interpretation, labelled unverified) and the Sett W fix (D-007) are preserved and visible in each kit's notes.
+
+## D-008 (2026-12-19): Raw API snapshots are committed; kits must be reproducible from them
+
+**Context.** The importer needed live network access, so its output could not be checked or tested offline (E1).
+**Decision.** `import_wr_champions.py fetch` stores the Tencent and Data Dragon responses byte-for-byte under `data/raw/tencent_lrlib/<version>/` (about 3 MB, with a sha256/URL/time manifest). `build` is fully offline. A test rebuilds into a temp dir and requires the committed kits and champion files to match exactly. `data/history/` (the importer's safety copies) is git-ignored, since git already keeps history.
+**Consequence.** Every kit number traces to a committed official response. Hand edits outside `kit_overrides.json` fail the reproducibility test.
+
+## D-007 (2026-12-19): Behaviour changes from the M2 re-import and the D10 fixes (assertions updated)
+
+Intentional changes. Each assertion was updated with the reason, not removed:
+- **Morgana E** is a shield ("可吸收70魔法伤害"). The old importer dealt 70–310 + 50% AP magic damage per cast. Morgana's 7 s fight dropped from >650 to ~537 (naked) and from >1200 to ~1030 (AP items). The test now asserts that E has no damage component, a 450 floor, and AP scaling ≥1.5×. The same removal applies to **Kassadin** passive (a shield).
+- **Camille Q2** applies only to an attack ≥1.6 s after the Q1 attack (WR tooltip). "Q, AA" no longer deals true damage. The plugin test and the `camille_q2_precision_protocol` benchmark use "Q, wait:1.6, AA". The benchmark floor moved from 150 to 130: the old floor came from the mislabelled true-damage kit, and the benchmark is formula-derived anyway (D12).
+- **Sett W**: the plugin no longer re-adds the base the kit already deals (it added 80/110/140/170 on top of the kit's 80/105/130/155). The Grit ratio is 25% + 0.275% per bonus AD, per the WR tooltip (it was 0.2%).
+- **Xayah E**: the plugin no longer re-counts the first feather the kit E component deals.
+- **Passive parts of active abilities** (Twisted Fate E's every-4th-attack damage, Varus/Rammus W on-hit, Ekko W, Zoe W, Kalista W) are no longer dealt as damage when the ability is cast. They are kept as `passive_effect` conditional components. TF and Rammus have no plugin for them yet (KNOWN_ISSUES D14).
+- The Ahri tests now assert the fix (magical + true Q). The detector is still exercised on the reconstructed pre-M2 Ahri kit.
+
+## D-006 (2026-12-19): Clause-level tooltip parsing; unclear clauses are recorded, not summed
+
+**Context.** One component per ability (D1). The type was chosen by keyword presence (D2). The M1 "first-mentioned type" fix mislabelled clauses whose numbers came from a later clause (e.g. Pantheon R).
+**Decision.** `wr_damage_lab.importers.wr_tooltip` finds every damage clause and keeps each clause's own type, numbers and verbatim `source_text`.
+- The primary clause (the one the old importer picked) is always summed.
+- An extra clause is summed only if it has a different damage type from the primary, is in the same sentence and section, and has no qualifier.
+- Every other clause goes to `conditional_components` with a `condition` tag (non_champion, recast, passive_effect, conditional, upper_bound, per_tick, alternate_form, unclassified). The calculator never sums those.
+- Components without real numbers are never emitted, because a placeholder would hide the gap from the audit.
+- The audit counts conditional components as modelling their damage type.
+
+`GenericChampionKitDefinition` stays backward compatible: both new fields are optional.
+**Consequence.** Under-counting a situational clause is preferred to inventing damage. Promoting an `unclassified` clause to "always dealt" is a manual, cited correction via `kit_overrides.json`.
+
+## D-005 (2026-12-19): Mana costs come from the API
+
+**Context.** All imported abilities had mana 0, and the simulator substituted 65/100 (D4).
+**Decision.** The lrlib API exposes `costtype='MP'` plus per-rank `variType='MP'` values. The importer uses them; non-mana costs (energy, none) stay 0.
+**Consequence.** 464 abilities now have real per-rank mana costs. `mana_cost_missing` went from 119 to 0. The 65/100 placeholders remain in code for kits without data.
+
 ## D-004 (2026-12-19): Report kit defects; don't guess corrections
 
 **Context.** The audit shows that imported kits contain wrong damage types and missing components. The obvious "fix" is to edit the numbers from memory of League of Legends.  

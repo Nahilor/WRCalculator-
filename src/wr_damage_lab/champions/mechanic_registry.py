@@ -59,6 +59,9 @@ class ChampionMechanic:
     """Base plugin class for champion-specific passive and combat hooks."""
 
     champion_id: str = ""
+    # Slots whose damage *scaling* this plugin models in code because the kit schema cannot express
+    # it (e.g. Sett W scales with Grit). The kit audit does not flag `no_scaling_ratio` for them.
+    kit_scaling_slots: frozenset[str] = frozenset()
 
     def on_combat_start(self, ctx: MechanicContext) -> None:
         """Called once when simulation begins."""

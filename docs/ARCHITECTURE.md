@@ -8,13 +8,17 @@ Current state as of takeover Milestone 1 (2026-12-19). For the original Phase 1â
 data/ (JSON, patch-stamped)
   champions/  kits/  items/  runes/  metadata.json
   verification/  practice_tool_benchmarks.json, kit_quality_report.json (generated)
-  history/<patch>/<timestamp>/   previous versions preserved by the importer (created on re-import)
+  raw/tencent_lrlib/<version>/   committed raw API snapshot (source of every imported kit)
+  kit_overrides.json             cited field-level manual corrections applied on import
+  history/<patch>/<timestamp>/   local safety copies made by the importer (git-ignored)
 
 src/wr_damage_lab/
   engine/        Pure math. No game-data imports. Mitigation, penetration, crit, sustain, effect specs.
   models/        Pydantic models + stat aggregation + provenance (VerificationStatus, ConfidenceLevel).
   data_loader/   JSON -> models; patch consistency checks.
   data_quality/  NEW (M1). Deterministic audits of game data. Currently: kit audit.
+  importers/     NEW (M2). Pure parsers from official API data to kit data (tooltip clauses, mana costs).
+                 Used by scripts/import_wr_champions.py; no network, no file access.
   champions/     Yone/Hwei dedicated calculators; GenericChampionCalculator; mechanic plugins
                  (39 registered); bespoke stat overrides; CombatStyle classification.
   simulator/     yone_simulator, hwei_simulator, generic_simulator (event queue), timing, Monte Carlo.
