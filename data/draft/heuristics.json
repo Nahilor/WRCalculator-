@@ -94,8 +94,8 @@
    "trigger": 3,
    "target": 3,
    "enemy_signal": "skillshot hard-CC abilities",
-   "rationale": "Only when the enemy has at least 3 skillshot hard-CC abilities (pick potential): own abilities reviewed as repositioning or disengage.",
-   "inputs": "enemy hard CC (verified) with skillshot grade (assumed); own repositioning/disengage roles (assumed)"
+   "rationale": "Only when the enemy has at least 3 skillshot hard-CC abilities (pick potential): own reliability-weighted self-escape abilities (reviewed separately from disengage; D-024).",
+   "inputs": "enemy hard CC (verified) with skillshot grade (assumed); own self-escape role (assumed)"
   },
   "scaling": {
    "label": "Scaling / power curve",

@@ -8,7 +8,7 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 
 | Ability | Name | Recorded traits | Why check | Status |
 |---|---|---|---|---|
-| `camille.e` | Hookshot | stun (conditional), dash (conditional), engage (conditional), gap_closer (conditional) | zh and en name different CC; the Tencent text was used | open |
+| `camille.e` | Hookshot | stun (conditional), dash (conditional), engage (conditional), gap_closer (conditional), self_escape (conditional) | zh and en name different CC; the Tencent text was used | open |
 | `kalista.r` | FATE'S CALL | knockup (conditional), engage (conditional), ally_protection (conditional) | zh and en name different CC; the Tencent text was used | open |
 | `nami.q` | Aqua Prison | knockup (skillshot), engage (skillshot), peel (skillshot) | zh and en name different CC; the Tencent text was used | open |
 | `riven.q` | BROKEN WINGS | knockup (conditional) | zh and en name different CC; the Tencent text was used | open |
@@ -29,7 +29,7 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `braum.passive` | Concussive Blows | stun (conditional) | condition judged from the tooltip | open |
 | `caitlyn.w` | YORDLE SNAP TRAP | root (conditional) | condition judged from the tooltip | open |
 | `camille.r` | The Hextech Ultimatum | knockback (conditional), dash (targeted), engage (reliable), gap_closer (reliable) | condition judged from the tooltip | open |
-| `corki.w` | VALKYRIE | knockback (conditional), dash (free), reposition (reliable) | condition judged from the tooltip | open |
+| `corki.w` | VALKYRIE | knockback (conditional), dash (free), reposition (reliable), self_escape (reliable) | condition judged from the tooltip | open |
 | `ekko.w` | PARALLEL CONVERGENCE | stun (conditional), area_initiation (conditional) | condition judged from the tooltip | open |
 | `evelynn.w` | ALLURE | charm (conditional) | condition judged from the tooltip | open |
 | `fiddlesticks.e` | REAP | silence (conditional) | condition judged from the tooltip | open |
@@ -38,7 +38,7 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `fizz.r` | Chum the Waters | knockup (skillshot), knockback (conditional), engage (skillshot) | condition judged from the tooltip | open |
 | `gnar.r` | GNAR! | stun (conditional), knockback (conditional), area_initiation (conditional), peel (conditional) | condition judged from the tooltip | open |
 | `gnar.w` | HYPER / WALLOP | stun (conditional) | condition judged from the tooltip | open |
-| `jarvan_iv.q` | Dragon Strike | knockup (conditional), dash (conditional), engage (conditional), gap_closer (conditional) | condition judged from the tooltip | open |
+| `jarvan_iv.q` | Dragon Strike | knockup (conditional), dash (conditional), engage (conditional), gap_closer (conditional), self_escape (conditional) | condition judged from the tooltip | open |
 | `jhin.w` | Deadly Flourish | root (conditional), long_range_initiation (conditional) | condition judged from the tooltip | open |
 | `jinx.e` | Flame Chompers! | root (conditional), peel (conditional), disengage (conditional) | condition judged from the tooltip | open |
 | `karma.r` | TRANSCENDENT EMBRACE | pull (conditional) | condition judged from the tooltip | open |
@@ -51,7 +51,7 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `morgana.r` | SOUL SHACKLES | stun (conditional), area_initiation (conditional) | condition judged from the tooltip | open |
 | `nocturne.e` | UNSPEAKABLE HORROR | fear (conditional) | condition judged from the tooltip | open |
 | `nunu.e` | SNOWBALL BARRAGE | root (conditional) | condition judged from the tooltip | open |
-| `ornn.e` | SEARING CHARGE | knockup (conditional), dash (free), engage (conditional), gap_closer (reliable) | condition judged from the tooltip | open |
+| `ornn.e` | SEARING CHARGE | knockup (conditional), dash (free), engage (conditional), gap_closer (reliable), self_escape (conditional) | condition judged from the tooltip | open |
 | `ornn.w` | BELLOWS BREATH | knockback (conditional) | condition judged from the tooltip | open |
 | `poppy.e` | HEROIC CHARGE | stun (conditional), knockback (reliable), dash (targeted), engage (conditional), gap_closer (reliable), peel (reliable) | condition judged from the tooltip | open |
 | `poppy.r` | KEEPER'S VERDICT | knockup (conditional), knockback (skillshot), peel (skillshot), disengage (skillshot) | condition judged from the tooltip | open |
@@ -63,7 +63,7 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `singed.e` | Fling | root (conditional), knockback (reliable), dash (targeted), peel (reliable) | condition judged from the tooltip | open |
 | `sion.passive` | GLORY IN DEATH | fear (conditional) | condition judged from the tooltip | open |
 | `sion.q` | DECIMATING SMASH | stun (conditional), knockup (conditional) | condition judged from the tooltip | open |
-| `skarner.e` | IXTAL'S IMPACT | stun (conditional), pull (conditional), dash (free), engage (conditional), gap_closer (reliable) | condition judged from the tooltip | open |
+| `skarner.e` | IXTAL'S IMPACT | stun (conditional), pull (conditional), dash (free), engage (conditional), gap_closer (reliable), self_escape (conditional) | condition judged from the tooltip | open |
 | `sona.passive` | Power Chord | stun (conditional) | condition judged from the tooltip | open |
 | `soraka.e` | Equinox | root (conditional), silence (skillshot), peel (skillshot) | condition judged from the tooltip | open |
 | `swain.e` | Nevermove | root (skillshot), pull (conditional), peel (skillshot) | condition judged from the tooltip | open |
@@ -79,7 +79,7 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `xayah.e` | BLADECALLER | root (conditional), peel (conditional) | condition judged from the tooltip | open |
 | `yasuo.q` | Steel Tempest | knockup (conditional) | condition judged from the tooltip | open |
 | `yasuo.r` | Last Breath | knockup (conditional), blink (conditional), engage (conditional) | condition judged from the tooltip | open |
-| `yone.q` | MORTAL STEEL | knockup (conditional), dash (conditional), engage (conditional), gap_closer (conditional) | condition judged from the tooltip | open |
+| `yone.q` | MORTAL STEEL | knockup (conditional), dash (conditional), engage (conditional), gap_closer (conditional), self_escape (conditional) | condition judged from the tooltip | open |
 | `zilean.q` | TIME BOMB | stun (conditional) | condition judged from the tooltip | open |
 
 ## 3. Ultimates with hard CC (high impact on engage and peel) (38)
@@ -89,19 +89,19 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `ambessa.r` | PUBLIC EXECUTION | stun (reliable), suppression (reliable), blink (targeted), engage (reliable), long_range_initiation (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `amumu.r` | Curse of the Sad Mummy | stun (reliable), area_initiation (reliable), peel (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `ashe.r` | Enchanted Crystal Arrow | stun (skillshot), engage (skillshot), long_range_initiation (skillshot) | ultimate CC drives engage and lockdown rules | open |
-| `bard.r` | TEMPERED FATE | stun (skillshot), peel (skillshot) | ultimate CC drives engage and lockdown rules | open |
+| `bard.r` | TEMPERED FATE | stun (skillshot), peel (skillshot), self_escape (conditional) | ultimate CC drives engage and lockdown rules | open |
 | `blitzcrank.r` | Static Field | silence (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `braum.r` | Glacial Fissure | knockup (skillshot), engage (skillshot), disengage (skillshot) | ultimate CC drives engage and lockdown rules | open |
 | `diana.r` | MOONFALL | pull (reliable), area_initiation (reliable) | ultimate CC drives engage and lockdown rules | open |
-| `galio.r` | HERO'S ENTRANCE | knockup (skillshot), dash (targeted), engage (conditional), long_range_initiation (conditional), ally_protection (reliable) | ultimate CC drives engage and lockdown rules | open |
+| `galio.r` | HERO'S ENTRANCE | knockup (skillshot), dash (targeted), engage (conditional), long_range_initiation (conditional), self_escape (conditional), ally_protection (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `gragas.r` | Explosive Cask | knockback (skillshot), peel (skillshot), disengage (skillshot) | ultimate CC drives engage and lockdown rules | open |
-| `hecarim.r` | ONSLAUGHT OF SHADOWS | fear (skillshot), dash (free), engage (skillshot), gap_closer (reliable), area_initiation (skillshot) | ultimate CC drives engage and lockdown rules | open |
+| `hecarim.r` | ONSLAUGHT OF SHADOWS | fear (skillshot), dash (free), engage (skillshot), gap_closer (reliable), area_initiation (skillshot), self_escape (conditional) | ultimate CC drives engage and lockdown rules | open |
 | `janna.r` | Monsoon | knockback (reliable), peel (reliable), disengage (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `ksante.r` | ALL OUT | root (reliable), knockback (reliable), dash (targeted), engage (reliable), peel (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `leona.r` | SOLAR FLARE | stun (skillshot), engage (skillshot), long_range_initiation (skillshot), area_initiation (skillshot) | ultimate CC drives engage and lockdown rules | open |
-| `lissandra.r` | FROZEN TOMB | stun (reliable), peel (reliable) | ultimate CC drives engage and lockdown rules | open |
+| `lissandra.r` | FROZEN TOMB | stun (reliable), peel (reliable), self_escape (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `lulu.r` | WILD GROWTH | knockup (reliable), peel (reliable), ally_protection (reliable) | ultimate CC drives engage and lockdown rules | open |
-| `malphite.r` | Unstoppable Force | knockup (reliable), dash (free), engage (reliable), gap_closer (reliable), area_initiation (reliable) | ultimate CC drives engage and lockdown rules | open |
+| `malphite.r` | Unstoppable Force | knockup (reliable), dash (free), engage (reliable), gap_closer (reliable), area_initiation (reliable), self_escape (conditional) | ultimate CC drives engage and lockdown rules | open |
 | `maokai.r` | NATURE'S GRASP | root (skillshot), engage (skillshot), long_range_initiation (skillshot), area_initiation (skillshot), disengage (skillshot) | ultimate CC drives engage and lockdown rules | open |
 | `nami.r` | Tidal Wave | knockup (skillshot), engage (skillshot), long_range_initiation (skillshot), disengage (skillshot) | ultimate CC drives engage and lockdown rules | open |
 | `nautilus.r` | DEPTH CHARGE | stun (reliable), knockup (reliable), engage (reliable), peel (reliable) | ultimate CC drives engage and lockdown rules | open |
@@ -112,14 +112,14 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `rell.r` | MAGNET STORM | pull (reliable), area_initiation (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `seraphine.r` | ENCORE | charm (skillshot), engage (skillshot), long_range_initiation (skillshot), peel (skillshot) | ultimate CC drives engage and lockdown rules | open |
 | `sett.r` | THE SHOW STOPPER | suppression (reliable), dash (targeted), engage (reliable), gap_closer (reliable) | ultimate CC drives engage and lockdown rules | open |
-| `shyvana.r` | Dragon's Descent | knockback (skillshot), dash (free), engage (skillshot), gap_closer (reliable) | ultimate CC drives engage and lockdown rules | open |
-| `sion.r` | UNSTOPPABLE ONSLAUGHT | stun (skillshot), knockup (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), long_range_initiation (skillshot) | ultimate CC drives engage and lockdown rules | open |
+| `shyvana.r` | Dragon's Descent | knockback (skillshot), dash (free), engage (skillshot), gap_closer (reliable), self_escape (conditional) | ultimate CC drives engage and lockdown rules | open |
+| `sion.r` | UNSTOPPABLE ONSLAUGHT | stun (skillshot), knockup (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), long_range_initiation (skillshot), self_escape (conditional) | ultimate CC drives engage and lockdown rules | open |
 | `skarner.r` | IMPALE | suppression (skillshot), engage (skillshot), peel (skillshot) | ultimate CC drives engage and lockdown rules | open |
 | `sona.r` | Crescendo | stun (skillshot), engage (skillshot), area_initiation (skillshot), peel (skillshot) | ultimate CC drives engage and lockdown rules | open |
-| `taliyah.r` | WEAVER'S WALL | knockback (skillshot), reposition (conditional), disengage (skillshot) | ultimate CC drives engage and lockdown rules | open |
+| `taliyah.r` | WEAVER'S WALL | knockback (skillshot), reposition (conditional), disengage (skillshot), self_escape (conditional) | ultimate CC drives engage and lockdown rules | open |
 | `tristana.r` | BUSTER SHOT | knockback (reliable), peel (reliable), disengage (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `varus.r` | Chain of Corruption | root (skillshot), engage (skillshot), long_range_initiation (skillshot), peel (skillshot) | ultimate CC drives engage and lockdown rules | open |
-| `warwick.r` | INFINITE DURESS | suppression (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), long_range_initiation (skillshot) | ultimate CC drives engage and lockdown rules | open |
+| `warwick.r` | INFINITE DURESS | suppression (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), long_range_initiation (skillshot), self_escape (conditional) | ultimate CC drives engage and lockdown rules | open |
 | `wukong.r` | CYCLONE | knockup (reliable), area_initiation (reliable), peel (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `xin_zhao.r` | Crescent Guard | knockback (reliable), peel (reliable), disengage (reliable) | ultimate CC drives engage and lockdown rules | open |
 | `yone.r` | FATE SEALED | knockup (skillshot), pull (skillshot), blink (targeted), engage (skillshot), area_initiation (skillshot) | ultimate CC drives engage and lockdown rules | open |
@@ -132,34 +132,34 @@ Confirmed or corrected so far: 0 of 720 AI-reviewed abilities.
 | `alistar.w` | Headbutt | knockback (reliable), dash (targeted), engage (reliable), gap_closer (reliable), peel (reliable) | engage is a judgement, not a tooltip fact | open |
 | `amumu.q` | Bandage Toss | stun (skillshot), dash (targeted), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
 | `blitzcrank.q` | Rocket Grab | pull (skillshot), engage (skillshot), long_range_initiation (skillshot) | engage is a judgement, not a tooltip fact | open |
-| `fiddlesticks.r` | CROWSTORM | blink (free), engage (conditional), area_initiation (conditional) | engage is a judgement, not a tooltip fact | open |
-| `galio.e` | JUSTICE PUNCH | knockup (skillshot), dash (free), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
-| `gragas.e` | Body Slam | stun (skillshot), knockback (skillshot), dash (free), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
+| `fiddlesticks.r` | CROWSTORM | blink (free), engage (conditional), area_initiation (conditional), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `galio.e` | JUSTICE PUNCH | knockup (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `gragas.e` | Body Slam | stun (skillshot), knockback (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `hecarim.e` | DEVASTATING CHARGE | knockback (reliable), dash (targeted), engage (reliable), gap_closer (reliable), peel (reliable) | engage is a judgement, not a tooltip fact | open |
 | `jarvan_iv.r` | Cataclysm | dash (targeted), engage (reliable), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
-| `ksante.w` | PATH MAKER | stun (skillshot), knockback (skillshot), dash (free), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
+| `ksante.w` | PATH MAKER | stun (skillshot), knockback (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `leona.e` | ZENITH BLADE | root (skillshot), dash (conditional), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
 | `maokai.w` | TWISTED ADVANCE | root (reliable), dash (targeted), engage (reliable), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
 | `mordekaiser.r` | REALM OF DEATH | engage (reliable) | engage is a judgement, not a tooltip fact | open |
-| `nautilus.q` | DREDGE LINE | pull (skillshot), dash (conditional), engage (skillshot), gap_closer (skillshot), long_range_initiation (skillshot) | engage is a judgement, not a tooltip fact | open |
+| `nautilus.q` | DREDGE LINE | pull (skillshot), dash (conditional), engage (skillshot), gap_closer (skillshot), long_range_initiation (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `nocturne.r` | PARANOIA | dash (targeted), engage (reliable), gap_closer (reliable), long_range_initiation (reliable) | engage is a judgement, not a tooltip fact | open |
 | `nunu.w` | BIGGEST SNOWBALL EVER! | knockup (skillshot), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
 | `pantheon.w` | SHIELD VAULT | stun (reliable), dash (targeted), engage (reliable), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
-| `pyke.e` | PHANTOM UNDERTOW | stun (skillshot), dash (free), engage (skillshot), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
+| `pyke.e` | PHANTOM UNDERTOW | stun (skillshot), dash (free), engage (skillshot), gap_closer (reliable), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `pyke.q` | BONE SKEWER | pull (skillshot), engage (skillshot) | engage is a judgement, not a tooltip fact | open |
-| `rakan.w` | GRAND ENTRANCE | knockup (skillshot), dash (free), engage (skillshot), gap_closer (reliable), area_initiation (skillshot) | engage is a judgement, not a tooltip fact | open |
+| `rakan.w` | GRAND ENTRANCE | knockup (skillshot), dash (free), engage (skillshot), gap_closer (reliable), area_initiation (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `rammus.q` | POWERBALL | knockback (reliable), engage (reliable), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
-| `rammus.r` | SOARING SLAM | dash (free), engage (conditional), area_initiation (conditional) | engage is a judgement, not a tooltip fact | open |
-| `rell.w` | FERROMANCY: CRASHDOWN | knockup (skillshot), dash (free), engage (skillshot), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
-| `shen.e` | SHADOW DASH | taunt (skillshot), dash (free), engage (skillshot), gap_closer (reliable), peel (skillshot) | engage is a judgement, not a tooltip fact | open |
-| `sylas.e` | ABSCOND/ABDUCT | stun (skillshot), knockup (skillshot), dash (free), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
+| `rammus.r` | SOARING SLAM | dash (free), engage (conditional), area_initiation (conditional), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `rell.w` | FERROMANCY: CRASHDOWN | knockup (skillshot), dash (free), engage (skillshot), gap_closer (reliable), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `shen.e` | SHADOW DASH | taunt (skillshot), dash (free), engage (skillshot), gap_closer (reliable), peel (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `sylas.e` | ABSCOND/ABDUCT | stun (skillshot), knockup (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `taliyah.w` | SEISMIC SHOVE | knockback (skillshot), engage (skillshot), peel (skillshot) | engage is a judgement, not a tooltip fact | open |
 | `thresh.q` | DEATH SENTENCE | stun (skillshot), pull (skillshot), dash (conditional), engage (skillshot), gap_closer (skillshot), long_range_initiation (skillshot) | engage is a judgement, not a tooltip fact | open |
-| `twisted_fate.r` | Destiny | blink (free), engage (conditional), gap_closer (conditional), long_range_initiation (conditional) | engage is a judgement, not a tooltip fact | open |
-| `urgot.e` | DISDAIN | stun (skillshot), dash (free), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
-| `vi.q` | Vault Breaker | knockback (skillshot), dash (free), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
-| `viego.w` | SPECTRAL MAW | stun (skillshot), dash (free), engage (skillshot), gap_closer (skillshot) | engage is a judgement, not a tooltip fact | open |
+| `twisted_fate.r` | Destiny | blink (free), engage (conditional), gap_closer (conditional), long_range_initiation (conditional), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `urgot.e` | DISDAIN | stun (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `vi.q` | Vault Breaker | knockback (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
+| `viego.w` | SPECTRAL MAW | stun (skillshot), dash (free), engage (skillshot), gap_closer (skillshot), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `volibear.q` | THUNDERING SMASH | stun (reliable), engage (conditional), peel (reliable) | engage is a judgement, not a tooltip fact | open |
-| `volibear.r` | STORMBRINGER | dash (free), engage (conditional), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
+| `volibear.r` | STORMBRINGER | dash (free), engage (conditional), gap_closer (reliable), self_escape (conditional) | engage is a judgement, not a tooltip fact | open |
 | `xin_zhao.e` | Audacious Charge | dash (targeted), engage (conditional), gap_closer (reliable) | engage is a judgement, not a tooltip fact | open |
 

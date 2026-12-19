@@ -2,6 +2,42 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-024 (2026-12-19): Disengage is not self-escape; kill threat counts each ability once
+
+**Context.** KNOWN_ISSUES D34. The lane engine credited an ability graded *disengage* as the caster's own escape, so a knock-back that only moves the enemy (Maokai Q, Janna R) counted as escape. Kill threat summed hard CC, engage and 0.5 × gap closer for the same ability, so Maokai W (root + engage + gap closer) counted 2.5 times.
+
+**Decision.**
+1. **New role trait `self_escape`** (`abilities.py` TRAITS). Definitions:
+   - *disengage*: prevents, interrupts, reverses or creates distance from an enemy engagement;
+   - *self_escape*: directly lets the caster avoid danger, break pursuit or leave a threatening position.
+   Each is granted only on its own definition. Both are possible (Aurora E, Caitlyn E, Ziggs W, Taliyah R).
+2. **Review.** All 149 abilities with a dash, blink, reposition or disengage, and all 31 with an untargetable, invulnerable or stealth effect, were read against the official texts.
+   - 109 got `self_escape`: 49 reliable (free-direction movement, invisibility with speed, self-cast stasis) and 60 conditional (terrain, an ally or unit target, recast, enemy-collision charge, evolved form, lethal-damage trigger).
+   - Each record's rationale gives the reason ("Self-escape (…, M4.3 review): …").
+   - They stay AI-reviewed (batch `reviewer_kind: ai`; status assumed). None is human-confirmed (D33), and they appear in `docs/ABILITY_REVIEW_SPOTCHECK.md`.
+   - Engage dashes toward the enemy (Maokai W, Darius R, Pantheon W, Rek'Sai R) are not self-escape.
+   - Kayle R is not credited: the official text says "an ally" and does not say self-cast.
+3. **Self-escape credit** (`self_escape_credit`) is the reviewed reliability weight (1 / 0.75 / 0.5), nothing else. It is never inferred from disengage, from a dash alone, or from a keyword-derived defensive effect. It is used by:
+   - the lane *Escape tools* factor and the `lockdown_vs_no_escape` counter rule;
+   - the composition `escape_vs_pick` dimension (`escape_tools` is now this weighted sum instead of a count of reposition-or-disengage abilities).
+4. **Kill threat** (`kill_threat_credit`) is per ability: the best of its hard-CC weight, its engage weight, or 0.5 × its gap-closer weight. It is not their sum. Separate abilities still add up, and conditional activation stays in the weights (conditional 0.5).
+   - Before: champion-level hard CC + engage + 0.5 × gap closers (gap closers counted unweighted).
+   - `ChampionAbilitySummary.kill_threat` and the lane threat share this one function. The lane explanation names each ability's credit.
+5. **Composition unchanged.** CC, engage, gap-closer, peel and disengage inputs keep their full value in their own dimensions. All 10 of those fields are identical for all 144 champions before and after. Only `escape_tools` changed.
+
+**Consequences (benchmark, no weight changed).**
+- **Maokai top picks** go from 7/10 to 0/10. He ranks 2nd–9th in the scenarios he led.
+  - Lane threat 5.0 → 2.75; lane escape 2.25 → 0.
+  - Attribution (counterfactual runs): threat fix alone 7/10; escape fix alone 1/10. **The escape separation is the driver.**
+- **Distinct top picks:** 4 → 6 (Galio 4, Nautilus 2, K'Sante, Kalista, Riven, Yone).
+- **Lane perspective:** 394 of 430 candidate scores changed, mean +2.7. Lane threat changed for 60/144 champions (mean −0.48); escape for 68 (mean −0.20).
+- **Strategic perspective:** 76 of 286 changed, mean −2.3 (escape_vs_pick only).
+- **Team perspective:** 36 of 682 changed, at most 0.6 points.
+- **Top-1 mean score:** 82.6 → 79.3.
+- **Agreement with the M4.1 exhaustive full-draft search:** 5/10 → 4/10. That search's own picks also moved: engage_enemy Maokai → Nautilus, balanced_late Maokai → Pyke.
+- **Shortlist 12:** still 1/18 miss (random_2), but the worst loss grew from 0.25 to 3.61 points. Default kept and reported (`docs/NEXT_PICK_SHORTLIST_VALIDATION.md`).
+- **Test fixture moved.** `test_tied_drafts_are_explained_as_ties` needs a draft with an exact tie. Lux mid no longer ties (escape_vs_pick input), so the fixture moved to Ahri mid. The assertion is unchanged.
+
 ## D-023 (2026-12-19): Reliability workstream: Darius Q, ranked kit gaps, explicit review levels
 
 **Context.** The lane and next-pick engines rest on kit simulations and AI-made ability reviews. Two kinds of error can mislead them: damage clauses that are never simulated, and AI reviews read as if a human had checked them.

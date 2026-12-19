@@ -143,7 +143,9 @@ def test_rank_labels_mark_ties_without_inventing_order() -> None:
 
 
 def test_tied_drafts_are_explained_as_ties(traits) -> None:  # type: ignore[no-untyped-def]
-    run = run_ui_draft({"mid": "lux"}, ENEMY, [], candidates=6, results=10)
+    # Fixture: a draft that contains exact ties. Lux mid tied before D-024; the escape_vs_pick input change
+    # (weighted self-escape) broke that tie, so the fixture moved to Ahri mid, which ties at #2 (DECISIONS D-024).
+    run = run_ui_draft({"mid": "ahri"}, ENEMY, [], candidates=6, results=10)
     labels = rank_labels(run.options)
     tied = [i for i, lab in enumerate(labels) if lab.startswith("=")]
     assert len(tied) >= 2, "this fixture is expected to contain a tie"

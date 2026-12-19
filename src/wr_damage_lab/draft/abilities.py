@@ -84,7 +84,13 @@ TRAITS: dict[str, TraitSpec] = {
     "reposition": _spec("role", "Repositioning", True),
     "long_range_initiation": _spec("role", "Long-range initiation", True),
     "area_initiation": _spec("role", "Area initiation", True),
+    # disengage: prevents, interrupts, reverses or creates distance from an enemy engagement (it may move
+    #            only the enemies, e.g. a knock-back that protects allies).
+    # self_escape: directly lets the caster avoid danger, break pursuit or leave a threatening position
+    #            (the caster moves where it chooses, or becomes untargetable and relocates). Independent of
+    #            disengage: an ability gets each only if it meets that definition on its own (D-024).
     "peel": _spec("role", "Peel", True), "disengage": _spec("role", "Disengage", True),
+    "self_escape": _spec("role", "Self-escape", True),
     "ally_protection": _spec("role", "Ally protection", True),
 }
 HARD_CC: frozenset[str] = frozenset(k for k, v in TRAITS.items() if v.family == "hard_cc")
@@ -397,6 +403,8 @@ class ChampionAbilitySummary(BaseModel):
     engage_status: TraitStatus
     peel_tools: float
     disengage_tools: float
+    self_escape_tools: float = Field(description="reliability-weighted reviewed self-escape abilities")
+    kill_threat: float = Field(description="sum over abilities of kill_threat_credit (each ability counted once)")
     mobility_abilities: int
     gap_closers: int
     has_shield: bool
@@ -404,6 +412,36 @@ class ChampionAbilitySummary(BaseModel):
     defensive_tools: int
     reviewed_slots: dict[str, list[str]] = Field(description="family -> slots reviewed for it")
     discrepancies: int
+
+
+def kill_threat_credit(record: AbilityRecord) -> tuple[float, str | None]:
+    """One ability's kill-enabling credit, counted once (D-024).
+
+    The best of: its hard CC (reliability weight), its engage role (reliability weight) and half of its
+    gap-closer weight (reaching a target without locking it down). An ability that is CC, engage and gap
+    closer at once is one kill-enabling tool, so the credits are not summed; separate abilities add up.
+    Conditional activation is already in the weights (conditional 0.5).
+    """
+    w = RELIABILITY_WEIGHT
+    options = [
+        (max((w.get(t.qualifier, 0.75) for t in record.hard_cc), default=0.0), "hard_cc"),
+        (max((w.get(t.qualifier, 0.75) for t in record.traits if t.trait == "engage"), default=0.0), "engage"),
+        (0.5 * max((w.get(t.qualifier, 0.75) for t in record.traits if t.trait == "gap_closer"), default=0.0), "gap_closer"),
+    ]
+    best, why = max(options, key=lambda o: o[0])
+    return (best, why) if best > 0 else (0.0, None)
+
+
+def self_escape_credit(record: AbilityRecord) -> tuple[float, str | None]:
+    """One ability's self-escape credit (D-024): its reviewed self_escape reliability weight, else 0.
+
+    Never inferred from disengage, from a dash or blink alone (an engage dash toward the enemy is not an
+    escape) or from a keyword-derived untargetable/stealth effect: each of the 149 mobility and 31
+    untargetable/invulnerable/stealth abilities was reviewed against the definition instead."""
+    t = record.get("self_escape")
+    if t is not None:
+        return RELIABILITY_WEIGHT.get(t.qualifier, 0.75), "self_escape"
+    return 0.0, None
 
 
 def _best(statuses: list[TraitStatus]) -> TraitStatus:
@@ -446,6 +484,8 @@ def champion_ability_summary(records: dict[str, AbilityRecord]) -> ChampionAbili
         engage_status=eng_status,
         peel_tools=round(role("peel"), 3),
         disengage_tools=round(role("disengage"), 3),
+        self_escape_tools=round(role("self_escape"), 3),
+        kill_threat=round(sum(kill_threat_credit(r)[0] for r in records.values()), 3),
         mobility_abilities=sum(any(t.family == "mobility" for t in r.traits) for r in records.values()),
         gap_closers=sum(r.has("gap_closer") for r in records.values()),
         has_shield=any(r.has("shield") for r in records.values()),

@@ -27,7 +27,13 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from wr_damage_lab.draft.abilities import RELIABILITY_WEIGHT, AbilityRecord, load_ability_records
+from wr_damage_lab.draft.abilities import (
+    RELIABILITY_WEIGHT,
+    AbilityRecord,
+    kill_threat_credit,
+    load_ability_records,
+    self_escape_credit,
+)
 from wr_damage_lab.draft.traits import POSITIONS, ChampionDraftTraits, Evidence, default_draft_data_dir
 
 DEFENSIVE_ESCAPES = ("untargetable", "invulnerable", "cc_immune")
@@ -120,11 +126,20 @@ def _names(recs: list[AbilityRecord]) -> str:
     return ", ".join(f"{r.slot.upper() if r.slot != 'passive' else 'Passive'} ({r.name.title()})" for r in recs)
 
 
+def credit_text(recs: dict[str, AbilityRecord], fn) -> str:  # type: ignore[no-untyped-def]
+    """'Q 1 (hard_cc), R 0.75 (engage)': which abilities a per-ability credit came from."""
+    parts = []
+    for r in recs.values():
+        v, why = fn(r)
+        if v:
+            parts.append(f"{r.slot.upper() if r.slot != 'passive' else 'Passive'} {v:g} ({why})")
+    return ", ".join(parts) or "none"
+
+
 class ChampionLaneProfile(BaseModel):
     champion_id: str
-    threat: float = Field(description="reliability-weighted hard CC + engage + 0.5 x gap closers")
-    escape: float = Field(description="reliability-weighted repositioning/disengage, + 0.5 per other mobility or "
-                                      "defensive-escape ability")
+    threat: float = Field(description="sum of per-ability kill-threat credit, each ability counted once (D-024)")
+    escape: float = Field(description="sum of per-ability self-escape credit; disengage alone gives none (D-024)")
     sustain: float
     ranged: bool | None
     has_heal: bool
@@ -132,17 +147,12 @@ class ChampionLaneProfile(BaseModel):
 
 
 def lane_profile(cid: str, t: ChampionDraftTraits, recs: dict[str, AbilityRecord]) -> ChampionLaneProfile:
-    escape = 0.0
-    for r in recs.values():
-        roles = [x for x in r.traits if x.trait in ("reposition", "disengage")]
-        if roles:
-            escape += max(_w(x) for x in roles)
-        elif any(x.family == "mobility" for x in r.traits) or any(r.has(d) for d in DEFENSIVE_ESCAPES):
-            escape += 0.5
+    escape = sum(self_escape_credit(r)[0] for r in recs.values())
+    threat = sum(kill_threat_credit(r)[0] for r in recs.values())
     defensive = sum(any(r.has(d) for d in DEFENSIVE_ESCAPES) for r in recs.values())
     sustain = t.durability_rating + 0.5 * t.has_heal + 0.5 * t.has_shield + 0.25 * min(2, defensive)
     return ChampionLaneProfile(
-        champion_id=cid, threat=round(t.hard_cc_weighted + t.engage_weighted + 0.5 * t.gap_closers, 3),
+        champion_id=cid, threat=round(threat, 3),
         escape=round(escape, 3), sustain=sustain,
         ranged=None if t.range_type not in ("melee", "ranged") else t.range_type == "ranged",
         has_heal=t.has_heal, defensive_escapes=defensive,
@@ -276,7 +286,7 @@ def _counter_rules(c: str, e: str, tc: ChampionDraftTraits, te: ChampionDraftTra
         if lock and pb.escape == 0:
             notes.append(CounterNote(
                 kind="punishes" if sign > 0 else "threatened_by", rule="lockdown_vs_no_escape", contribution=sign * 0.4,
-                text=f"{tb.display_name} has no reviewed repositioning or disengage; {ta.display_name}'s reliable CC "
+                text=f"{tb.display_name} has no reviewed self-escape; {ta.display_name}'s reliable CC "
                      f"({_names(lock)}) lands without a dodge.",
                 evidence=[Evidence.VERIFIED, Evidence.ASSUMED]))
     # C3: untargetability / CC immunity against hard CC (derived defensive effects).
@@ -354,11 +364,13 @@ def evaluate_matchup(candidate: str, enemy: str, position: str, traits: dict[str
         f"shield {tc.has_shield} vs {te.has_shield}; defensive effects {pc.defensive_escapes} vs {pe.defensive_escapes}.",
         [Evidence.OFFICIAL, Evidence.DERIVED])
     add("pressure", _squash(pc.threat - pe.threat, sc["pressure"]), f"threat {pc.threat:g} vs {pe.threat:g}",
-        f"Reliability-weighted hard CC, engage and gap closers: {tc.display_name} {pc.threat:g}, "
-        f"{te.display_name} {pe.threat:g}.", [Evidence.VERIFIED, Evidence.ASSUMED])
+        f"Kill-enabling abilities, each counted once at its best credit (hard CC, engage, or half a gap closer): "
+        f"{tc.display_name} {pc.threat:g} [{credit_text(rc, kill_threat_credit)}]; "
+        f"{te.display_name} {pe.threat:g} [{credit_text(re_, kill_threat_credit)}].", [Evidence.VERIFIED, Evidence.ASSUMED])
     add("safety", _squash(pc.escape - pe.escape, sc["safety"]), f"escape {pc.escape:g} vs {pe.escape:g}",
-        f"Repositioning, disengage, dashes and defensive escapes: {tc.display_name} {pc.escape:g}, "
-        f"{te.display_name} {pe.escape:g}.", [Evidence.VERIFIED, Evidence.ASSUMED, Evidence.DERIVED])
+        f"Self-escape (reviewed; disengage alone does not count): {tc.display_name} {pc.escape:g} "
+        f"[{credit_text(rc, self_escape_credit)}]; {te.display_name} {pe.escape:g} [{credit_text(re_, self_escape_credit)}].",
+        [Evidence.VERIFIED, Evidence.ASSUMED, Evidence.DERIVED])
     notes = _counter_rules(candidate, enemy, tc, te, rc, re_, pc, pe)
     if notes:
         total = sum(n.contribution for n in notes)

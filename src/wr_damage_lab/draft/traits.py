@@ -62,7 +62,8 @@ class ChampionDraftTraits(BaseModel):
     cc_reviewed_slots: int = 0
     reliable_hard_cc: int = Field(0, description="abilities with reliable (point-click / unavoidable) hard CC (assumed grade)")
     skillshot_hard_cc: int = Field(0, description="abilities whose hard CC is a skillshot (assumed grade)")
-    escape_tools: int = Field(0, description="abilities reviewed as repositioning or disengage (assumed role)")
+    escape_tools: float = Field(0.0, description="reliability-weighted reviewed self-escape abilities (assumed role; D-024)")
+    kill_threat: float = Field(0.0, description="kill-enabling credit, each ability counted once (D-024)")
     heavy_healing: bool | None = Field(None, description="Profile Service flag; None = unknown (never counted)")
     heavy_shielding: bool | None = Field(None, description="Profile Service flag; None = unknown (never counted)")
     range_type: str = "unknown"
@@ -129,7 +130,8 @@ def load_draft_traits() -> dict[str, ChampionDraftTraits]:
             reliable_hard_cc=sum(any(x.qualifier == "reliable" for x in r.hard_cc) for r in recs.values()),
             skillshot_hard_cc=sum(bool(r.hard_cc) and all(x.qualifier == "skillshot" for x in r.hard_cc)
                                   for r in recs.values()),
-            escape_tools=sum(r.has("reposition") or r.has("disengage") for r in recs.values()),
+            escape_tools=summ.self_escape_tools,
+            kill_threat=summ.kill_threat,
             heavy_healing=_flag(svc, cid, "heavy_healing"),
             heavy_shielding=_flag(svc, cid, "heavy_shielding"),
             range_type=str(db.champions[cid].range_type.value) if cid in db.champions else "unknown",

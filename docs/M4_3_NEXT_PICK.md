@@ -122,18 +122,18 @@ See D-023:
 
 **Summary of the current run:**
 - 0 failed checks.
-- 4 distinct top picks (Maokai 7).
+- 6 distinct top picks (Galio 4, Nautilus 2; Maokai 0 after D-024, previously 7).
 - 0 ties at the top.
 - Median top-5 overlap when one more enemy pick is revealed: 60%.
 - Median coverage 71%.
 - Median time 3.3 s.
 
-**"Before" column.** This is the M4.1 approach: fill every open position with the full-draft search and read off the pick. It agrees with the new top pick in 5 of 10 scenarios. It also has no pool concept: in `small_pool_unknowns` it picks Yone, who is outside the pool. Where they differ, the cause is the lane counter, blind-pick safety or flexibility, none of which the full-draft search sees.
+**"Before" column.** This is the M4.1 approach: fill every open position with the full-draft search and read off the pick. It agrees with the new top pick in 4 of 10 scenarios (5 of 10 before D-024). It also has no pool concept: in `small_pool_unknowns` it picks Yone, who is outside the pool. Where they differ, the cause is the lane counter, blind-pick safety or flexibility, none of which the full-draft search sees.
 
 ## 8. Known limitations
 
 - Enemy picks still to come are not predicted. There are no pick-rate data and none are invented.
-- Maokai tops 7 of 10 scenarios. This is inherited from the composition rules plus the flexibility bonus for his three official positions. It is reported, not tuned (D34).
+- Galio tops 4 of 10 scenarios after D-024 (Maokai topped 7 before the disengage/self-escape separation). Reported, not tuned.
 - Lane counters are scored only against a confirmed laner. Unknown positions get blind-pick safety, which is a spread over possible opponents, not a matchup.
 - The completion search is a heuristic beam (4 candidates per position, width 10). It is correct for one open position (tested against exhaustive search), but approximate for more.
 - About 10 s on a cold first call (trade simulations), then 1.4–6 s per recommendation.
@@ -207,3 +207,31 @@ Against Thresh, Maokai scores 74.7 vs Nautilus 59.7. The factors:
 - **The rest** follows from the official kit numbers and reliable CC.
 
 This is a legitimate consequence of the current assumptions, and the weights are unchanged. Whether a disengage tool should also count as the user's own escape is a modelling decision for the next milestone (KNOWN_ISSUES D34).
+
+## 11. Capability accounting (D-024)
+
+Two corrections resolve D34:
+
+1. **Disengage vs self-escape.** These are now separate reviewed traits; see DECISIONS D-024 for the definitions and the review of 180 abilities.
+2. **Kill threat.** Each ability counts once, at the best of its CC, engage or half-gap-closer credit.
+
+Composition dimensions keep their CC, engage and gap-closer value. The tables in §10 describe the engine before this change.
+
+| | Before | After |
+|---|---|---|
+| Maokai top picks | 7/10 | 0/10 (rank 2–9 where he led) |
+| Distinct top picks | 4 | 6 |
+| Top-1 mean score | 82.6 | 79.3 |
+| Shortlist 12: misses, worst loss | 1/18, 0.25 | 1/18, 3.61 |
+| Agrees with M4.1 exhaustive full-draft search | 5/10 | 4/10 |
+| Deterministic (two runs, all candidates) | yes | yes |
+
+**Counterfactual attribution:**
+- threat fix alone: Maokai 7/10;
+- escape fix alone: 1/10;
+- both: 0/10.
+
+The old Maokai lead rested on Q and R being counted as his own escape. Under the definitions they are not: both move only the enemy.
+
+The k=12 miss loss of 3.61 (random_2: Galio found only from stage-1 rank 19) is reported. It is not tuned away, and k=24 would remove it at about 2× time.
+

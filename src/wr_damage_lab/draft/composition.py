@@ -222,7 +222,7 @@ def _respond(team: list[ChampionDraftTraits], enemy: CompositionAnalysis | None,
         ("lockdown_vs_mobility", lambda a: a.mobility_abilities, lambda t: t.reliable_hard_cc,
          "abilities with reliable (point-click or unavoidable) hard CC", [Evidence.ASSUMED, Evidence.VERIFIED]),
         ("escape_vs_pick", lambda a: a.skillshot_hard_cc, lambda t: t.escape_tools,
-         "abilities reviewed as repositioning or disengage", [Evidence.ASSUMED, Evidence.VERIFIED]),
+         "reliability-weighted self-escape abilities (reviewed; disengage alone does not count)", [Evidence.ASSUMED, Evidence.VERIFIED]),
     ):
         c = cfg[dim]
         trig = float(c["trigger"])
@@ -234,9 +234,9 @@ def _respond(team: list[ChampionDraftTraits], enemy: CompositionAnalysis | None,
                                    dimension=dim, explanation="Not active.", evidence=ev))
             continue
         own = sum(own_fn(t) for t in team)
-        names = ", ".join(f"{t.display_name} {own_fn(t)}" for t in team if own_fn(t)) or "none"
-        text = f"Enemy {c['enemy_signal']}: {observed_fn(e):g}. Own {own_text}: {own} ({names})."
-        add(dim, _gain(own, float(c["target"]) * scale), f"{own} vs enemy {observed_fn(e):g}", text, ev)
+        names = ", ".join(f"{t.display_name} {own_fn(t):g}" for t in team if own_fn(t)) or "none"
+        text = f"Enemy {c['enemy_signal']}: {observed_fn(e):g}. Own {own_text}: {own:g} ({names})."
+        add(dim, _gain(own, float(c["target"]) * scale), f"{own:g} vs enemy {observed_fn(e):g}", text, ev)
         rules.append(EnemyRule(id=dim, label=c["label"], triggered=True, condition=f"enemy {c['enemy_signal']} >= {trig:g}",
                                observed=f"{observed_fn(e):g}", contribution="scored", dimension=dim, explanation=text,
                                evidence=ev))

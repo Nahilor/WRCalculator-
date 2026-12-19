@@ -6,31 +6,31 @@ States: 18 (10 benchmark scenarios + 8 seeded random partial drafts).
 
 | Shortlist | Misses best pick | Worst score loss | Mean score loss | Median time |
 |---|---|---|---|---|
-| 6 | 2/18 | 0.81 | 0.06 | 0.35 s |
-| 12 | 1/18 | 0.25 | 0.01 | 0.60 s |
-| 24 | 0/18 | 0.00 | 0.00 | 1.11 s |
-| all (reference) | 0/18 | 0 | 0 | 4.86 s |
+| 6 | 1/18 | 3.63 | 0.20 | 0.80 s |
+| 12 | 1/18 | 3.61 | 0.20 | 1.36 s |
+| 24 | 0/18 | 0.00 | 0.00 | 2.50 s |
+| all (reference) | 0/18 | 0 | 0 | 10.66 s |
 
 | State | Best pick (reference) | Its stage-1 rank | Pairs | k=6 | k=12 | k=24 |
 |---|---|---|---|---|---|---|
-| engage_enemy | Maokai support 83.47 | 1 | 29 | same | same | same |
-| dive_enemy | Maokai support 83.25 | 1 | 133 | same | same | same |
-| poke_enemy | Maokai support 88.72 | 1 | 149 | same | same | same |
-| frontline_enemy | Kalista dragon 82.03 | 1 | 23 | same | same | same |
-| mobile_enemy | Maokai baron 83.68 | 4 | 170 | same | same | same |
-| low_cc_allies | Maokai jungle 83.41 | 1 | 85 | same | same | same |
-| balanced_late | Maokai support 86.01 | 1 | 31 | same | same | same |
-| first_pick | Maokai baron 79.18 | 2 | 209 | same | same | same |
-| small_pool_unknowns | Galio mid 74.91 | 3 | 3 | same | same | same |
-| known_mid_laner | Yone mid 81.71 | 1 | 47 | same | same | same |
-| random_0 | Maokai jungle 82.83 | 11 | 130 | Galio (-0.81) | same | same |
-| random_1 | Maokai support 77.91 | 1 | 155 | same | same | same |
-| random_2 | Maokai jungle 77.75 | 18 | 98 | Pantheon (-0.25) | Pantheon (-0.25) | same |
-| random_3 | K'Sante baron 86.33 | 1 | 127 | same | same | same |
-| random_4 | Maokai support 85.37 | 2 | 103 | same | same | same |
-| random_5 | Galio mid 89.66 | 1 | 149 | same | same | same |
+| engage_enemy | Nautilus support 77.50 | 1 | 29 | same | same | same |
+| dive_enemy | K'Sante baron 79.40 | 1 | 133 | same | same | same |
+| poke_enemy | Galio support 83.14 | 2 | 149 | same | same | same |
+| frontline_enemy | Kalista dragon 79.29 | 1 | 23 | same | same | same |
+| mobile_enemy | Riven baron 82.51 | 1 | 170 | same | same | same |
+| low_cc_allies | Galio support 80.18 | 3 | 85 | same | same | same |
+| balanced_late | Galio support 81.21 | 1 | 31 | same | same | same |
+| first_pick | Nautilus baron 75.93 | 1 | 209 | same | same | same |
+| small_pool_unknowns | Galio mid 75.04 | 3 | 3 | same | same | same |
+| known_mid_laner | Yone mid 78.97 | 1 | 47 | same | same | same |
+| random_0 | Galio mid 82.68 | 1 | 130 | same | same | same |
+| random_1 | Galio mid 71.50 | 4 | 155 | same | same | same |
+| random_2 | Galio mid 76.94 | 19 | 98 | Volibear (-3.63) | Xin Zhao (-3.61) | same |
+| random_3 | K'Sante baron 85.94 | 1 | 127 | same | same | same |
+| random_4 | Lissandra mid 81.61 | 3 | 103 | same | same | same |
+| random_5 | Galio mid 89.83 | 1 | 149 | same | same | same |
 | random_6 | Maokai support 97.87 | 1 | 100 | same | same | same |
-| random_7 | Maokai baron 83.13 | 5 | 172 | same | same | same |
+| random_7 | K'Sante baron 84.28 | 1 | 172 | same | same | same |
 
-Stage-1 rank of the reference best pick: median 1, max 18. A miss happens when the completion search or blind-pick safety lifts a champion from below the shortlist cut. The score loss is the reference best score minus the shortlist's best score (0-100 scale).
+Stage-1 rank of the reference best pick: median 1, max 19. A miss happens when the completion search or blind-pick safety lifts a champion from below the shortlist cut. The score loss is the reference best score minus the shortlist's best score (0-100 scale).
 

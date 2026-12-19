@@ -77,12 +77,13 @@
   "aurelion_sol.w": {
    "traits": {
     "reposition": "reliable",
-    "gap_closer": "reliable"
+    "gap_closer": "reliable",
+    "self_escape": "reliable"
    },
    "evidence": [
     "Aurelion Sol flies over terrain in a targeted direction."
    ],
-   "rationale": "Flight over terrain; missed by the keyword rules. No CC."
+   "rationale": "Flight over terrain; missed by the keyword rules. No CC. Self-escape (reliable, M4.3 review): Free-direction self movement the caster can aim away from danger."
   },
   "bard.passive": {
    "traits": {},
@@ -220,12 +221,13 @@
   "ekko.r": {
    "traits": {
     "blink": "conditional",
-    "reposition": "reliable"
+    "reposition": "reliable",
+    "self_escape": "reliable"
    },
    "evidence": [
     "He returns to whenever he was a few seconds ago"
    ],
-   "rationale": "Returns to his position a few seconds earlier; missed by the keyword rules."
+   "rationale": "Returns to his position a few seconds earlier; missed by the keyword rules. Self-escape (reliable, M4.3 review): Free-direction self movement the caster can aim away from danger."
   },
   "evelynn.passive": {
    "traits": {},
@@ -238,12 +240,13 @@
   "evelynn.r": {
    "traits": {
     "blink": "free",
-    "reposition": "reliable"
+    "reposition": "reliable",
+    "self_escape": "reliable"
    },
    "evidence": [
     "Evelynn briefly goes untargetable and decimates the area in front of her before warping backwards a long distance."
    ],
-   "rationale": "Long backward warp; missed by the keyword rules."
+   "rationale": "Long backward warp; missed by the keyword rules. Self-escape (reliable, M4.3 review): Free-direction self movement the caster can aim away from danger."
   },
   "fiddlesticks.w": {
    "traits": {},
@@ -598,8 +601,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "mel.w": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Prevents her from taking damage and grants movement speed."
   },
   "milio.e": {
    "traits": {},
@@ -722,8 +727,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "pantheon.e": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "conditional"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (conditional, M4.3 review): Invulnerable only to damage from the front, standing still."
   },
   "pantheon.passive": {
    "traits": {},
@@ -742,19 +749,22 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "pyke.w": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Camouflage with significant movement speed: breaks pursuit."
   },
   "rakan.e": {
    "traits": {
     "dash": "targeted",
     "reposition": "reliable",
-    "ally_protection": "reliable"
+    "ally_protection": "reliable",
+    "self_escape": "conditional"
    },
    "evidence": [
     "Flies to an allied champion granting them a shield."
    ],
-   "rationale": "Dash to allies only (shield); missed by the keyword rules."
+   "rationale": "Dash to allies only (shield); missed by the keyword rules. Self-escape (conditional, M4.3 review): Moves the caster away only under a condition (terrain, an ally or unit to target, a recast, a channel, or an engage charge that stops on the first enemy)."
   },
   "rakan.q": {
    "traits": {},
@@ -764,12 +774,13 @@
    "traits": {
     "dash": "conditional",
     "gap_closer": "conditional",
-    "reposition": "conditional"
+    "reposition": "conditional",
+    "self_escape": "conditional"
    },
    "evidence": [
     "surges forward to create a long-lasting traversable tunnel"
    ],
-   "rationale": "Burrowed only; reusable tunnel. Missed by the keyword rules."
+   "rationale": "Burrowed only; reusable tunnel. Missed by the keyword rules. Self-escape (conditional, M4.3 review): Moves the caster away only under a condition (terrain, an ally or unit to target, a recast, a channel, or an engage charge that stops on the first enemy)."
   },
   "rek_sai.passive": {
    "traits": {},
@@ -824,8 +835,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "senna.e": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Camouflaged wraith with movement speed: breaks pursuit."
   },
   "senna.passive": {
    "traits": {},
@@ -1058,8 +1071,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "vayne.r": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "conditional"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (conditional, M4.3 review): Invisibility only during Tumble while the ultimate is active."
   },
   "vayne.w": {
    "traits": {},
@@ -1118,12 +1133,16 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "viego.e": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "conditional"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (conditional, M4.3 review): Camouflage and movement speed only inside the Mist placed on terrain."
   },
   "viego.passive": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "conditional"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (conditional, M4.3 review): Untargetable while seizing a dead enemy's body: needs a takedown."
   },
   "viego.q": {
    "traits": {},

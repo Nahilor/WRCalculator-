@@ -19,8 +19,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "akali.w": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Invisible inside her shroud with bonus movement speed: breaks pursuit."
   },
   "akshan.passive": {
    "traits": {},
@@ -35,19 +37,22 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "akshan.w": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "conditional"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (conditional, M4.3 review): Camouflage only; does not stop reveal near enemies."
   },
   "aurora.e": {
    "traits": {
     "dash": "free",
     "reposition": "reliable",
-    "disengage": "reliable"
+    "disengage": "reliable",
+    "self_escape": "reliable"
    },
    "evidence": [
     "before Aurora hops backward to safety"
    ],
-   "rationale": "Backward hop after the blast; missed by the keyword rules."
+   "rationale": "Backward hop after the blast; missed by the keyword rules. Self-escape (reliable, M4.3 review): Free-direction self movement the caster can aim away from danger."
   },
   "aurora.passive": {
    "traits": {},
@@ -128,12 +133,16 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "gwen.w": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "conditional"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (conditional, M4.3 review): Untargetable only to enemies outside the mist."
   },
   "kaisa.e": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "conditional"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (conditional, M4.3 review): Movement speed always; invisibility only once evolved."
   },
   "kaisa.q": {
    "traits": {},
@@ -184,8 +193,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "khazix.r": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Becomes invisible with movement speed: breaks pursuit."
   },
   "khazix.w": {
    "traits": {},
@@ -364,12 +375,13 @@
     "knockback": "skillshot",
     "dash": "free",
     "gap_closer": "reliable",
-    "engage": "skillshot"
+    "engage": "skillshot",
+    "self_escape": "conditional"
    },
    "evidence": [
     "Shyvana transforms into a dragon and takes flight to a target location. Enemies along her path take damage and are knocked toward her target location."
    ],
-   "rationale": "Flight to a location that displaces enemies along the path; missed by the keyword rules."
+   "rationale": "Flight to a location that displaces enemies along the path; missed by the keyword rules. Self-escape (conditional, M4.3 review): Moves the caster away only under a condition (terrain, an ally or unit to target, a recast, a channel, or an engage charge that stops on the first enemy)."
   },
   "shyvana.w": {
    "traits": {},
@@ -397,12 +409,13 @@
   },
   "smolder.e": {
    "traits": {
-    "reposition": "reliable"
+    "reposition": "reliable",
+    "self_escape": "reliable"
    },
    "evidence": [
     "Smolder takes flight ignoring terrain"
    ],
-   "rationale": "Flight over terrain; repositioning rather than a dash. No CC."
+   "rationale": "Flight over terrain; repositioning rather than a dash. No CC. Self-escape (reliable, M4.3 review): Free-direction self movement the caster can aim away from danger."
   },
   "smolder.passive": {
    "traits": {},
@@ -425,8 +438,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "talon.r": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Becomes invisible with movement speed: breaks pursuit."
   },
   "talon.w": {
    "traits": {},
@@ -465,8 +480,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "twitch.q": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Camouflage with movement speed: breaks pursuit."
   },
   "twitch.r": {
    "traits": {},
@@ -489,8 +506,10 @@
    "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
   },
   "vladimir.w": {
-   "traits": {},
-   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+   "traits": {
+    "self_escape": "reliable"
+   },
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described. Self-escape (reliable, M4.3 review): Untargetable for 2 seconds in his pool: avoids danger."
   },
   "yunara.passive": {
    "traits": {},

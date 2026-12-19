@@ -39,7 +39,7 @@ Families that are not reviewed keep their keyword-derived traits, labelled `deri
 | Status | Traits |
 |---|---|
 | verified | 330 |
-| assumed | 360 |
+| assumed | 469 |
 | derived | 514 |
 | unknown | 0 |
 
@@ -49,7 +49,7 @@ Families that are not reviewed keep their keyword-derived traits, labelled `deri
 | soft_cc | 0 | 0 | 178 |
 | mobility | 129 | 0 | 0 |
 | defense | 0 | 0 | 336 |
-| role | 0 | 360 | 0 |
+| role | 0 | 469 | 0 |
 
 `assumed` = role judgements (engage, peel, disengage, gap closer, ...); every reliability qualifier (reliable / skillshot / conditional) is also an assumed grading.
 
@@ -370,4 +370,4 @@ CC = abilities with hard crowd control (weighted by reliability: reliable 1, ski
 | zoe | 1 (0.75) | verified | 0 | 0 | 0 | 1 | 5/5 | 1 |
 | zyra | 2 (1.5) | verified | 0 | 1.5 | 0 | 0 | 5/5 | 1 |
 
-Trait vocabulary: stun, root, knockup, knockback, pull, suppression, charm, fear, taunt, silence, sleep, polymorph, slow, ground, blind, dash, blink, shield, heal, damage_reduction, untargetable, invulnerable, cc_immune, cleanse, stealth, speed_boost, engage, gap_closer, reposition, long_range_initiation, area_initiation, peel, disengage, ally_protection.
+Trait vocabulary: stun, root, knockup, knockback, pull, suppression, charm, fear, taunt, silence, sleep, polymorph, slow, ground, blind, dash, blink, shield, heal, damage_reduction, untargetable, invulnerable, cc_immune, cleanse, stealth, speed_boost, engage, gap_closer, reposition, long_range_initiation, area_initiation, peel, disengage, self_escape, ally_protection.

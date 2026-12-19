@@ -94,6 +94,7 @@ def build() -> str:
     conf: Counter[str] = Counter()
     checks_failed: list[str] = []
     rows = []
+    agree = 0
     details = []
     for sc in SCENARIOS:
         st = _state(sc)
@@ -124,7 +125,9 @@ def build() -> str:
         expl = all(len(c.explanation) >= 8 and all(c.explanation.values()) for c in top)
         if not expl:
             checks_failed.append(f"{sc['id']}: explanation section empty")
-        rows.append((sc, r, secs, changed, distinct, ok_avail))
+        before = _before(sc, traits)
+        agree += before.startswith(f"{name(top[0].champion)} (")
+        rows.append((sc, r, secs, changed, distinct, ok_avail, before))
         details.append((sc, r))
     w("# Best next pick: scenario benchmark (generated)")
     w("")
@@ -140,18 +143,20 @@ def build() -> str:
     w(f"- Stability when one more enemy pick is revealed: median top-5 overlap {statistics.median(stabilities):.0%} "
       f"(min {min(stabilities):.0%}, max {max(stabilities):.0%})")
     w(f"- Coverage of the top 5: median {statistics.median(coverages):.0%}; confidence {dict(conf)}")
+    w(f"- Top pick equals the M4.1 exhaustive full-draft search's pick at the same position: {agree} of {len(SCENARIOS)} "
+      "(that search fills every open position and ignores draft order, so disagreement is expected)")
     w(f"- Time per recommendation: median {statistics.median(seconds):.2f} s, max {max(seconds):.2f} s")
     w("")
     w("## Scenarios")
     w("")
     w("| Scenario | Phase | Top 3 (score, team / lane / strategic) | Confidence, coverage | After one more enemy pick | Lane vs team distinct | Before (M4.1 full-draft search) |")
     w("|---|---|---|---|---|---|---|")
-    for sc, r, secs, changed, distinct, _ in rows:
+    for sc, r, secs, changed, distinct, _, before in rows:
         top3 = "; ".join(
             f"{name(c.champion)} {c.position} {c.score:.1f} ({_f(c.perspective('team').score)} / {_f(c.perspective('lane').score)} / "
             f"{_f(c.perspective('strategic').score)})" for c in r.candidates[:3])
         c0 = r.candidates[0]
-        w(f"| {sc['id']}: {sc['what']} | {r.phase} | {top3} | {c0.confidence.level}, {c0.coverage.coverage:.0%} | {changed} | {distinct} | {_before(sc, traits)} |")
+        w(f"| {sc['id']}: {sc['what']} | {r.phase} | {top3} | {c0.confidence.level}, {c0.coverage.coverage:.0%} | {changed} | {distinct} | {before} |")
     w("")
     w("## Top recommendation per scenario: why")
     w("")
@@ -174,8 +179,11 @@ def build() -> str:
     w("- Stability is measured against one added enemy pick per scenario; a low overlap is expected when the new pick "
       "reveals the laner or triggers a response rule.")
     w("- The weights were not tuned on these scenarios.")
-    w("- Maokai tops most scenarios. This is inherited from the composition rules (durability, utility, reliable CC and "
-      "three official positions; he also led 38/40 full-draft runs in M4.2) and is reported, not tuned away.")
+    lead, n = tops.most_common(1)[0]
+    if n > len(SCENARIOS) // 2:
+        w(f"- {name(lead)} tops {n} of {len(SCENARIOS)} scenarios. Reported, not tuned away.")
+    w("- D-024 (disengage is not self-escape; kill threat counts each ability once) moved Maokai from 7 of 10 top "
+      "picks to the counts above; see DECISIONS.md D-024 for the attribution. No weight was changed.")
     return "\n".join(lines) + "\n"
 
 
