@@ -413,10 +413,13 @@ def optimization_results_dataframe(opt_result: OptimizationResult) -> pd.DataFra
             "Rank": rec.rank,
             "Keystone": rec.keystone_name or "-",
             "Items": ", ".join(rec.item_names),
+            "Enchantment": rec.enchantment_name or "-",
+            "Minor Runes": ", ".join(rec.minor_rune_names) if rec.minor_rune_names else "-",
             "Cost (g)": rec.total_gold_cost,
-            "Score": round(rec.score, 1),
+            "Score": round(rec.score, 2),
             "Total Dmg": round(rec.simulation.totals.total, 1),
             "DPS": round(rec.simulation.dps, 1),
+            "Avg EHP": round(rec.average_ehp, 1),
             "Phys EHP": round(rec.physical_ehp, 0),
             "Mag EHP": round(rec.magical_ehp, 0),
         }
@@ -661,12 +664,21 @@ def run_ui_explain_item(
 
 
 def pareto_dataframe(opt_result: OptimizationResult) -> pd.DataFrame:
-    """Convert Pareto points into a DataFrame for Damage vs. Survivability scatter chart."""
+    """Convert Pareto points into a DataFrame for Damage vs. Survivability chart and CSV export."""
     rows = [
         {
+            "Build ID": pt.build_id or f"ks={pt.keystone_name or 'none'}|items={','.join(sorted(pt.item_ids))}",
             "Build": pt.label,
-            "Average EHP": pt.average_ehp,
+            "Keystone": pt.keystone_name or "-",
+            "Items": ", ".join(pt.item_names) if pt.item_names else ", ".join(pt.item_ids),
+            "Enchantment": pt.enchantment_name or "-",
+            "Minor Runes": ", ".join(pt.minor_rune_names) if pt.minor_rune_names else "-",
+            "Score": round(pt.score, 2),
+            "DPS": round(pt.dps, 2),
             "Total Damage": pt.total_damage,
+            "Average EHP": pt.average_ehp,
+            "Phys EHP": pt.physical_ehp,
+            "Mag EHP": pt.magical_ehp,
             "Gold": pt.total_gold_cost,
             "Pareto Frontier": pt.is_frontier,
         }

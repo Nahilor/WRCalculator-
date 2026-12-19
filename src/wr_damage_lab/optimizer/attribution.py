@@ -66,6 +66,7 @@ def analyze_build_attribution(
     Crit Chance, Rabadon's Deathcap + AP, or Blade of the Ruined King + Attack Speed) and
     negative when items overlap redundantly or overcap caps.
     """
+    from wr_damage_lab.optimizer.pareto import ScoringReference
     from wr_damage_lab.optimizer.yone_optimizer import _evaluate_loadout
 
     items = list(loadout)
@@ -82,6 +83,28 @@ def analyze_build_attribution(
         resolved_ranks = YoneSkillRanks()
     ks = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
 
+    base_attr_rec = _evaluate_loadout(
+        [],
+        champion=champion,
+        kit=kit,
+        steps=steps,
+        level=level,
+        runes=runes,
+        ranks=resolved_ranks,
+        target=tgt,
+        sim_options=opts,
+        config=cfg,
+        keystone=ks,
+        collect_events=False,
+    )
+    attr_ref = ScoringReference(
+        base_total_damage=max(200.0, base_attr_rec.simulation.totals.total),
+        base_dps=max(40.0, base_attr_rec.simulation.dps),
+        base_gold_efficiency=250.0,
+        base_ehp=max(1200.0, base_attr_rec.threat_ehp or base_attr_rec.average_ehp),
+        base_support_utility=max(320.0, base_attr_rec.support_utility_score),
+    )
+
     def _eval(trial_items: Sequence[ItemDefinition], *, events: bool = False) -> BuildRecommendation:
         return _evaluate_loadout(
             _strip_orphan_enchantments(trial_items),
@@ -96,6 +119,7 @@ def analyze_build_attribution(
             config=cfg,
             keystone=ks,
             collect_events=events,
+            score_ref=attr_ref,
         )
 
     full_rec = _eval(items, events=True)
@@ -215,6 +239,7 @@ def explain_item_choice(
     4. Head-to-head single-slot replacement against EVERY legal candidate in the same slot category
        (and rejection reasons for blocked exclusive-group / constraint / budget items).
     """
+    from wr_damage_lab.optimizer.pareto import ScoringReference
     from wr_damage_lab.optimizer.yone_optimizer import (
         _evaluate_loadout,
         _passes_final_constraints,
@@ -240,6 +265,28 @@ def explain_item_choice(
         resolved_ranks = YoneSkillRanks()
     ks = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
 
+    base_attr_rec = _evaluate_loadout(
+        [],
+        champion=champion,
+        kit=kit,
+        steps=steps,
+        level=level,
+        runes=runes,
+        ranks=resolved_ranks,
+        target=tgt,
+        sim_options=opts,
+        config=cfg,
+        keystone=ks,
+        collect_events=False,
+    )
+    attr_ref = ScoringReference(
+        base_total_damage=max(200.0, base_attr_rec.simulation.totals.total),
+        base_dps=max(40.0, base_attr_rec.simulation.dps),
+        base_gold_efficiency=250.0,
+        base_ehp=max(1200.0, base_attr_rec.threat_ehp or base_attr_rec.average_ehp),
+        base_support_utility=max(320.0, base_attr_rec.support_utility_score),
+    )
+
     def _eval(trial_items: Sequence[ItemDefinition], *, events: bool = False) -> BuildRecommendation:
         return _evaluate_loadout(
             _strip_orphan_enchantments(trial_items),
@@ -254,6 +301,7 @@ def explain_item_choice(
             config=cfg,
             keystone=ks,
             collect_events=events,
+            score_ref=attr_ref,
         )
 
     full_rec = _eval(items, events=True)

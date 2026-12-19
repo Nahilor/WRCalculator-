@@ -2144,7 +2144,10 @@ def _render_optimizer_tab(
             with res_tab2:
                 p_df = pareto_dataframe(opt_result)
                 if not p_df.empty:
-                    st.caption("Gold diamonds = True non-dominated Pareto frontier builds (no other build beats them on BOTH Damage and Average EHP).")
+                    st.caption(
+                        "Gold diamonds = True non-dominated Pareto frontier builds (no other build beats them on BOTH Damage and Average EHP). "
+                        "Weighted ranking remains controlled strictly by your Goal & weights; exported table includes full build identity, runes, enchantment, Score, and DPS."
+                    )
                     st.plotly_chart(pareto_frontier_figure(p_df), use_container_width=True)
                     st.dataframe(p_df, hide_index=True, use_container_width=True)
 

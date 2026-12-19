@@ -60,7 +60,15 @@ from wr_damage_lab.optimizer.models import (
     ProgressionStep,
     WeightedTarget,
 )
-from wr_damage_lab.optimizer.pareto import compute_pareto_frontier_points
+from wr_damage_lab.optimizer.pareto import (
+    ScoringReference,
+    compute_pareto_frontier_points,
+    format_full_build_label,
+    objective_metric_weights,
+    recommendation_build_id,
+    rescore_recommendations_normalized,
+    score_candidate_with_reference,
+)
 from wr_damage_lab.optimizer.team_comp import (
     ANTI_HEAL_ITEMS,
     ANTI_SHIELD_ITEMS,
@@ -197,6 +205,7 @@ def _optimize_minor_rune_page_for_build(
     keystone: RuneDefinition | None,
     baseline_minor: Sequence[RuneDefinition],
     rune_catalog: Sequence[RuneDefinition],
+    score_ref: ScoringReference | None = None,
 ) -> tuple[list[RuneDefinition], int]:
     """Systematically discover the optimal legal 3+1 minor rune page for a build via simulation.
 
@@ -228,6 +237,7 @@ def _optimize_minor_rune_page_for_build(
             config=cfg,
             keystone=keystone,
             collect_events=False,
+            score_ref=score_ref,
         )
         solo_scores[r.id] = rec.score
 
@@ -342,6 +352,7 @@ def _optimize_minor_rune_page_for_build(
                         config=cfg,
                         keystone=keystone,
                         collect_events=False,
+                        score_ref=score_ref,
                     )
                     if rec.score > best_score:
                         best_score = rec.score
@@ -756,6 +767,7 @@ def _evaluate_loadout(
     config: OptimizerConfig,
     keystone: RuneDefinition | None = None,
     collect_events: bool = False,
+    score_ref: ScoringReference | None = None,
 ) -> BuildRecommendation:
     item_ids = {item.id for item in loadout}
     rune_ids = {r.id for r in runes}
@@ -981,13 +993,24 @@ def _evaluate_loadout(
     if has_enemy_sustain_or_shield and len(loadout) >= 1:
         goal_bonus += 0.55 * net_hp_removed + (220.0 if sim.target_killed else 0.0)
 
+    pct_apen_val = combine_multiplicative_percentages(agg.pct_armor_pen)
+    pct_mpen_val = combine_multiplicative_percentages(agg.pct_magic_pen)
+    sustain_metric = sim.healing_done + sim.shielding_done + agg.lifesteal * 2600.0 + agg.omnivamp * 3000.0
+    pen_metric = (agg.flat_armor_pen + agg.flat_magic_pen) / 50.0 + max(pct_apen_val, pct_mpen_val)
     counter_bonus = enemy_counter_bonus_score(item_ids, config) if len(loadout) >= 2 else 0.0
-    final_score = base_score + goal_bonus + config.survivability_weight * threat_ehp + counter_bonus
+
+    # Only add raw survivability directly when NOT using normalized multi-objective weighting.
+    multi_weights = objective_metric_weights(config)
+    final_score = (
+        base_score + goal_bonus + counter_bonus
+        if multi_weights is not None
+        else base_score + goal_bonus + config.survivability_weight * threat_ehp + counter_bonus
+    )
     resolved_keystone = keystone or next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
     minor_runes_used = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
     enchant_item = next((i for i in loadout if i.is_enchantment), None)
 
-    return BuildRecommendation(
+    rec = BuildRecommendation(
         rank=0,
         item_ids=[item.id for item in loadout],
         item_names=[item.name for item in loadout],
@@ -1005,15 +1028,31 @@ def _evaluate_loadout(
         total_attack_speed=agg.total_attack_speed,
         ability_haste=agg.ability_haste,
         flat_magic_pen=agg.flat_magic_pen,
-        pct_magic_pen=combine_multiplicative_percentages(agg.pct_magic_pen),
+        pct_magic_pen=pct_mpen_val,
         q_cooldown=q_cd,
         physical_ehp=phys_ehp,
         magical_ehp=mag_ehp,
         average_ehp=avg_ehp,
+        threat_ehp=threat_ehp,
+        sustain_score=round(sustain_metric, 3),
+        penetration_score=round(pen_metric, 4),
+        counter_bonus=round(counter_bonus, 3),
         support_utility_score=round(support_util, 1),
         duel_win_margin_seconds=duel_margin,
         simulation=sim,
     )
+    if multi_weights is not None:
+        eff_ref = score_ref or ScoringReference(
+            base_total_damage=max(300.0, sim.totals.total * 0.40),
+            base_dps=max(60.0, sim.dps * 0.40),
+            base_gold_efficiency=250.0,
+            base_ehp=max(2000.0, (champion.base_stats.level_1.health + (level - 1) * 120.0) * 1.6),
+            base_support_utility=max(320.0, support_util * 0.6),
+        )
+        ref_score = score_candidate_with_reference(rec, config, eff_ref)
+        if ref_score is not None:
+            return rec.model_copy(update={"score": ref_score})
+    return rec
 
 
 def _passes_final_constraints(
@@ -1048,6 +1087,7 @@ def _select_synergy_beam(
     beam_width: int,
     assume_stacked: bool,
     champ_ctx: ChampionOptimizationContext | None = None,
+    has_ehp_tradeoff: bool = False,
 ) -> list[list[ItemDefinition]]:
     """Keep diverse champion-sensitivity-aligned builds and top Overall simulated seeds."""
     selected: list[BuildRecommendation] = []
@@ -1066,6 +1106,11 @@ def _select_synergy_beam(
         if len(selected) >= overall_quota:
             break
         _try_add(rec)
+
+    if has_ehp_tradeoff and candidates and beam_width >= 3:
+        # Preserve extreme high-DPS/damage and high-EHP anchors so trade-off frontiers remain explored.
+        _try_add(max(candidates, key=lambda r: (r.simulation.dps, r.simulation.totals.total)))
+        _try_add(max(candidates, key=lambda r: r.average_ehp))
 
     if champ_ctx is not None:
         active_axes = [ax for ax, sens in champ_ctx.top_axes if sens >= 0.12][:3]
@@ -1119,6 +1164,7 @@ def _shortlist_beam_pools(
     max_core: int = 20,
     max_boots: int = 3,
     champ_ctx: ChampionOptimizationContext | None = None,
+    score_ref: ScoringReference | None = None,
 ) -> tuple[list[ItemDefinition], list[ItemDefinition], int, ChampionOptimizationContext]:
     """Pre-rank large item pools via solo combat sims + champion-mechanistic synergy potential."""
     evals = 0
@@ -1139,6 +1185,7 @@ def _shortlist_beam_pools(
                 config=cfg,
                 keystone=keystone,
                 collect_events=False,
+                score_ref=score_ref,
             )
             t = rec.simulation.totals
             return rec.score, t.physical, t.magical, t.true
@@ -1156,11 +1203,13 @@ def _shortlist_beam_pools(
     eligible_core = [
         i for i in core_pool if not (i.exclusive_group and i.exclusive_group in fixed_groups)
     ]
+    weights = objective_metric_weights(cfg)
+    has_ehp_tradeoff = weights is not None and ("threat_ehp" in weights or "capped_ehp" in weights)
 
     if has_fixed_boots or not cfg.include_boots:
         short_boots: list[ItemDefinition] = []
     elif len(boots_pool) > max_boots:
-        boot_recs: list[tuple[float, ItemDefinition]] = []
+        boot_recs: list[tuple[float, float, float, ItemDefinition]] = []
         for b in boots_pool:
             evals += 1
             rec = _evaluate_loadout(
@@ -1176,17 +1225,25 @@ def _shortlist_beam_pools(
                 config=cfg,
                 keystone=keystone,
                 collect_events=False,
+                score_ref=score_ref,
             )
-            boot_recs.append((rec.score, b))
+            boot_recs.append((rec.score, rec.simulation.dps, rec.average_ehp, b))
         boot_recs.sort(key=lambda pair: pair[0], reverse=True)
-        short_boots = [b for _, b in boot_recs[:max_boots]]
+        short_boots = [b for _, _, _, b in boot_recs[:max_boots]]
+        if has_ehp_tradeoff and max_boots >= 2:
+            # Ensure both top DPS boots and top EHP boots remain represented when blending weights.
+            best_dps_boot = max(boot_recs, key=lambda pair: pair[1])[3]
+            best_ehp_boot = max(boot_recs, key=lambda pair: pair[2])[3]
+            for extra_b in (best_dps_boot, best_ehp_boot):
+                if extra_b not in short_boots:
+                    short_boots[-1] = extra_b
     else:
         short_boots = list(boots_pool)
 
     if len(eligible_core) <= max_core:
         return short_boots, eligible_core, evals, champ_ctx
 
-    core_recs: list[tuple[float, ItemDefinition]] = []
+    core_recs: list[tuple[float, BuildRecommendation, ItemDefinition]] = []
     for item in eligible_core:
         evals += 1
         rec = _evaluate_loadout(
@@ -1202,33 +1259,44 @@ def _shortlist_beam_pools(
             config=cfg,
             keystone=keystone,
             collect_events=False,
+            score_ref=score_ref,
         )
-        core_recs.append((rec.score, item))
+        core_recs.append((rec.score, rec, item))
     core_recs.sort(key=lambda pair: pair[0], reverse=True)
 
     selected: list[ItemDefinition] = []
     seen: set[str] = set()
     direct_quota = min(12, max(4, max_core // 2))
-    for _, item in core_recs[:direct_quota]:
+    for _, _, item in core_recs[:direct_quota]:
         seen.add(item.id)
         selected.append(item)
+
+    if has_ehp_tradeoff:
+        by_dps = sorted(core_recs, key=lambda p: (p[1].simulation.dps, p[1].simulation.totals.total), reverse=True)
+        by_ehp = sorted(core_recs, key=lambda p: p[1].average_ehp, reverse=True)
+        for _, _, item in by_dps[:3] + by_ehp[:2]:
+            if len(selected) >= max_core:
+                break
+            if item.id not in seen:
+                seen.add(item.id)
+                selected.append(item)
 
     # 2-item synergy lookahead: test top mechanistic multiplier candidates paired with the #1 anchor
     # item so items needing a companion (Deathcap, IE, Twinguard, Muramana, Navori) aren't pruned early.
     pair_gains: dict[str, float] = {}
     if core_recs:
-        anchor = core_recs[0][1]
+        anchor = core_recs[0][2]
         synergy_cands = sorted(
             core_recs,
             key=lambda pair: (
                 score_item_mechanistic_potential(
-                    pair[1], champ_ctx, assume_stacked=sim_options.assume_stacked_items
+                    pair[2], champ_ctx, assume_stacked=sim_options.assume_stacked_items
                 ),
                 pair[0],
             ),
             reverse=True,
         )
-        for solo_sc, cand in synergy_cands[:8]:
+        for solo_sc, _, cand in synergy_cands[:8]:
             if cand.id == anchor.id:
                 continue
             if anchor.exclusive_group and cand.exclusive_group == anchor.exclusive_group:
@@ -1247,6 +1315,7 @@ def _shortlist_beam_pools(
                 config=cfg,
                 keystone=keystone,
                 collect_events=False,
+                score_ref=score_ref,
             )
             pair_gains[cand.id] = max(solo_sc, pair_rec.score - core_recs[0][0])
 
@@ -1254,22 +1323,22 @@ def _shortlist_beam_pools(
     synergy_ranked = sorted(
         core_recs,
         key=lambda pair: (
-            pair_gains.get(pair[1].id, -1e18),
+            pair_gains.get(pair[2].id, -1e18),
             score_item_mechanistic_potential(
-                pair[1], champ_ctx, assume_stacked=sim_options.assume_stacked_items
+                pair[2], champ_ctx, assume_stacked=sim_options.assume_stacked_items
             ),
             pair[0],
         ),
         reverse=True,
     )
-    for _, item in synergy_ranked:
+    for _, _, item in synergy_ranked:
         if len(selected) >= max_core:
             break
         if item.id not in seen:
             seen.add(item.id)
             selected.append(item)
 
-    for _, item in core_recs:
+    for _, _, item in core_recs:
         if len(selected) >= max_core:
             break
         if item.id not in seen:
@@ -1327,6 +1396,7 @@ def _optimize_single_rune_page(
     progress_callback: Callable[[int, int, str], None] | None = None,
     cancel_check: Callable[[], bool] | None = None,
     champ_ctx: ChampionOptimizationContext | None = None,
+    score_ref: ScoringReference | None = None,
 ) -> tuple[list[BuildRecommendation], int, str | None, bool]:
     catalog_map = {item.id: item for item in item_catalog}
     for fixed_id in cfg.fixed_item_ids:
@@ -1356,6 +1426,8 @@ def _optimize_single_rune_page(
     search_cfg = _search_proxy_config(cfg) if cfg.beam_width is not None else cfg
     use_proxy = search_cfg is not cfg
     keystone = next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
+    eff_weights = objective_metric_weights(cfg)
+    has_ehp_tradeoff = eff_weights is not None and ("threat_ehp" in eff_weights or "capped_ehp" in eff_weights)
     crit_mult = (
         kit.passive.crit_chance_multiplier
         if is_yone_kit(kit)
@@ -1384,6 +1456,7 @@ def _optimize_single_rune_page(
             config=eff_cfg,
             keystone=keystone,
             collect_events=False,
+            score_ref=score_ref,
         )
         if eff_cfg is search_cfg:
             eval_cache[ckey] = rec
@@ -1434,6 +1507,7 @@ def _optimize_single_rune_page(
                 max_core=fit_core,
                 max_boots=fit_boots,
                 champ_ctx=champ_ctx,
+                score_ref=score_ref,
             )
             evaluated += sl_evals
             narrowed_msg = (
@@ -1499,6 +1573,7 @@ def _optimize_single_rune_page(
         max_core=cfg.beam_shortlist_core,
         max_boots=cfg.beam_shortlist_boots,
         champ_ctx=champ_ctx,
+        score_ref=score_ref,
     )
     evaluated += shortlist_evals
 
@@ -1562,6 +1637,7 @@ def _optimize_single_rune_page(
             cfg.beam_width,
             sim_options.assume_stacked_items,
             champ_ctx=champ_ctx,
+            has_ehp_tradeoff=has_ehp_tradeoff,
         )
         if next_candidates and (stage == remaining_core - 1 or was_cancelled):
             final_stage_recs = next_candidates
@@ -1737,6 +1813,30 @@ def optimize_champion_build(
     probe_ks = next((r for r in probe_runes if r.slot == RuneSlot.KEYSTONE), None)
     probe_evals = 0
 
+    baseline_rec = _evaluate_loadout(
+        probe_fixed,
+        champion=champion,
+        kit=kit,
+        steps=steps,
+        level=level,
+        runes=probe_runes,
+        ranks=skill_ranks,
+        target=target_profile,
+        sim_options=opts,
+        config=probe_cfg,
+        keystone=probe_ks,
+        collect_events=False,
+    )
+    total_evaluated += 1
+    b_gold = max(1, baseline_rec.total_gold_cost)
+    score_ref = ScoringReference(
+        base_total_damage=max(200.0, baseline_rec.simulation.totals.total),
+        base_dps=max(40.0, baseline_rec.simulation.dps),
+        base_gold_efficiency=max(50.0, (baseline_rec.simulation.totals.total / b_gold) * 1000.0),
+        base_ehp=max(1200.0, baseline_rec.threat_ehp or baseline_rec.average_ehp),
+        base_support_utility=max(320.0, baseline_rec.support_utility_score),
+    )
+
     def _top_probe_fn(probe_items: Sequence[ItemDefinition]) -> tuple[float, float, float, float]:
         nonlocal probe_evals
         probe_evals += 1
@@ -1753,6 +1853,7 @@ def optimize_champion_build(
             config=probe_cfg,
             keystone=probe_ks,
             collect_events=False,
+            score_ref=score_ref,
         )
         t = rec.simulation.totals
         return rec.score, t.physical, t.magical, t.true
@@ -1858,6 +1959,7 @@ def optimize_champion_build(
                         config=probe_cfg,
                         keystone=ks_cand,
                         collect_events=False,
+                        score_ref=score_ref,
                     )
                     if probe.score > best_ks_score:
                         best_ks_score = probe.score
@@ -1901,6 +2003,7 @@ def optimize_champion_build(
             progress_callback=_page_progress if progress_callback is not None else None,
             cancel_check=cancel_check,
             champ_ctx=champ_ctx,
+            score_ref=score_ref,
         )
         all_recs.extend(recs)
         total_evaluated += count
@@ -1910,7 +2013,15 @@ def optimize_champion_build(
             was_cancelled = True
             break
 
-    all_recs.sort(key=lambda r: r.score, reverse=True)
+    # Deduplicate raw candidates and re-score with exact cohort min-max normalization
+    # before selecting top contenders for hydration, ensuring zero scale bias.
+    dedup_by_id: dict[str, BuildRecommendation] = {}
+    for rec in all_recs:
+        bid = recommendation_build_id(rec)
+        prev = dedup_by_id.get(bid)
+        if prev is None or rec.score > prev.score:
+            dedup_by_id[bid] = rec
+    all_recs, _ = rescore_recommendations_normalized(list(dedup_by_id.values()), cfg)
 
     # Hydrate full DamageEvent timelines only for the top_k winners (and optimize minor runes if enabled)
     catalog_map = {item.id: item for item in item_catalog}
@@ -1939,6 +2050,7 @@ def optimize_champion_build(
                 keystone=ks_obj,
                 baseline_minor=minor_base,
                 rune_catalog=rune_catalog,
+                score_ref=score_ref,
             )
             total_evaluated += minor_evals
             best_minor_by_build[build_key] = opt_minor
@@ -1954,8 +2066,9 @@ def optimize_champion_build(
             objective=cfg.objective,
         )
 
-    top_recs: list[BuildRecommendation] = []
-    for idx, rec in enumerate(all_recs[: max(cfg.top_k, 5) if cfg.optimize_minor_runes and rune_catalog else cfg.top_k], start=1):
+    hydrated_map: dict[str, BuildRecommendation] = {}
+    hydrate_limit = max(cfg.top_k, 5) if (cfg.optimize_minor_runes and rune_catalog) else cfg.top_k
+    for idx, rec in enumerate(all_recs[:hydrate_limit], start=1):
         winner_items = [catalog_map[iid] for iid in rec.item_ids]
         ks_obj = ks_map.get(rec.keystone_id) if rec.keystone_id else None
         build_key = (rec.keystone_id, tuple(sorted(rec.item_ids)))
@@ -1975,6 +2088,7 @@ def optimize_champion_build(
             config=cfg,
             keystone=ks_obj,
             collect_events=True,
+            score_ref=score_ref,
         )
         hydrated = base_hydrated
         # Co-simulate boot enchantments when boots are equipped and affordable under max_gold
@@ -2003,6 +2117,7 @@ def optimize_champion_build(
                     config=cfg,
                     keystone=ks_obj,
                     collect_events=False,
+                    score_ref=score_ref,
                 )
                 if _passes_final_constraints(trial_ench, cfg) and trial_ench.score > (
                     best_ench_rec.score if best_ench_rec is not None else base_hydrated.score + 1e-6
@@ -2023,6 +2138,7 @@ def optimize_champion_build(
                     config=cfg,
                     keystone=ks_obj,
                     collect_events=True,
+                    score_ref=score_ref,
                 )
 
         update_fields: dict[str, object] = {
@@ -2037,31 +2153,81 @@ def optimize_champion_build(
         elif not has_boots:
             update_fields["enchantment_id"] = None
             update_fields["enchantment_name"] = None
-        top_recs.append(hydrated.model_copy(update=update_fields))
-    top_recs.sort(key=lambda r: r.score, reverse=True)
-    top_recs = [r.model_copy(update={"rank": i}) for i, r in enumerate(top_recs[: cfg.top_k], start=1)]
+        hydrated_rec = hydrated.model_copy(update=update_fields)
+        hydrated_map[recommendation_build_id(hydrated_rec)] = hydrated_rec
 
-    # Sample up to 60 top diverse builds for Damage vs. Survivability Pareto visualization
-    # and mark non-dominated builds via true Pareto dominance.
-    raw_pareto = [
-        ParetoPoint(
-            label=f"{rec.keystone_name + ' | ' if rec.keystone_name else ''}" + " + ".join(rec.item_names[:3]),
-            item_ids=rec.item_ids,
+    # Re-score the combined candidate pool (hydrated winners + evaluated candidates) under
+    # identical final cohort bounds so recommendations and Pareto export match 1-to-1.
+    unified_map: dict[str, BuildRecommendation] = {
+        recommendation_build_id(r): r for r in all_recs
+    }
+    for bid, hrec in hydrated_map.items():
+        unified_map[bid] = hrec
+    unified_scored, _ = rescore_recommendations_normalized(list(unified_map.values()), cfg)
+    unified_by_id = {recommendation_build_id(r): r for r in unified_scored}
+
+    hydrated_ids = set(hydrated_map.keys())
+    top_recs = [
+        r.model_copy(update={"rank": i})
+        for i, r in enumerate(
+            [rec for rec in unified_scored if recommendation_build_id(rec) in hydrated_ids][: cfg.top_k],
+            start=1,
+        )
+    ]
+
+    # Sample up to 60 diverse builds (all top_recs + true Pareto frontier + top scored candidates)
+    # for Damage vs. Survivability visualization and CSV export. Pareto status never overrides
+    # weighted objective selection in top_recs.
+    def _to_pareto(rec: BuildRecommendation) -> ParetoPoint:
+        return ParetoPoint(
+            build_id=recommendation_build_id(rec),
+            label=format_full_build_label(rec),
+            item_ids=list(rec.item_ids),
+            item_names=list(rec.item_names),
+            keystone_name=rec.keystone_name,
+            minor_rune_names=list(rec.minor_rune_names),
+            enchantment_name=rec.enchantment_name,
             total_damage=round(rec.simulation.totals.total, 1),
+            dps=round(rec.simulation.dps, 2),
+            score=round(rec.score, 2),
             average_ehp=round(rec.average_ehp, 1),
             physical_ehp=round(rec.physical_ehp, 1),
             magical_ehp=round(rec.magical_ehp, 1),
             total_gold_cost=rec.total_gold_cost,
         )
-        for rec in all_recs[:60]
-    ]
-    frontier_keys = {
-        (p.label, p.total_damage, p.average_ehp)
-        for p in compute_pareto_frontier_points(raw_pareto, maximize=("total_damage", "average_ehp"))
+
+    all_pareto_pool = [_to_pareto(rec) for rec in unified_scored]
+    full_frontier_ids = {
+        p.build_id
+        for p in compute_pareto_frontier_points(all_pareto_pool, maximize=("total_damage", "average_ehp"))
+    }
+    pareto_selected: list[ParetoPoint] = []
+    pareto_seen: set[str] = set()
+    for rec in top_recs:
+        pt = _to_pareto(unified_by_id.get(recommendation_build_id(rec), rec))
+        if pt.build_id not in pareto_seen:
+            pareto_seen.add(pt.build_id)
+            pareto_selected.append(pt)
+    for pt in all_pareto_pool:
+        if len(pareto_selected) >= 60:
+            break
+        if pt.build_id in full_frontier_ids and pt.build_id not in pareto_seen:
+            pareto_seen.add(pt.build_id)
+            pareto_selected.append(pt)
+    for pt in all_pareto_pool:
+        if len(pareto_selected) >= 60:
+            break
+        if pt.build_id not in pareto_seen:
+            pareto_seen.add(pt.build_id)
+            pareto_selected.append(pt)
+
+    frontier_ids = {
+        p.build_id
+        for p in compute_pareto_frontier_points(pareto_selected, maximize=("total_damage", "average_ehp"))
     }
     pareto_points = [
-        pt.model_copy(update={"is_frontier": (pt.label, pt.total_damage, pt.average_ehp) in frontier_keys})
-        for pt in raw_pareto
+        pt.model_copy(update={"is_frontier": pt.build_id in frontier_ids})
+        for pt in pareto_selected
     ]
 
     seq_analysis = None
@@ -2281,9 +2447,28 @@ def optimize_champion_build_progression(
         )
         screen_cfg = _search_proxy_config(stage_cfg)
 
-        best_rec: BuildRecommendation | None = None
-        best_item: ItemDefinition | None = None
+        stage_base_rec = _evaluate_loadout(
+            chosen,
+            champion=champion,
+            kit=kit,
+            steps=steps,
+            level=lvl,
+            runes=runes,
+            ranks=skill_ranks,
+            target=stage_target,
+            sim_options=opts,
+            config=screen_cfg,
+        )
+        sb_gold = max(1, stage_base_rec.total_gold_cost)
+        stage_ref = ScoringReference(
+            base_total_damage=max(150.0, stage_base_rec.simulation.totals.total),
+            base_dps=max(30.0, stage_base_rec.simulation.dps),
+            base_gold_efficiency=max(40.0, (stage_base_rec.simulation.totals.total / sb_gold) * 1000.0),
+            base_ehp=max(1000.0, stage_base_rec.threat_ehp or stage_base_rec.average_ehp),
+            base_support_utility=max(320.0, stage_base_rec.support_utility_score),
+        )
 
+        stage_cands: list[tuple[BuildRecommendation, ItemDefinition]] = []
         core_count = sum(1 for i in chosen if not i.is_boots)
         for item in pool:
             if item.is_boots and (not cfg.include_boots or has_boots):
@@ -2304,13 +2489,18 @@ def optimize_champion_build_progression(
                 target=stage_target,
                 sim_options=opts,
                 config=screen_cfg,
+                score_ref=stage_ref,
             )
-            if best_rec is None or rec.score > best_rec.score:
-                best_rec = rec
-                best_item = item
+            stage_cands.append((rec, item))
 
-        if best_rec is None or best_item is None:
+        if not stage_cands:
             break
+        rescored_stage, _ = rescore_recommendations_normalized([r for r, _ in stage_cands], screen_cfg)
+        top_stage_bid = recommendation_build_id(rescored_stage[0])
+        best_rec, best_item = next(
+            (r, it) for r, it in stage_cands if recommendation_build_id(r) == top_stage_bid
+        )
+        best_rec = best_rec.model_copy(update={"score": rescored_stage[0].score})
 
         if screen_cfg is not stage_cfg:
             best_rec = _evaluate_loadout(
@@ -2324,6 +2514,7 @@ def optimize_champion_build_progression(
                 target=stage_target,
                 sim_options=opts,
                 config=stage_cfg,
+                score_ref=stage_ref,
             )
 
         chosen.append(best_item)

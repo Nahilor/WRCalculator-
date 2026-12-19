@@ -124,7 +124,7 @@ class OptimizerConfig(BaseModel):
 
 
 class ParetoPoint(BaseModel):
-    """Summary point for Damage vs. Survivability visualization."""
+    """Summary point for Damage vs. Survivability visualization and CSV export."""
 
     label: str
     item_ids: list[str]
@@ -134,6 +134,13 @@ class ParetoPoint(BaseModel):
     magical_ehp: float
     total_gold_cost: int
     is_frontier: bool = False
+    build_id: str = ""
+    item_names: list[str] = Field(default_factory=list)
+    keystone_name: str | None = None
+    minor_rune_names: list[str] = Field(default_factory=list)
+    enchantment_name: str | None = None
+    dps: float = 0.0
+    score: float = 0.0
 
 
 class BuildRecommendation(BaseModel):
@@ -161,6 +168,10 @@ class BuildRecommendation(BaseModel):
     physical_ehp: float = 0.0
     magical_ehp: float = 0.0
     average_ehp: float = 0.0
+    threat_ehp: float = 0.0
+    sustain_score: float = 0.0
+    penetration_score: float = 0.0
+    counter_bonus: float = 0.0
     support_utility_score: float = 0.0
     duel_win_margin_seconds: float | None = None
     simulation: ComboSimulationResult
