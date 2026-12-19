@@ -37,6 +37,10 @@ src/wr_damage_lab/
   ui/draft_tab.py, ui/draft_helpers.py   NEW (M4.1). "Draft Optimizer" tab (st.fragment) and pure helpers
                  (validation, memoised engine call, tie ranks, dimension points, comparison, explanations).
                  The engine in draft/ stays the only scoring/search implementation.
+  draft/next_pick.py  NEW (M4.3). Best next pick: DraftState (unknown enemy positions, pool, phase) ->
+                 team value (composition + beam-search completion), lane counter (confirmed laner only),
+                 strategic counter (D-021 response dimensions), early flexibility / blind-pick safety ->
+                 weighted geometric mean; explanations, evidence coverage, confidence (D-022).
   draft/lane.py  NEW (M4.2). Lane counter-pick engine: simulator trade snapshots, range, sustain, threat,
                  escape and named counter rules -> heuristic lane assessment (0-100, 50 = even; never a win rate),
                  lane-specific weights in data/draft/lane_heuristics.json (D-020). UI: ui/lane_tab.py + lane_helpers.py.

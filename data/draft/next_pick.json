@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "label": "Heuristic next-pick assessment (0-100). Combines the composition, lane and enemy-response heuristics; it is NOT a win rate and NOT a win probability.",
+ "status": "assumed",
+ "status_note": "All weights, thresholds and the combination rule are design assumptions of this project (D-022), not measured from match data.",
+ "perspectives": {
+  "team": {"label": "Team value", "rationale": "Composition score (no enemy) of the allies plus the candidate, averaged with the score of the best completion of the remaining open positions found by the existing search, so picks that leave an unworkable remainder lose value."},
+  "lane": {"label": "Lane counter", "rationale": "Lane assessment (D-020) against the enemy champion known to play the candidate's position. Unknown when no enemy is confirmed there; never guessed."},
+  "strategic": {"label": "Strategic counter", "rationale": "Weighted mean of the enemy-response dimensions (D-021) that the revealed enemy picks activate, for the allies plus the candidate. Unknown when no response rule is active. Advisory item rules are never credited to a champion."},
+  "flexibility": {"label": "Flexibility", "rationale": "Early picks only: official positions the candidate can play among the still-open ally positions (1 -> 0, 2 -> 0.5, 3+ -> 1). Hides the final lane assignment."},
+  "blind_safety": {"label": "Blind-pick lane safety", "rationale": "Early and mid picks with no confirmed enemy laner: 25th percentile of the candidate's lane assessment against every available champion that officially plays the position, so a pick that is easy to counter scores low. A spread over possible opponents, not a matchup."}
+ },
+ "combination": {
+  "method": "weighted_geometric_mean",
+  "floor": 1.0,
+  "rationale": "A weighted geometric mean of the available perspectives (0-100) punishes one disastrous perspective far more than an arithmetic mean: 90/90/20 combines to 55, 70/70/70 to 70. Unknown perspectives are left out and their weight is not redistributed into a guess; coverage reports them."
+ },
+ "priorities": {
+  "balanced": {"label": "Balanced", "weights": {"team": 1.0, "lane": 1.0, "strategic": 1.0}},
+  "lane": {"label": "Lane priority", "weights": {"team": 0.75, "lane": 2.0, "strategic": 0.75}},
+  "teamfight": {"label": "Teamfight", "weights": {"team": 2.0, "lane": 0.5, "strategic": 1.0}},
+  "counter": {"label": "Counter-pick", "weights": {"team": 0.75, "lane": 1.5, "strategic": 2.0}},
+  "scaling": {"label": "Scaling (limited)", "weights": {"team": 1.0, "lane": 1.0, "strategic": 1.0}, "lane_preference": "late",
+              "note": "No late-game data exists. This priority only switches the lane assessment to its kit level-curve preference (level 3 -> 9, no items); it is not a late-game evaluation."}
+ },
+ "phases": {
+  "rule": "Phase follows how much of the enemy draft is revealed: 0-1 enemy picks = early, 2-3 = mid, 4-5 = late. It can be set explicitly.",
+  "early": {"multipliers": {"strategic": 0.75}, "adds": {"flexibility": 0.5, "blind_safety": 0.75}},
+  "mid": {"multipliers": {}, "adds": {"blind_safety": 0.5}},
+  "late": {"multipliers": {"lane": 1.25, "strategic": 1.25}, "adds": {}}
+ },
+ "search": {
+  "shortlist": 12,
+  "completion_candidates_per_position": 4,
+  "completion_beam_width": 10,
+  "blind_percentile": 0.25,
+  "rationale": "Stage 1 scores every eligible (champion, position) pair on the cheap perspectives. Stage 2 runs the completion search and blind-pick safety for the best champions only (measured cost: about 0.1-0.2 s per completion search)."
+ },
+ "requirements": {
+  "_note": "Targets are read from heuristics.json (one source); only the wording lives here.",
+  "frontline": {"unit": "frontline points (durability rating - 1 per champion)"},
+  "hard_cc": {"unit": "reliability-weighted hard-CC abilities"},
+  "engage": {"unit": "reliability-weighted engage tools"},
+  "utility": {"unit": "utility points (utility rating - 1 per champion)"}
+ }
+}

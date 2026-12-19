@@ -38,6 +38,13 @@ def load_lane_heuristics() -> dict[str, Any]:
     return json.loads((default_draft_data_dir() / "lane_heuristics.json").read_text(encoding="utf-8"))  # type: ignore[no-any-return]
 
 
+@lru_cache(maxsize=None)
+def official_difficulty(champion_id: str) -> int:
+    """Official 1-3 difficulty rating (Tencent champion data)."""
+    raw = json.loads((default_draft_data_dir() / "champion_traits.json").read_text(encoding="utf-8"))
+    return int(raw["champions"][champion_id]["ratings"]["difficulty"])
+
+
 def _squash(x: float, scale: float) -> float:
     """Map an edge onto 0..1 around 0.5 with diminishing returns (no hard cap)."""
     return 0.5 + 0.5 * math.tanh(x / scale)
@@ -372,8 +379,7 @@ def evaluate_matchup(candidate: str, enemy: str, position: str, traits: dict[str
         else:
             add("level_curve", None, "unknown", "Trade simulation unavailable.", [Evidence.UNKNOWN])
     if "ease" in weights:
-        diff = int(json.loads((default_draft_data_dir() / "champion_traits.json").read_text(encoding="utf-8"))
-                   ["champions"][candidate]["ratings"]["difficulty"])
+        diff = official_difficulty(candidate)
         add("ease", 1.0 - (diff - 1) / 2.0, f"difficulty {diff}/3", "Official 1-3 difficulty rating (preference).",
             [Evidence.OFFICIAL])
     add("wave", None, "unknown", cfg["wave"]["rationale"], [Evidence.UNKNOWN])
@@ -388,8 +394,7 @@ def evaluate_matchup(candidate: str, enemy: str, position: str, traits: dict[str
     conditions = [f"Relies on {r.slot.upper() if r.slot != 'passive' else 'passive'} ({r.name.title()}): "
                   + ", ".join(f"{x.trait} {x.qualifier}" for x in r.traits if x.family == "hard_cc" and x.qualifier in ("skillshot", "conditional"))
                   for r in rc.values() if any(x.family == "hard_cc" and x.qualifier in ("skillshot", "conditional") for x in r.traits)]
-    difficulty = int(json.loads((default_draft_data_dir() / "champion_traits.json").read_text(encoding="utf-8"))
-                     ["champions"][candidate]["ratings"]["difficulty"])
+    difficulty = official_difficulty(candidate)
     if difficulty >= 3:
         conditions.append("High execution difficulty (official rating 3/3).")
     reasons = []

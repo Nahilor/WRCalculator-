@@ -2,6 +2,29 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-022 (2026-12-19): Best next pick orchestrates existing evaluators; perspectives stay separate
+
+**Context.** M4.3 asks for the most valuable *next* pick in an incomplete draft, as three separate perspectives (team, lane, strategic) plus awareness of the draft phase and the rest of the draft.
+
+**Decision.** `draft/next_pick.py`:
+- `DraftState`: enemy positions may be unknown, there is an optional pool, and the phase is derived from the number of revealed enemy picks.
+- Two-stage evaluation over (champion, position) pairs.
+- Every perspective calls an existing evaluator:
+  - team value = composition now, averaged with the best completion from `beam_search`;
+  - lane = `evaluate_matchup` against a *confirmed* laner only;
+  - strategic = the active D-021 response dimensions;
+  - early picks add flexibility (official positions) and blind-pick lane safety (25th percentile over all possible opponents).
+- Combination is a weighted geometric mean of known perspectives, so a strong perspective cannot hide a disastrous one. Unknown perspectives are excluded and reported.
+- Priorities and phases only change the documented weights in `data/draft/next_pick.json`.
+- Confidence is never High. It is Low when team value is unknown, two or more perspectives are unknown, more than half the inputs are assumed, the kit-data quality is low, or coverage is below 60%.
+
+**Why.** No pick-rate or matchup statistics exist, so the engine reasons only from facts the project already holds and says what it cannot see. Enemy picks still to come are not predicted.
+
+**Consequences.**
+- Runtime is 1.4–5.5 s per recommendation after the trade cache is warm. A cold first call takes about 10 s (lane simulations for blind safety).
+- The lane engine's difficulty lookup is now cached (15 → 0.8 ms per matchup, identical results).
+- The peel-vs-engage explanation now names the contributing champions; its score is unchanged.
+
 ## D-021 (2026-12-19): Diminishing returns, reliability-weighted CC and more enemy-response rules
 
 **Context.** The composition score saturated (D25). Each count dimension was `min(1, value / target)`, so

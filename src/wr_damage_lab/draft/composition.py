@@ -169,7 +169,11 @@ def analyze(members: dict[str, str], traits: dict[str, ChampionDraftTraits], *,
         peel = sum(t.hard_cc_weighted for t in team if t.utility_rating >= 2 or t.durability_rating >= 2)
         add("peel_vs_engage", _gain(peel, cfg["peel_vs_engage"]["target_abilities"] * scale),
             f"{peel:g} reliability-weighted peel abilities",
-            f"Enemy has {enemy.engage_tools} engage tools.", [Evidence.ASSUMED, Evidence.VERIFIED, Evidence.OFFICIAL])
+            f"Enemy has {enemy.engage_tools} engage tools. Own reliability-weighted hard CC on champions with utility or "
+            f"durability >= 2: {peel:g} ("
+            + (", ".join(f"{t.display_name} {t.hard_cc_weighted:g}" for t in team
+                         if (t.utility_rating >= 2 or t.durability_rating >= 2) and t.hard_cc_weighted) or "none") + ").",
+            [Evidence.ASSUMED, Evidence.VERIFIED, Evidence.OFFICIAL])
     else:
         add("peel_vs_engage", None, "not triggered", "Enemy engage below the trigger (or no enemy given).",
             [Evidence.ASSUMED], active=False)
