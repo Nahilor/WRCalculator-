@@ -286,7 +286,9 @@ def test_phase6_ui_controls_charts_and_realistic_mode() -> None:
     )
     assert sim.verification is not None
     v_df = verification_matrix_dataframe(sim.verification)
-    assert len(v_df) == 5
+    # Six components since M1 added "Ability kit data quality" (DECISIONS D-002).
+    assert len(v_df) == 6
+    assert "Ability kit data quality" in set(v_df.iloc[:, 0])
     p_df = proc_attribution_dataframe(sim)
     assert not p_df.empty
 

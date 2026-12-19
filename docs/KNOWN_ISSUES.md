@@ -29,6 +29,7 @@ Full per-champion detail: `docs/KIT_DATA_QUALITY.md` and `data/verification/kit_
 | C2 | Low | `optimizer/yone_optimizer.py` holds the general optimizer for all champions (misleading name, 2.4k lines). |
 | C3 | Low | `ui/app.py` (2.7k lines) and `ui/helpers.py` (1.5k lines) are monolithic. |
 | C4 | Medium | Champion tags (heavy heal / heavy shield) are hard-coded sets in `optimizer/team_comp.py`. They should be profile data. |
+| C6 | Low | `ui/helpers.py` held a second, byte-identical copy of 8 helper functions (from commit `e8f5409`). **Fixed** at the start of M2 by removing the copy. |
 | C5 | Medium | The leaderboard ranks champions whose kits have known errors. Since M1 it shows `data_confidence` and warns, but rankings for LOW-confidence champions are not reliable. |
 
 ## Environment

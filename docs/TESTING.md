@@ -27,6 +27,10 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 
 ## Last recorded result
 
+2026-12-19 (start of M2), Windows, full UI stack installed: **149 passed, 0 skipped, 0 failed** (~135 s).
+One stale UI assertion (verification-matrix row count) was fixed first; see DECISIONS D-002.
+
+Earlier:
 2026-12-19, Python 3.13, no streamlit/plotly available: **133 passed, 5 skipped, 0 failed** (~58 s).
 The 5 skips are the UI tests (the `tests/ui` module counts as one skip, plus 4 chart/AppTest tests).
 Before M1, the same environment collected only 115 tests, because 4 modules failed to import.

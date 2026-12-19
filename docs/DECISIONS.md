@@ -18,7 +18,7 @@ Newest first. Each entry records the context, the decision, and its consequences
 
 **Context.** Before M1, a champion with an obviously broken kit and a mechanic plugin could report HIGH confidence for "Passive & ability mechanics".  
 **Decision.** Add an "Ability kit data quality" component. Overall confidence is the minimum across components.  
-**Consequence.** Two existing assertions were updated to match intended behaviour, not removed: the row count changed from 5 to 6, and the unplugged-champion confidence is now LOW when its kit has errors.
+**Consequence.** Two existing assertions were updated to match intended behaviour, not removed: the row count changed from 5 to 6, and the unplugged-champion confidence is now LOW when its kit has errors. A third stale assertion of the same kind (`tests/ui/test_ui_helpers.py::test_phase6_ui_controls_charts_and_realistic_mode`, 5 → 6 rows) was missed because the UI stack was unavailable at the time; it was fixed at the start of M2, once the full suite could run.
 
 ## D-001 (2026-12-19): The core test suite must not require the UI stack
 
