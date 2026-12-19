@@ -17,6 +17,7 @@ from wr_damage_lab.ui.draft_helpers import (
     comparison_dataframe,
     data_transparency,
     dimension_contributions,
+    enemy_rules_dataframe,
     explain_difference,
     full_picks,
     rank_labels,
@@ -123,6 +124,9 @@ def _render_option(run: DraftRun, i: int, rank: str, traits: dict[str, ChampionD
         st.dataframe(dimension_contributions(opt.score)[_BREAKDOWN_COLUMNS], hide_index=True, width="stretch")
         st.caption("Points = weight × score ÷ total active weight × 100; they sum to the overall score "
                    "(up to rounding). Inactive dimensions are excluded from the total.")
+        if opt.score.enemy is not None:
+            st.markdown("**Enemy-responsive rules** (unknown enemy traits never trigger a rule)")
+            st.dataframe(enemy_rules_dataframe(opt.score), hide_index=True, width="stretch")
         st.markdown("**Evaluator inputs for this draft**")
         st.dataframe(team_traits_dataframe(picks, traits), hide_index=True, width="stretch")
 

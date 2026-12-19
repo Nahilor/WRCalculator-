@@ -17,6 +17,7 @@ from enum import Enum
 from functools import lru_cache
 import json
 from pathlib import Path
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -59,6 +60,11 @@ class ChampionDraftTraits(BaseModel):
     has_shield: bool = False
     has_heal: bool = False
     cc_reviewed_slots: int = 0
+    reliable_hard_cc: int = Field(0, description="abilities with reliable (point-click / unavoidable) hard CC (assumed grade)")
+    skillshot_hard_cc: int = Field(0, description="abilities whose hard CC is a skillshot (assumed grade)")
+    escape_tools: int = Field(0, description="abilities reviewed as repositioning or disengage (assumed role)")
+    heavy_healing: bool | None = Field(None, description="Profile Service flag; None = unknown (never counted)")
+    heavy_shielding: bool | None = Field(None, description="Profile Service flag; None = unknown (never counted)")
     range_type: str = "unknown"
     magical_share: float
     physical_share: float
@@ -67,6 +73,12 @@ class ChampionDraftTraits(BaseModel):
 
     def plays(self, position: str) -> bool:
         return position in self.positions
+
+
+def _flag(svc: Any, cid: str, name: str) -> bool | None:
+    """Explicit classification value, or None when the Profile Service marks it unknown."""
+    pv = svc.classification(cid, name)
+    return None if pv.status.value == "unknown" else bool(pv.value)
 
 
 @lru_cache(maxsize=1)
@@ -114,6 +126,12 @@ def load_draft_traits() -> dict[str, ChampionDraftTraits]:
             has_shield=summ.has_shield,
             has_heal=summ.has_heal,
             cc_reviewed_slots=len(summ.reviewed_slots["hard_cc"]),
+            reliable_hard_cc=sum(any(x.qualifier == "reliable" for x in r.hard_cc) for r in recs.values()),
+            skillshot_hard_cc=sum(bool(r.hard_cc) and all(x.qualifier == "skillshot" for x in r.hard_cc)
+                                  for r in recs.values()),
+            escape_tools=sum(r.has("reposition") or r.has("disengage") for r in recs.values()),
+            heavy_healing=_flag(svc, cid, "heavy_healing"),
+            heavy_shielding=_flag(svc, cid, "heavy_shielding"),
             range_type=str(db.champions[cid].range_type.value) if cid in db.champions else "unknown",
             magical_share=prof.magical_share,
             physical_share=prof.physical_share,

@@ -24,21 +24,21 @@
    "label": "Frontline",
    "weight": 1.5,
    "target_points": 3,
-   "rationale": "Points = sum of (durability rating - 1); a durability-3 tank plus a durability-2 bruiser reach the target.",
+   "rationale": "Points = sum of (durability rating - 1); a durability-3 tank plus a durability-2 bruiser reach the target. Diminishing returns: 87.5% of the credit at the target, more beyond it at a falling rate (D-021).",
    "inputs": "durability rating (official)"
   },
   "hard_cc": {
    "label": "Hard crowd control",
    "weight": 1.0,
    "target_abilities": 6,
-   "rationale": "Number of abilities (passive, Q, W, E, R) with reviewed hard crowd control.",
+   "rationale": "Reliability-weighted number of abilities (reliable 1, skillshot 0.75, conditional 0.5) (passive, Q, W, E, R) with reviewed hard crowd control. Diminishing returns: 87.5% of the credit at the target, more beyond it at a falling rate (D-021).",
    "inputs": "ability reviews (verified against quoted official text)"
   },
   "engage": {
    "label": "Engage tools",
    "weight": 1.0,
    "target_abilities": 2,
-   "rationale": "Number of abilities reviewed as engage tools (assumed judgement: closes distance or initiates with control).",
+   "rationale": "Reliability-weighted number of abilities reviewed as engage tools (assumed judgement: closes distance or initiates with control). Diminishing returns: 87.5% of the credit at the target, more beyond it at a falling rate (D-021).",
    "inputs": "ability reviews (assumed role judgement)"
   },
   "damage_threat": {
@@ -51,7 +51,7 @@
    "label": "Utility",
    "weight": 0.75,
    "target_points": 2,
-   "rationale": "Points = sum of (utility rating - 1); one utility-3 enchanter reaches the target.",
+   "rationale": "Points = sum of (utility rating - 1); one utility-3 enchanter reaches the target. Diminishing returns: 87.5% of the credit at the target, more beyond it at a falling rate (D-021).",
    "inputs": "utility rating (official)"
   },
   "peel_vs_engage": {
@@ -59,7 +59,7 @@
    "weight": 1.0,
    "trigger_enemy_engage": 2,
    "target_abilities": 2,
-   "rationale": "Only when the enemy has at least 2 engage tools: hard-CC abilities on own champions with utility or durability rating >= 2.",
+   "rationale": "Only when the enemy has at least 2 engage tools: reliability-weighted hard-CC abilities on own champions with utility or durability rating >= 2. Diminishing returns: 87.5% of the credit at the target, more beyond it at a falling rate (D-021).",
    "inputs": "enemy engage (assumed); own ratings (official) and reviewed hard CC (verified)"
   },
   "sustained_vs_frontline": {
@@ -67,8 +67,35 @@
    "weight": 1.0,
    "trigger_enemy_frontline_points": 3,
    "target_champions": 2,
-   "rationale": "Only when the enemy frontline reaches 3 points: own champions whose combat style is auto-attack carry or ability fighter.",
+   "rationale": "Only when the enemy frontline reaches 3 points: own champions whose combat style is auto-attack carry or ability fighter. Diminishing returns: 87.5% of the credit at the target, more beyond it at a falling rate (D-021).",
    "inputs": "enemy durability (official); own combat style (assumed classification)"
+  },
+  "peel_vs_dive": {
+   "label": "Peel against enemy dive",
+   "weight": 1.0,
+   "trigger": 4,
+   "target": 2,
+   "enemy_signal": "gap closers (reviewed dashes/blinks toward a target)",
+   "rationale": "Only when the enemy has at least 4 gap closers: own abilities reviewed as peel or disengage (assumed role judgement on reviewed abilities). Different from peel_vs_engage, which reads enemy engage tools and own CC on supportive champions.",
+   "inputs": "enemy gap closers (verified mobility, assumed role); own peel/disengage roles (assumed)"
+  },
+  "lockdown_vs_mobility": {
+   "label": "Lockdown against mobile enemies",
+   "weight": 1.0,
+   "trigger": 6,
+   "target": 2,
+   "enemy_signal": "mobility abilities (reviewed dashes, blinks)",
+   "rationale": "Only when the enemy has at least 6 mobility abilities: own abilities with reliable (point-click or unavoidable) hard CC, which mobile champions cannot dodge.",
+   "inputs": "enemy mobility (verified); own hard CC (verified) with reliability grade (assumed)"
+  },
+  "escape_vs_pick": {
+   "label": "Escapes against enemy pick threat",
+   "weight": 1.0,
+   "trigger": 3,
+   "target": 3,
+   "enemy_signal": "skillshot hard-CC abilities",
+   "rationale": "Only when the enemy has at least 3 skillshot hard-CC abilities (pick potential): own abilities reviewed as repositioning or disengage.",
+   "inputs": "enemy hard CC (verified) with skillshot grade (assumed); own repositioning/disengage roles (assumed)"
   },
   "scaling": {
    "label": "Scaling / power curve",
@@ -76,5 +103,29 @@
    "rationale": "Not scored: no reliable Wild Rift power-curve or win-rate-by-time data is available. Shown as unknown.",
    "inputs": "none (unknown)"
   }
- }
+ },
+ "advisory_rules": {
+  "anti_heal": {
+   "label": "Anti-heal against healing",
+   "trigger": 2,
+   "condition": "at least 2 enemy champions flagged heavy healing",
+   "advice": "Several enemy champions heal heavily: plan anti-heal (Grievous Wounds) items. Item advice only; champion picks are not scored for it."
+  },
+  "anti_shield": {
+   "label": "Anti-shield against shielding",
+   "trigger": 2,
+   "condition": "at least 2 enemy champions flagged heavy shielding",
+   "advice": "Several enemy champions shield heavily: plan anti-shield items. Item advice only; champion picks are not scored for it."
+  },
+  "resist_focus": {
+   "label": "Enemy damage profile",
+   "band": [
+    0.3,
+    0.7
+   ],
+   "condition": "enemy rating-weighted magic share outside 30-70%",
+   "advice": "The enemy deals mostly {kind} damage: {resist} gains value for the frontline. Item advice only; not scored."
+  }
+ },
+ "advisory_note": "Advisory rules are item-level responses a champion pick cannot provide; they are shown with the result and add 0 points. Unknown enemy classifications are reported, never counted."
 }

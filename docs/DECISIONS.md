@@ -2,6 +2,56 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-021 (2026-12-19): Diminishing returns, reliability-weighted CC and more enemy-response rules
+
+**Context.** The composition score saturated (D25). Each count dimension was `min(1, value / target)`, so
+every draft past the targets scored the same. In the D27 scenario (40 seeded random enemy drafts,
+4 candidates per position) all 40 runs were tied at the top: median 12 tied drafts at 281b405 and 39
+after D-019. The top-10 spread was 0.00. Only two rules responded to the enemy.
+
+**Decision.**
+
+1. **Curve.** Count dimensions (frontline, hard CC, engage, utility and the response dimensions) use
+   `1 - exp(-ln 8 · x / target)`. This gives 87.5% of the credit at the target, 98.4% at twice the
+   target and 64.6% at half of it.
+   *Reasoning:* the first sources of a resource matter most, but a hard cap claims the fifth CC ability
+   is worth nothing, which is not believable and is what causes the ties.
+   *Weights and targets are unchanged.*
+2. **Reliability over count.** Hard CC, engage and peel_vs_engage sum the reliability weights from
+   D-019: reliable 1, skillshot 0.75, conditional 0.5. Two conditional CCs no longer equal two
+   point-click ones.
+3. **New scored response rules.** Each is active only when its enemy trigger is met, weight 1.0 like
+   the existing response rules:
+   * *peel vs dive:* enemy gap closers ≥ 4; own reviewed peel/disengage abilities, target 2.
+   * *lockdown vs mobility:* enemy mobility abilities ≥ 6; own reliable hard CC, target 2.
+   * *escape vs pick:* enemy skillshot hard CC ≥ 3; own reposition/disengage abilities, target 3.
+   Triggers were set from the measured spread over 200 random enemy teams. Each rule fires in
+   22-36% of teams; the existing rules fire in 62-71%.
+4. **Advisory rules.** Anti-heal (≥ 2 enemy heavy healers), anti-shield (≥ 2 heavy shielders) and the
+   enemy damage profile (magic share outside 30-70%) are item-level responses that a champion pick
+   cannot supply. They are shown with condition, observation and evidence but add **0 points**.
+   Heal/shield classifications marked unknown in the Profile Service (123/144 and 119/144) are
+   reported as unknown and never counted.
+5. Every rule, triggered or not, is listed in `CompositionAnalysis.enemy_rules` and in the UI.
+
+**Result (D27 scenario):**
+
+| | 281b405 | e9301b3 | after |
+|---|---|---|---|
+| Runs tied at the top | 40/40 | 40/40 | 10/40 |
+| Median tied drafts | 12 | 39 | 1 |
+| Max tied drafts | 42 | 61 | 2 |
+| Distinct top drafts | 8 | 12 | 19 |
+| Median top-10 spread | 0.00 | 0.00 | 0.36 |
+
+Best scores fall from 97-99 to 95-97 because passing a target no longer yields exactly 1.0. Maokai
+(support) is still in 38/40 top drafts: on these rules a durability-3, utility-3 support with
+reliable CC is genuinely favoured.
+
+**Test change.** `test_partial_compositions_scale_targets` asserted frontline == 1.0 for a lone Leona.
+Under the curve the expected value is `_gain(2, 0.6)` = 0.999. The assertion now checks that formula
+plus a full-team case; the target scaling it guards is unchanged.
+
 ## D-020 (2026-12-19): Lane counter-pick is a separate heuristic engine, not a mode of the composition score
 
 **Context.** M4.2 asks for "which champion has the best lane matchup against this enemy", kept separate

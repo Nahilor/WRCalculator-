@@ -366,3 +366,15 @@ def test_lane_mode_flow_in_the_draft_tab() -> None:
     labels = [e.label for e in at.expander]
     assert sum("In your pool" in x for x in labels) == 3 and sum("Comparison only" in x for x in labels) == 2
     assert not any("%" in x and "win" in x.lower() for x in labels)
+
+
+def test_every_engine_dimension_is_shown_and_enemy_rules_are_tabulated() -> None:
+    from wr_damage_lab.draft import analyze
+    from wr_damage_lab.ui.draft_helpers import DIMENSION_ORDER, enemy_rules_dataframe
+
+    t = load_draft_traits()
+    assert {d.id for d in analyze({"mid": "lux"}, t).dimensions} == set(DIMENSION_ORDER)
+    run = run_ui_draft({"mid": "lux"}, ENEMY, [], candidates=3)
+    df = enemy_rules_dataframe(run.options[0].score)
+    assert len(df) == 8 and set(df["Active"]) <= {"yes", "no"}
+    assert set(df.loc[df["Rule"].str.contains("Anti"), "Contribution"]) == {"advisory, 0 points"}

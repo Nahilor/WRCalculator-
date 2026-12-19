@@ -38,8 +38,20 @@ POSITION_LABELS: dict[str, str] = {
 # Display order of dimensions in tables (engine ids).
 DIMENSION_ORDER: tuple[str, ...] = (
     "position_fit", "damage_mix", "frontline", "hard_cc", "engage", "peel_vs_engage",
-    "sustained_vs_frontline", "utility", "damage_threat", "scaling",
+    "sustained_vs_frontline", "peel_vs_dive", "lockdown_vs_mobility", "escape_vs_pick",
+    "utility", "damage_threat", "scaling",
 )
+
+
+def enemy_rules_dataframe(score: HeuristicScore) -> pd.DataFrame:
+    """Every enemy-responsive rule for this draft: condition, what was observed, contribution."""
+    return pd.DataFrame([{
+        "Rule": r.label, "Active": "yes" if r.triggered else "no", "Condition": r.condition,
+        "Observed in enemy": r.observed,
+        "Contribution": f"scored ({r.dimension})" if r.contribution == "scored" else "advisory, 0 points",
+        "Explanation": r.explanation, "Evidence": ", ".join(e.value for e in r.evidence),
+        "Confidence": confidence(r.evidence),
+    } for r in score.analysis.enemy_rules])
 
 # Presentation rule (D-018): a dimension's confidence is the weakest evidence it uses.
 CONFIDENCE_BY_EVIDENCE: dict[Evidence, tuple[int, str]] = {
@@ -58,8 +70,8 @@ KNOWN_LIMITATIONS: tuple[str, ...] = (
     "measured competitive statistics. (D24)",
     "Combat styles (used by the sustained-damage rule) are assumed project classifications. Scaling is "
     "unknown and not scored. (D24)",
-    "Scores saturate: many drafts meet every target and tie near 100. Tied drafts are listed alphabetically; "
-    "that order is not a preference. (D25)",
+    "Count dimensions use diminishing returns, not caps, so ties are rarer, but drafts with identical inputs still "
+    "tie. Tied drafts are listed alphabetically; that order is not a preference. (D25, D-021)",
     "Weights and targets are assumptions, not calibrated on match results. No matchup or counter-pick "
     "statistics are used. (D25)",
     "Search covers only the top candidates per open position (reduced sets). Exhaustive search is exact over "
@@ -324,6 +336,7 @@ def data_transparency() -> DraftDataProvenance:
 __all__ = [
     "CONFIDENCE_BY_EVIDENCE",
     "DIMENSION_ORDER",
+    "enemy_rules_dataframe",
     "KNOWN_LIMITATIONS",
     "POSITION_LABELS",
     "DraftRun",

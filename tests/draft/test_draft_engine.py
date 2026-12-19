@@ -22,6 +22,7 @@ from wr_damage_lab.draft import (
     load_heuristics,
     score_composition,
 )
+from wr_damage_lab.draft.composition import GAIN_AT_TARGET, _gain
 
 ROOT = Path(__file__).resolve().parents[2]
 ENEMY = {"baron": "garen", "jungle": "amumu", "mid": "ahri", "dragon": "jinx", "support": "leona"}
@@ -127,7 +128,11 @@ def test_off_position_picks_lower_position_fit(traits) -> None:  # type: ignore[
 
 def test_partial_compositions_scale_targets(traits) -> None:  # type: ignore[no-untyped-def]
     one = analyze({"support": "leona"}, traits)
-    assert one.dimension("frontline").score == 1.0  # 2 points vs target 3 x 1/5
+    # 2 points vs target 3 x 1/5 = 0.6. Was exactly 1.0 under the hard cap; diminishing returns since D-021.
+    assert one.dimension("frontline").score == pytest.approx(round(_gain(2, 0.6), 4))
+    assert one.dimension("frontline").score > 0.99
+    full = analyze({"support": "leona", "baron": "malphite", "jungle": "amumu", "mid": "galio", "dragon": "jinx"}, traits)
+    assert full.dimension("frontline").score == pytest.approx(round(_gain(full.frontline_points, 3.0), 4))
 
 
 @pytest.mark.parametrize("members", [{"top": "garen"}, {"mid": "nobody"}, {"mid": "ahri", "support": "ahri"}])
@@ -181,3 +186,75 @@ def test_cli_draft_mode(capsys) -> None:  # type: ignore[no-untyped-def]
     out = capsys.readouterr().out
     assert "not a win probability" in out
     assert "Lux" in out and "%" not in out.split("Heuristic composition score:")[1].split("\n")[0]
+
+
+# ---- M4.2 Part 3: saturation and enemy-responsive rules (D-021) --------------------------------
+
+
+def test_gain_curve_has_diminishing_returns_without_a_cap() -> None:
+    assert _gain(0, 3) == 0.0
+    assert _gain(3, 3) == pytest.approx(GAIN_AT_TARGET)
+    steps = [_gain(x, 3) for x in range(0, 10)]
+    gains = [b - a for a, b in zip(steps, steps[1:])]
+    assert all(g > 0 for g in gains)  # more always counts
+    assert all(b < a for a, b in zip(gains, gains[1:]))  # each extra unit counts less
+    assert steps[-1] < 1.0
+
+
+def test_crowd_control_counts_reliability_not_just_abilities(traits) -> None:  # type: ignore[no-untyped-def]
+    a = analyze({"baron": "aatrox"}, traits)
+    assert a.hard_cc_weighted == traits["aatrox"].hard_cc_weighted < a.hard_cc_abilities  # conditional CC weighs less
+    cfg = load_heuristics()["dimensions"]["hard_cc"]
+    assert a.dimension("hard_cc").score == pytest.approx(round(_gain(a.hard_cc_weighted, cfg["target_abilities"] / 5), 4))
+
+
+def test_previously_saturated_drafts_are_now_separated(traits) -> None:  # type: ignore[no-untyped-def]
+    base = {"baron": "malphite", "jungle": "amumu", "mid": "galio", "dragon": "jinx", "support": "leona"}
+    more_cc = {**base, "dragon": "ashe"}  # Ashe R is reliable-ish skillshot CC, Jinx E conditional
+    s1, s2 = (analyze(m, traits).dimension("hard_cc").score for m in (base, more_cc))
+    assert s1 is not None and s2 is not None and s1 < 1.0 and s2 < 1.0 and s1 != s2
+
+
+ENEMY_DIVE = {"baron": "camille", "jungle": "lee_sin", "mid": "zed", "dragon": "kalista", "support": "rakan"}
+
+
+def test_enemy_rules_record_condition_evidence_and_contribution(traits) -> None:  # type: ignore[no-untyped-def]
+    e = analyze(ENEMY_DIVE, traits)
+    a = analyze({"support": "janna", "mid": "lux"}, traits, enemy=e)
+    rules = {r.id: r for r in a.enemy_rules}
+    assert set(rules) == {"peel_vs_engage", "sustained_vs_frontline", "peel_vs_dive", "lockdown_vs_mobility",
+                          "escape_vs_pick", "anti_heal", "anti_shield", "resist_focus"}
+    for r in rules.values():
+        assert r.condition and r.observed and r.evidence and r.explanation
+        assert (r.dimension is not None) == (r.contribution == "scored")
+        if r.contribution == "scored":
+            assert a.dimension(r.dimension).active == r.triggered  # type: ignore[arg-type]
+    assert rules["peel_vs_dive"].triggered and "Janna" in rules["peel_vs_dive"].explanation
+    assert rules["lockdown_vs_mobility"].triggered
+
+
+def test_advisory_rules_add_no_points_and_unknown_is_not_counted(traits) -> None:  # type: ignore[no-untyped-def]
+    healers = [c for c, t in traits.items() if t.heavy_healing is True]
+    unknown = [c for c, t in traits.items() if t.heavy_healing is None]
+    assert healers and unknown
+    e = analyze({"baron": unknown[0], "mid": unknown[1]}, traits)
+    assert e.heavy_healers == [] and e.heal_shield_unknown == 2
+    a = analyze({"support": "janna"}, traits, enemy=e)
+    heal = next(r for r in a.enemy_rules if r.id == "anti_heal")
+    assert not heal.triggered and "unknown, not counted" in heal.explanation
+    assert all(d.id not in ("anti_heal", "anti_shield", "resist_focus") for d in a.dimensions)
+
+
+def test_no_enemy_means_no_response_rule_is_active(traits) -> None:  # type: ignore[no-untyped-def]
+    a = analyze({"support": "janna"}, traits)
+    assert not any(r.triggered for r in a.enemy_rules)
+    assert all(not a.dimension(d).active for d in ("peel_vs_dive", "lockdown_vs_mobility", "escape_vs_pick"))
+
+
+def test_weights_of_existing_dimensions_are_unchanged() -> None:
+    dims = load_heuristics()["dimensions"]
+    assert {k: dims[k]["weight"] for k in ("position_fit", "damage_mix", "frontline", "hard_cc", "engage",
+                                           "damage_threat", "utility", "peel_vs_engage", "sustained_vs_frontline",
+                                           "scaling")} == {
+        "position_fit": 2.0, "damage_mix": 1.5, "frontline": 1.5, "hard_cc": 1.0, "engage": 1.0,
+        "damage_threat": 1.0, "utility": 0.75, "peel_vs_engage": 1.0, "sustained_vs_frontline": 1.0, "scaling": 0.0}
