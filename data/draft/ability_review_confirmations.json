@@ -1,0 +1,4 @@
+{
+ "_doc": "Human spot-check confirmations of AI ability reviews (data/draft/ability_reviews). One entry per ability id: reviewer (a person, not an AI), checked_on, method (e.g. 'in-game practice tool, patch 7.3h' or 'official tooltip read in game'), result 'confirmed' or 'corrected'. A 'corrected' entry also needs the review record edited to match, with the correction in notes. Records are never promoted to human-reviewed without an entry here. Worksheet: docs/ABILITY_REVIEW_SPOTCHECK.md.",
+ "confirmations": {}
+}

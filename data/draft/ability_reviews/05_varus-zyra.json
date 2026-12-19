@@ -3,6 +3,7 @@
  "patch_reviewed": "7.3h",
  "reviewed_on": "2026-12-19",
  "reviewer": "AI review (Claude Opus 5.5) of the official Tencent 7.3 Chinese tooltip and the official Riot English description; not yet confirmed by a human reviewer",
+ "reviewer_kind": "ai",
  "scope": ["hard_cc", "mobility"],
  "reviews": {
   "varus.r": {"traits": {"root": "skillshot", "engage": "skillshot", "long_range_initiation": "skillshot", "peel": "skillshot"}, "evidence": ["immobilizes the first enemy champion hit", "并禁锢其2秒"], "rationale": "Long projectile that spreads to nearby champions."},

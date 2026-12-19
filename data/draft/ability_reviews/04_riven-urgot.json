@@ -3,6 +3,7 @@
  "patch_reviewed": "7.3h",
  "reviewed_on": "2026-12-19",
  "reviewer": "AI review (Claude Opus 5.5) of the official Tencent 7.3 Chinese tooltip and the official Riot English description; not yet confirmed by a human reviewer",
+ "reviewer_kind": "ai",
  "scope": ["hard_cc", "mobility"],
  "reviews": {
   "riven.q": {"traits": {"knockup": "conditional"}, "rejects": {"knockback": "Official sources disagree: the Tencent 7.3 tooltip says knock-up (击飞), the English site says knocking back. The patch-versioned Tencent text is kept; flagged for human review."}, "evidence": ["第三段剑式可以跨越地形，并将附近敌人击飞0.5秒"], "rationale": "Third cast only. Neither text states the forward movement of each cast, so no dash is recorded."},

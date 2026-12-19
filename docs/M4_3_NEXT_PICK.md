@@ -77,3 +77,41 @@ For every eligible (champion, position) pair:
 2. The best 12 champions get the completion search (about 0.1–0.2 s each) and blind safety.
 
 This is a limited-depth lookahead. The ally side is completed by the existing search; enemy picks still to come are **not** predicted, because there are no pick-rate data and the project does not invent them.
+
+## 4. UI
+
+The Draft Optimizer tab now has a third mode, **Best next pick**, next to Full draft optimization and Lane counter-pick.
+
+**Inputs:**
+- ally picks by position;
+- up to five enemy picks, each with an optional position ("Unknown");
+- bans;
+- picking position (any open position, or a specific one);
+- priority;
+- pick timing (auto, early, mid, late);
+- entire roster or own pool.
+
+**Outputs:**
+- the ranking table: combined score, team, lane, strategic, blind lane safety, flexibility, confidence and coverage;
+- what the team still needs;
+- for each candidate, an expander with the perspective table (unknown perspectives marked "left out, not counted as low"), every explanation section and the evidence mix.
+
+Helpers are in `ui/next_pick_helpers.py`, rendering in `ui/next_pick_tab.py`. Results are memoised on the normalised state.
+
+## 5. Evidence and confidence
+
+- **Evidence mix.** Each scored perspective spreads its weight evenly over its evidence statuses, giving shares of official, verified (AI-reviewed against quoted official text), derived, assumed and unknown.
+- **Coverage.** The scored weight as a share of the configured weight.
+- **Confidence levels.**
+  - Never High: the system is not calibrated.
+  - Low when team value is unknown, two or more perspectives are unknown, assumed inputs exceed 50%, the candidate's kit-data quality is low, or coverage is below 60%.
+  - Medium otherwise.
+- A high score with Low confidence is normal and is shown as such.
+
+## 6. Mechanical reliability
+
+See D-023:
+- the Darius Q correction;
+- `docs/TRADE_RELIABILITY.md` (91 ranked unsimulated clauses);
+- `docs/ABILITY_REVIEW_SPOTCHECK.md` and the confirmations file;
+- review levels in `docs/DRAFT_TRAIT_REVIEW.md`.

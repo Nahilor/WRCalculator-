@@ -113,11 +113,25 @@ class Discrepancy(BaseModel):
     detail: str
 
 
+REVIEWER_KINDS = ("ai", "human")
+
+
 class ReviewMeta(BaseModel):
     batch: str
     patch_reviewed: str
     reviewed_on: str
     reviewer: str
+    reviewer_kind: str = Field(description="'ai' or 'human' (batch header)")
+    human_confirmation: dict[str, str] | None = Field(None, description="entry from ability_review_confirmations.json")
+
+    @property
+    def review_status(self) -> str:
+        """Human-readable review level: AI-reviewed, human-reviewed or human-corrected."""
+        if self.reviewer_kind == "human":
+            return "human-reviewed"
+        if self.human_confirmation:
+            return "human-confirmed" if self.human_confirmation.get("result") == "confirmed" else "human-corrected"
+        return "AI-reviewed"
     scope: list[str]
     rationale: str
     evidence: list[str]
@@ -201,6 +215,36 @@ def _excerpt_found(excerpt: str, texts: dict[str, str]) -> bool:
     return bool(e) and (e in _norm(texts["zh"]) or e in _norm(texts["en"]))
 
 
+def confirmations_path() -> Path:
+    return default_draft_data_dir() / "ability_review_confirmations.json"
+
+
+@lru_cache(maxsize=1)
+def load_confirmations(path: Path | None = None) -> dict[str, dict[str, str]]:
+    """Human spot-check confirmations, ability id -> entry. Empty until a person checks records."""
+    p = path or confirmations_path()
+    if not p.exists():
+        return {}
+    return dict(json.loads(p.read_text(encoding="utf-8")).get("confirmations") or {})
+
+
+def validate_confirmations(entries: dict[str, dict[str, str]], reviewed: set[str]) -> list[str]:
+    problems = []
+    for aid, e in entries.items():
+        if aid not in reviewed:
+            problems.append(f"confirmation {aid}: no AI review to confirm")
+        for f in ("reviewer", "checked_on", "method", "result"):
+            if not str(e.get(f) or "").strip():
+                problems.append(f"confirmation {aid}: missing {f}")
+        if "ai " in f"{e.get('reviewer', '')} ".lower() or "claude" in str(e.get("reviewer", "")).lower():
+            problems.append(f"confirmation {aid}: the reviewer must be a person, not an AI")
+        if e.get("result") not in ("confirmed", "corrected"):
+            problems.append(f"confirmation {aid}: result must be 'confirmed' or 'corrected'")
+        if e.get("result") == "corrected" and not str(e.get("notes") or "").strip():
+            problems.append(f"confirmation {aid}: a correction needs notes")
+    return problems
+
+
 def validate_reviews(directory: Path | None = None) -> list[str]:
     """Every problem in the review files; an empty list means they are consistent."""
     problems: list[str] = []
@@ -218,9 +262,16 @@ def validate_reviews(directory: Path | None = None) -> list[str]:
         scope = list(rec.get("scope") or header.get("scope") or [])  # type: ignore[call-overload]
         if not scope or not set(scope) <= REVIEW_SCOPES:
             problems.append(f"{aid}: scope {scope} must be a non-empty subset of {sorted(REVIEW_SCOPES)}")
-        for field in ("patch_reviewed", "reviewer", "reviewed_on"):
+        for field in ("patch_reviewed", "reviewer", "reviewed_on", "reviewer_kind"):
             if not header.get(field):
                 problems.append(f"{aid}: batch header lacks {field}")
+        kind = header.get("reviewer_kind")
+        if kind and kind not in REVIEWER_KINDS:
+            problems.append(f"{aid}: reviewer_kind {kind!r} must be one of {REVIEWER_KINDS}")
+        if kind == "human" and "ai " in f"{header.get('reviewer', '')} ".lower():
+            problems.append(f"{aid}: a human batch names an AI reviewer")
+        if kind == "ai" and "ai" not in str(header.get("reviewer", "")).lower():
+            problems.append(f"{aid}: an AI batch must say so in reviewer")
         traits: dict[str, str] = rec.get("traits") or {}  # type: ignore[assignment]
         rejects: dict[str, str] = rec.get("rejects") or {}  # type: ignore[assignment]
         evidence: list[str] = rec.get("evidence") or []  # type: ignore[assignment]
@@ -252,6 +303,8 @@ def validate_reviews(directory: Path | None = None) -> list[str]:
                 problems.append(f"{aid}: {t} is both kept and rejected")
             if not str(why).strip():
                 problems.append(f"{aid}: reject of {t} needs a reason")
+    if directory is None:
+        problems.extend(validate_confirmations(load_confirmations(), set(reviews)))
     return problems
 
 
@@ -271,7 +324,9 @@ def _resolve(aid: str, derived_abil: dict[str, object], review: tuple[dict[str, 
         rec, header = review
         scope = list(rec.get("scope") or header["scope"])  # type: ignore[call-overload]
         meta = ReviewMeta(batch=str(header["batch"]), patch_reviewed=str(header["patch_reviewed"]),
-                          reviewed_on=str(header["reviewed_on"]), reviewer=str(header["reviewer"]), scope=scope,
+                          reviewed_on=str(header["reviewed_on"]), reviewer=str(header["reviewer"]),
+                          reviewer_kind=str(header.get("reviewer_kind") or "ai"),
+                          human_confirmation=load_confirmations().get(aid), scope=scope,
                           rationale=str(rec.get("rationale") or ""), evidence=list(rec.get("evidence") or []))  # type: ignore[call-overload]
         for t, q in (rec.get("traits") or {}).items():  # type: ignore[union-attr]
             spec = TRAITS[t]

@@ -2,6 +2,27 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-023 (2026-12-19): Reliability workstream: Darius Q, ranked kit gaps, explicit review levels
+
+**Context.** The lane and next-pick engines rest on kit simulations and AI-made ability reviews. Two kinds of error can mislead them: damage clauses that are never simulated, and AI reviews read as if a human had checked them.
+
+**Decision.**
+1. **Darius Q** (`kit_overrides.json`, `verified: false`).
+   - *Evidence.* The official English text says the blade and handle hits are alternatives ("Enemies struck by the blade take more damage than those struck by the handle"). The Tencent 7.3 tooltip gives the blade 50/90/130/170 + AD.
+   - *Change.* The blade hit becomes the modelled cast and the handle-only hit is kept as a conditional clause. Assuming Darius aims the blade in a trade is a stated assumption.
+   - *Effect.* Darius vs Garen early trade goes from 17% to 23% of Garen's health.
+   - *Still missing.* Ratio growth per rank (D32) and the heal.
+   - Only `data/kits/darius.json` changed in the offline rebuild. The kit audit reports no regressions; counts are unchanged, so the audit report was not regenerated.
+2. **Ranked kit gaps.** `scripts/report_trade_reliability.py` produces `docs/TRADE_RELIABILITY.md`: the 91 remaining unclassified clauses ranked by size against the champion's simulated lane trade. Ultimates are compared against the all-in snapshot.
+   - The clauses are not classified automatically. Whether a clause adds to the cast or replaces part of it needs evidence per ability, and inventing that would be fabrication.
+3. **Review levels.**
+   - Every review batch now declares `reviewer_kind` (all `ai`). The validator rejects a human batch that names an AI, and an AI batch that does not say so.
+   - Human spot-checks go in `data/draft/ability_review_confirmations.json` (currently empty). An entry needs a named person, a date, a method, a result and, for corrections, notes; AI reviewers are rejected.
+   - `ReviewMeta.review_status` reports AI-reviewed, human-confirmed, human-corrected or human-reviewed. All 720 records are AI-reviewed.
+   - `docs/ABILITY_REVIEW_SPOTCHECK.md` lists the priorities: the 4 language disagreements, 64 conditional CC grades, 38 ultimates with hard CC and 33 engage tools.
+
+**Why.** Fix only what the official text supports, rank the rest instead of guessing, and never let an AI review pass as a human one.
+
 ## D-022 (2026-12-19): Best next pick orchestrates existing evaluators; perspectives stay separate
 
 **Context.** M4.3 asks for the most valuable *next* pick in an incomplete draft, as three separate perspectives (team, lane, strategic) plus awareness of the draft phase and the rest of the draft.

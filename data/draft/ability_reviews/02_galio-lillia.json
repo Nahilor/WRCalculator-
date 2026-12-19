@@ -3,6 +3,7 @@
  "patch_reviewed": "7.3h",
  "reviewed_on": "2026-12-19",
  "reviewer": "AI review (Claude Opus 5.5) of the official Tencent 7.3 Chinese tooltip and the official Riot English description; not yet confirmed by a human reviewer",
+ "reviewer_kind": "ai",
  "scope": ["hard_cc", "mobility"],
  "reviews": {
   "galio.w": {"traits": {"taunt": "reliable", "peel": "reliable"}, "evidence": ["Galio will taunt and damage nearby enemy champions"], "rationale": "Area around Galio on release; duration grows with charge time."},
