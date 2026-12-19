@@ -34,6 +34,9 @@ src/wr_damage_lab/
   simulator/     yone_simulator, hwei_simulator, generic_simulator (event queue), timing, Monte Carlo.
   optimizer/     optimize_champion_build (in yone_optimizer.py), rune optimization, Pareto,
                  team-comp item weighting, sequence search, attribution, leaderboard.
+  ui/draft_tab.py, ui/draft_helpers.py   NEW (M4.1). "Draft Optimizer" tab (st.fragment) and pure helpers
+                 (validation, memoised engine call, tie ranks, dimension points, comparison, explanations).
+                 The engine in draft/ stays the only scoring/search implementation.
   draft/         NEW (M4). Draft engine v0: traits (official positions/ratings, derived tooltip CC, profile
                  damage split and style) -> composition analysis -> heuristic composition score (0-100, never a
                  win probability) -> candidate generation, exhaustive and beam search, benchmark. Uses data_loader,

@@ -66,6 +66,7 @@ from wr_damage_lab.simulator import (
     RealisticModeProfile,
     SimulationOptions,
 )
+from wr_damage_lab.ui.draft_tab import render_draft_tab
 from wr_damage_lab.ui.charts import (
     build_comparison_figure,
     combat_sequence_comparison_figure,
@@ -2716,13 +2717,14 @@ def main() -> None:
         st.error(f"Build validation error: {exc}")
         eff_snapshot = None
 
-    tab_dash, tab_lab, tab_opt, tab_cmp, tab_lb, tab_ref = st.tabs(
+    tab_dash, tab_lab, tab_opt, tab_cmp, tab_lb, tab_draft, tab_ref = st.tabs(
         [
             "Dashboard",
             "Build & Combo Lab",
             "Auto Build Optimizer",
             "Build Comparison",
             "Strongest Champion Finder (All 144)",
+            "Draft Optimizer",
             "Damage Curves & Patch Notes",
         ]
     )
@@ -2830,6 +2832,9 @@ def main() -> None:
             target=target,
             sim_options=sim_options,
         )
+
+    with tab_draft:
+        render_draft_tab()
 
     with tab_ref:
         if eff_snapshot is not None:

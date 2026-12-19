@@ -316,3 +316,18 @@ def combat_sequence_comparison_figure(seq_df: pd.DataFrame) -> go.Figure:
         )
     fig.update_layout(barmode="group", xaxis_title="Sequence Archetype", yaxis_title="Damage")
     return _apply_hextech_layout(fig, title="Legal Combat Sequence Comparison", height=340)
+
+
+def draft_dimension_comparison_figure(points: pd.DataFrame) -> go.Figure:
+    """Grouped bars of heuristic points per dimension (columns: Dimension, Draft, Points).
+
+    Points are each dimension's weighted share of the 0-100 heuristic composition score.
+    """
+    if points.empty:
+        return _apply_hextech_layout(go.Figure(), title="Heuristic points by dimension")
+    fig = px.bar(points, x="Points", y="Dimension", color="Draft", orientation="h", barmode="group",
+                 color_discrete_sequence=["#C89B3C", "#0AC8B9", "#7A8BA6", "#F0E6D2", "#CD5C5C", "#5B8DEF"])
+    fig.update_traces(hovertemplate="<b>%{y}</b><br>%{x:.2f} points<extra>%{fullData.name}</extra>")
+    fig.update_yaxes(autorange="reversed", title=None)
+    fig.update_xaxes(title="Points toward the heuristic composition score (not a probability)")
+    return _apply_hextech_layout(fig, title="Heuristic points by dimension", height=420)

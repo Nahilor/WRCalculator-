@@ -54,7 +54,13 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ Candidate generation per position (official positions, bans, picks); exhaustive search on reduced sets, beam search, and a benchmark comparing them (`scripts/benchmark_draft_search.py`)
 - ✅ Output labelled **heuristic composition score**, never a win probability; ties at the top are reported
 - ✅ CLI `--draft`
-- Open: UI page; reviewed per-ability CC table (D24); calibration of weights needs M5 data (D25)
+- ✅ M4.1: "Draft Optimizer" tab with picks and bans by position, open positions, validation, recommendations with per-dimension points, reasons, evidence and confidence; side-by-side comparison with honest ties; data-version transparency (D-018)
+- Open (M4.2, recommended order):
+  1. A reviewed per-ability CC/engage table replacing keyword matches (D24, D28).
+  2. Non-saturating dimensions (diminishing returns instead of caps), so drafts that meet every target are still separated, with ties reported (D25, D27). Any weight or target change gets its own decision record.
+  3. More enemy-response rules from documented kit facts (e.g. enemy heavy healing → own anti-heal access; enemy magic-heavy → own MR-itemizing frontline), using existing profile classifications.
+  4. Draft-phase support: pick order and suggesting a single next pick (marginal score) instead of only full fills.
+  5. Calibration against match outcomes only once a permitted data source exists (M5).
 
 ## M5: Statistics layer ⏳ (blocked on a permitted WR-specific data source)
 

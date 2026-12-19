@@ -41,6 +41,7 @@ class ChampionDraftTraits(BaseModel):
     slow_abilities: int
     engage_tools: int
     hard_cc_evidence: dict[str, list[str]]
+    hard_cc_types: dict[str, list[str]] = {}
     magical_share: float
     physical_share: float
     combat_style: str
@@ -76,9 +77,31 @@ def load_draft_traits() -> dict[str, ChampionDraftTraits]:
             slow_abilities=sum(bool(a["slow"]) for a in abilities.values()),
             engage_tools=sum(bool(a["hard_cc"]) and a["mobility"] for a in abilities.values()),
             hard_cc_evidence={s: a["evidence"] for s, a in abilities.items() if a["hard_cc"]},
+            hard_cc_types={s: a["hard_cc"] for s, a in abilities.items() if a["hard_cc"]},
             magical_share=prof.magical_share,
             physical_share=prof.physical_share,
             combat_style=str(prof.combat_style.value),
             combat_style_status=prof.combat_style.status.value,
         )
     return out
+
+
+class DraftDataProvenance(BaseModel):
+    """Where the draft traits came from (header of ``data/draft/champion_traits.json``)."""
+
+    source: str
+    source_patch: str
+    statuses: dict[str, str]
+    effective_combat_patch: str
+    champions: int
+
+
+@lru_cache(maxsize=1)
+def draft_data_provenance() -> DraftDataProvenance:
+    from wr_damage_lab.data_loader import load_game_database
+
+    raw = json.loads((default_draft_data_dir() / "champion_traits.json").read_text(encoding="utf-8"))
+    return DraftDataProvenance(
+        source=raw["source"], source_patch=raw["source_patch"], statuses=raw["statuses"],
+        effective_combat_patch=load_game_database().metadata.patch_version, champions=len(raw["champions"]),
+    )

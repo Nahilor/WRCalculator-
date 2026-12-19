@@ -22,11 +22,19 @@ from wr_damage_lab.draft.search import (
     exhaustive_search,
     generate_candidates,
 )
-from wr_damage_lab.draft.traits import POSITIONS, ChampionDraftTraits, Evidence, load_draft_traits
+from wr_damage_lab.draft.traits import (
+    POSITIONS,
+    ChampionDraftTraits,
+    DraftDataProvenance,
+    Evidence,
+    draft_data_provenance,
+    load_draft_traits,
+)
 
 __all__ = [
     "POSITIONS",
     "ChampionDraftTraits",
+    "DraftDataProvenance",
     "CompositionAnalysis",
     "DimensionScore",
     "DraftOption",
@@ -37,6 +45,7 @@ __all__ = [
     "analyze",
     "beam_search",
     "benchmark",
+    "draft_data_provenance",
     "exhaustive_search",
     "generate_candidates",
     "load_draft_traits",

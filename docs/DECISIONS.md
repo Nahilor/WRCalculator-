@@ -2,6 +2,30 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-018 (2026-12-19): Draft Optimizer UI is a thin, fragment-isolated layer over the M4 engine
+
+**Context.** M4.1 adds the draft engine to the existing single-page Streamlit app (tabs in `ui/app.py`, pure helpers in `ui/helpers.py`, AppTest UI tests). A full app run takes about 35 s, because it recomputes the simulator and build-optimizer tabs.
+**Decision.**
+- **Tab placement:** a new "Draft Optimizer" tab, rendered by `ui/draft_tab.py` (`render_draft_tab`), sits next to the existing tabs. It adds no framework and no new state system: keys are prefixed `draft_`.
+- **Partial reruns:** the tab is an `st.fragment`, so draft widget changes rerun only the tab (about 2–3 s in the browser) and never the simulator or optimizer.
+- **Helpers:** pure, testable helpers live in `ui/draft_helpers.py`:
+  - validation, catching duplicates, pick/ban conflicts and unknown positions, champions or bans;
+  - an engine call memoised by request (`run_ui_draft`, LRU 32);
+  - competition ranks with `=` for ties;
+  - per-dimension points (weight × score ÷ active weight × 100, which sum to the score);
+  - side-by-side comparison and difference explanations.
+- **Engine as sole source:** the engine remains the only scoring and search implementation. Every explanation shown comes from the evaluator's dimension values, explanations, weights and evidence. Weights are unchanged.
+- **Ties:** ties are shown as ties. Where raw values differ but points are equal (a dimension at its target), the explanation says so instead of implying a ranking.
+- **Confidence (presentation rule):** a dimension's confidence is its weakest evidence: official → high (labelled "design ratings, not measured"), derived → medium, assumed → low, unknown → none.
+- **Engine additions:** both are read-only.
+  - `draft_data_provenance()` (source, source patch, statuses, effective combat patch);
+  - `ChampionDraftTraits.hard_cc_types`, so the UI can show CC types in English beside the matched Chinese evidence.
+- **Search default:** exhaustive search stays the default. Beam and off-position candidates are opt-in.
+**Consequence.**
+- 21 UI tests (`tests/ui/test_draft_ui.py`).
+- Screenshots in `docs/screenshots/m4_1/`.
+- Real-world validation findings in D27 and D28.
+
 ## D-017 (2026-12-19): Draft engine v0 is a transparent heuristic over evidenced traits
 
 **Context.** M4 needs composition analysis and draft search, but no Wild Rift match statistics are available, kit CC flags are unreliable (Amumu shows no CC), and the score must never be presented as a win probability.
