@@ -2,6 +2,18 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-013 (2026-12-19): Champion classifications are data with provenance, served by one profile service
+
+**Context.** Champion identity was spread across hard-coded sets with no rationale: `team_comp` (heavy heal/shield), `combat_style` (140 overrides), `damage_profile` (AP auto-attackers, non-AP tanks, Warwick and Mordekaiser special cases) and `champion_context` (crit conversion). The planned draft engine needs the same facts as the build optimizer.
+**Decision.**
+- The sets move unchanged into `data/profiles/champion_classifications.json`. Each assignment has a status, a rationale, `last_reviewed_patch` and, where one exists, a source and quoted evidence.
+- Every assignment is `assumed`. The old code had no record of checks, so nothing was promoted to fact. The "Hand-verified" comment on Yone/Hwei is kept as a claim in the rationale, not as a status.
+- Tooltip evidence was attached automatically from the raw snapshot and is verified by tests. It shows a kit *can* heal or shield, not that it does so "heavily".
+- Rules stay in code (`classify_combat_style`, `classify_kit_damage_profile`); only the champion-specific exceptions became data. `ChampionProfileService` composes manual (assumed/verified), derived and unknown values into one `ChampionProfile`. Unknown flags behave as false, which is the old behaviour.
+- Mechanics stay out of profiles (plugins and kit data). The service only reports whether a plugin exists.
+- Archetype-level assumptions (enemy gear, preset comps, enemy loadouts) and the dedicated-kit numbers for Yone/Hwei stay in code. They are not per-champion classifications (KNOWN_ISSUES C9).
+**Consequence.** All outputs equal the pre-migration baseline (floats compared at 6 decimals) (`tests/profiles/test_profile_regression.py`). Correcting a classification is now a reviewed data edit with a rationale. A new champion gets a full profile without code changes.
+
 ## D-012 (2026-12-19): M2 closes at 9 error-level findings; plugins see the per-type damage of each hit
 
 **Context.** M2 targeted 0 error-level findings. After the cited fixes, 11 remained, and only Corki's and Amumu's passives can be built from their tooltips alone.

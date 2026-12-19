@@ -9,13 +9,13 @@ from wr_damage_lab.champions.generic_kit import GenericChampionKitDefinition
 from wr_damage_lab.champions.hwei_kit import HweiKitDefinition
 from wr_damage_lab.champions.kit_types import is_hwei_kit, is_yone_kit
 from wr_damage_lab.champions.yone_kit import YoneKitDefinition
+from wr_damage_lab.profiles.data import ChampionClassificationData, default_classification_data
 
 AnyChampionKit = GenericChampionKitDefinition | HweiKitDefinition | YoneKitDefinition
 
-# Auto-attack carries whose basic attacks carry innate AP/Magic damage scaling rather than physical Crit.
-_AP_AUTO_CARRIES = frozenset({"kayle", "teemo", "diana", "gwen", "twisted_fate"})
-# Utility/AD-weighted tanks that prioritize Tank / Defense itemization over full-AP builds.
-_NON_AP_TANKS = frozenset({"thresh", "blitzcrank", "shen"})
+# Champion-specific exceptions to the rules below are classification data
+# (data/profiles/champion_classifications.json): "ap_auto_attacker", "ad_itemized_tank",
+# "magic_spells_ad_itemized" and "scaling_summary_label", each with status and rationale.
 
 
 class KitDamageProfile(BaseModel):
@@ -33,7 +33,11 @@ class KitDamageProfile(BaseModel):
     tank_ratio_sum: float = 0.0
 
 
-def classify_kit_damage_profile(kit: AnyChampionKit) -> KitDamageProfile:
+def classify_kit_damage_profile(
+    kit: AnyChampionKit,
+    *,
+    classifications: ChampionClassificationData | None = None,
+) -> KitDamageProfile:
     """Classify a Wild Rift champion's true damage output type and primary scaling stat.
 
     Combines ability damage types (`physical` vs `magical` vs `true`), gold-normalized AP-vs-AD
@@ -70,7 +74,9 @@ def classify_kit_damage_profile(kit: AnyChampionKit) -> KitDamageProfile:
 
     assert isinstance(kit, GenericChampionKitDefinition)
     cid = kit.champion_id
-    style = classify_combat_style(kit)
+    data = classifications or default_classification_data()
+    style = classify_combat_style(kit, classifications=data)
+    is_ad_itemized_tank = data.flag("ad_itemized_tank", cid)
     comps = [c for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r) for c in ab.components]
 
     p_cnt = sum(1 for c in comps if c.damage_type.value == "physical")
@@ -85,7 +91,7 @@ def classify_kit_damage_profile(kit: AnyChampionKit) -> KitDamageProfile:
     base_m = sum(max(c.base_damage) if c.base_damage else 0.0 for c in comps if c.damage_type.value == "magical")
 
     pure_mag_spells = p_cnt == 0 and m_cnt >= 1
-    is_aa_ap_carry = cid in _AP_AUTO_CARRIES
+    is_aa_ap_carry = data.flag("ap_auto_attacker", cid)
 
     # Account for implicit physical basic attacks that GenericAbilitySpec components don't list.
     aa_ad_equiv = 0.0
@@ -99,7 +105,7 @@ def classify_kit_damage_profile(kit: AnyChampionKit) -> KitDamageProfile:
     elif style in (CombatStyle.ABILITY_FIGHTER, CombatStyle.ABILITY_ASSASSIN) and p_cnt > 0:
         aa_ad_equiv = 1.1
         aa_phys_equiv = 180.0
-    elif style == CombatStyle.TANK_VANGUARD and (p_cnt > 0 or cid in _NON_AP_TANKS):
+    elif style == CombatStyle.TANK_VANGUARD and (p_cnt > 0 or is_ad_itemized_tank):
         aa_ad_equiv = 1.1
         aa_phys_equiv = 150.0
 
@@ -110,15 +116,15 @@ def classify_kit_damage_profile(kit: AnyChampionKit) -> KitDamageProfile:
     if (
         pure_mag_spells
         and not (style == CombatStyle.AUTO_DPS_CARRY and not is_aa_ap_carry and kit.archetype == "marksman")
-        and cid not in _NON_AP_TANKS
-        and cid != "warwick"
+        and not is_ad_itemized_tank
+        and not data.flag("magic_spells_ad_itemized", cid)
     ):
         prefers_ap = True
     elif ap_sum == 0.0 and ad_sum == 0.0:
         prefers_ap = (m_cnt > p_cnt and kit.archetype in ("mage", "support", "tank")) or (
             kit.archetype in ("mage", "support")
         )
-    elif cid in _NON_AP_TANKS:
+    elif is_ad_itemized_tank:
         prefers_ap = False
     else:
         prefers_ap = ap_power > ad_power * 1.05
@@ -137,8 +143,9 @@ def classify_kit_damage_profile(kit: AnyChampionKit) -> KitDamageProfile:
     else:
         damage_output = "Mixed"
 
-    if cid == "mordekaiser":
-        scaling_summary = "AP (+ Q Bonus AD)"
+    label_override = data.value("scaling_summary_label", cid)
+    if isinstance(label_override, str):
+        scaling_summary = label_override
     elif prefers_ap and ad_sum >= 1.2:
         scaling_summary = "AP (Hybrid Ratios)"
     elif prefers_ap and kit.archetype == "tank":
@@ -169,6 +176,6 @@ def classify_kit_damage_profile(kit: AnyChampionKit) -> KitDamageProfile:
     )
 
 
-def kit_prefers_ap(kit: AnyChampionKit) -> bool:
+def kit_prefers_ap(kit: AnyChampionKit, *, classifications: ChampionClassificationData | None = None) -> bool:
     """Return True when a champion's spells and combat scaling prefer Ability Power over AD."""
-    return classify_kit_damage_profile(kit).prefers_ap
+    return classify_kit_damage_profile(kit, classifications=classifications).prefers_ap

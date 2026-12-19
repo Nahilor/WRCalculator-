@@ -11,7 +11,7 @@ uv run python scripts/audit_kit_data.py --check   # data-quality ratchet only
 
 Without Streamlit/Plotly installed, the core suite still runs. UI-dependent tests **skip**; they don't error.
 
-## Suite layout (176 tests at the end of M2)
+## Suite layout (192 tests at the end of M3)
 
 | Area | Location | Notes |
 |---|---|---|
@@ -19,6 +19,7 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 | Models / stat aggregation | `tests/models/` | |
 | Data loading | `tests/data_loader/` | |
 | Data quality | `tests/data_quality/` | **New in M1.** Detector unit tests, roster ratchet, importer offline tests, confidence integration. **M2:** `test_wr_tooltip_parser.py`: clause parser on real API tooltips, provenance (every component's `source_text` is in the raw API record), byte-level reproducibility of committed kits from `data/raw/`, override validation |
+| Profiles | `tests/profiles/` | **M3.** `test_profile_regression.py`: the pre-migration baseline (`tests/fixtures/profile_baseline.json`, from `scripts/snapshot_profile_baseline.py`) must be reproduced exactly. `test_profile_service.py`: data validity, quoted tooltip evidence, status model, new-champion handling, and proof that both consumers read through the service |
 | Tooltip-only plugins | `tests/champions/test_passive_plugins.py` | **M2.** Corki 16% true on attacks; Amumu curse (10% of later magic damage, 3 s, not the cursing attack) |
 | Plugin/kit overlap | `tests/champions/test_plugin_kit_overlap.py` | **M2.** Isolates each plugin's contribution (sim minus kit-only cast) to prove there is no double counting (KNOWN_ISSUES D10) |
 | Champions | `tests/champions/` | Yone, generic roster, CLI |
@@ -28,6 +29,8 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 | UI | `tests/ui/`, parts of `tests/test_phase1_*` | need streamlit + plotly |
 
 ## Last recorded result
+
+2026-12-19 (end of M3), Windows, full UI stack: **192 passed, 0 skipped, 0 failed** (~140 s).
 
 2026-12-19 (end of M2), Windows, full UI stack: **176 passed, 0 skipped, 0 failed** (~110 s).
 
@@ -49,6 +52,7 @@ Before M1, the same environment collected only 115 tests, because 4 modules fail
 
 - If you **fixed** kit data, run `python scripts/audit_kit_data.py` and commit the regenerated report and `docs/KIT_DATA_QUALITY.md`. Regenerate only at commit time, and compare per-code counts with the report in `HEAD`; an intermediate regeneration can hide a growth.
 - Kits are generated: change `src/wr_damage_lab/importers/`, `scripts/import_wr_champions.py` or `data/kit_overrides.json`, then run `uv run python scripts/import_wr_champions.py build`. Hand-editing `data/kits/*.json` fails `test_committed_kits_are_reproducible_from_the_raw_snapshot`. Kits marked `verification_status: verified` are skipped by the importer and by that test.
+- The profile regression fixture is regenerated only for a deliberate, documented behaviour change (DECISIONS). Otherwise a diff there is a regression.
 - If a count **grew**, the test fails. Treat it as a regression; don't regenerate the report to hide it.
 
 ## Gaps (planned)

@@ -46,7 +46,11 @@ Each item was checked against the tooltip text and the structured `variType/vari
 | C1 | Medium | Three simulators duplicate parts of item/rune proc handling (Yone, Hwei, generic). |
 | C2 | Low | `optimizer/yone_optimizer.py` holds the general optimizer for all champions (misleading name, 2.4k lines). |
 | C3 | Low | `ui/app.py` (2.7k lines) and `ui/helpers.py` (1.5k lines) are monolithic. |
-| C4 | Medium | Champion tags (heavy heal / heavy shield) are hard-coded sets in `optimizer/team_comp.py`. They should be profile data. |
+| C4 | Medium | Champion tags (heavy heal / heavy shield) were hard-coded sets in `optimizer/team_comp.py`. **Fixed (M3):** they are now classification data read through `ChampionProfileService`, along with the combat-style overrides, AP/tank exceptions and crit-conversion set (DECISIONS D-013). |
+| C7 | Medium | Every manual classification is `assumed` and none is `verified`. Tooltip evidence shows each heavy-heal/shield champion *does* heal or shield, but "heavy" is a judgement. 53 champions whose kits mention healing and 29 whose kits mention shields are not tagged (e.g. Ahri, Camille's healing); the tags were never assessed for them (status `unknown`). | Open. Needs a defined threshold (e.g. healing per 5 s at level 15) or reviewed per-champion decisions. |
+| C8 | Medium | 140 combat-style assignments carry only a group rationale (playstyle judgement). 38 of them disagree with the kit's archetype rule, and 4 champions (Fiddlesticks, Janna, Rek'Sai, Sylas) have no manual style and use the rule. | Open. |
+| C9 | Low | Still in code as assumptions: enemy gear by archetype (`team_comp._ARCHETYPE_ENEMY_GEAR`), preset enemy comps, enemy item loadouts by style, and the Yone/Hwei damage splits and profiles (dedicated kits). These are archetype- or kit-level, not per-champion classifications. | Open. |
+| C10 | Medium | The optimizer can produce questionable builds, e.g. Leona (tank support) gets an AD lethality build under TOTAL_DAMAGE against the sample comp. M3 deliberately preserved this (regression baseline). | Open (optimizer quality, not profile data). |
 | C5 | Medium | The leaderboard ranks champions whose kits have known errors. Since M1 it shows `data_confidence` and warns, but rankings for LOW-confidence champions are not reliable. |
 | C6 | Low | `ui/helpers.py` held a second, byte-identical copy of 8 helper functions (from commit `e8f5409`). **Fixed** at the start of M2 by removing the copy. |
 

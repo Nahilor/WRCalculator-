@@ -5,14 +5,14 @@ import time
 
 from pydantic import BaseModel, Field
 
+from wr_damage_lab.profiles.service import default_profile_service
 from wr_damage_lab.champions import (
     CombatStyle,
     TargetProfile,
-    classify_combat_style,
     combat_style_label,
     is_hwei_kit,
     is_yone_kit,
-    kit_prefers_ap,
+    kit_prefers_ap,  # noqa: F401  (re-exported by wr_damage_lab.optimizer)
 )
 from wr_damage_lab.data_loader import ChampionKit
 from wr_damage_lab.models import ChampionDefinition, ItemDefinition, RuneDefinition
@@ -181,8 +181,9 @@ def rank_strongest_champions(
         if archetype_filter and arch != archetype_filter:
             continue
 
-        prefers_ap = kit_prefers_ap(kit)
-        style = classify_combat_style(kit)
+        profiles = default_profile_service()
+        prefers_ap = profiles.prefers_ap(kit)
+        style = profiles.combat_style(kit)
         cache_key = (arch, prefers_ap, style)
         if cache_key not in pool_cache:
             pool_cache[cache_key] = _archetype_defaults(arch, prefers_ap, style, item_catalog, rune_catalog)

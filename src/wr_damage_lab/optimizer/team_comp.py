@@ -5,14 +5,12 @@ from collections.abc import Sequence
 from wr_damage_lab.champions import (
     CombatStyle,
     TargetProfile,
-    classify_combat_style,
     is_hwei_kit,
     is_yone_kit,
-    kit_prefers_ap,
 )
 from wr_damage_lab.data_loader import ChampionKit
-from wr_damage_lab.engine import DamageType
 from wr_damage_lab.models import ChampionDefinition, ItemDefinition, champion_base_stats_at_level
+from wr_damage_lab.profiles.service import default_profile_service
 from wr_damage_lab.optimizer.models import (
     EnemyChampionAnalysis,
     OptimizationObjective,
@@ -28,61 +26,9 @@ ANTI_SHIELD_ITEMS: frozenset[str] = frozenset(
     {"serpents_fang", "oceanids_trident"}
 )
 
-_HEAVY_HEAL_CHAMPIONS: frozenset[str] = frozenset(
-    {
-        "aatrox",
-        "darius",
-        "dr_mundo",
-        "fiora",
-        "kayn",
-        "maokai",
-        "nami",
-        "nilah",
-        "nunu",
-        "olaf",
-        "renekton",
-        "senna",
-        "seraphine",
-        "sona",
-        "soraka",
-        "swain",
-        "sylas",
-        "vladimir",
-        "volibear",
-        "warwick",
-        "yuumi",
-    }
-)
-
-_HEAVY_SHIELD_CHAMPIONS: frozenset[str] = frozenset(
-    {
-        "camille",
-        "ekko",
-        "galio",
-        "karma",
-        "lee_sin",
-        "lulu",
-        "lux",
-        "malphite",
-        "mordekaiser",
-        "nautilus",
-        "orianna",
-        "rakan",
-        "rell",
-        "riven",
-        "seraphine",
-        "sett",
-        "shen",
-        "sion",
-        "skarner",
-        "sona",
-        "urgot",
-        "vi",
-        "viktor",
-        "yone",
-        "yuumi",
-    }
-)
+# Which champions heal or shield heavily is classification data with per-champion rationale and
+# tooltip evidence (data/profiles/champion_classifications.json: "heavy_healing",
+# "heavy_shielding"), read through the shared ChampionProfileService.
 
 # Extra itemization expected on enemy archetypes at Level 15 (scaled smoothly by level)
 _ARCHETYPE_ENEMY_GEAR: dict[str, tuple[float, float, float, float]] = {
@@ -104,41 +50,8 @@ PRESET_ENEMY_COMPS: dict[str, list[str]] = {
 
 
 def _kit_damage_split(kit: ChampionKit) -> tuple[float, float]:
-    """Estimate (physical_share, magical_share) dealt by an enemy champion."""
-    if is_yone_kit(kit):
-        return 0.65, 0.35
-    if is_hwei_kit(kit):
-        return 0.05, 0.95
-
-    phys_weight = 0.0
-    mag_weight = 0.0
-    ap_sum = 0.0
-    ad_sum = 0.0
-    for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r):
-        for comp in ab.components:
-            ap_sum += comp.ap_ratio
-            ad_sum += comp.total_ad_ratio + comp.bonus_ad_ratio
-            w = max(1.0, comp.ap_ratio * 2.0 + (comp.total_ad_ratio + comp.bonus_ad_ratio) * 2.0)
-            if comp.damage_type == DamageType.PHYSICAL:
-                phys_weight += w
-            elif comp.damage_type == DamageType.MAGICAL:
-                mag_weight += w
-
-    style = classify_combat_style(kit)
-    prefers_ap = kit_prefers_ap(kit)
-    if style == CombatStyle.AUTO_DPS_CARRY:
-        if prefers_ap:
-            mag_weight += 1.5
-            phys_weight += 0.5
-        else:
-            phys_weight += 2.0
-    elif prefers_ap and phys_weight == 0.0 and mag_weight == 0.0:
-        mag_weight += 1.0
-
-    total = phys_weight + mag_weight
-    if total <= 0.0:
-        return (0.15, 0.85) if kit.archetype in ("mage", "support") else (0.85, 0.15)
-    return round(phys_weight / total, 3), round(mag_weight / total, 3)
+    """Estimate (physical_share, magical_share) dealt by an enemy champion (profile service)."""
+    return default_profile_service().damage_split(kit)
 
 
 def analyze_enemy_champion(
@@ -150,12 +63,8 @@ def analyze_enemy_champion(
     """Build a realistic Wild Rift target & threat profile for a single enemy champion."""
     lvl = max(1, min(15, enemy_level))
     base = champion_base_stats_at_level(champion, lvl)
-    if is_yone_kit(kit):
-        arch = "fighter"
-    elif is_hwei_kit(kit):
-        arch = "mage"
-    else:
-        arch = kit.archetype
+    profile = default_profile_service().profile(kit)
+    arch = str(profile.archetype.value)
 
     gear_hp, gear_armor, gear_mr, priority_weight = _ARCHETYPE_ENEMY_GEAR.get(
         arch, (400.0, 35.0, 25.0, 1.0)
@@ -166,7 +75,7 @@ def analyze_enemy_champion(
     armor = round(base.armor + gear_armor * item_scale, 1)
     mr = round(base.magic_resist + gear_mr * item_scale, 1)
 
-    phys_share, mag_share = _kit_damage_split(kit)
+    phys_share, mag_share = profile.physical_share, profile.magical_share
     if phys_share >= 0.70:
         bias = "physical"
     elif mag_share >= 0.70:
@@ -174,14 +83,10 @@ def analyze_enemy_champion(
     else:
         bias = "mixed"
 
-    has_cc = (
-        True
-        if (is_yone_kit(kit) or is_hwei_kit(kit))
-        else any(ab.applies_cc for ab in (kit.q, kit.w, kit.e, kit.r))
-    )
-
-    has_heal = champion.id in _HEAVY_HEAL_CHAMPIONS
-    has_shield = champion.id in _HEAVY_SHIELD_CHAMPIONS
+    has_cc = bool(profile.has_cc.value)
+    # Manual classifications keyed by the champion definition's id (unknown -> False).
+    has_heal = default_profile_service().has_flag(champion.id, "heavy_healing")
+    has_shield = default_profile_service().has_flag(champion.id, "heavy_shielding")
     enemy_hps = round(55.0 * item_scale, 1) if has_heal else 0.0
     enemy_shield = round(260.0 * item_scale, 1) if has_shield else 0.0
 
@@ -336,7 +241,7 @@ def estimate_enemy_incoming_dps(
     )
 
     by_id = {i.id: i for i in item_catalog}
-    style = classify_combat_style(kit)
+    style = default_profile_service().combat_style(kit)
     if is_yone_kit(kit):
         ids = ["berserkers_greaves", "blade_of_the_ruined_king", "infinity_edge", "mortal_reminder", "immortal_shieldbow"]
     elif is_hwei_kit(kit):

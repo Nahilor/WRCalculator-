@@ -12,6 +12,7 @@ Rule: never fabricate statistics, mechanics, matchup rates or predictions. Unkno
 | Mana costs | Same Tencent API: `costtype` + per-rank `variType=MP` | same importer (since M2) | via kit `sources` |
 | Raw API snapshot | `data/raw/tencent_lrlib/<version>/` (byte-for-byte responses + `manifest.json` with URL, UTC fetch time, sha256) | `import_wr_champions.py fetch` | Yes |
 | Official item / rune lists (snapshot only) | Tencent lrlib `equip/equip.js` (186 entries: stats, price, build path, Chinese description) and `rune/rune.js` (55 entries: Chinese description with numbers) in the same snapshot | `import_wr_champions.py fetch` | Yes. **Not yet used:** `data/items` and `data/runes` are still hand-entered (D8) |
+| Champion classifications (M3) | `data/profiles/champion_classifications.json`: manual tags (heavy healing/shielding, combat style, AP auto-attacker, AD-itemized tank, crit conversion, …) with status, rationale, `last_reviewed_patch` and, where available, tooltip evidence quoted from the raw snapshot | hand-maintained (migrated from code in M3) | Per assignment. All `assumed`; none `verified` yet |
 | Manual kit corrections | `data/kit_overrides.json` (field-level; `reason` + `source` required) | applied by the importer | Yes, copied into the kit's `unverified_notes` |
 | Yone, Hwei kits | Hand-built | manual | Patch-stamped; notes in `docs/formulas.md` |
 | Items (103), runes (53) | Hand-entered | manual | Patch stamp only; **no source URL or date per record** |

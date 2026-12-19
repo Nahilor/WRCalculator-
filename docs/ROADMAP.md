@@ -26,10 +26,13 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - Follow-ups carried forward: D13 (needs in-game data), D14/D16 (scenario toggles, on-hit for active slots), D9 (cite or replace plugin constants).
 - ⏳ Resolve D13 (tooltip vs `基础伤害` conflicts in 82 kits). Needs in-game measurements; cannot be settled from the API alone.
 
-## M3: Shared champion-profile service ⏳
+## M3: Shared champion-profile service ✅
 
-- `wr_damage_lab.profiles`: role(s), damage profile (from kits + simulation), CC inventory, engage/disengage/peel, heal/shield tags, range, mobility, scaling curve. Each field carries a provenance/confidence flag.
-- Replace the hard-coded sets in `optimizer/team_comp.py` with profile lookups (behaviour-preserving, tested).
+- ✅ `wr_damage_lab.profiles`: classification data (`data/profiles/champion_classifications.json`) plus `ChampionProfileService` / `ChampionProfile`. Every field carries value + status (verified / assumed / derived / unknown), rationale, source and evidence.
+- ✅ Migrated from code to data, with unchanged membership: heavy healing (21), heavy shielding (25), combat-style overrides (140), AP auto-attackers (5), AD-itemized tanks (3), Warwick's AD exception, Mordekaiser's scaling label, crit conversion (6). Heal, shield, AP-attacker and crit entries cite tooltip evidence from the official API, which is checked by tests.
+- ✅ Consumers use the service: build optimizer (`yone_optimizer`, `leaderboard`, `champion_context`) and matchup analysis (`team_comp`). The `champions.classify_*` functions read the same data, so the CLI, UI and simulator stay consistent.
+- ✅ Behaviour preserved: a pre-migration baseline (all 144 profiles, enemy analyses at two levels, 5 team analyses, 5 optimizer top-3 results) is reproduced exactly.
+- Carried forward: C7 (define "heavy"), C8 (review style assignments), C9 (archetype-level assumptions), C10 (optimizer build quality). Later profile fields: engage/peel, mobility, range, scaling curve. Add them when the draft engine needs them, with the same status model.
 
 ## M4: Draft engine v0, heuristic and transparent ⏳
 

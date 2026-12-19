@@ -12,13 +12,13 @@ from collections.abc import Callable, Sequence
 
 from pydantic import BaseModel, Field
 
+from wr_damage_lab.profiles.service import default_profile_service
 from wr_damage_lab.champions import (
     CombatStyle,
     GenericChampionKitDefinition,
     HweiKitDefinition,
     TargetProfile,
     YoneKitDefinition,
-    classify_combat_style,
     is_generic_kit,
     is_hwei_kit,
     is_yone_kit,
@@ -107,11 +107,13 @@ def build_champion_optimization_context(
     top_axes = sorted(norm.items(), key=lambda kv: kv[1], reverse=True)
 
     q_scales_as = is_yone_kit(kit) or (is_generic_kit(kit) and bool(kit.q.cooldown_scales_with_as))
-    crit_conv = is_yone_kit(kit) or champion.id in {"yasuo", "jhin", "senna", "tryndamere", "ashe"}
+    profiles = default_profile_service()
+    # Manual classification with tooltip evidence (data/profiles/champion_classifications.json).
+    crit_conv = profiles.has_flag(champion.id, "crit_conversion")
 
     return ChampionOptimizationContext(
         champion_id=champion.id,
-        combat_style=classify_combat_style(kit),
+        combat_style=profiles.combat_style(kit),
         q_cd_scales_with_as=q_scales_as,
         has_crit_conversion=crit_conv,
         ad_sensitivity=norm["ad"],

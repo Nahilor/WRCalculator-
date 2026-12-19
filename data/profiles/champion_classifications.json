@@ -1,0 +1,2130 @@
+{
+  "schema_version": 1,
+  "patch_version": "7.3h",
+  "notes": [
+    "Created in M3 from hard-coded Python sets; membership and values are unchanged (regression-tested).",
+    "Statuses: verified = checked against the game/official source; assumed = manual judgement (evidence may support it); derived = computed from kit data; unknown = not assessed.",
+    "Champion-specific mechanics (damage formulas, stacking, conversions in combat) live in champions/mechanic_plugins.py and the kit data, not here.",
+    "Evidence excerpts are quoted from data/raw/tencent_lrlib/7.3 and are checked by tests/profiles/test_profile_service.py."
+  ],
+  "classifications": {
+    "heavy_healing": {
+      "kind": "flag",
+      "description": "Enemy heals itself or allies enough that Grievous Wounds is worth buying against it.",
+      "consumers": [
+        "optimizer.team_comp.analyze_enemy_champion: enemy heal-per-second on the target profile",
+        "optimizer.team_comp.analyze_enemy_team: healing threats -> anti-heal counter bonus"
+      ],
+      "unassigned": "false, status unknown (not assessed; NOT verified as a non-healer)",
+      "assignments": {
+        "aatrox": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10002.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …%（随等级成长）的物理伤害，并为自己治疗等量生命值。使用普攻或技能命中一名英雄或大型…",
+            "E: …被动：针对敌方英雄获得19%全能吸血，大灭期间提升至24%。  主动：向…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "darius": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10071.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "Q: …斧刃命中一位敌方英雄或大型野怪时，将回复15%已损失生命值（上限为45%），并对目标施加外伤…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "dr_mundo": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10062.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …即可使此效果的冷却时间减少10秒，并回复4%最大生命值。（40秒冷却）  每5秒回复1%…",
+            "Q: …续2秒。  若屠刀命中敌人即可为自己回复25生命值；如果命中英雄或野怪，则回复50生…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "fiora": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10032.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …额外 攻击力）的真实伤害，同时为自身回复45生命值（随等级成长），并获得30%移动速…",
+            "R: …破一处，即可每秒为自身及附近我方英雄回复80生命值（80+60%额外攻击力），持续2…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kayn": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10005.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …  暗裔化身：对敌方英雄造成伤害时，回复伤害值24%的生命值（随等级成长）。…",
+            "E: …越地形，持续5秒。首次进入地形中时，回复100生命值（100+50%额外 攻击力）。 …"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "maokai": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10074.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …每隔24秒，下一次普攻都将回复自身30生命值（随等级成长）。 每施放一次技能或…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nami": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10091.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …55生命值（55+30%法术强度）的治疗，并对敌人造成65魔法伤害（65+5…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nilah": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10027.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …普通攻击暴击时，造成伤害的20%会治疗自身，过量的治疗会转化成等量护盾，持…",
+            "R: …暴击率）转化为对自身和附近我方英雄的治疗，过量治疗将转化为护盾，持续6秒。 …"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nunu": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10008.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "Q: …+65%法术强度+5%额外）并为自己回复80生命值（80+70%法术强度+10%额外…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "olaf": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10106.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …长）攻速和0.2%（随等级成长）物理吸血。最多在损失70%生命值时获得70%…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "renekton": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10121.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "Q: …  嗜血回复： · 每命中一个目标，回复4生命值（4+ 5%额外攻击力），并获得5…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "senna": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10123.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: … · 超出上限的暴击几率会转化为物理吸血，转化率为35%。  圣物火炮： ·…",
+            "Q: …度），持续0.75秒，同时为我方英雄回复40生命值（40+40%额外攻击力+25%法…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "seraphine": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10034.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …生命值（6%+0.01%法术强度）的治疗，范围内每多一个队友，治疗量增加50…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sona": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10047.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …为自己与附近伤势最重的一名我方英雄回复35生命值（35+20%法术强度）。  光环…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "soraka": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10097.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "Q: …得一个活力焕发效果，可以在2.5秒内回复60生命值（60+45%法术强度）。  治疗…",
+            "W: …50生命值（50+55%法术强度）的治疗。 溢出的治疗量将转化为护盾，护盾值…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "swain": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10126.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …时，可获得魂屑。   魂屑：每层共计回复4.5%生命值（4.5% 随等级成长+0.2%法…",
+            "R: …伤害（15+6%法术强度），并为自身回复15生命值（15+10%法术强度）。 首次施…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sylas": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10120.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …强度）。 若目标为敌方英雄，则为自身回复回复30生命值（30+30%法术强度+5%额外）…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "vladimir": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10090.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "Q: …魔法伤害（70+60%法术强度），并回复15生命值（15+35%法术强度）。施放此技…",
+            "W: …最大生命值），且移动速度降低40%。回复对敌人造成伤害15%的生命值。 消耗自身20%生命值，潜入血池…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "volibear": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10058.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …力+10.4%额外）物理伤害，同时将治疗自身20生命值（20+5%已损失生命值）。  此…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "warwick": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10131.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …法术强度）。  低于50%生命值时，治疗相当于造成伤害100%的生命值。…",
+            "Q: …加上目标最大生命值7%的魔法伤害，并回复相当于自身造成伤害55%的生命值。  拖拽施放：跳到目标背后，跟随…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yuumi": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_HEAL_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit heals; whether the amount is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10020.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …使用普攻或技能命中敌方英雄时，为自身回复67生命值（67+25%法术强度）（随等级成…",
+            "W: …：附身挚友时，自身获得6%额外护盾与治疗强度（6%+0.01%法术强度）提升…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    },
+    "heavy_shielding": {
+      "kind": "flag",
+      "description": "Enemy shields itself or allies enough that anti-shield items are worth buying against it.",
+      "consumers": [
+        "optimizer.team_comp.analyze_enemy_champion: enemy shield amount on the target profile",
+        "optimizer.team_comp.analyze_enemy_team: shield threats -> anti-shield counter bonus"
+      ],
+      "unassigned": "false, status unknown (not assessed; NOT verified as a non-shielder)",
+      "assignments": {
+        "camille": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10055.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …对敌方英雄的普通攻击，能为自身提供一层专门吸收132物理/魔法伤害（20%）的护盾，持续2秒。  护盾类型将基于攻击目…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ekko": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10011.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …眩，持续2.25秒，并赋予自身一道可吸收70伤害（70+150%法术强度）的护盾，持续2秒。 被动：针对低生命值目标…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "galio": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10099.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …被动：若在12秒内未受到伤害，将获得一个可吸收51魔法伤害的护盾（8%），持续3.5秒。  按住蓄力…",
+            "R: …点，跃向目标区域，并为目标附近的队友提供一个相当于杜朗护盾被动效果的护盾，护盾持续5秒。  2…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "karma": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10007.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "E: …为一名我方英雄提供60护盾（60+65%法术强度），持续3秒，…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lee_sin": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10059.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …，附近有敌方英雄或者野怪，则会为自己提供一层可吸收100伤害（100+100%法术强度）的护盾，持续2秒。铁布衫可在3秒内施放。 …"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lulu": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10048.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "E: …我方英雄身上5秒。  依附队友：为其提供一个可吸收60伤害（60+60%法术强度）的护盾，持续2.5秒。  依附敌人：获得真…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lux": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10003.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …方向掷出魔杖，为自己和魔杖触及的队友提供护盾，使其免受25伤害（25+18%法术…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "malphite": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10083.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …秒（随等级成长）内未承受任何伤害，可获得一道能够吸收69伤害的护盾（10%最大）。…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "mordekaiser": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10035.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …雄单位的伤害储存率为25%。 主动：获得相当于已储存伤害值的护盾，持续4秒。可再次施放此技能为自身回…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nautilus": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10132.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …获得一道可吸收146伤害（70+11%最大）的护盾，持续6秒。  护盾存在时，普通攻击…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "orianna": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10012.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "E: … 主动：指挥魔偶依附在我方英雄身上，提供一个持续4秒的护盾使其免受60伤害（60+40%法术强…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "rakan": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10052.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …每35秒（随等级成长）获得31生命护盾（31+80%法术强度）。每当普通攻…",
+            "E: …飞向一名我方英雄，为其提供一层可吸收50伤害（50+65%法术强度）的护盾，持续3秒。5秒内可再次施放。  若…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "rell": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10116.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …度）； · 造成击飞效果； · 自身获得可吸收116伤害的护盾（30+13%最大），持续至重新骑乘…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "riven": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10092.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "E: …朝一个方向冲刺并获得吸收85伤害（85+90%额外攻击力）的护盾，持续2秒。  勇往直前不能跨越地形…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "seraphine": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10034.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …对自己及附近的我方英雄提供一个可以免受50伤害（50+30%法术强度）的护盾，持续2.5秒；同时提供20%移动速…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sett": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10068.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …后快速衰减。  主动：消耗全部豪意，获得一道相当于100%所消耗豪意的护盾，该护盾会在3秒内衰减。随后打出强力…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "shen": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10118.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …完成一次技能施放后，获得一道吸收51（51+14%额外）伤害的护盾，持续2.5秒。若该技能影响了至少一…",
+            "R: …引导3秒，为一名我方英雄提供一道吸收160伤害（160+135%法术强度+15%额外）的护盾，持续5秒。伤害吸收量根据目标已损失…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sion": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10125.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …获得一道可吸收138伤害的护盾（75+40%法术强度+10%），持…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "skarner": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10117.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …立即获得10%最大生命值的护盾，持续2.5秒。 同时引发地震，对附…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sona": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10047.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …环：获得一个光环，为光环内的我方英雄提供一层可以吸收25伤害（25+18%法术强度）的护盾，持续3秒。 强化光环的护盾强度为普…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "urgot": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10102.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "E: …获得一道可吸收70伤害（70+150%额外攻击力+15%额外）的护盾，持续4秒，同时向前猛冲，造成90物…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "vi": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10050.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …：当普通攻击或伤害技能命中敌人时，会获得1层爆裂护盾，最多可叠加5层。  主动：提供一个…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "viktor": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10144.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "Q: …+40%法术强度）并为自身施加一个可吸收30伤害（30+15%法术强度）的护盾，持续2.5秒。 在3.5秒内发起的…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yone": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10069.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …0加上目标9%最大生命值。,  自身获得一道可吸收40伤害（40+60%额外攻击力）的护盾。  首次命中敌方英雄时，护盾值提升…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yuumi": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_HEAVY_SHIELD_CHAMPIONS in optimizer/team_comp.py` (no rationale or source recorded there). The tooltip evidence shows the kit grants a shield; whether it is 'heavy' is a judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10020.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "W: …被动-挚友加成：附身挚友时，自身获得6%额外护盾与治疗强度（6%+0.01%法术强度…",
+            "E: …获得可吸收80伤害的护盾（80+40%法术强度）和持续3秒的…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    },
+    "ap_auto_attacker": {
+      "kind": "flag",
+      "description": "Auto-attack carry whose basic attacks carry AP/magic damage, so the implicit basic-attack pressure counts as magic rather than physical/crit in the damage profile.",
+      "consumers": [
+        "champions.damage_profile.classify_kit_damage_profile (AP preference, damage output)"
+      ],
+      "unassigned": "false, status unknown",
+      "assignments": {
+        "diana": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_AP_AUTO_CARRIES in champions/damage_profile.py` (no rationale or source recorded there). The tooltip evidence shows on-attack magic damage; that the champion is best built as an AP auto-attacker is an itemization judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10013.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …%攻速加成（随等级成长）。 每第三次普攻会对附近的敌人造成额外35魔法伤害。…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "gwen": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_AP_AUTO_CARRIES in champions/damage_profile.py` (no rationale or source recorded there). The tooltip evidence shows on-attack magic damage; that the champion is best built as an AP auto-attacker is an itemization judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10054.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …攻击可以造成目标最大生命值1%（1%+0.005%法术强度）的额外魔法伤害。对敌方英雄造成伤害时，为自己回复相…",
+            "E: …，并强化接下来的普攻，持续4秒。强化普攻会获得20%的攻击速度加成，命中时获得10魔法伤害（10+18%法术强度）加成，和10…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kayle": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_AP_AUTO_CARRIES in champions/damage_profile.py` (no rationale or source recorded there). The tooltip evidence shows on-attack magic damage; that the champion is best built as an AP auto-attacker is an itemization judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10041.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "E: …被动：普攻造成额外8魔法伤害（8+5%额外攻击力+15%法术强度…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "teemo": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_AP_AUTO_CARRIES in champions/damage_profile.py` (no rationale or source recorded there). The tooltip evidence shows on-attack magic damage; that the champion is best built as an AP auto-attacker is an itemization judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10046.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …普攻命中时造成8额外魔法伤害（8+20%法术强度），且在4秒内，…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "twisted_fate": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_AP_AUTO_CARRIES in champions/damage_profile.py` (no rationale or source recorded there). The tooltip evidence shows on-attack magic damage; that the champion is best built as an AP auto-attacker is an itemization judgement, not verified.",
+          "source": "Tencent Wild Rift lrlib hero/10025.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "E: …被动：获得15%攻击速度。每第4次普通攻击，造成50额外魔法伤害（50+35%法术强度）。  主动：…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    },
+    "ad_itemized_tank": {
+      "kind": "flag",
+      "description": "Tank/utility champion whose spells deal magic damage but who is itemized for Tank/Defense rather than AP; the damage profile must not mark it AP-preferring.",
+      "consumers": [
+        "champions.damage_profile.classify_kit_damage_profile (prefers_ap = false; tank basic-attack weight)"
+      ],
+      "unassigned": "false, status unknown",
+      "assignments": {
+        "blitzcrank": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_NON_AP_TANKS in champions/damage_profile.py` (no rationale or source recorded there). An itemization judgement; the API has no itemization data, so no source exists.",
+          "source": null,
+          "evidence": [],
+          "last_reviewed_patch": "7.3h"
+        },
+        "shen": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_NON_AP_TANKS in champions/damage_profile.py` (no rationale or source recorded there). An itemization judgement; the API has no itemization data, so no source exists.",
+          "source": null,
+          "evidence": [],
+          "last_reviewed_patch": "7.3h"
+        },
+        "thresh": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from the pre-M3 hard-coded set `_NON_AP_TANKS in champions/damage_profile.py` (no rationale or source recorded there). An itemization judgement; the API has no itemization data, so no source exists.",
+          "source": null,
+          "evidence": [],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    },
+    "magic_spells_ad_itemized": {
+      "kind": "flag",
+      "description": "Non-tank whose ability components are all magic damage but who scales mainly with AD, so the 'pure magic spells => prefers AP' rule must be skipped.",
+      "consumers": [
+        "champions.damage_profile.classify_kit_damage_profile (skip pure-magic AP rule)"
+      ],
+      "unassigned": "false, status unknown",
+      "assignments": {
+        "warwick": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from a hard-coded `cid != \"warwick\"` check in champions/damage_profile.py. Kit data supports it: every Warwick damage component is magic, but the summed AD ratios (Q 1.2, R 1.67, P 0.15) exceed the AP ratios (Q 0.85, P 0.1).",
+          "source": "data/kits/warwick.json (imported from Tencent Wild Rift lrlib hero/10131.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3)",
+          "evidence": [],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    },
+    "scaling_summary_label": {
+      "kind": "label",
+      "description": "Display override for the damage profile's scaling summary text.",
+      "consumers": [
+        "champions.damage_profile.classify_kit_damage_profile (scaling_summary)"
+      ],
+      "unassigned": "label computed by the classifier's rules (derived)",
+      "assignments": {
+        "mordekaiser": {
+          "value": "AP (+ Q Bonus AD)",
+          "status": "assumed",
+          "rationale": "Inherited from a hard-coded `cid == \"mordekaiser\"` check added in the owner's commit e8f5409. Kit data supports it: Q has ap_ratio 1.015 and an AD ratio 1.74.",
+          "source": "data/kits/mordekaiser.json (imported from Tencent Wild Rift lrlib hero/10035.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3)",
+          "evidence": [],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    },
+    "crit_conversion": {
+      "kind": "flag",
+      "description": "Kit converts or modifies critical strikes (doubled crit chance, crit -> AD, overflow crit -> lifesteal, reduced crit damage), so crit items interact non-linearly.",
+      "consumers": [
+        "optimizer.champion_context.build_champion_optimization_context (has_crit_conversion)"
+      ],
+      "unassigned": "false, status unknown",
+      "assignments": {
+        "ashe": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from a hard-coded set in optimizer/champion_context.py. The tooltip evidence quotes the crit modification.",
+          "source": "Tencent Wild Rift lrlib hero/10079.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …对目标额外造成0%伤害。该伤害受益于暴击几率和暴击伤害，效能为95%。  普…",
+            "W: …受到一次伤害。 命中敌方英雄时会触发暴击减速，使其移动速度大幅降低。 向前方…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "jhin": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from a hard-coded set in optimizer/champion_context.py. The tooltip evidence quotes the crit modification.",
+          "source": "Tencent Wild Rift lrlib hero/10022.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …速度会转化为攻击力。  普通攻击触发暴击时，仅造成85%暴击伤害。最后一发子…",
+            "W: …再被禁锢1.25秒，而烬则会因此获得暴击时的移动速度加成。 进行一次远程射击…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "senna": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from a hard-coded set in optimizer/champion_context.py. The tooltip evidence quotes the crit modification.",
+          "source": "Tencent Wild Rift lrlib hero/10123.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …获得20层，提升15攻击距离和10%暴击几率； · 超出上限的暴击几率会转化…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "tryndamere": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from a hard-coded set in optimizer/champion_context.py. The tooltip evidence quotes the crit modification.",
+          "source": "Tencent Wild Rift lrlib hero/10015.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …每点怒气可增加0.5%暴击率（随等级成长）。  每次攻击可获得…",
+            "E: …力+80%法术强度）。 对非英雄触发暴击会使该技能减少1秒冷却时间，若对敌方…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yasuo": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from a hard-coded set in optimizer/champion_context.py. The tooltip evidence quotes the crit modification.",
+          "source": "Tencent Wild Rift lrlib hero/10037.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …）的护盾，持续1秒。  向死而生： 暴击率暴击率加倍，但暴击时仅造成95%暴…",
+            "Q: …出剑。  斩钢闪被视为普通攻击，可以暴击，暴击时造成95%暴击伤害，并对所有…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yone": {
+          "value": true,
+          "status": "assumed",
+          "rationale": "Inherited from `is_yone_kit(kit)` in optimizer/champion_context.py. The tooltip evidence quotes the crit modification.",
+          "source": "Tencent Wild Rift lrlib hero/10069.js (API version 7.3), tooltip text; data/raw/tencent_lrlib/7.3",
+          "evidence": [
+            "P: …伤害转化为魔法伤害。  向死而生： 暴击几率暴击率加倍，但暴击时仅造成90%…",
+            "Q: …敌人。  错玉切被视为普通攻击，可以暴击，暴击时造成90%暴击伤害，并对所有…"
+          ],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    },
+    "combat_style": {
+      "kind": "enum",
+      "description": "How the champion rotates spells and basic attacks; drives combo generation, item axes and enemy gear.",
+      "consumers": [
+        "champions.combat_style.classify_combat_style (simulator rotation, optimizer, leaderboard, UI)",
+        "champions.damage_profile.classify_kit_damage_profile",
+        "optimizer.team_comp (enemy loadouts, boots)"
+      ],
+      "allowed_values": [
+        "artillery_mage",
+        "ability_assassin",
+        "ability_fighter",
+        "auto_dps_carry",
+        "tank_vanguard"
+      ],
+      "unassigned": "derived from the kit archetype + attack-speed-steroid rule in classify_combat_style (status derived)",
+      "assignments": {
+        "aatrox": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ahri": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "akali": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "akshan": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "alistar": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ambessa": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "amumu": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "annie": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ashe": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "aurelion_sol": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "aurora": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "bard": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "blitzcrank": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "brand": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "braum": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "caitlyn": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "camille": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "chogath": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "corki": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "darius": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "diana": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "dr_mundo": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "draven": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: auto_dps_carry (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ekko": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "evelynn": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ezreal": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "fiora": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: auto_dps_carry (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "fizz": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "galio": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "garen": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "gnar": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "gragas": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "graves": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "gwen": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "hecarim": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "heimerdinger": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "hwei": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Hand-verified'. Dedicated hand-built kit; the pre-M3 code marked this 'Hand-verified' but kept no record of the check.",
+          "source": null,
+          "evidence": [],
+          "last_reviewed_patch": "7.3h"
+        },
+        "irelia": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "jarvan_iv": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "jax": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "jayce": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "jhin": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "jinx": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kaisa": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: auto_dps_carry (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kalista": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "karma": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kassadin": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "katarina": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kayle": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kayn": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kennen": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "khazix": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kindred": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: auto_dps_carry (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "kog_maw": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ksante": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lee_sin": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "leona": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lillia": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lissandra": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lucian": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lulu": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "lux": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "malphite": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "maokai": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "master_yi": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "mel": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "milio": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "miss_fortune": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "mordekaiser": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "morgana": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nami": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nasus": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nautilus": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nidalee": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nilah": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nocturne": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "norra": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "nunu": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "olaf": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "orianna": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ornn": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "pantheon": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "poppy": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "pyke": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "rakan": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "rammus": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "rell": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "renekton": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "rengar": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "riven": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "rumble": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ryze": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "samira": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "senna": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "seraphine": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sett": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "shen": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "shyvana": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "singed": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sion": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sivir": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "skarner": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "smolder": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "sona": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "soraka": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "swain": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "syndra": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "taliyah": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "talon": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "teemo": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "thresh": {
+          "value": "tank_vanguard",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Frontline Tanks & Wardens'. Playstyle judgement: frontline engage / CC.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'tank') would give: tank_vanguard (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "tristana": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: auto_dps_carry (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "tryndamere": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "twisted_fate": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "twitch": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "urgot": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "varus": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "vayne": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "veigar": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "velkoz": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "vex": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "vi": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "viego": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "viktor": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "vladimir": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "volibear": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "warwick": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "wukong": {
+          "value": "ability_fighter",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Ability-weaving fighters & spell-carry marksmen'. Playstyle judgement: damage comes from abilities woven between basic attacks.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: auto_dps_carry (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "xayah": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: auto_dps_carry (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "xin_zhao": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: auto_dps_carry (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yasuo": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'fighter') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yone": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Hand-verified'. Dedicated hand-built kit; the pre-M3 code marked this 'Hand-verified' but kept no record of the check.",
+          "source": null,
+          "evidence": [],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yunara": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "yuumi": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "zed": {
+          "value": "ability_assassin",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'assassin') would give: ability_assassin (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "zeri": {
+          "value": "auto_dps_carry",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Auto-attack & on-hit AP/hybrid/AD carries (including skirmishers)'. Playstyle judgement: damage comes mainly from sustained basic attacks / on-hit.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'marksman') would give: ability_fighter (override differs)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "ziggs": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "zilean": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'support') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "zoe": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Burst Assassins'. Playstyle judgement: burst combos (note: the pre-M3 code also placed Ahri and Zoe in this group but labelled them ARTILLERY_MAGE).",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        },
+        "zyra": {
+          "value": "artillery_mage",
+          "status": "assumed",
+          "rationale": "Inherited from _CHAMPION_STYLE_OVERRIDES in champions/combat_style.py, group 'Artillery / Control / Enchanter Mages'. Playstyle judgement: ranged spell damage or utility.",
+          "source": null,
+          "evidence": [
+            "archetype rule (kit archetype 'mage') would give: artillery_mage (agrees)"
+          ],
+          "last_reviewed_patch": "7.3h"
+        }
+      }
+    }
+  }
+}

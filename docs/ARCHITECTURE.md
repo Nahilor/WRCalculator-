@@ -1,6 +1,6 @@
 # Architecture
 
-Current state as of takeover Milestone 1 (2026-12-19). For the original Phase 1–6 design notes, see `architecture_audit.md` (a historical record; some of its claims are outdated).
+Current state as of Milestone 3 (2026-12-19). For the original Phase 1–6 design notes, see `architecture_audit.md` (a historical record; some of its claims are outdated).
 
 ## Layers
 
@@ -10,6 +10,7 @@ data/ (JSON, patch-stamped)
   verification/  practice_tool_benchmarks.json, kit_quality_report.json (generated)
   raw/tencent_lrlib/<version>/   committed raw API snapshot (source of every imported kit)
   kit_overrides.json             cited field-level manual corrections applied on import
+  profiles/champion_classifications.json   manual champion classifications (status, rationale, evidence)
   history/<patch>/<timestamp>/   local safety copies made by the importer (git-ignored)
 
 src/wr_damage_lab/
@@ -20,7 +21,11 @@ src/wr_damage_lab/
   importers/     NEW (M2). Pure parsers from official API data to kit data (tooltip clauses, mana costs).
                  Used by scripts/import_wr_champions.py; no network, no file access.
   champions/     Yone/Hwei dedicated calculators; GenericChampionCalculator; mechanic plugins
-                 (39 registered); bespoke stat overrides; CombatStyle classification.
+                 (42 registered); bespoke stat overrides; CombatStyle + damage-profile classifiers
+                 (rules in code, champion-specific exceptions read from profiles.data).
+  profiles/      NEW (M3). `profiles.data`: classification data schema + loader (no champions import).
+                 `profiles.service`: ChampionProfileService / ChampionProfile, the shared answer to
+                 "what kind of champion is this?" for the build optimizer and matchup/draft analysis.
   simulator/     yone_simulator, hwei_simulator, generic_simulator (event queue), timing, Monte Carlo.
   optimizer/     optimize_champion_build (in yone_optimizer.py), rune optimization, Pareto,
                  team-comp item weighting, sequence search, attribution, leaderboard.
@@ -34,6 +39,36 @@ src/wr_damage_lab/
 - `models` depends on `engine`. `models.provenance` imports `data_quality` **lazily**, inside a function, to avoid a cycle.
 - `data_quality` depends only on `models.provenance` enums and reads data through attribute access (duck typing). It never mutates data.
 - `ui` is the only package allowed to import Streamlit/Plotly. Core tests must not import `ui.charts` at module level.
+- `profiles.data` must not import `champions` (the classifiers import it). `profiles.service` imports `champions`; `wr_damage_lab.profiles` exports the service lazily to keep that one-way.
+- Champion-specific *mechanics* (formulas, stacking, conversions in combat) belong in `champions/mechanic_plugins.py` and kit data, never in profile classifications.
+
+## Champion Profile Service (M3)
+
+```
+data/profiles/champion_classifications.json ──> profiles.data (validated, cached)
+                                                     │
+        kits (data/kits, dedicated kits) ──┐         ▼
+                                           ├──> champions.classify_combat_style / classify_kit_damage_profile
+                                           │         │   (generic rules + data-driven exceptions)
+                                           ▼         ▼
+                                  profiles.service.ChampionProfileService ──> ChampionProfile
+                                           │                                   (every field: value + status)
+              ┌────────────────────────────┴───────────────────────────┐
+   Build optimizer                                          Matchup / draft analysis
+   yone_optimizer (AP preference, boots style)              team_comp.analyze_enemy_champion / _team
+   leaderboard (AP preference, style pools)                 (archetype, damage split, CC, heavy
+   champion_context (style, crit_conversion)                 healing/shielding, enemy loadout style)
+                                                            M4 draft engine (planned, same API)
+```
+
+Each `ChampionProfile` field is a `ProfileValue(value, status, rationale, source, evidence)`. `status` is one of:
+
+- `verified`: checked against the game or an official source (none yet).
+- `assumed`: a manual classification from the data file.
+- `derived`: computed from kit data by a documented rule.
+- `unknown`: not assessed. Flag consumers treat unknown as false, which is the pre-M3 behaviour.
+
+A new champion or patch needs no code change. Every derived field comes from the kit, manual classifications default to `unknown`, and the combat style falls back to the archetype rule. The data file records `patch_version` and a per-assignment `last_reviewed_patch`.
 
 ## Confidence reporting flow
 
@@ -50,6 +85,5 @@ The overall confidence is the minimum across components, so a kit with known imp
 
 ## Planned subsystems (not yet built)
 
-- `wr_damage_lab.profiles`: shared champion-profile service (roles, damage profile, CC, engage/peel, heal/shield tags). It will replace the hard-coded sets in `optimizer/team_comp.py` and be the main input to the draft engine.
 - `wr_damage_lab.draft`: Draft & Matchup Intelligence Engine. It consumes profiles and, later, matchup statistics through interfaces, and stays independently testable from the build optimizer.
 - `wr_damage_lab.stats_store`: provenance-tracked matchup/synergy statistics (source, date, patch, rank, region, sample size).

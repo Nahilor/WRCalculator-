@@ -4,6 +4,7 @@ from collections.abc import Callable, Sequence
 import math
 import time
 
+from wr_damage_lab.profiles.service import default_profile_service
 from wr_damage_lab.champions import (
     CombatStyle,
     GenericChampionKitDefinition,
@@ -1036,7 +1037,7 @@ def _item_raw_crit(item: ItemDefinition, assume_stacked: bool) -> float:
 
 
 def _kit_is_ap_primary(kit: ChampionKit) -> bool:
-    return kit_prefers_ap(kit)
+    return default_profile_service().prefers_ap(kit)
 
 
 def _select_synergy_beam(
@@ -1945,7 +1946,7 @@ def optimize_champion_build(
     rec_enchant_name: str | None = None
     if cfg.include_enchantment and cfg.include_boots:
         rec_enchant_id, rec_enchant_name = recommend_boot_enchantment(
-            classify_combat_style(kit),
+            default_profile_service().combat_style(kit),
             prefers_ap=_kit_is_ap_primary(kit),
             phys_threat_share=cfg.physical_threat_share,
             objective=cfg.objective,
