@@ -1,0 +1,51 @@
+# Architecture
+
+Current state as of takeover Milestone 1 (2026-12-19). For the original Phase 1–6 design notes, see `architecture_audit.md` (a historical record; some of its claims are outdated).
+
+## Layers
+
+```
+data/ (JSON, patch-stamped)
+  champions/  kits/  items/  runes/  metadata.json
+  verification/  practice_tool_benchmarks.json, kit_quality_report.json (generated)
+  history/<patch>/<timestamp>/   previous versions preserved by the importer (created on re-import)
+
+src/wr_damage_lab/
+  engine/        Pure math. No game-data imports. Mitigation, penetration, crit, sustain, effect specs.
+  models/        Pydantic models + stat aggregation + provenance (VerificationStatus, ConfidenceLevel).
+  data_loader/   JSON -> models; patch consistency checks.
+  data_quality/  NEW (M1). Deterministic audits of game data. Currently: kit audit.
+  champions/     Yone/Hwei dedicated calculators; GenericChampionCalculator; mechanic plugins
+                 (39 registered); bespoke stat overrides; CombatStyle classification.
+  simulator/     yone_simulator, hwei_simulator, generic_simulator (event queue), timing, Monte Carlo.
+  optimizer/     optimize_champion_build (in yone_optimizer.py), rune optimization, Pareto,
+                 team-comp item weighting, sequence search, attribution, leaderboard.
+  database/      SQLite saved builds / history.
+  cli.py, ui/    `wr-lab` CLI and Streamlit app (the only layer importing streamlit/plotly).
+```
+
+## Dependency rules
+
+- `engine` depends on nothing in the project.
+- `models` depends on `engine`. `models.provenance` imports `data_quality` **lazily**, inside a function, to avoid a cycle.
+- `data_quality` depends only on `models.provenance` enums and reads data through attribute access (duck typing). It never mutates data.
+- `ui` is the only package allowed to import Streamlit/Plotly. Core tests must not import `ui.charts` at module level.
+
+## Confidence reporting flow
+
+Every simulation calls `assess_simulation_verification(...)`. Since M1 its report has six components:
+
+1. Champion base stats
+2. Passive & ability mechanics (dedicated / plugin / data-driven)
+3. **Ability kit data quality**, from `data_quality.cached_kit_audit`: LOW if the audit finds any error-level defect
+4. Item statistics & procs
+5. Rune effects
+6. Combat mode assumptions
+
+The overall confidence is the minimum across components, so a kit with known import errors can no longer be reported as MEDIUM or HIGH. The leaderboard shows the same audit result as `data_confidence`.
+
+## Planned subsystems (not yet built)
+
+- `wr_damage_lab.profiles`: shared champion-profile service (roles, damage profile, CC, engage/peel, heal/shield tags). It will replace the hard-coded sets in `optimizer/team_comp.py` and be the main input to the draft engine.
+- `wr_damage_lab.draft`: Draft & Matchup Intelligence Engine. It consumes profiles and, later, matchup statistics through interfaces, and stays independently testable from the build optimizer.
+- `wr_damage_lab.stats_store`: provenance-tracked matchup/synergy statistics (source, date, patch, rank, region, sample size).

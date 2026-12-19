@@ -2,7 +2,12 @@
 
 from pathlib import Path
 
-from streamlit.testing.v1 import AppTest
+import pytest
+
+pytest.importorskip("streamlit")
+pytest.importorskip("plotly")
+
+from streamlit.testing.v1 import AppTest  # noqa: E402
 
 from wr_damage_lab.champions import TargetProfile, YoneSkillRanks
 from wr_damage_lab.data_loader import load_game_database, load_yone_kit

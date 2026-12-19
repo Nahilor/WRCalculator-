@@ -11,12 +11,13 @@ data/                      Pure JSON game data (patch-versioned)
   ├── metadata.json        Global system constants & patch tracking (7.3h)
   ├── champions/           All 144 champion base stats & linear level 1-15 growth
   ├── kits/                Hand-verified (Yone, Hwei) & imported (142) ability/passive kits
-  ├── items/               Item catalog (95 items incl. Tier 2/3 boots) & exclusive groups
+  ├── items/               Item catalog (103: 81 core, 14 Tier 2/3 boots, 8 enchants) & exclusive groups
   └── runes/               53 Keystone & minor runes
 src/wr_damage_lab/
   ├── engine/              Phase 1: Pure mathematical damage engine
   ├── models/              Phase 2: Champion, item, and rune Pydantic models & stat aggregation
   ├── data_loader/         Phase 2: JSON database loader and patch metadata validation
+  ├── data_quality/        Kit data-quality audit (import defects, placeholders) feeding confidence reports
   ├── champions/           Phase 3: Yone, Hwei, and GenericChampionCalculator (all 144 kits)
   ├── simulator/           Phase 4: Chronological combo & timed AS/CD fight simulators
   ├── optimizer/           Phase 5: Build optimizer (beam + 1-swap) & 144-champ Leaderboard
@@ -76,4 +77,19 @@ uv run wr-lab --leaderboard --role mage --objective total_damage --top-k 10
 
 ```powershell
 uv run pytest
+uv run python scripts/audit_kit_data.py --check   # kit data-quality ratchet
 ```
+
+### 6. Check Data Quality
+
+```powershell
+uv run wr-lab --audit-data
+```
+
+> **Accuracy notice.** Yone and Hwei are hand-built. The other 142 kits were auto-imported, and **33 of them have error-level data defects**, such as collapsed multi-part spells and wrong damage types. Every simulation reports this as LOW confidence, and so does the leaderboard. See [docs/KIT_DATA_QUALITY.md](docs/KIT_DATA_QUALITY.md) and [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+
+## Project Documentation
+
+- [Project takeover audit](docs/PROJECT_TAKEOVER_AUDIT.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+- [Decisions](docs/DECISIONS.md) · [Data sources](docs/DATA_SOURCES.md) · [Testing](docs/TESTING.md) · [Known issues](docs/KNOWN_ISSUES.md)
+- [Formulas](docs/formulas.md) · [Kit data quality](docs/KIT_DATA_QUALITY.md)

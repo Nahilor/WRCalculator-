@@ -16,10 +16,6 @@ from wr_damage_lab.simulator import (
     simulate_generic_timed_fight,
 )
 from wr_damage_lab.ui import action_breakdown_dataframe, simulation_timeline_dataframe
-from wr_damage_lab.ui.charts import (
-    cumulative_damage_timeline_figure,
-    damage_by_action_bar_figure,
-)
 
 
 def test_combat_event_queue_ordering_priority_and_cancellation() -> None:
@@ -97,6 +93,9 @@ def test_item_dot_ticks_and_champion_on_tick_fire_chronologically() -> None:
 
 
 def test_mana_tracking_and_phase3_plotly_figures() -> None:
+    pytest.importorskip("plotly")
+    from wr_damage_lab.ui.charts import cumulative_damage_timeline_figure, damage_by_action_bar_figure
+
     db = load_game_database()
     kits = load_all_kits()
     target = TargetProfile(max_hp=3500.0, armor=70.0, magic_resist=70.0)

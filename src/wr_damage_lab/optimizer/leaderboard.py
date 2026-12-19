@@ -34,6 +34,8 @@ class ChampionLeaderboardEntry(BaseModel):
     archetype: str
     combat_style: str = ""
     verification_status: str
+    data_confidence: str = ""  # from the kit data-quality audit: high | medium | low
+    data_error_count: int = 0
     keystone_name: str
     total_damage: float
     dps: float
@@ -84,6 +86,14 @@ def _verification_label(kit: ChampionKit) -> str:
     if is_yone_kit(kit) or is_hwei_kit(kit):
         return "Hand-Verified (7.3h)"
     return "Official Import (v7.3)"
+
+
+def _kit_data_confidence(kit: ChampionKit) -> tuple[str, int]:
+    """Return (confidence level, error count) from the kit data-quality audit."""
+    from wr_damage_lab.data_quality import cached_kit_audit
+
+    audit = cached_kit_audit(kit)
+    return audit.confidence.value, audit.error_count
 
 
 def _archetype_defaults(
@@ -224,6 +234,7 @@ def rank_strongest_champions(
 
         best = res.recommendations[0]
         sim = best.simulation
+        data_conf, data_errors = _kit_data_confidence(kit)
         entries.append(
             ChampionLeaderboardEntry(
                 rank=0,
@@ -233,6 +244,8 @@ def rank_strongest_champions(
                 archetype=arch,
                 combat_style=combat_style_label(style),
                 verification_status=_verification_label(kit),
+                data_confidence=data_conf,
+                data_error_count=data_errors,
                 keystone_name=best.keystone_name or "-",
                 total_damage=round(sim.totals.total, 1),
                 dps=round(sim.dps, 1),

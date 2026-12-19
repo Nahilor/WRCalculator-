@@ -14,10 +14,6 @@ from wr_damage_lab.simulator import (
 )
 from wr_damage_lab.simulator.yone_simulator import SimulationOptions
 from wr_damage_lab.ui import multi_scenario_dataframe, run_ui_monte_carlo, run_ui_multi_scenario
-from wr_damage_lab.ui.charts import (
-    monte_carlo_distribution_figure,
-    multi_scenario_comparison_figure,
-)
 
 
 def test_monte_carlo_yone_variance_quantiles_and_reproducibility() -> None:
@@ -98,6 +94,9 @@ def test_monte_carlo_generic_timed_fight_and_zero_variance_at_full_crit() -> Non
 
 
 def test_multi_scenario_evaluation_and_phase5_ui_charts() -> None:
+    pytest.importorskip("plotly")
+    from wr_damage_lab.ui.charts import monte_carlo_distribution_figure, multi_scenario_comparison_figure
+
     db = load_game_database()
     kits = load_all_kits()
     draven = db.get_champion("draven")

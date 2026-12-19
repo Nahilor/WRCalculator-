@@ -1028,6 +1028,7 @@ def leaderboard_dataframe(result: ChampionLeaderboardResult) -> pd.DataFrame:
             "Keystone": entry.keystone_name,
             "Best Build": ", ".join(entry.best_build.item_names),
             "Data": entry.verification_status,
+            "Data Confidence": entry.data_confidence.capitalize() if entry.data_confidence else "",
         }
         for entry in result.rankings
     ]

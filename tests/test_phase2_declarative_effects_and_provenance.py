@@ -52,7 +52,13 @@ def test_verification_confidence_reports_across_tiers() -> None:
     )
     u_sim = simulate_generic_timed_fight(db.get_champion(unplugged_id), kits[unplugged_id], 4.0, target=target)
     assert u_sim.verification is not None
-    assert u_sim.verification.overall_confidence == ConfidenceLevel.MEDIUM
+    # Overall confidence is never HIGH for an imported kit; it drops to LOW when the kit
+    # data-quality audit finds error-level defects (e.g. Ahri Q's collapsed magic+true damage).
+    from wr_damage_lab.data_quality import cached_kit_audit
+
+    u_audit = cached_kit_audit(kits[unplugged_id], db.get_champion(unplugged_id))
+    expected = ConfidenceLevel.LOW if u_audit.error_count else ConfidenceLevel.MEDIUM
+    assert u_sim.verification.overall_confidence == expected
     assert any(
         c.component == "Passive & ability mechanics" and c.status == VerificationStatus.IMPLEMENTED_UNVERIFIED
         for c in u_sim.verification.components

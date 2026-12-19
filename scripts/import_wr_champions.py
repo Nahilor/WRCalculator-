@@ -1,14 +1,27 @@
-"""Import all Wild Rift champions from Tencent official lrlib API + Riot Data Dragon EN."""
+"""Import all Wild Rift champions from Tencent official lrlib API + Riot Data Dragon EN.
+
+Known limitations (see docs/KNOWN_ISSUES.md and docs/KIT_DATA_QUALITY.md):
+- At most one damage component is extracted per ability.
+- Mana costs are not parsed (written as 0); cast times are a constant placeholder.
+- Base attack speed comes from PC Data Dragon, not Wild Rift data.
+
+Before overwriting any existing champion/kit file whose content changes, the
+previous version is preserved under ``data/history/<patch>/<UTC timestamp>/``.
+"""
 
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+import shutil
+import sys
 import time
 
-import requests
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from wr_damage_lab.data_quality.kit_audit import damage_types_in_text  # noqa: E402
 DATA_DIR = ROOT / "data"
 CHAMP_DIR = DATA_DIR / "champions"
 KIT_DIR = DATA_DIR / "kits"
@@ -46,11 +59,51 @@ def _parse_slash_nums(raw: str) -> list[float]:
 
 
 def _detect_damage_type(text: str) -> str:
-    if "真实伤害" in text:
-        return "true"
-    if "魔法伤害" in text:
-        return "magical"
-    return "physical"
+    """Damage type of the *first* damage the tooltip says the ability deals.
+
+    The previous implementation returned "true" whenever true damage was mentioned
+    anywhere (e.g. Ahri Q's return pass), mislabelling the primary component.
+    Mixed-type abilities are reported by the kit audit instead of being guessed.
+    """
+    types = damage_types_in_text(text)
+    return types[0] if types else "physical"
+
+
+def _preserve_previous(path: Path, new_text: str, history_root: Path) -> bool:
+    """Copy an existing file into ``history_root`` if it is about to change. Returns True if preserved."""
+    if not path.exists():
+        return False
+    old_text = path.read_text(encoding="utf-8")
+    if old_text == new_text:
+        return False
+    dest = history_root / path.parent.name / path.name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(path, dest)
+    return True
+
+
+def _is_hand_verified_kit(path: Path) -> bool:
+    """Never overwrite a kit that a human has marked verified (manual corrections win)."""
+    if not path.exists():
+        return False
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("verification_status") == "verified"
+    except (OSError, json.JSONDecodeError):
+        return False
+
+
+def _audit_notes_for_kit(kit_json: dict[str, object]) -> list[str]:
+    """Run the kit data-quality audit on a freshly parsed kit and return error/warning notes."""
+    from wr_damage_lab.champions.generic_kit import GenericChampionKitDefinition
+    from wr_damage_lab.data_quality import IssueSeverity, audit_kit
+
+    kit = GenericChampionKitDefinition.model_validate(kit_json)
+    audit = audit_kit(kit)
+    return [
+        f"[audit:{i.code.value}] {i.slot.upper()}: {i.message}"
+        for i in audit.issues
+        if i.severity in (IssueSeverity.ERROR, IssueSeverity.WARNING)
+    ]
 
 
 def _extract_spell_component(detail_ranks: list[str], cd_vals: list[float], spell_slot: str, vari_map: dict[str, str]) -> list[dict[str, object]]:
@@ -247,6 +300,10 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
 
 
 def main() -> None:
+    import requests  # imported lazily so the parsing helpers are testable offline
+
+    history_root = DATA_DIR / "history" / PATCH_VERSION / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    preserved = 0
     sess = requests.Session()
     versions = sess.get("https://ddragon.leagueoflegends.com/api/versions.json", timeout=15).json()
     dd_ver = versions[0]
@@ -288,7 +345,7 @@ def main() -> None:
         dd_entry = dd_by_lower.get(poster_key.lower())
 
         slug = _to_snake(dd_entry["id"]) if dd_entry else _to_snake(poster_key or hid)
-        if slug in PRESERVED_IDS:
+        if slug in PRESERVED_IDS or _is_hand_verified_kit(KIT_DIR / f"{slug}.json"):
             continue
 
         en_name = dd_entry["name"] if dd_entry else (poster_key or str(hero["name"]))
@@ -357,7 +414,9 @@ def main() -> None:
                 f"Auto-imported from Tencent Wild Rift API v{src_ver}; verify any Patch {PATCH_VERSION} micro-adjustments and exact base AS ratio in Practice Tool."
             ],
         }
-        (CHAMP_DIR / f"{slug}.json").write_text(json.dumps(champ_json, ensure_ascii=False, indent=2), encoding="utf-8")
+        champ_text = json.dumps(champ_json, ensure_ascii=False, indent=2)
+        preserved += _preserve_previous(CHAMP_DIR / f"{slug}.json", champ_text, history_root)
+        (CHAMP_DIR / f"{slug}.json").write_text(champ_text, encoding="utf-8")
 
         spells = list(raw_detail.get("spells", []))  # type: ignore[arg-type]
         slots = ("passive", "q", "w", "e", "r")
@@ -376,7 +435,10 @@ def main() -> None:
                 "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
             ],
         }
-        (KIT_DIR / f"{slug}.json").write_text(json.dumps(kit_json, ensure_ascii=False, indent=2), encoding="utf-8")
+        kit_json["unverified_notes"].extend(_audit_notes_for_kit(kit_json))  # type: ignore[union-attr]
+        kit_text = json.dumps(kit_json, ensure_ascii=False, indent=2)
+        preserved += _preserve_previous(KIT_DIR / f"{slug}.json", kit_text, history_root)
+        (KIT_DIR / f"{slug}.json").write_text(kit_text, encoding="utf-8")
 
         icon_path = ICON_DIR / f"{slug}.png"
         if not icon_path.exists():
@@ -402,6 +464,9 @@ def main() -> None:
         list(ThreadPoolExecutor(max_workers=16).map(_dl_icon, icons_to_fetch))
 
     print(f"Imported {imported} champions (+2 hand-verified = {imported + 2}), downloaded {len(icons_to_fetch)} icons.")
+    if preserved:
+        print(f"Preserved {preserved} previous file version(s) under {history_root.relative_to(ROOT)}")
+    print("Re-run `python scripts/audit_kit_data.py` to refresh the data-quality report.")
 
 
 if __name__ == "__main__":

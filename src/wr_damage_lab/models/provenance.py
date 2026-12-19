@@ -111,6 +111,32 @@ def assess_simulation_verification(
             )
         )
 
+    # Kit data-quality audit (lazy import avoids a models <-> data_quality cycle).
+    from wr_damage_lab.data_quality.kit_audit import IssueSeverity, cached_kit_audit
+
+    audit = cached_kit_audit(kit, champion, has_mechanic_plugin=has_bespoke_plugin)
+    if audit.kit_kind == "dedicated":
+        kit_quality_details = "Hand-built kit; not derived from the automated tooltip importer."
+    else:
+        kit_quality_details = (
+            f"{audit.error_count} error(s), {audit.warning_count} warning(s) from the automated kit audit."
+        )
+    components.append(
+        ComponentConfidence(
+            component="Ability kit data quality",
+            status=VerificationStatus.VERIFIED
+            if audit.kit_kind == "dedicated"
+            else (VerificationStatus.ESTIMATED if audit.error_count else VerificationStatus.IMPLEMENTED_UNVERIFIED),
+            confidence=audit.confidence,
+            details=kit_quality_details,
+        )
+    )
+    kit_quality_warnings = [
+        f"Kit data ({i.slot.upper()}): {i.message}"
+        for i in audit.issues
+        if i.severity in (IssueSeverity.ERROR, IssueSeverity.WARNING)
+    ]
+
     item_notes: list[str] = []
     for item in items:
         notes = getattr(item, "unverified_notes", []) or []
@@ -162,6 +188,7 @@ def assess_simulation_verification(
 
     warnings.extend(champ_notes)
     warnings.extend(kit_notes)
+    warnings.extend(kit_quality_warnings[:5])
     warnings.extend(item_notes[:5])
     warnings.extend(rune_notes[:5])
 

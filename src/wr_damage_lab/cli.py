@@ -139,6 +139,13 @@ def format_leaderboard_report(result: ChampionLeaderboardResult) -> str:
             f"#{entry.rank:<3} | {entry.champion_name:<16} ({entry.archetype:<8}) | "
             f"TTK: {ttk_str:<7} | Dmg: {entry.total_damage:7.1f} | DPS: {entry.dps:7.1f} | "
             f"Keystone: {entry.keystone_name} | {', '.join(entry.best_build.item_names)}"
+            + (f" | Data: {entry.data_confidence}" if entry.data_confidence else "")
+        )
+    low = [e.champion_name for e in result.rankings if e.data_confidence == "low"]
+    if low:
+        lines.append(
+            f"WARNING: {len(low)} ranked champion(s) have LOW kit-data confidence "
+            f"(known import errors; run `wr-lab --audit-data`): {', '.join(low)}"
         )
     return "\n".join(lines)
 
@@ -258,6 +265,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--list-champions", action="store_true", help="List available champions and exit")
     parser.add_argument("--list-items", action="store_true", help="List available items and exit")
     parser.add_argument("--list-runes", action="store_true", help="List available runes and exit")
+    parser.add_argument(
+        "--audit-data",
+        action="store_true",
+        help="Audit champion kit data quality (import errors, placeholders) and exit",
+    )
 
     # Strongest Champion Leaderboard flags
     parser.add_argument(
@@ -346,6 +358,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             c = db.champions[cid]
             arch = champion_archetype(kits[cid]) if cid in kits else "-"
             print(f"{c.id:<18} | {c.name:<18} | {arch:<9} | {c.title}")
+        return 0
+
+    if args.audit_data:
+        from wr_damage_lab.data_quality import audit_all_kits, render_markdown_summary
+
+        report = audit_all_kits(
+            load_all_kits(expected_patch=db.metadata.patch_version),
+            db.champions,
+            patch_version=db.metadata.patch_version,
+        )
+        print(render_markdown_summary(report, max_rows=60))
         return 0
 
     if args.list_items:

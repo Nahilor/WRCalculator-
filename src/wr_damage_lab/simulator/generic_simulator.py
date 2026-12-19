@@ -63,6 +63,10 @@ from wr_damage_lab.simulator.yone_simulator import (
     static_build_bonus_stats,
 )
 
+# Assumed (not data-backed) mana costs used only when a kit has no mana data.
+PLACEHOLDER_BASIC_MANA_COST = 65.0
+PLACEHOLDER_ULT_MANA_COST = 100.0
+
 
 _EMPTY_STAT_BLOCK = StatBlock()
 _STEP_PASSIVE = ComboStep(action=ComboActionType.PASSIVE)
@@ -1134,7 +1138,9 @@ class _GenericComboExecutor:
         if ab.mana_cost and any(c > 0.0 for c in ab.mana_cost):
             idx = max(0, min(len(ab.mana_cost) - 1, rank - 1))
             return ab.mana_cost[idx]
-        return 100.0 if ab.slot == "r" else 65.0
+        # PLACEHOLDER: imported kits carry no mana costs (see docs/KNOWN_ISSUES.md). These are
+        # assumed values, not game data; the kit audit flags affected champions as MANA_COST_MISSING.
+        return PLACEHOLDER_ULT_MANA_COST if ab.slot == "r" else PLACEHOLDER_BASIC_MANA_COST
 
     def action_mana_cost(self, action: ComboActionType) -> float:
         if not self.mana_pool_enabled:

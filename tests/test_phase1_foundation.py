@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from streamlit.testing.v1 import AppTest
+import pytest
 
 from wr_damage_lab.champions import (
     ChampionMechanic,
@@ -24,12 +24,14 @@ from wr_damage_lab.optimizer import (
 )
 from wr_damage_lab.simulator import parse_combo_string, simulate_yone_combo
 from wr_damage_lab.ui import pareto_dataframe, simulation_timeline_dataframe
-from wr_damage_lab.ui.charts import (
-    build_comparison_figure,
-    cumulative_damage_timeline_figure,
-    damage_type_donut_figure,
-    pareto_frontier_figure,
-)
+
+
+def _ui_charts():
+    """Import Plotly chart builders lazily so core tests run without the UI stack."""
+    pytest.importorskip("plotly")
+    from wr_damage_lab.ui import charts
+
+    return charts
 
 
 def test_sqlite_repository_saves_queries_and_tracks_history(tmp_path: Path) -> None:
@@ -112,7 +114,7 @@ def test_pareto_frontier_filtering_and_lethality_burst_yone() -> None:
     assert any(p.is_frontier for p in res.pareto_points)
     p_df = pareto_dataframe(res)
     assert "Pareto Frontier" in p_df.columns
-    fig = pareto_frontier_figure(p_df)
+    fig = _ui_charts().pareto_frontier_figure(p_df)
     assert len(fig.data) >= 1
 
 
@@ -138,6 +140,11 @@ def test_champion_mechanic_registry_plugin_hooks() -> None:
 
 
 def test_root_app_py_entrypoint_and_plotly_figures() -> None:
+    charts = _ui_charts()
+    AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
+    cumulative_damage_timeline_figure = charts.cumulative_damage_timeline_figure
+    damage_type_donut_figure = charts.damage_type_donut_figure
+    build_comparison_figure = charts.build_comparison_figure
     db = load_game_database()
     kits = load_all_kits(expected_patch=db.metadata.patch_version)
     sim = simulate_yone_combo(

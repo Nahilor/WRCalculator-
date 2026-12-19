@@ -72,7 +72,10 @@ def test_roster_verification_summary_and_simulation_matrix_rows() -> None:
     )
     assert sim.verification is not None
     rows = format_verification_rows(sim.verification)
-    assert len(rows) == 5
+    # 6 components: base stats, ability mechanics, kit data quality (added in takeover M1),
+    # items, runes, combat mode.
+    assert len(rows) == 6
     by_comp = {row["Component"]: row for row in rows}
+    assert "Ability kit data quality" in by_comp
     assert by_comp["Passive & ability mechanics"]["Status"] == VerificationStatus.CALIBRATED_PLUGIN.value
     assert by_comp["Combat mode assumptions"]["Status"] == VerificationStatus.ESTIMATED.value
