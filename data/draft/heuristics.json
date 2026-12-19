@@ -31,15 +31,15 @@
    "label": "Hard crowd control",
    "weight": 1.0,
    "target_abilities": 6,
-   "rationale": "Number of active abilities whose tooltip names hard crowd control.",
-   "inputs": "tooltip keywords (derived)"
+   "rationale": "Number of abilities (passive, Q, W, E, R) with reviewed hard crowd control.",
+   "inputs": "ability reviews (verified against quoted official text)"
   },
   "engage": {
    "label": "Engage tools",
    "weight": 1.0,
    "target_abilities": 2,
-   "rationale": "Abilities that both move the caster and apply hard crowd control.",
-   "inputs": "tooltip keywords (derived)"
+   "rationale": "Number of abilities reviewed as engage tools (assumed judgement: closes distance or initiates with control).",
+   "inputs": "ability reviews (assumed role judgement)"
   },
   "damage_threat": {
    "label": "Damage threat",
@@ -60,7 +60,7 @@
    "trigger_enemy_engage": 2,
    "target_abilities": 2,
    "rationale": "Only when the enemy has at least 2 engage tools: hard-CC abilities on own champions with utility or durability rating >= 2.",
-   "inputs": "enemy engage (derived); own ratings (official) and tooltip keywords (derived)"
+   "inputs": "enemy engage (assumed); own ratings (official) and reviewed hard CC (verified)"
   },
   "sustained_vs_frontline": {
    "label": "Sustained damage against enemy frontline",

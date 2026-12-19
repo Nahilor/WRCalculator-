@@ -2,6 +2,23 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-019 (2026-12-19): Ability-level trait records; reviewed CC and mobility replace keyword counts
+
+**Context.** M4 counted crowd control and engage with keyword rules over the Chinese tooltip of active abilities only (D24). The rules mis-read conditions and other abilities' names as effects (D28) and could not grade reliability.
+**Decision.**
+- **Records:** every ability (passive, Q, W, E, R; 720 in all) is an `AbilityRecord` with typed traits, a status per trait and the discrepancies between layers (`draft/abilities.py`).
+- **Derived layer:** keyword rules now run on both official texts (Tencent zh tooltip, Riot en description) and cover CC, mobility and defensive effects (`scripts/build_draft_data.py`, schema 2). The M4 rule is kept per ability as `v1`.
+- **Reviewed layer:** `data/draft/ability_reviews/*.json`. Presence traits are `verified` only with an official excerpt that the validator finds verbatim; role judgements (engage, peel, disengage, ...) and reliability grades are `assumed`. Within a review's scope, each dropped keyword match needs a written reason. The reviewer (an AI reading the official texts) is recorded in every batch; nothing is marked human-confirmed.
+- **Scope reviewed:** hard CC and mobility for all 720 abilities; defensive and soft-CC traits stay derived.
+- **Engine:** `ChampionDraftTraits` counts come from the records. `hard_cc` counts abilities with reviewed hard CC (passives included); `engage` counts abilities reviewed as engage tools. New fields expose weighted counts, peel, disengage, mobility, shields, heals, review coverage and the melee/ranged category.
+- **Evidence:** a new `Evidence.VERIFIED` level. The UI labels it "Reviewed: ... AI review, not yet human-confirmed" and ranks it between official and derived.
+- **Official sources that disagree** (Camille E, Kalista R, Nami Q, Riven Q): the patch-versioned Tencent text is kept and the English reading is recorded as a rejected discrepancy for human review.
+**Consequence.**
+- Scores change where counts changed: false positives removed (91 keyword matches rejected) and misses added (24 traits found only by review), for example Diana R's pull and Thresh E's knock-back.
+- Assertion updated: `tests/draft/test_draft_engine.py` reviewed sample. Ahri W is no longer counted (its "charm" names E as a targeting priority) and Nautilus's passive root is counted (passives are now included). The M4 sample had encoded the keyword false positive.
+- Report: `docs/DRAFT_TRAIT_REVIEW.md` (generated, reproducibility-tested).
+- Tests: `tests/draft/test_ability_traits.py`.
+
 ## D-018 (2026-12-19): Draft Optimizer UI is a thin, fragment-isolated layer over the M4 engine
 
 **Context.** M4.1 adds the draft engine to the existing single-page Streamlit app (tabs in `ui/app.py`, pure helpers in `ui/helpers.py`, AppTest UI tests). A full app run takes about 35 s, because it recomputes the simulator and build-optimizer tabs.

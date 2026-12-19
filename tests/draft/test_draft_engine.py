@@ -62,13 +62,16 @@ def test_every_champion_has_official_positions_and_ratings(traits) -> None:  # t
 
 
 # Reviewed by reading the official tooltips (2026-12-19): slots that apply hard crowd control.
+# M4.2 (D-019): passives are included (Nautilus's first attack roots), and Ahri W only names
+# Charm as a targeting priority, so it is not crowd control (the M4 sample had kept that
+# keyword false positive).
 REVIEWED_HARD_CC = {
-    "leona": {"q", "e", "r"}, "amumu": {"q", "r"}, "lux": {"q"}, "garen": {"q"}, "nautilus": {"q", "r"},
-    "janna": {"q", "r"}, "malphite": {"r"}, "jinx": {"e"}, "ahri": {"w", "e"}, "soraka": {"e"},
+    "leona": {"q", "e", "r"}, "amumu": {"q", "r"}, "lux": {"q"}, "garen": {"q"}, "nautilus": {"passive", "q", "r"},
+    "janna": {"q", "r"}, "malphite": {"r"}, "jinx": {"e"}, "ahri": {"e"}, "soraka": {"e"},
 }
 
 
-def test_keyword_crowd_control_matches_the_reviewed_sample(traits) -> None:  # type: ignore[no-untyped-def]
+def test_resolved_crowd_control_matches_the_reviewed_sample(traits) -> None:  # type: ignore[no-untyped-def]
     for cid, slots in REVIEWED_HARD_CC.items():
         assert set(traits[cid].hard_cc_evidence) == slots, cid
 

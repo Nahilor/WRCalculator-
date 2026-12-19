@@ -2,9 +2,13 @@
 
 Sources:
 * ``data/draft/champion_traits.json`` (built by ``scripts/build_draft_data.py`` from the raw
-  Tencent snapshot): official positions and 1-3 design ratings; keyword-derived ability control.
+  Tencent snapshot): official positions and 1-3 design ratings.
+* Ability-level records (``wr_damage_lab.draft.abilities``): reviewed crowd control, mobility and
+  role judgements over keyword-derived evidence. Every count below is computed from them.
 * The Champion Profile Service over effective (patch-overlaid) kits: damage split (derived) and
   combat style (assumed classification).
+* Melee/ranged category from the game database (``range_type``). It comes from Riot Data Dragon
+  (PC) attack range in the importer, so it is labelled assumed; no numeric range is used.
 """
 
 from __future__ import annotations
@@ -14,13 +18,14 @@ from functools import lru_cache
 import json
 from pathlib import Path
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 POSITIONS: tuple[str, ...] = ("baron", "jungle", "mid", "dragon", "support")
 
 
 class Evidence(str, Enum):
     OFFICIAL = "official"  # copied from an official source
+    VERIFIED = "verified"  # reviewed against quoted official text (data/draft/ability_reviews)
     DERIVED = "derived"  # computed from official data by a documented rule
     ASSUMED = "assumed"  # project judgement (classification or heuristic weight)
     UNKNOWN = "unknown"
@@ -40,8 +45,21 @@ class ChampionDraftTraits(BaseModel):
     hard_cc_abilities: int
     slow_abilities: int
     engage_tools: int
-    hard_cc_evidence: dict[str, list[str]]
+    hard_cc_evidence: dict[str, list[str]] = Field(description="slot -> official excerpts (reviewed) or matched keywords (derived)")
     hard_cc_types: dict[str, list[str]] = {}
+    hard_cc_detail: dict[str, list[str]] = Field(default_factory=dict, description="slot -> 'trait (qualifier)'")
+    hard_cc_weighted: float = 0.0
+    hard_cc_status: str = "derived"
+    engage_weighted: float = 0.0
+    engage_status: str = "derived"
+    peel_tools: float = 0.0
+    disengage_tools: float = 0.0
+    gap_closers: int = 0
+    mobility_abilities: int = 0
+    has_shield: bool = False
+    has_heal: bool = False
+    cc_reviewed_slots: int = 0
+    range_type: str = "unknown"
     magical_share: float
     physical_share: float
     combat_style: str
@@ -58,14 +76,19 @@ def load_draft_traits() -> dict[str, ChampionDraftTraits]:
     from wr_damage_lab.localization import champion_display_name
     from wr_damage_lab.profiles import default_profile_service
 
+    from wr_damage_lab.draft.abilities import champion_ability_summary, load_ability_records
+
     raw = json.loads((default_draft_data_dir() / "champion_traits.json").read_text(encoding="utf-8"))["champions"]
     db = load_game_database()
     kits = load_all_kits(expected_patch=db.metadata.patch_version)
     svc = default_profile_service()
+    records = load_ability_records()
     out: dict[str, ChampionDraftTraits] = {}
     for cid, t in raw.items():
         prof = svc.profile(kits[cid], patch_version=db.metadata.patch_version)
-        abilities = t["abilities"]
+        recs = records[cid]
+        summ = champion_ability_summary(recs)
+        cc = {s: r for s, r in recs.items() if r.hard_cc}
         out[cid] = ChampionDraftTraits(
             champion_id=cid,
             display_name=champion_display_name(cid, db.champions[cid].name if cid in db.champions else cid),
@@ -73,11 +96,25 @@ def load_draft_traits() -> dict[str, ChampionDraftTraits]:
             damage_rating=t["ratings"]["damage"],
             durability_rating=t["ratings"]["durability"],
             utility_rating=t["ratings"]["utility"],
-            hard_cc_abilities=sum(bool(a["hard_cc"]) for a in abilities.values()),
-            slow_abilities=sum(bool(a["slow"]) for a in abilities.values()),
-            engage_tools=sum(bool(a["hard_cc"]) and a["mobility"] for a in abilities.values()),
-            hard_cc_evidence={s: a["evidence"] for s, a in abilities.items() if a["hard_cc"]},
-            hard_cc_types={s: a["hard_cc"] for s, a in abilities.items() if a["hard_cc"]},
+            hard_cc_abilities=summ.hard_cc_abilities,
+            slow_abilities=sum(r.has("slow") for r in recs.values()),
+            engage_tools=summ.engage_tools,
+            hard_cc_evidence={s: (r.review.evidence if r.reviewed("hard_cc") and r.review else
+                                  sorted({e for x in r.hard_cc for e in x.evidence})) for s, r in cc.items()},
+            hard_cc_types={s: sorted(x.trait for x in r.hard_cc) for s, r in cc.items()},
+            hard_cc_detail={s: [f"{x.trait} ({x.qualifier or x.status.value})" for x in r.hard_cc] for s, r in cc.items()},
+            hard_cc_weighted=summ.hard_cc_weighted,
+            hard_cc_status=summ.hard_cc_status.value,
+            engage_weighted=summ.engage_weighted,
+            engage_status=summ.engage_status.value,
+            peel_tools=summ.peel_tools,
+            disengage_tools=summ.disengage_tools,
+            gap_closers=summ.gap_closers,
+            mobility_abilities=summ.mobility_abilities,
+            has_shield=summ.has_shield,
+            has_heal=summ.has_heal,
+            cc_reviewed_slots=len(summ.reviewed_slots["hard_cc"]),
+            range_type=str(db.champions[cid].range_type.value) if cid in db.champions else "unknown",
             magical_share=prof.magical_share,
             physical_share=prof.physical_share,
             combat_style=str(prof.combat_style.value),

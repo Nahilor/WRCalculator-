@@ -109,11 +109,12 @@ def analyze(members: dict[str, str], traits: dict[str, ChampionDraftTraits], *,
     cc = sum(t.hard_cc_abilities for t in team)
     add("hard_cc", _clip(cc / (cfg["hard_cc"]["target_abilities"] * scale)), f"{cc} abilities",
         "; ".join(f"{t.display_name}: {', '.join(sorted(t.hard_cc_evidence))}" for t in team if t.hard_cc_evidence) or "none found",
-        [Evidence.DERIVED])
+        [Evidence.VERIFIED])
 
     eng = sum(t.engage_tools for t in team)
     add("engage", _clip(eng / (cfg["engage"]["target_abilities"] * scale)), f"{eng} tools",
-        "Abilities that both move the caster and apply hard CC.", [Evidence.DERIVED])
+        "; ".join(f"{t.display_name} {t.engage_tools}" for t in team if t.engage_tools) or "none",
+        [Evidence.ASSUMED])
 
     add("damage_threat", _clip((dmg_w / k - 1.0) / 2.0), f"mean damage rating {dmg_w / k:.2f}",
         "Official 1-3 damage ratings.", [Evidence.OFFICIAL])
@@ -125,10 +126,10 @@ def analyze(members: dict[str, str], traits: dict[str, ChampionDraftTraits], *,
     if enemy is not None and enemy.engage_tools >= cfg["peel_vs_engage"]["trigger_enemy_engage"]:
         peel = sum(t.hard_cc_abilities for t in team if t.utility_rating >= 2 or t.durability_rating >= 2)
         add("peel_vs_engage", _clip(peel / (cfg["peel_vs_engage"]["target_abilities"] * scale)), f"{peel} peel abilities",
-            f"Enemy has {enemy.engage_tools} engage tools.", [Evidence.DERIVED, Evidence.OFFICIAL])
+            f"Enemy has {enemy.engage_tools} engage tools.", [Evidence.ASSUMED, Evidence.VERIFIED, Evidence.OFFICIAL])
     else:
         add("peel_vs_engage", None, "not triggered", "Enemy engage below the trigger (or no enemy given).",
-            [Evidence.DERIVED], active=False)
+            [Evidence.ASSUMED], active=False)
 
     if enemy is not None and enemy.frontline_points >= cfg["sustained_vs_frontline"]["trigger_enemy_frontline_points"]:
         n = sum(t.combat_style in SUSTAINED_STYLES for t in team)
@@ -152,7 +153,7 @@ def _total(analysis: CompositionAnalysis) -> float:
 
 WARNINGS = (
     "Heuristic composition score: rule-based, not a win probability, not calibrated on match results.",
-    "Crowd control and engage are keyword matches in official tooltips (derived); they miss unusual wording.",
+    "Hard crowd control is reviewed against official ability text (AI review, not human-confirmed); engage is an assumed judgement.",
     "Combat styles are assumed project classifications; scaling is unknown and not scored.",
     "Ratings and positions are official Tencent champion-select data (7.3 snapshot), not measured statistics.",
 )

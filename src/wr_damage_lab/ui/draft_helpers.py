@@ -43,15 +43,17 @@ DIMENSION_ORDER: tuple[str, ...] = (
 
 # Presentation rule (D-018): a dimension's confidence is the weakest evidence it uses.
 CONFIDENCE_BY_EVIDENCE: dict[Evidence, tuple[int, str]] = {
-    Evidence.OFFICIAL: (3, "High: official Tencent data (champion-select design ratings, not measured statistics)"),
+    Evidence.OFFICIAL: (4, "High: official Tencent data (champion-select design ratings, not measured statistics)"),
+    Evidence.VERIFIED: (3, "Reviewed: ability effect checked against quoted official text (AI review, not yet human-confirmed)"),
     Evidence.DERIVED: (2, "Medium: derived from official text by a documented keyword rule"),
     Evidence.ASSUMED: (1, "Low: project classification or assumption"),
     Evidence.UNKNOWN: (0, "None: no data; not scored"),
 }
 
 KNOWN_LIMITATIONS: tuple[str, ...] = (
-    "Crowd control, slows and engage tools are keyword matches in official tooltips (derived). They miss "
-    "unusual wording and cannot judge reliability (range, cast time, skillshot or point-and-click). (D24)",
+    "Hard crowd control and mobility come from ability-level reviews of the official texts (all 720 abilities; "
+    "an AI review, not yet human-confirmed). Engage, peel and reliability grades are assumed judgements. "
+    "Slows, shields and heals are still keyword matches (derived). (D24, D-019)",
     "Damage, durability and utility are Tencent's 1-3 champion-select design ratings: official, but not "
     "measured competitive statistics. (D24)",
     "Combat styles (used by the sustained-damage rule) are assumed project classifications. Scaling is "
@@ -305,10 +307,10 @@ def team_traits_dataframe(picks: dict[str, str], traits: dict[str, ChampionDraft
             "Position": POSITION_LABELS[pos], "Champion": t.display_name,
             "Official positions": ", ".join(POSITION_LABELS[p] for p in t.positions),
             "Damage / Durability / Utility (official 1-3 ratings)": f"{t.damage_rating} / {t.durability_rating} / {t.utility_rating}",
-            "Hard-CC abilities (derived)": "; ".join(
-                f"{s.upper()}: {', '.join(t.hard_cc_types.get(s, []))} [{' '.join(w)}]"
-                for s, w in sorted(t.hard_cc_evidence.items())) or "none found",
-            "Engage tools (derived)": t.engage_tools,
+            f"Hard-CC abilities ({t.hard_cc_status})": "; ".join(
+                f"{s.upper()}: {', '.join(d)}" for s, d in sorted(t.hard_cc_detail.items()))
+            or ("none (reviewed)" if t.hard_cc_status == "verified" else "none found"),
+            f"Engage tools ({t.engage_status})": t.engage_tools,
             "Magic damage share (derived)": f"{t.magical_share:.0%}",
             "Combat style (assumed)": t.combat_style.replace("_", " "),
         })

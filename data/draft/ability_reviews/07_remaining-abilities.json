@@ -1,0 +1,1257 @@
+{
+ "batch": "07",
+ "patch_reviewed": "7.3h",
+ "reviewed_on": "2026-12-19",
+ "reviewer": "AI review (Claude Opus 5.5) of the official Tencent 7.3 Chinese tooltip and the official Riot English description; not yet confirmed by a human reviewer",
+ "scope": [
+  "hard_cc",
+  "mobility"
+ ],
+ "note": "Final pass: every ability not covered by batches 01-06 (no hard-CC or mobility keyword in either language) was read to confirm the absence or find what the keywords missed.",
+ "reviews": {
+  "aatrox.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ahri.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "alistar.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ambessa.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "amumu.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "amumu.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "amumu.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "annie.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "annie.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "annie.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ashe.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ashe.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ashe.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ashe.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "aurelion_sol.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "aurelion_sol.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "aurelion_sol.w": {
+   "traits": {
+    "reposition": "reliable",
+    "gap_closer": "reliable"
+   },
+   "evidence": [
+    "Aurelion Sol flies over terrain in a targeted direction."
+   ],
+   "rationale": "Flight over terrain; missed by the keyword rules. No CC."
+  },
+  "bard.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "bard.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "blitzcrank.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "blitzcrank.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "brand.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "brand.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "brand.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "brand.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "braum.e": {
+   "traits": {
+    "ally_protection": "reliable"
+   },
+   "evidence": [
+    "intercepting all projectiles causing them to hit him and be destroyed"
+   ],
+   "rationale": "Projectile block in a direction; no CC or mobility."
+  },
+  "braum.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "caitlyn.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "caitlyn.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "caitlyn.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "camille.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "camille.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "camille.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "chogath.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "chogath.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "chogath.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "corki.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "corki.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "corki.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "corki.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "darius.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "darius.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "darius.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "draven.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "draven.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "draven.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "draven.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ekko.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ekko.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ekko.r": {
+   "traits": {
+    "blink": "conditional",
+    "reposition": "reliable"
+   },
+   "evidence": [
+    "He returns to whenever he was a few seconds ago"
+   ],
+   "rationale": "Returns to his position a few seconds earlier; missed by the keyword rules."
+  },
+  "evelynn.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "evelynn.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "evelynn.r": {
+   "traits": {
+    "blink": "free",
+    "reposition": "reliable"
+   },
+   "evidence": [
+    "Evelynn briefly goes untargetable and decimates the area in front of her before warping backwards a long distance."
+   ],
+   "rationale": "Long backward warp; missed by the keyword rules."
+  },
+  "fiddlesticks.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "fiora.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "fiora.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "fiora.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "fizz.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "fizz.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "galio.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "galio.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "garen.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "garen.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "garen.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "garen.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "gnar.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "gnar.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "gragas.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "gragas.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "gragas.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "hecarim.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "hecarim.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "hecarim.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "heimerdinger.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "heimerdinger.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "heimerdinger.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "hwei.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "hwei.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "hwei.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "irelia.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "irelia.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "irelia.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "janna.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "janna.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "janna.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jarvan_iv.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jarvan_iv.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jarvan_iv.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jax.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jax.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jax.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jayce.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jayce.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jhin.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jhin.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jhin.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jhin.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jinx.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jinx.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jinx.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "jinx.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kalista.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kalista.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "karma.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "karma.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "karma.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kassadin.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kassadin.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kassadin.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kayn.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kayn.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kennen.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kennen.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kennen.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "kennen.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ksante.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lee_sin.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lee_sin.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "leona.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "leona.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lillia.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lillia.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lillia.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lillia.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lissandra.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lissandra.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lulu.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lulu.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lux.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lux.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lux.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "lux.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "malphite.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "malphite.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "malphite.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "malphite.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "maokai.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "maokai.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "mel.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "mel.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "mel.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "mel.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "milio.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "milio.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "milio.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "mordekaiser.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "mordekaiser.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "mordekaiser.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "morgana.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "morgana.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "morgana.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nami.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nami.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nami.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nautilus.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nautilus.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nilah.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nilah.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nocturne.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nocturne.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nocturne.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "norra.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "norra.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nunu.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nunu.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "nunu.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "orianna.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "orianna.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "orianna.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "orianna.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ornn.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ornn.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "pantheon.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "pantheon.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "pantheon.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "poppy.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "pyke.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "pyke.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "rakan.e": {
+   "traits": {
+    "dash": "targeted",
+    "reposition": "reliable",
+    "ally_protection": "reliable"
+   },
+   "evidence": [
+    "Flies to an allied champion granting them a shield."
+   ],
+   "rationale": "Dash to allies only (shield); missed by the keyword rules."
+  },
+  "rakan.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "rek_sai.e": {
+   "traits": {
+    "dash": "conditional",
+    "gap_closer": "conditional",
+    "reposition": "conditional"
+   },
+   "evidence": [
+    "surges forward to create a long-lasting traversable tunnel"
+   ],
+   "rationale": "Burrowed only; reusable tunnel. Missed by the keyword rules."
+  },
+  "rek_sai.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "rek_sai.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "rell.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "rell.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "renekton.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "renekton.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "renekton.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "rengar.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "rengar.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "riven.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "riven.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ryze.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ryze.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "senna.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "senna.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "senna.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "senna.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "seraphine.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "seraphine.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "seraphine.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sett.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sett.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sett.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "shen.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "shen.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "shen.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "singed.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "singed.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "singed.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sion.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "skarner.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "skarner.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "skarner.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sona.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sona.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sona.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "soraka.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "soraka.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "soraka.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "soraka.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "swain.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "swain.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sylas.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sylas.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "sylas.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "syndra.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "syndra.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "syndra.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "syndra.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "taliyah.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "taliyah.w": {
+   "traits": {
+    "knockback": "skillshot",
+    "peel": "skillshot",
+    "engage": "skillshot"
+   },
+   "evidence": [
+    "Taliyah causes an area of ground to erupt and throws enemies within it in a direction of her choosing."
+   ],
+   "rationale": "Delayed area displacement in a chosen direction; missed by the keyword rules."
+  },
+  "thresh.e": {
+   "traits": {
+    "knockback": "skillshot",
+    "peel": "skillshot",
+    "disengage": "skillshot"
+   },
+   "evidence": [
+    "When activated, Thresh sweeps his chain, knocking all enemies hit in the direction of the blow."
+   ],
+   "rationale": "Line sweep that pushes or pulls in the chosen direction; missed by the keyword rules."
+  },
+  "thresh.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "thresh.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "tristana.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "tristana.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "tristana.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "twisted_fate.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "twisted_fate.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "twisted_fate.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "urgot.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "urgot.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "urgot.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "varus.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "varus.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "varus.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "varus.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vayne.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vayne.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vayne.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "veigar.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "veigar.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "veigar.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "veigar.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "velkoz.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "velkoz.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "velkoz.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "velkoz.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vex.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vex.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vi.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vi.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "vi.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "viego.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "viego.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "viego.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "viktor.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "viktor.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "viktor.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "viktor.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "volibear.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "volibear.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "volibear.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "warwick.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "warwick.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "wukong.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "wukong.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "xayah.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "xayah.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "xin_zhao.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "yasuo.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "yasuo.w": {
+   "traits": {
+    "ally_protection": "reliable"
+   },
+   "evidence": [
+    "Creates a moving wall that blocks all enemy projectiles for 4 seconds."
+   ],
+   "rationale": "Projectile block for the team; no CC or mobility."
+  },
+  "yone.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "yone.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ziggs.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ziggs.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ziggs.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "ziggs.r": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zilean.e": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zilean.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zilean.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zoe.passive": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zoe.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zoe.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zyra.q": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  },
+  "zyra.w": {
+   "traits": {},
+   "rationale": "Both official texts read: no hard crowd control and no self-mobility described."
+  }
+ }
+}
