@@ -23,6 +23,12 @@ Newest first. Each entry records the context, the decision, and its consequences
 
 **Why.** Fix only what the official text supports, rank the rest instead of guessing, and never let an AI review pass as a human one.
 
+**Regression fixture.** `tests/fixtures/profile_baseline.json` was regenerated for this deliberate change. Only two Darius values differ:
+- the profile `damage_profile.ad_ratio_sum`, from the blade's 100% AD;
+- the Build Optimizer's top-build score for Darius (5100.3 → 5481.3), with the same items, enchant and combo.
+
+No other champion changed.
+
 ## D-022 (2026-12-19): Best next pick orchestrates existing evaluators; perspectives stay separate
 
 **Context.** M4.3 asks for the most valuable *next* pick in an incomplete draft, as three separate perspectives (team, lane, strategic) plus awareness of the draft phase and the rest of the draft.

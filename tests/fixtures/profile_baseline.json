@@ -1219,7 +1219,7 @@
   "darius": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 1.8,
+    "ad_ratio_sum": 2.45,
     "ap_ratio_sum": 0.0,
     "damage_output": "Physical",
     "magical_components": 0,
@@ -9269,11 +9269,11 @@
       "mortal_reminder",
       "serpents_fang",
       "essence_reaver",
-      "infinity_edge",
-      "duskblade_of_draktharr"
+      "duskblade_of_draktharr",
+      "infinity_edge"
      ],
      "keystone_id": null,
-     "score": 5240.069026
+     "score": 5609.169732
     },
     {
      "item_ids": [
@@ -9285,7 +9285,7 @@
       "the_collector"
      ],
      "keystone_id": null,
-     "score": 5177.2581
+     "score": 5518.013894
     },
     {
      "item_ids": [
@@ -9297,7 +9297,7 @@
       "the_collector"
      ],
      "keystone_id": null,
-     "score": 5100.283333
+     "score": 5481.333333
     }
    ],
    "recommended_enchant_id": "stasis_enchant"
