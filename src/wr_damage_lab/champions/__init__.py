@@ -11,6 +11,11 @@ from wr_damage_lab.champions.combat_style import (
     combat_style_description,
     combat_style_label,
 )
+from wr_damage_lab.champions.damage_profile import (
+    KitDamageProfile,
+    classify_kit_damage_profile,
+    kit_prefers_ap,
+)
 from wr_damage_lab.champions.generic import (
     GenericChampionCalculator,
     GenericEffectiveStats,
@@ -88,6 +93,9 @@ __all__ = [
     "GenericEffectiveStats",
     "GenericSkillRanks",
     "GenericStatOverride",
+    "KitDamageProfile",
+    "classify_kit_damage_profile",
+    "kit_prefers_ap",
     "compute_generic_stat_override",
     "resolve_champion_stacks",
     "HweiCalculator",

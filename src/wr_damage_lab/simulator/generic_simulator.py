@@ -13,6 +13,7 @@ from wr_damage_lab.champions import (
     TargetProfile,
     apply_generic_stats,
     classify_combat_style,
+    kit_prefers_ap,
     mechanic_for_champion,
 )
 from wr_damage_lab.engine import (
@@ -80,7 +81,9 @@ _STEP_AA = ComboStep(action=ComboActionType.AA)
 def _adaptive_is_ap(kit: GenericChampionKitDefinition, base_stats: StatBlock) -> bool:
     if base_stats.ability_power > base_stats.attack_damage * 1.4:
         return True
-    return kit.archetype == "mage"
+    if base_stats.attack_damage > base_stats.ability_power * 1.1:
+        return False
+    return kit_prefers_ap(kit)
 
 
 class _GenericCombatState:
@@ -514,6 +517,7 @@ class _GenericComboExecutor:
             target_current_hp=self.initial_hp,
         )
         self.mechanic.on_combat_start(self.mechanic_ctx)
+        self._sync_mechanic_buffs()
         if self._has_on_tick and self.options.dynamic_stacking:
             self.event_queue.schedule(1.0, EventKind.PASSIVE_TICK, source_id="champion_tick", description="Passive Tick")
 

@@ -746,3 +746,50 @@ class FiddlesticksMechanic(ChampionMechanic):
         if ctx.time <= ctx.floats.get("r_until", -1.0):
             r_rank = max(1, min(3, ctx.ability_ranks[3]))
             ctx.bonus_raw_magical += (120.0, 225.0, 330.0)[r_rank - 1] + 0.45 * ctx.effective_ap
+
+
+@register_champion_mechanic("mordekaiser")
+class MordekaiserMechanic(ChampionMechanic):
+    """Darkness Rise (3%-15% Magic Pen, +30% AP magic AA on-hit, 1s aura DoT) + Indestructible (W)."""
+
+    def on_combat_start(self, ctx: MechanicContext) -> None:
+        ctx.bonus_target_magic_shred = _lvl_scale(0.03, 0.15, ctx.level)
+        ctx.counters["dr_stacks"] = 0
+        ctx.floats["dr_until"] = -1.0
+        ctx.floats["w_stored"] = 0.0
+
+    def provides_utility_cast(self, slot: str) -> bool:
+        return slot == "w"
+
+    def _add_darkness_stack(self, ctx: MechanicContext) -> None:
+        stacks = min(3, ctx.counters.get("dr_stacks", 0) + 1)
+        ctx.counters["dr_stacks"] = stacks
+        if stacks >= 3:
+            ctx.floats["dr_until"] = ctx.time + 5.0
+
+    def before_attack(self, ctx: MechanicContext) -> None:
+        # Darkness Rise adds +30% AP as magical on-hit damage on every basic attack.
+        if ctx.effective_ap > 0.0:
+            ctx.bonus_raw_magical += 0.30 * ctx.effective_ap
+        self._add_darkness_stack(ctx)
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if ctx.ability_slot in ("q", "e", "r"):
+            self._add_darkness_stack(ctx)
+        elif ctx.ability_slot == "w":
+            stored = max(120.0, min(750.0, ctx.floats.get("w_stored", 0.0)))
+            ctx.floats["w_stored"] = 0.0
+            w_rank = max(1, min(4, ctx.ability_ranks[1]))
+            heal_ratio = (0.35, 0.37, 0.40, 0.42)[w_rank - 1]
+            ctx.shielding_done += stored
+            ctx.healing_done += stored * heal_ratio
+
+    def on_damage_dealt(self, ctx: MechanicContext, total_damage: float) -> None:
+        if total_damage > 0.0:
+            ctx.floats["w_stored"] = min(750.0, ctx.floats.get("w_stored", 0.0) + 0.35 * total_damage)
+
+    def on_tick(self, ctx: MechanicContext) -> None:
+        if ctx.time <= ctx.floats.get("dr_until", -1.0):
+            base_tick = _lvl_scale(5.0, 15.0, ctx.level)
+            hp_pct = _lvl_scale(0.01, 0.05, ctx.level)
+            ctx.bonus_raw_magical += base_tick + 0.30 * ctx.effective_ap + hp_pct * ctx.target_max_hp

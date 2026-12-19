@@ -8,6 +8,7 @@ from wr_damage_lab.optimizer import (
     OptimizationObjective,
     OptimizerConfig,
     analyze_build_attribution,
+    explain_item_choice,
     optimize_champion_build,
     optimize_combat_sequence,
 )
@@ -148,3 +149,121 @@ def test_multiseed_keystone_tournament_and_integrated_phase4_outputs() -> None:
     assert res.sequence_analysis.best_sequence.total_damage > 0.0
     assert res.attribution is not None
     assert len(res.attribution.contributions) >= 5
+
+
+def test_explain_item_choice_gives_head_to_head_alternatives_and_reasons() -> None:
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+    yone = db.get_champion("yone")
+    yone_kit = load_yone_kit()
+    build = db.get_items(
+        ["infinity_edge", "phantom_dancer", "steraks_gage", "bloodthirster", "mortal_reminder", "berserkers_greaves"]
+    )
+    exp = explain_item_choice(
+        yone,
+        yone_kit,
+        build,
+        "infinity_edge",
+        list(db.items.values()),
+        runes=db.get_runes(["lethal_tempo", "brutal", "giant_slayer", "legend_alacrity", "eyeball_collector"]),
+        target=TargetProfile(max_hp=3000.0, armor=110.0, magic_resist=70.0),
+        config=OptimizerConfig(objective=OptimizationObjective.TOTAL_DAMAGE, fight_duration_seconds=5.0),
+    )
+    assert exp.target_item_id == "infinity_edge"
+    assert exp.damage_delta > 300.0
+    assert exp.score_delta > 300.0
+    assert exp.summary_reasons
+    assert exp.aligned_axes
+    legal_alts = [a for a in exp.alternatives if a.legal]
+    blocked_alts = [a for a in exp.alternatives if not a.legal]
+    assert len(legal_alts) >= 3
+    # Sterak's Gage blocks Lifeline sibling Immortal Shieldbow in alternative reasons
+    assert any("lifeline" in a.reason.lower() or "shares" in a.reason.lower() for a in blocked_alts)
+
+    # Also test AP proc attribution on Lux Luden's Echo
+    lux_exp = explain_item_choice(
+        db.get_champion("lux"),
+        kits["lux"],  # type: ignore[arg-type]
+        db.get_items(["ludens_echo", "rabadons_deathcap", "horizon_focus", "boots_of_mana"]),
+        "ludens_echo",
+        list(db.items.values()),
+        target=TargetProfile(max_hp=2400.0, armor=70.0, magic_resist=50.0),
+        config=OptimizerConfig(objective=OptimizationObjective.TOTAL_DAMAGE, fight_duration_seconds=5.0),
+    )
+    assert lux_exp.proc_damage_attributed > 20.0
+    assert lux_exp.top_synergy_partners
+    assert any("ludens" in s.item_a_id for s in lux_exp.top_synergy_partners)
+
+
+def test_attribution_and_optimizer_handle_boots_with_enchantment_and_no_boots_cleanly() -> None:
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+    lux = db.get_champion("lux")
+    target = TargetProfile(max_hp=2400.0, armor=70.0, magic_resist=50.0)
+
+    # 1. Inspecting/removing boots when meteor_enchant is equipped must not throw orphan-enchantment errors
+    build_with_enchant = db.get_items(["boots_of_mana", "meteor_enchant", "ludens_echo", "rabadons_deathcap"])
+    attr = analyze_build_attribution(
+        lux,
+        kits["lux"],  # type: ignore[arg-type]
+        build_with_enchant,
+        target=target,
+        config=OptimizerConfig(objective=OptimizationObjective.TOTAL_DAMAGE, fight_duration_seconds=5.0),
+    )
+    assert len(attr.contributions) == 4
+    boots_exp = explain_item_choice(
+        lux,
+        kits["lux"],  # type: ignore[arg-type]
+        build_with_enchant,
+        "boots_of_mana",
+        list(db.items.values()),
+        target=target,
+        config=OptimizerConfig(objective=OptimizationObjective.TOTAL_DAMAGE, fight_duration_seconds=5.0),
+    )
+    assert boots_exp.damage_delta > 0.0
+
+    # 2. Optimizer with meteor_enchant co-simulated + analyze_attribution=True must not fail
+    opt_boots = optimize_champion_build(
+        lux,
+        kits["lux"],  # type: ignore[arg-type]
+        list(db.items.values()),
+        [],
+        target=target,
+        config=OptimizerConfig(
+            objective=OptimizationObjective.TOTAL_DAMAGE,
+            fight_duration_seconds=5.0,
+            include_boots=True,
+            include_enchantment=True,
+            optimize_combat_sequence=True,
+            analyze_attribution=True,
+            beam_width=3,
+            beam_shortlist_core=6,
+            beam_shortlist_boots=2,
+            top_k=2,
+        ),
+    )
+    assert opt_boots.recommendations
+    assert opt_boots.attribution is not None
+
+    # 3. Optimizer with include_boots=False must never attach an enchantment without boots
+    opt_no_boots = optimize_champion_build(
+        lux,
+        kits["lux"],  # type: ignore[arg-type]
+        list(db.items.values()),
+        [],
+        target=target,
+        config=OptimizerConfig(
+            objective=OptimizationObjective.TOTAL_DAMAGE,
+            fight_duration_seconds=5.0,
+            include_boots=False,
+            include_enchantment=True,
+            optimize_combat_sequence=True,
+            analyze_attribution=True,
+            beam_width=3,
+            beam_shortlist_core=6,
+            top_k=2,
+        ),
+    )
+    assert opt_no_boots.recommendations
+    assert all(rec.enchantment_id is None for rec in opt_no_boots.recommendations)
+    assert opt_no_boots.attribution is not None

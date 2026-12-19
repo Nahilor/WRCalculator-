@@ -238,6 +238,47 @@ class BuildAttributionReport(BaseModel):
     pair_synergies: list[ItemPairSynergy] = Field(default_factory=list)
 
 
+class ItemAlternativeComparison(BaseModel):
+    """Head-to-head comparison replacing the chosen item with one same-slot alternative."""
+
+    alternative_item_id: str
+    alternative_item_name: str
+    alternative_cost: int
+    cost_delta: int
+    legal: bool = True
+    score_delta: float = 0.0
+    damage_delta: float = 0.0
+    dps_delta: float = 0.0
+    ehp_delta: float = 0.0
+    reason: str = ""
+
+
+class ItemSelectionExplanation(BaseModel):
+    """Exact quantitative explanation of why the optimizer selected one specific item."""
+
+    champion_id: str
+    target_item_id: str
+    target_item_name: str
+    slot_kind: str
+    cost: int
+    is_fixed: bool = False
+    score_delta: float
+    damage_delta: float
+    damage_delta_pct: float
+    dps_delta: float
+    burst_delta: float
+    ehp_delta: float
+    healing_delta: float = 0.0
+    shielding_delta: float = 0.0
+    attack_speed_delta: float = 0.0
+    cooldown_delta: float = 0.0
+    proc_damage_attributed: float = 0.0
+    aligned_axes: list[tuple[str, float]] = Field(default_factory=list)
+    top_synergy_partners: list[ItemPairSynergy] = Field(default_factory=list)
+    alternatives: list[ItemAlternativeComparison] = Field(default_factory=list)
+    summary_reasons: list[str] = Field(default_factory=list)
+
+
 class OptimizationResult(BaseModel):
     """Summary, top-K recommendations, and Pareto data returned by the build optimizer."""
 

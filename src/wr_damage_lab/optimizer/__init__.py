@@ -1,6 +1,9 @@
 """Phase 5: Automatic item build & keystone optimizer."""
 
-from wr_damage_lab.optimizer.attribution import analyze_build_attribution
+from wr_damage_lab.optimizer.attribution import (
+    analyze_build_attribution,
+    explain_item_choice,
+)
 from wr_damage_lab.optimizer.champion_context import (
     ChampionOptimizationContext,
     build_champion_optimization_context,
@@ -21,8 +24,10 @@ from wr_damage_lab.optimizer.models import (
     CombatSequenceResult,
     CustomObjectiveWeights,
     EnemyChampionAnalysis,
+    ItemAlternativeComparison,
     ItemMarginalContribution,
     ItemPairSynergy,
+    ItemSelectionExplanation,
     OptimizationObjective,
     OptimizationResult,
     OptimizerConfig,
@@ -75,8 +80,10 @@ __all__ = [
     "CombatSequenceResult",
     "CustomObjectiveWeights",
     "EnemyChampionAnalysis",
+    "ItemAlternativeComparison",
     "ItemMarginalContribution",
     "ItemPairSynergy",
+    "ItemSelectionExplanation",
     "OptimizationObjective",
     "OptimizationResult",
     "OptimizerConfig",
@@ -95,6 +102,7 @@ __all__ = [
     "compute_pareto_frontier_points",
     "compute_pareto_frontier_recommendations",
     "estimate_enemy_incoming_dps",
+    "explain_item_choice",
     "generate_legal_sequence_candidates",
     "item_axis_alignment",
     "kit_prefers_ap",

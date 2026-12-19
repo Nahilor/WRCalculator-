@@ -138,10 +138,26 @@ def starter_loadout_for_champion(champion_id: str, kit: ChampionKit) -> dict[str
         return CHAMPION_STARTER_LOADOUTS[champion_id]
     arch = champion_archetype(kit)
     if kit_prefers_ap(kit) or arch in ("mage", "support"):
+        if arch == "fighter":
+            return {
+                "boots_id": "boots_of_mana",
+                "core_item_ids": ["riftmaker", "liandrys_torment", "rylais_crystal_scepter", "rabadons_deathcap"],
+                "keystone_id": "conqueror",
+                "minor_rune_ids": ["scorch", "transcendence", "gathering_storm", "coup_de_grace"],
+                "combo_tokens": ["E", "Q", "AA", "W", "AA", "R", "AA"],
+            }
+        if arch == "tank":
+            return {
+                "boots_id": "plated_steelcaps",
+                "core_item_ids": ["sunfire_aegis", "heartsteel", "amaranth_twinguard", "liandrys_torment"],
+                "keystone_id": "grasp_of_the_undying",
+                "minor_rune_ids": ["unshakeable", "perseverance", "overgrowth", "triumph"],
+                "combo_tokens": ["Q", "AA", "W", "E", "AA", "R"],
+            }
         return {
             "boots_id": "boots_of_mana",
             "core_item_ids": ["ludens_echo", "rabadons_deathcap", "infinity_orb", "void_staff"],
-            "keystone_id": "conqueror" if arch == "fighter" else "electrocute",
+            "keystone_id": "electrocute",
             "minor_rune_ids": ["scorch", "transcendence", "gathering_storm", "coup_de_grace"],
             "combo_tokens": ["Q", "W", "E", "R", "AA"],
         }
@@ -547,6 +563,101 @@ def run_ui_sequence_and_attribution(
         config=OptimizerConfig(objective=objective, fight_duration_seconds=fight_duration_seconds),
     )
     return seq_res, attr_res
+
+
+def item_alternatives_dataframe(explanation) -> pd.DataFrame:
+    """Format head-to-head slot alternatives for an ItemSelectionExplanation into a DataFrame."""
+    rows = [
+        {
+            "Alternative Item": alt.alternative_item_name,
+            "Cost": alt.alternative_cost,
+            "Cost Diff": f"{alt.cost_delta:+d}g",
+            "Legal": "Yes" if alt.legal else "Blocked",
+            "Score Diff": f"{alt.score_delta:+.1f}" if alt.legal or abs(alt.score_delta) > 1e-6 else "—",
+            "Damage Diff": f"{alt.damage_delta:+.1f}" if alt.legal or abs(alt.damage_delta) > 1e-6 else "—",
+            "DPS Diff": f"{alt.dps_delta:+.1f}" if alt.legal or abs(alt.dps_delta) > 1e-6 else "—",
+            "EHP Diff": f"{alt.ehp_delta:+.0f}" if alt.legal or abs(alt.ehp_delta) > 1e-6 else "—",
+            "Decision / Reason": alt.reason,
+        }
+        for alt in explanation.alternatives
+    ]
+    return pd.DataFrame(rows)
+
+
+def run_ui_explain_item(
+    db: GameDatabase,
+    kit: ChampionKit,
+    *,
+    champion_id: str,
+    level: int,
+    item_ids: Sequence[str],
+    target_item_id: str,
+    rune_ids: Sequence[str],
+    ranks: SkillRanks,
+    target: TargetProfile,
+    options: SimulationOptions,
+    combo_text: str = "",
+    objective: OptimizationObjective = OptimizationObjective.TOTAL_DAMAGE,
+    fight_duration_seconds: float | None = 5.0,
+    include_e: bool = True,
+    include_r: bool = True,
+    fixed_item_ids: Sequence[str] = (),
+    excluded_item_ids: Sequence[str] = (),
+    candidate_item_ids: Sequence[str] | None = None,
+    max_gold: int | None = None,
+    min_effective_crit_chance: float = 0.0,
+    min_physical_ehp: float = 0.0,
+    min_magical_ehp: float = 0.0,
+    min_ability_haste: float = 0.0,
+    survivability_weight: float = 0.0,
+    physical_threat_share: float = 0.5,
+    magical_threat_share: float = 0.5,
+    enemy_heal_threat_count: int = 0,
+    enemy_shield_threat_count: int = 0,
+    custom_weights: CustomObjectiveWeights | None = None,
+    target_weights: list[WeightedTarget] | None = None,
+    champ_ctx=None,
+):
+    """Run deep per-item choice explanation against same-slot alternatives under exact UI constraints."""
+    from wr_damage_lab.optimizer import OptimizerConfig, explain_item_choice
+
+    steps = [] if fight_duration_seconds is not None else parse_combo_string(combo_text)
+    cfg = OptimizerConfig(
+        objective=objective,
+        fixed_item_ids=list(fixed_item_ids),
+        excluded_item_ids=list(excluded_item_ids),
+        candidate_item_ids=list(candidate_item_ids) if candidate_item_ids is not None else None,
+        max_gold=max_gold,
+        min_effective_crit_chance=min_effective_crit_chance,
+        min_physical_ehp=min_physical_ehp,
+        min_magical_ehp=min_magical_ehp,
+        min_ability_haste=min_ability_haste,
+        survivability_weight=survivability_weight,
+        physical_threat_share=physical_threat_share,
+        magical_threat_share=magical_threat_share,
+        enemy_heal_threat_count=enemy_heal_threat_count,
+        enemy_shield_threat_count=enemy_shield_threat_count,
+        custom_weights=custom_weights,
+        target_weights=target_weights,
+        fight_duration_seconds=fight_duration_seconds,
+        include_e=include_e,
+        include_r=include_r,
+    )
+    return explain_item_choice(
+        champion=db.get_champion(champion_id),
+        kit=kit,
+        loadout=db.get_items(list(item_ids)),
+        target_item_id=target_item_id,
+        item_catalog=list(db.items.values()),
+        steps=steps,
+        level=level,
+        runes=db.get_runes(list(rune_ids)),
+        ranks=ranks,
+        target=target,
+        sim_options=options,
+        config=cfg,
+        champ_ctx=champ_ctx,
+    )
 
 
 def pareto_dataframe(opt_result: OptimizationResult) -> pd.DataFrame:
@@ -1480,3 +1591,98 @@ def run_ui_sequence_and_attribution(
         config=OptimizerConfig(objective=objective, fight_duration_seconds=fight_duration_seconds),
     )
     return seq_res, attr_res
+
+
+def item_alternatives_dataframe(explanation) -> pd.DataFrame:
+    """Format head-to-head slot alternatives for an ItemSelectionExplanation into a DataFrame."""
+    rows = [
+        {
+            "Alternative Item": alt.alternative_item_name,
+            "Cost": alt.alternative_cost,
+            "Cost Diff": f"{alt.cost_delta:+d}g",
+            "Legal": "Yes" if alt.legal else "Blocked",
+            "Score Diff": f"{alt.score_delta:+.1f}" if alt.legal or abs(alt.score_delta) > 1e-6 else "—",
+            "Damage Diff": f"{alt.damage_delta:+.1f}" if alt.legal or abs(alt.damage_delta) > 1e-6 else "—",
+            "DPS Diff": f"{alt.dps_delta:+.1f}" if alt.legal or abs(alt.dps_delta) > 1e-6 else "—",
+            "EHP Diff": f"{alt.ehp_delta:+.0f}" if alt.legal or abs(alt.ehp_delta) > 1e-6 else "—",
+            "Decision / Reason": alt.reason,
+        }
+        for alt in explanation.alternatives
+    ]
+    return pd.DataFrame(rows)
+
+
+def run_ui_explain_item(
+    db: GameDatabase,
+    kit: ChampionKit,
+    *,
+    champion_id: str,
+    level: int,
+    item_ids: Sequence[str],
+    target_item_id: str,
+    rune_ids: Sequence[str],
+    ranks: SkillRanks,
+    target: TargetProfile,
+    options: SimulationOptions,
+    combo_text: str = "",
+    objective: OptimizationObjective = OptimizationObjective.TOTAL_DAMAGE,
+    fight_duration_seconds: float | None = 5.0,
+    include_e: bool = True,
+    include_r: bool = True,
+    fixed_item_ids: Sequence[str] = (),
+    excluded_item_ids: Sequence[str] = (),
+    candidate_item_ids: Sequence[str] | None = None,
+    max_gold: int | None = None,
+    min_effective_crit_chance: float = 0.0,
+    min_physical_ehp: float = 0.0,
+    min_magical_ehp: float = 0.0,
+    min_ability_haste: float = 0.0,
+    survivability_weight: float = 0.0,
+    physical_threat_share: float = 0.5,
+    magical_threat_share: float = 0.5,
+    enemy_heal_threat_count: int = 0,
+    enemy_shield_threat_count: int = 0,
+    custom_weights: CustomObjectiveWeights | None = None,
+    target_weights: list[WeightedTarget] | None = None,
+    champ_ctx=None,
+):
+    """Run deep per-item choice explanation against same-slot alternatives under exact UI constraints."""
+    from wr_damage_lab.optimizer import OptimizerConfig, explain_item_choice
+
+    steps = [] if fight_duration_seconds is not None else parse_combo_string(combo_text)
+    cfg = OptimizerConfig(
+        objective=objective,
+        fixed_item_ids=list(fixed_item_ids),
+        excluded_item_ids=list(excluded_item_ids),
+        candidate_item_ids=list(candidate_item_ids) if candidate_item_ids is not None else None,
+        max_gold=max_gold,
+        min_effective_crit_chance=min_effective_crit_chance,
+        min_physical_ehp=min_physical_ehp,
+        min_magical_ehp=min_magical_ehp,
+        min_ability_haste=min_ability_haste,
+        survivability_weight=survivability_weight,
+        physical_threat_share=physical_threat_share,
+        magical_threat_share=magical_threat_share,
+        enemy_heal_threat_count=enemy_heal_threat_count,
+        enemy_shield_threat_count=enemy_shield_threat_count,
+        custom_weights=custom_weights,
+        target_weights=target_weights,
+        fight_duration_seconds=fight_duration_seconds,
+        include_e=include_e,
+        include_r=include_r,
+    )
+    return explain_item_choice(
+        champion=db.get_champion(champion_id),
+        kit=kit,
+        loadout=db.get_items(list(item_ids)),
+        target_item_id=target_item_id,
+        item_catalog=list(db.items.values()),
+        steps=steps,
+        level=level,
+        runes=db.get_runes(list(rune_ids)),
+        ranks=ranks,
+        target=target,
+        sim_options=options,
+        config=cfg,
+        champ_ctx=champ_ctx,
+    )

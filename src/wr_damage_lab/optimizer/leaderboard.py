@@ -12,6 +12,7 @@ from wr_damage_lab.champions import (
     combat_style_label,
     is_hwei_kit,
     is_yone_kit,
+    kit_prefers_ap,
 )
 from wr_damage_lab.data_loader import ChampionKit
 from wr_damage_lab.models import ChampionDefinition, ItemDefinition, RuneDefinition
@@ -65,23 +66,6 @@ def champion_archetype(kit: ChampionKit) -> str:
     return kit.archetype
 
 
-def kit_prefers_ap(kit: ChampionKit) -> bool:
-    """Return True when a champion kit scales primarily with Ability Power rather than AD."""
-    if is_hwei_kit(kit):
-        return True
-    if is_yone_kit(kit):
-        return False
-    ap_sum = 0.0
-    ad_sum = 0.0
-    for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r):
-        for comp in ab.components:
-            ap_sum += comp.ap_ratio
-            ad_sum += comp.total_ad_ratio + comp.bonus_ad_ratio
-    if ap_sum == 0.0 and ad_sum == 0.0:
-        return kit.archetype in ("mage", "support")
-    return ap_sum > ad_sum * 1.1
-
-
 def _verification_label(kit: ChampionKit) -> str:
     if is_yone_kit(kit) or is_hwei_kit(kit):
         return "Hand-Verified (7.3h)"
@@ -118,7 +102,7 @@ def _archetype_defaults(
         "mercurys_treads",
     }
     if prefers_ap or archetype in ("mage", "support"):
-        cats = {"magical"}
+        cats = {"magical", "defense"} if archetype in ("fighter", "tank") else {"magical"}
         if style == CombatStyle.AUTO_DPS_CARRY:
             allowed_boots = {"berserkers_greaves", "boots_of_mana", "ionian_boots_of_lucidity"}
             ks_id = "lethal_tempo"

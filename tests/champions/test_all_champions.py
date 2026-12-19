@@ -9,6 +9,8 @@ from wr_damage_lab.champions import (
     TargetProfile,
     YoneKitDefinition,
     classify_combat_style,
+    classify_kit_damage_profile,
+    kit_prefers_ap,
 )
 from wr_damage_lab.cli import main as cli_main
 from wr_damage_lab.data_loader import load_all_kits, load_champion_kit, load_game_database
@@ -273,3 +275,48 @@ def test_combat_style_prevents_nashors_on_hwei_and_keeps_it_on_kayle() -> None:
         ),
     )
     assert "nashors_tooth" in kayle_opt.recommendations[0].item_ids
+
+
+def test_mordekaiser_magic_damage_and_all_144_damage_profiles() -> None:
+    db = load_game_database()
+    kits = load_all_kits(expected_patch=db.metadata.patch_version)
+
+    # Every single one of the 144 champions classifies cleanly without error.
+    for cid, kit in kits.items():
+        prof = classify_kit_damage_profile(kit)
+        assert prof.damage_output in ("Magic", "Physical", "Mixed"), cid
+        assert prof.prefers_ap == kit_prefers_ap(kit), cid
+
+    # AP champions with hybrid ratios or zero-AP-ratio tanks must stay Magic / AP-preferring.
+    for cid in ("mordekaiser", "akali", "katarina", "kayle", "leona", "hwei", "amumu", "maokai"):
+        prof = classify_kit_damage_profile(kits[cid])
+        assert prof.damage_output == "Magic", cid
+        assert prof.prefers_ap is True, cid
+
+    # AD marksmen, AD fighters & physical/utility tanks with secondary AP ratios must stay AD / non-AP.
+    for cid in ("tristana", "kog_maw", "irelia", "jax", "gnar", "sion", "thresh", "yone"):
+        assert kit_prefers_ap(kits[cid]) is False, cid
+
+    morde_prof = classify_kit_damage_profile(kits["mordekaiser"])
+    assert "AP" in morde_prof.scaling_summary and "Q Bonus AD" in morde_prof.scaling_summary
+    assert morde_prof.prefers_defense_pool is True
+
+    # Mordekaiser combat simulation: Magic-only spells + +30% AP Passive on-hit + Darkness Rise aura + W shield/heal
+    morde = db.get_champion("mordekaiser")
+    morde_kit = kits["mordekaiser"]
+    ap_items = db.get_items(["boots_of_mana", "riftmaker", "liandrys_torment", "rabadons_deathcap"])
+    target = TargetProfile(max_hp=2600.0, armor=100.0, magic_resist=80.0, bonus_hp=600.0)
+    res = simulate_generic_timed_fight(
+        morde,
+        morde_kit,
+        6.0,
+        level=15,
+        items=ap_items,
+        runes=db.get_runes(["conqueror"]),
+        ranks=GenericSkillRanks(),
+        target=target,
+    )
+    # Q, E, Passive (+30% AP AA + Darkness Rise ticks) deal Magic damage while raw physical autos are the minor share
+    assert res.totals.magical > res.totals.physical * 2.5
+    assert res.totals.total > 2200.0
+    assert res.healing_done > 0.0 and res.shielding_done > 0.0

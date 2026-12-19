@@ -321,3 +321,37 @@ def test_phase6_ui_controls_charts_and_realistic_mode() -> None:
     real_dmg = float(next(m for m in at.metric if m.label == "Total Combo Damage").value.replace(",", ""))
     assert real_dmg < theo_dmg
     assert any(m.label == "Benchmarks Passed" for m in at.metric)
+
+    from wr_damage_lab.ui import item_alternatives_dataframe, run_ui_explain_item
+
+    exp = run_ui_explain_item(
+        db,
+        kits["lux"],
+        champion_id="lux",
+        level=15,
+        item_ids=["ludens_echo", "rabadons_deathcap", "boots_of_mana"],
+        target_item_id="ludens_echo",
+        rune_ids=["electrocute"],
+        ranks=YoneSkillRanks(),
+        target=TargetProfile(max_hp=2400.0, armor=70.0, magic_resist=50.0),
+        options=SimulationOptions(),
+    )
+    alt_df = item_alternatives_dataframe(exp)
+    assert not alt_df.empty
+    assert "Decision / Reason" in alt_df.columns
+
+    # Mordekaiser starter loadout & AppTest hero banner verify Magic output and AP Bruiser starter items
+    from wr_damage_lab.champions import classify_kit_damage_profile
+    from wr_damage_lab.ui import starter_loadout_for_champion
+
+    morde_prof = classify_kit_damage_profile(kits["mordekaiser"])
+    assert morde_prof.damage_output == "Magic"
+    morde_starter = starter_loadout_for_champion("mordekaiser", kits["mordekaiser"])
+    assert "riftmaker" in morde_starter["core_item_ids"]
+
+    at_morde = AppTest.from_file(str(app_path), default_timeout=30)
+    at_morde.run()
+    champ_sb = next(sb for sb in at_morde.selectbox if sb.label == "Champion")
+    champ_sb.select("mordekaiser").run()
+    assert not at_morde.exception
+    assert any("Damage: **Magic**" in c.value for c in at_morde.caption)

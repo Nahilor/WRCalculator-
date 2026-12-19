@@ -20,6 +20,7 @@ from wr_damage_lab.champions import (
     is_generic_kit,
     is_hwei_kit,
     is_yone_kit,
+    kit_prefers_ap,
 )
 from wr_damage_lab.engine import (
     calculate_shield_amount,
@@ -1035,19 +1036,7 @@ def _item_raw_crit(item: ItemDefinition, assume_stacked: bool) -> float:
 
 
 def _kit_is_ap_primary(kit: ChampionKit) -> bool:
-    if is_hwei_kit(kit):
-        return True
-    if is_yone_kit(kit):
-        return False
-    ap_sum = sum(c.ap_ratio for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r) for c in ab.components)
-    ad_sum = sum(
-        c.total_ad_ratio + c.bonus_ad_ratio
-        for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r)
-        for c in ab.components
-    )
-    if ap_sum == 0.0 and ad_sum == 0.0:
-        return kit.archetype in ("mage", "support")
-    return ap_sum > ad_sum * 1.1
+    return kit_prefers_ap(kit)
 
 
 def _select_synergy_beam(
@@ -1954,7 +1943,7 @@ def optimize_champion_build(
     enchant_pool = [item for item in item_catalog if item.is_enchantment]
     rec_enchant_id: str | None = None
     rec_enchant_name: str | None = None
-    if cfg.include_enchantment:
+    if cfg.include_enchantment and cfg.include_boots:
         rec_enchant_id, rec_enchant_name = recommend_boot_enchantment(
             classify_combat_style(kit),
             prefers_ap=_kit_is_ap_primary(kit),
@@ -2038,9 +2027,13 @@ def optimize_champion_build(
             "item_ids": [i.id for i in winner_items],
             "item_names": [i.name for i in winner_items],
         }
-        if not hydrated.enchantment_id and rec_enchant_id:
+        has_boots = any(i.is_boots for i in winner_items)
+        if has_boots and not hydrated.enchantment_id and rec_enchant_id:
             update_fields["enchantment_id"] = rec_enchant_id
             update_fields["enchantment_name"] = rec_enchant_name
+        elif not has_boots:
+            update_fields["enchantment_id"] = None
+            update_fields["enchantment_name"] = None
         top_recs.append(hydrated.model_copy(update=update_fields))
     top_recs.sort(key=lambda r: r.score, reverse=True)
     top_recs = [r.model_copy(update={"rank": i}) for i, r in enumerate(top_recs[: cfg.top_k], start=1)]
@@ -2073,7 +2066,12 @@ def optimize_champion_build(
     if top_recs and not was_cancelled:
         best_rec = top_recs[0]
         best_items = [catalog_map[iid] for iid in best_rec.item_ids if iid in catalog_map]
-        if best_rec.enchantment_id and best_rec.enchantment_id in catalog_map and best_rec.enchantment_id not in best_rec.item_ids:
+        if (
+            any(i.is_boots for i in best_items)
+            and best_rec.enchantment_id
+            and best_rec.enchantment_id in catalog_map
+            and best_rec.enchantment_id not in best_rec.item_ids
+        ):
             best_ench = catalog_map[best_rec.enchantment_id]
         else:
             best_ench = None

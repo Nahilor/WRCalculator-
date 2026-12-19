@@ -15,6 +15,7 @@ from wr_damage_lab.champions import (
     YoneKitDefinition,
     YoneSkillRanks,
     classify_combat_style,
+    classify_kit_damage_profile,
     combat_style_description,
     combat_style_label,
     is_generic_kit,
@@ -91,6 +92,7 @@ from wr_damage_lab.ui.helpers import (
     deserialize_build_payload,
     format_stat_badges,
     get_icon_data_uri,
+    item_alternatives_dataframe,
     leaderboard_dataframe,
     marginal_attribution_dataframe,
     multi_scenario_dataframe,
@@ -103,6 +105,7 @@ from wr_damage_lab.ui.helpers import (
     resistance_sweep_dataframe,
     resolve_bulk_excluded_item_ids,
     run_practice_tool_benchmarks,
+    run_ui_explain_item,
     run_ui_leaderboard,
     run_ui_monte_carlo,
     run_ui_multi_scenario,
@@ -354,6 +357,26 @@ def _icon_img_tag(kind: str, asset_id: str, size: int = 44, radius: int = 8) -> 
     )
 
 
+def _render_item_explanation_panel(exp) -> None:
+    """Display exact quantitative reasons why a specific item was selected over alternatives."""
+    st.markdown(f"#### Why `{exp.target_item_name}` Was Chosen ({exp.slot_kind.title()} • {exp.cost:,}g)")
+    for reason in exp.summary_reasons:
+        st.markdown(f"- {reason}")
+    m1, m2, m3, m4, m5 = st.columns(5)
+    m1.metric("Score Delta", f"{exp.score_delta:+.1f}")
+    m2.metric("Damage Delta", f"{exp.damage_delta:+.1f}", f"{exp.damage_delta_pct:+.1f}%")
+    m3.metric("DPS Delta", f"{exp.dps_delta:+.1f} / s", f"Burst 1.5s {exp.burst_delta:+.1f}")
+    m4.metric("Avg EHP Delta", f"{exp.ehp_delta:+,.0f}")
+    m5.metric(
+        "Proc Dmg",
+        f"{exp.proc_damage_attributed:.1f}" if exp.proc_damage_attributed > 0.0 else "Stat / Crit",
+        f"AS {exp.attack_speed_delta:+.2f} | CD {exp.cooldown_delta:+.2f}s",
+    )
+    if exp.alternatives:
+        st.markdown("**Head-to-Head Slot Replacement Comparison (Same Build, Only This Slot Swapped)**")
+        st.dataframe(item_alternatives_dataframe(exp), hide_index=True, use_container_width=True)
+
+
 def _render_item_card_html(item: ItemDefinition, *, compact: bool = False) -> str:
     img_html = _icon_img_tag("items", item.id, size=40 if compact else 48)
     badges = format_stat_badges(item.stats)
@@ -518,6 +541,11 @@ def _render_hero_banner(
         cm_c4.caption("CC Interrupt: **0.0s**")
     champion_stacks: int | None = None
     stackable_champs = {"veigar", "nasus", "senna", "smolder", "aurelion_sol", "kindred"}
+    dmg_prof = classify_kit_damage_profile(kit)
+    hero_summary_line = (
+        f"Role: **{arch}** | Style: **{style_lbl}** | "
+        f"Damage: **{dmg_prof.damage_output}** | Scaling: **{dmg_prof.scaling_summary}**"
+    )
     if selected_champ_id == "hwei":
         e_stores_procs = True
         qw_empowered = t_c2.checkbox(
@@ -548,12 +576,45 @@ def _render_hero_banner(
                 help=f"Configure infinite passive stacks for {champ.name}.",
             )
         )
-        t_c3.caption(f"Role: **{arch}** | Style: **{style_lbl}** | Scaling: **{'AP' if kit_prefers_ap(kit) else 'AD / Physical'}**")
+        t_c3.caption(hero_summary_line)
     else:
         e_stores_procs = True
         qw_empowered = True
-        t_c2.caption(f"Role: **{arch}** | Style: **{style_lbl}** | Scaling: **{'AP' if kit_prefers_ap(kit) else 'AD / Physical'}**")
+        t_c2.caption(hero_summary_line)
         t_c3.caption(style_desc)
+
+    if is_generic_kit(kit):
+        with st.expander(f"{champ.name} Kit, Ratios & Damage Types ({dmg_prof.damage_output} • {dmg_prof.scaling_summary})"):
+            if kit.sources:
+                st.caption(f"Source: {', '.join(kit.sources)} · Verification: {kit.verification_status.value}")
+            for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r):
+                slot_lbl = "Passive" if ab.slot == "passive" else ab.slot.upper()
+                cd_txt = f"CD: {'/'.join(f'{c:g}s' for c in ab.cooldown)}" if any(c > 0 for c in ab.cooldown) else "Passive / Toggle"
+                if ab.components:
+                    comp_parts = []
+                    for comp in ab.components:
+                        bits = []
+                        if comp.base_damage:
+                            bits.append("/".join(f"{b:g}" for b in comp.base_damage))
+                        if comp.ap_ratio:
+                            bits.append(f"{comp.ap_ratio * 100:g}% AP")
+                        if comp.total_ad_ratio:
+                            bits.append(f"{comp.total_ad_ratio * 100:g}% AD")
+                        if comp.bonus_ad_ratio:
+                            bits.append(f"{comp.bonus_ad_ratio * 100:g}% Bonus AD")
+                        if comp.target_max_hp_ratio:
+                            bits.append(f"{'/'.join(f'{x * 100:g}%' for x in comp.target_max_hp_ratio)} Max HP")
+                        if comp.bonus_hp_ratio:
+                            bits.append(f"{comp.bonus_hp_ratio * 100:g}% Bonus HP")
+                        if comp.armor_ratio:
+                            bits.append(f"{comp.armor_ratio * 100:g}% Armor")
+                        if comp.magic_resist_ratio:
+                            bits.append(f"{comp.magic_resist_ratio * 100:g}% MR")
+                        formula = " + ".join(bits) if bits else "Special / Proc"
+                        comp_parts.append(f"**{comp.damage_type.value.upper()}** ({formula})")
+                    st.markdown(f"- **{slot_lbl} — {ab.name}** ({cd_txt}): " + " · ".join(comp_parts))
+                else:
+                    st.markdown(f"- **{slot_lbl} — {ab.name}** ({cd_txt}): Utility / Buff / Crowd Control")
 
     if is_hwei_kit(kit):
         ranks: SkillRanks = HweiSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
@@ -1285,6 +1346,36 @@ def _render_combo_builder_and_results(
             if not syn_df.empty:
                 st.markdown("**2-Item Multiplicative Interaction Synergies**")
                 st.dataframe(syn_df, hide_index=True, use_container_width=True)
+        if item_ids:
+            st.divider()
+            eq_item_map = {db.get_item(iid).name: iid for iid in item_ids}
+            ei1, ei2 = st.columns([2, 1])
+            chosen_lbl = ei1.selectbox("Inspect Specific Equipped Item", options=list(eq_item_map.keys()), key="lab_inspect_item_sel")
+            if ei2.button("Why This Item vs. Alternatives?", key="lab_inspect_item_btn", use_container_width=True):
+                st.session_state["last_lab_item_exp"] = run_ui_explain_item(
+                    db,
+                    kit,
+                    champion_id=champion_id,
+                    level=level,
+                    item_ids=item_ids,
+                    target_item_id=eq_item_map[chosen_lbl],
+                    rune_ids=rune_ids,
+                    ranks=ranks,
+                    target=target,
+                    options=sim_options,
+                    combo_text=combo_text,
+                    objective=OptimizationObjective(seq_obj_choice),
+                    fight_duration_seconds=fight_duration,
+                    include_e=include_e,
+                    include_r=include_r,
+                )
+            lab_item_exp = st.session_state.get("last_lab_item_exp")
+            if (
+                lab_item_exp is not None
+                and lab_item_exp.champion_id == champion_id
+                and lab_item_exp.target_item_id in item_ids
+            ):
+                _render_item_explanation_panel(lab_item_exp)
 
     if sim_result.verification is not None:
         with st.expander(
@@ -1608,6 +1699,7 @@ def _render_optimizer_tab(
 
     with st.expander("Survivability, Item Pool & Search Settings"):
         ec0, ec1, ec2, ec3 = st.columns(4)
+        dmg_prof_opt = classify_kit_damage_profile(kit)
         pool_options = (
             ["ap_magical", "ap_bruiser", "all"]
             if prefers_ap
@@ -1616,7 +1708,8 @@ def _render_optimizer_tab(
         default_pool_idx = (
             1
             if (
-                target_mode in ("Enemy Team Composition (5 Champions)", "Specific Enemy Champion (1v1)")
+                dmg_prof_opt.prefers_defense_pool
+                or target_mode in ("Enemy Team Composition (5 Champions)", "Specific Enemy Champion (1v1)")
                 or objective_str in (
                     OptimizationObjective.BALANCED_BRUISER.value,
                     OptimizationObjective.SUSTAIN_DUELIST.value,
@@ -1954,6 +2047,82 @@ def _render_optimizer_tab(
                                 updates["lab_include_r"] = include_r
                             st.session_state["_pending_updates"] = updates
                             st.rerun()
+
+                st.divider()
+                st.markdown("**Why Did the Optimizer Choose a Specific Item?**")
+                rec_options = {f"#{r.rank}: {', '.join(r.item_names[:3])}...": r for r in opt_result.recommendations}
+                ex_c1, ex_c2, ex_c3 = st.columns([1.4, 1.4, 1.0])
+                picked_build_lbl = ex_c1.selectbox(
+                    "Build to Inspect",
+                    options=list(rec_options.keys()),
+                    key="opt_explain_build_sel",
+                )
+                inspected_rec = rec_options[picked_build_lbl]
+                inspected_has_boots = any(db.get_item(iid).is_boots for iid in inspected_rec.item_ids)
+                inspected_items_map = {
+                    f"{db.get_item(iid).name} ({db.get_item(iid).cost}g)": iid
+                    for iid in inspected_rec.item_ids
+                }
+                if (
+                    inspected_has_boots
+                    and inspected_rec.enchantment_id
+                    and inspected_rec.enchantment_id not in inspected_rec.item_ids
+                ):
+                    ench_obj = db.get_item(inspected_rec.enchantment_id)
+                    inspected_items_map[f"{ench_obj.name} ({ench_obj.cost}g)"] = ench_obj.id
+                picked_item_lbl = ex_c2.selectbox(
+                    "Specific Item",
+                    options=list(inspected_items_map.keys()),
+                    key="opt_explain_item_sel",
+                )
+                if ex_c3.button("Explain Item Choice", key="opt_explain_item_btn", use_container_width=True):
+                    inspected_loadout_ids = list(inspected_rec.item_ids)
+                    if (
+                        inspected_has_boots
+                        and inspected_rec.enchantment_id
+                        and inspected_rec.enchantment_id not in inspected_loadout_ids
+                    ):
+                        inspected_loadout_ids.append(inspected_rec.enchantment_id)
+                    inspected_runes = (
+                        ([inspected_rec.keystone_id] if inspected_rec.keystone_id else [])
+                        + list(inspected_rec.minor_rune_ids)
+                    )
+                    st.session_state["last_opt_item_exp"] = run_ui_explain_item(
+                        db,
+                        kit,
+                        champion_id=champion_id,
+                        level=level,
+                        item_ids=inspected_loadout_ids,
+                        target_item_id=inspected_items_map[picked_item_lbl],
+                        rune_ids=inspected_runes,
+                        ranks=ranks,
+                        target=opt_target,
+                        options=sim_options,
+                        combo_text=combo_text,
+                        objective=OptimizationObjective(objective_str),
+                        fight_duration_seconds=fight_duration,
+                        include_e=include_e,
+                        include_r=include_r,
+                        fixed_item_ids=fixed_ids,
+                        excluded_item_ids=excluded_ids,
+                        candidate_item_ids=candidate_ids,
+                        max_gold=max_gold,
+                        min_effective_crit_chance=1.0 if require_100_crit else 0.0,
+                        min_physical_ehp=min_phys_ehp,
+                        min_magical_ehp=min_mag_ehp,
+                        min_ability_haste=min_ah,
+                        survivability_weight=surv_weight,
+                        physical_threat_share=phys_threat,
+                        magical_threat_share=mag_threat,
+                        enemy_heal_threat_count=heal_threat_count,
+                        enemy_shield_threat_count=shield_threat_count,
+                        custom_weights=custom_weights,
+                        target_weights=target_weights,
+                        champ_ctx=champ_ctx,
+                    )
+                opt_item_exp = st.session_state.get("last_opt_item_exp")
+                if opt_item_exp is not None and opt_item_exp.champion_id == champion_id:
+                    _render_item_explanation_panel(opt_item_exp)
 
             with res_tab2:
                 p_df = pareto_dataframe(opt_result)
@@ -2425,12 +2594,13 @@ def main() -> None:
     champ = db.get_champion(champion_id)
     kit = kits[champion_id]
     prefers_ap = kit_prefers_ap(kit)
+    dmg_prof_main = classify_kit_damage_profile(kit)
     if st.session_state.get("_last_logged_champ") != champion_id:
         st.session_state["_last_logged_champ"] = champion_id
         repo.record_analysis(
             entry_type="champion_view",
             champion_id=champion_id,
-            summary=f"{champion_archetype(kit).capitalize()} • {'AP' if prefers_ap else 'AD'}",
+            summary=f"{champion_archetype(kit).capitalize()} • {dmg_prof_main.damage_output} ({dmg_prof_main.scaling_summary})",
         )
 
     active_item_ids = (

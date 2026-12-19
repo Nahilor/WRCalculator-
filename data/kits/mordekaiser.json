@@ -18,10 +18,12 @@
       {
         "label": "passive_primary",
         "damage_type": "magical",
-        "base_damage": [],
+        "base_damage": [
+          5.0
+        ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.0,
+        "ap_ratio": 0.3,
         "target_max_hp_ratio": [
           0.01
         ],
@@ -196,6 +198,6 @@
     "Tencent Official Wild Rift API hero/10035.js (version 7.3)"
   ],
   "unverified_notes": [
-    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification."
+    "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips (all abilities & passive deal 100% magical damage; Q has both 101.5% AP and 174% bonus AD isolated ratios). Bespoke MordekaiserMechanic plugin models 3-15% passive % Magic Pen, +30% AP AA on-hit, 1s Darkness Rise aura ticks, and W shield/heal; Practice Tool validation still pending."
   ]
 }

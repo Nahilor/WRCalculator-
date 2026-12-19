@@ -8,6 +8,7 @@ from wr_damage_lab.champions import (
     classify_combat_style,
     is_hwei_kit,
     is_yone_kit,
+    kit_prefers_ap,
 )
 from wr_damage_lab.data_loader import ChampionKit
 from wr_damage_lab.engine import DamageType
@@ -124,12 +125,15 @@ def _kit_damage_split(kit: ChampionKit) -> tuple[float, float]:
                 mag_weight += w
 
     style = classify_combat_style(kit)
+    prefers_ap = kit_prefers_ap(kit)
     if style == CombatStyle.AUTO_DPS_CARRY:
-        if ap_sum > ad_sum * 1.1:
+        if prefers_ap:
             mag_weight += 1.5
             phys_weight += 0.5
         else:
             phys_weight += 2.0
+    elif prefers_ap and phys_weight == 0.0 and mag_weight == 0.0:
+        mag_weight += 1.0
 
     total = phys_weight + mag_weight
     if total <= 0.0:
