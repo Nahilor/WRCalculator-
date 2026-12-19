@@ -59,11 +59,11 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
   1. ✅ Ability-level trait records: all 720 abilities reviewed for hard CC and mobility against quoted official text. This is an AI review, not human-confirmed. Soft CC and defense are keyword-derived only (D-019).
   2. ✅ Lane Counter-Pick mode: a separate heuristic lane assessment with per-lane weights, named counter rules and explanations (D-020).
   3. ✅ Diminishing returns, reliability-weighted CC, three new scored enemy-response rules and three advisory ones (D-021).
-  4. ⏳ Best next pick: designed (doc §5), not built.
+  4. ✅ Best next pick: M4.3 (`docs/M4_3_NEXT_PICK.md`, D-022). Team, lane and strategic perspectives, completion lookahead, Draft-tab mode, scenario benchmark. Reliability workstream in D-023.
 - Next (recommended order):
   1. Human confirmation of the ability reviews (a sample at least), then review of defense and soft CC.
-  2. Best-next-pick (marginal score with an enemy-response lookahead), built on the existing engine.
-  3. Kit gaps that bias lane trades (D30), e.g. multi-part abilities like Darius Q.
+  2. Per-rank damage ratios (D32), then the ranked kit gaps in `docs/TRADE_RELIABILITY.md` (D30).
+  3. Pick-order awareness (ranked draft sequence) for the next-pick engine.
   4. Calibration against match outcomes only once a permitted data source exists (M5).
 
 ## M5: Statistics layer ⏳ (blocked on a permitted WR-specific data source)

@@ -115,3 +115,34 @@ See D-023:
 - `docs/TRADE_RELIABILITY.md` (91 ranked unsimulated clauses);
 - `docs/ABILITY_REVIEW_SPOTCHECK.md` and the confirmations file;
 - review levels in `docs/DRAFT_TRAIT_REVIEW.md`.
+
+## 7. Scenario benchmark
+
+`uv run python scripts/next_pick_benchmark.py` writes `docs/NEXT_PICK_BENCHMARK.md`. It covers 10 scenarios: engage, dive, poke, frontline and mobile enemies; allies with little CC; a balanced last pick; first pick; a small pool with unknown enemy positions; and a known mid laner.
+
+**Summary of the current run:**
+- 0 failed checks.
+- 4 distinct top picks (Maokai 7).
+- 0 ties at the top.
+- Median top-5 overlap when one more enemy pick is revealed: 60%.
+- Median coverage 71%.
+- Median time 3.3 s.
+
+**"Before" column.** This is the M4.1 approach: fill every open position with the full-draft search and read off the pick. It agrees with the new top pick in 5 of 10 scenarios. It also has no pool concept: in `small_pool_unknowns` it picks Yone, who is outside the pool. Where they differ, the cause is the lane counter, blind-pick safety or flexibility, none of which the full-draft search sees.
+
+## 8. Known limitations
+
+- Enemy picks still to come are not predicted. There are no pick-rate data and none are invented.
+- Maokai tops 7 of 10 scenarios. This is inherited from the composition rules plus the flexibility bonus for his three official positions. It is reported, not tuned (D34).
+- Lane counters are scored only against a confirmed laner. Unknown positions get blind-pick safety, which is a spread over possible opponents, not a matchup.
+- The completion search is a heuristic beam (4 candidates per position, width 10). It is correct for one open position (tested against exhaustive search), but approximate for more.
+- About 10 s on a cold first call (trade simulations), then 1.4–6 s per recommendation.
+- All CC, mobility and role data are AI-reviewed. Nothing is human-confirmed yet (D33).
+- Kit simulations still miss 91 clauses (`docs/TRADE_RELIABILITY.md`), ratio growth per rank (D32), items and runes.
+- No calibration against match outcomes (M5).
+
+## 9. Recommended next milestone
+
+1. Human spot-check of `docs/ABILITY_REVIEW_SPOTCHECK.md`, starting with the 4 language disagreements and the 64 conditional grades.
+2. Per-rank damage ratios in the kit schema and importer (D32), then work down `docs/TRADE_RELIABILITY.md` from the top.
+3. Pick-order awareness from the Wild Rift ranked sequence. Enemy "next pick" prediction only once a permitted statistics source exists (M5).

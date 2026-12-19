@@ -264,3 +264,18 @@ def test_completion_matches_exhaustive_search_for_one_open_position(traits) -> N
     ex = exhaustive_search(DraftRequest(enemy={"mid": "zed"}, allies=members,
                                         candidates_per_position=int(cfg["completion_candidates_per_position"]), results=1), traits)
     assert c.completion == ex.options[0].picks
+
+
+def test_benchmark_scenarios_are_valid_states(traits) -> None:  # type: ignore[no-untyped-def]
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "scripts" / "next_pick_benchmark.py"
+    spec = importlib.util.spec_from_file_location("next_pick_benchmark", path)
+    mod = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    assert len(mod.SCENARIOS) >= 8
+    for sc in mod.SCENARIOS:
+        validate_state(mod._state(sc), traits)
+        if sc.get("reveal"):
+            validate_state(mod._state(sc, sc["reveal"]), traits)
