@@ -38,6 +38,11 @@ class MechanicContext:
     bonus_target_armor_shred: float = 0.0
     bonus_target_magic_shred: float = 0.0
     force_guaranteed_crit: bool = False
+    # Mitigated damage of the current hit before this plugin's own bonus, set by the simulator
+    # just before ``after_attack`` / ``after_ability`` (0 elsewhere).
+    hit_physical: float = 0.0
+    hit_magical: float = 0.0
+    hit_true: float = 0.0
     healing_done: float = 0.0
     shielding_done: float = 0.0
     notes: list[str] = field(default_factory=list)
@@ -51,6 +56,9 @@ class MechanicContext:
         self.bonus_raw_magical = 0.0
         self.bonus_raw_true = 0.0
         self.force_guaranteed_crit = False
+        self.hit_physical = 0.0
+        self.hit_magical = 0.0
+        self.hit_true = 0.0
         self.healing_done = 0.0
         self.shielding_done = 0.0
 

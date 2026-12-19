@@ -91,7 +91,11 @@ def test_declared_plugin_damage_types_are_really_dealt(game) -> None:
     the hooks do not back up."""
     from wr_damage_lab.champions.mechanic_registry import MECHANICS
 
-    combos = {("camille", "q", "true"): "Q, wait:1.6, AA"}
+    combos = {
+        ("camille", "q", "true"): "Q, wait:1.6, AA",
+        ("corki", "passive", "true"): "AA",
+        ("amumu", "passive", "true"): "AA, Q",
+    }
     declared = {
         (cid, slot, t) for cid, cls in MECHANICS.items() for slot, ts in cls.kit_damage_types.items() for t in ts
     }

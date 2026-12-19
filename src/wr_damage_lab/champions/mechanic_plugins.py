@@ -806,3 +806,54 @@ class MordekaiserMechanic(ChampionMechanic):
             base_tick = _lvl_scale(5.0, 15.0, ctx.level)
             hp_pct = _lvl_scale(0.01, 0.05, ctx.level)
             ctx.bonus_raw_magical += base_tick + 0.30 * ctx.effective_ap + hp_pct * ctx.target_max_hp
+
+
+@register_champion_mechanic("corki")
+class CorkiMechanic(ChampionMechanic):
+    """Hextech Munitions (WR API hero/10060.js, version 7.3, passive tooltip):
+
+    "普通攻击和咒刃效果造成16%额外真实伤害" - basic attacks and Spellblade effects deal 16% extra
+    true damage.
+
+    The tooltip gives 16% with no level scaling. It does not say what the 16% is taken of. This
+    plugin applies it to the attack's mitigated physical damage after item procs, which include
+    Spellblade. Other on-hit physical procs are therefore also counted (KNOWN_ISSUES D9).
+    """
+
+    PASSIVE_TRUE_RATIO = 0.16  # tooltip value
+    kit_damage_types = {"passive": frozenset({"true"})}
+
+    def after_attack(self, ctx: MechanicContext) -> None:
+        ctx.bonus_raw_true += self.PASSIVE_TRUE_RATIO * ctx.hit_physical
+
+
+@register_champion_mechanic("amumu")
+class AmumuMechanic(ChampionMechanic):
+    """Cursed Touch (WR API hero/10004.js, version 7.3, passive tooltip):
+
+    "普通攻击会诅咒被命中的敌人，短时间内，其后续承受魔法伤害时将额外承受10%的真实伤害，持续3秒。
+    …若再次对目标施加诅咒，会重置此技能效果的持续时间。" Basic attacks curse the target for 3 s.
+    Magic damage the target takes *afterwards* adds 10% of it as true damage. Re-applying the curse
+    refreshes the duration.
+
+    "承受" means damage taken, so 10% of the mitigated magic damage is used. The attack that applies
+    the curse does not benefit from it ("后续"). A curse from an earlier attack does apply to an
+    attack's on-hit magic damage. Only the champion's own damage is modelled; allies' magic damage
+    on the cursed target is out of scope.
+    """
+
+    CURSE_DURATION = 3.0  # tooltip value
+    CURSE_TRUE_RATIO = 0.10  # tooltip value
+    kit_damage_types = {"passive": frozenset({"true"})}
+
+    def _cursed(self, ctx: MechanicContext) -> bool:
+        return ctx.time < ctx.floats.get("curse_until", -1.0)
+
+    def after_attack(self, ctx: MechanicContext) -> None:
+        if self._cursed(ctx):
+            ctx.bonus_raw_true += self.CURSE_TRUE_RATIO * ctx.hit_magical
+        ctx.floats["curse_until"] = ctx.time + self.CURSE_DURATION
+
+    def after_ability(self, ctx: MechanicContext) -> None:
+        if self._cursed(ctx):
+            ctx.bonus_raw_true += self.CURSE_TRUE_RATIO * ctx.hit_magical

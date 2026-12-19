@@ -257,7 +257,10 @@ def audit_kit(
         missing_types = [d for d in described if d not in modeled]
         max_rank = int(getattr(ab, "max_rank", 1) or 1)
 
-        if described and not comps and not cond_comps:
+        plugin_types = set(plugin_damage_types.get(slot, ()))
+        if described and not comps and not cond_comps and set(described) <= plugin_types:
+            pass  # every described type is dealt by the plugin (declared and test-enforced)
+        elif described and not comps and not cond_comps:
             issues.append(
                 _issue(
                     cid,

@@ -1224,6 +1224,11 @@ class _GenericComboExecutor:
                 calc, target, mods, res.physical_damage, res.magical_damage, res.true_damage, is_aa=True, is_ability=False, did_cc=False, did_dash=False
             )
             if self.options.dynamic_stacking:
+                self.mechanic_ctx.hit_physical, self.mechanic_ctx.hit_magical, self.mechanic_ctx.hit_true = (
+                    phys,
+                    mag,
+                    true_d,
+                )
                 self.mechanic.after_attack(self.mechanic_ctx)
                 self._sync_mechanic_buffs()
                 b_phys, b_mag, b_true = self._mitigate_mechanic_bonus(target, eff, mods)
@@ -1358,6 +1363,12 @@ class _GenericComboExecutor:
         r_mag = res.magical_damage * amp
         r_true = res.true_damage * amp
         if self.options.dynamic_stacking:
+            # Abilities: mitigated damage before item procs (procs are applied later in this step).
+            self.mechanic_ctx.hit_physical, self.mechanic_ctx.hit_magical, self.mechanic_ctx.hit_true = (
+                r_phys,
+                r_mag,
+                r_true,
+            )
             self.mechanic.after_ability(self.mechanic_ctx)
             self._sync_mechanic_buffs()
             b_phys, b_mag, b_true = self._mitigate_mechanic_bonus(target, eff, mods)

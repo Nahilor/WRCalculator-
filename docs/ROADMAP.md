@@ -11,7 +11,7 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ Core tests no longer need streamlit/plotly
 - ✅ Takeover audit and project docs
 
-## M2: Kit corrections, highest impact first 🔄
+## M2: Kit corrections, highest impact first ✅ (closed with documented limitations)
 
 - ✅ Importer split into `fetch` (raw snapshot, committed) and offline `build`; kits are reproducible from `data/raw/` (test-enforced)
 - ✅ Re-import reviewed field by field. The M1 "first-mentioned type" rule was itself wrong, so it was replaced by clause-level parsing.
@@ -20,7 +20,10 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ Parser bugs removed: "130%攻击力" read as base 13; shields parsed as damage (Morgana E, Kassadin P); monster damage caps used as base damage; passive parts of actives dealt on cast
 - ✅ D10 double counting confirmed and fixed (Sett W, Xayah E, Camille Q2), with tests
 - ✅ `data/kit_overrides.json` for cited field-level corrections that survive re-imports
-- 🔄 Error-level findings: **37 → 20 → 11**. Cited conditional overrides (D-011), plugin-declared damage types, Singed R false positive removed. Remaining 11 are percent/stack/level-scaled effects that need plugins (Corki P, Amumu P, Yunara P, Kayn P, Aurelion Sol P, Mel W, K'Santé W, Smolder ×4).
+- ✅ Error-level findings **37 → 9**. Cited conditional overrides (D-011), plugin-declared damage types, Singed R false positive removed, Corki and Amumu passives as tooltip-only plugins (D-012).
+- ⛔ The remaining 9 (Smolder ×4, Kayn P, Aurelion Sol P, Yunara P, K'Santé W, Mel W) need information the official API does not contain; evidence in KNOWN_ISSUES. Not forced to zero.
+- ✅ Official item and rune lists are preserved in the raw snapshot (`equip/equip.js`, `rune/rune.js`); using them is future work (D8).
+- Follow-ups carried forward: D13 (needs in-game data), D14/D16 (scenario toggles, on-hit for active slots), D9 (cite or replace plugin constants).
 - ⏳ Resolve D13 (tooltip vs `基础伤害` conflicts in 82 kits). Needs in-game measurements; cannot be settled from the API alone.
 
 ## M3: Shared champion-profile service ⏳

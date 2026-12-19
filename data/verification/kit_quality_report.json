@@ -4,13 +4,13 @@
  "kits_audited": 144,
  "kits_by_confidence": {
   "high": 2,
-  "medium": 134,
-  "low": 8
+  "medium": 136,
+  "low": 6
  },
  "issue_counts": {
   "mixed_damage_types_collapsed": 4,
   "damage_type_mismatch": 0,
-  "damage_described_no_component": 8,
+  "damage_described_no_component": 7,
   "no_scaling_ratio": 26,
   "rank_length_mismatch": 5,
   "mana_cost_missing": 0,
@@ -19,8 +19,8 @@
   "non_english_name": 710
  },
  "severity_counts": {
-  "error": 11,
-  "warning": 43,
+  "error": 9,
+  "warning": 44,
   "info": 852
  },
  "audits": [
@@ -101,14 +101,14 @@
    "champion_id": "amumu",
    "patch_version": "7.3h",
    "kit_kind": "generic",
-   "has_mechanic_plugin": false,
+   "has_mechanic_plugin": true,
    "issues": [
     {
      "champion_id": "amumu",
      "slot": "passive",
      "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions magical/true damage but the kit models no damage component.",
+     "severity": "warning",
+     "message": "Description mentions magical/true damage but the kit models no damage component. A mechanic plugin exists for this champion and may model part of it.",
      "evidence": {
       "described": [
        "magical",
@@ -262,21 +262,8 @@
    "champion_id": "corki",
    "patch_version": "7.3h",
    "kit_kind": "generic",
-   "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "corki",
-     "slot": "passive",
-     "code": "damage_described_no_component",
-     "severity": "error",
-     "message": "Description mentions true damage but the kit models no damage component.",
-     "evidence": {
-      "described": [
-       "true"
-      ]
-     }
-    }
-   ]
+   "has_mechanic_plugin": true,
+   "issues": []
   },
   {
    "champion_id": "darius",

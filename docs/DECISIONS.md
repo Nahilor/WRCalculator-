@@ -2,6 +2,16 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-012 (2026-12-19): M2 closes at 9 error-level findings; plugins see the per-type damage of each hit
+
+**Context.** M2 targeted 0 error-level findings. After the cited fixes, 11 remained, and only Corki's and Amumu's passives can be built from their tooltips alone.
+**Decision.**
+- `MechanicContext.hit_physical/hit_magical/hit_true` carry the mitigated damage of the current hit into `after_attack` / `after_ability`. For attacks this is after item procs; for abilities, before them.
+- The Corki and Amumu plugins use only tooltip constants and declare `kit_damage_types`. Their interpretations are written in the docstrings and in KNOWN_ISSUES D9.
+- The audit treats a no-component slot as modelled only if *every* type its description names is dealt by a declared plugin type. Amumu passive mentions magic damage only as its trigger, so under the M1 rule (a plugin is present on the passive) it stays a warning, not "resolved". This moves one finding from error to warning: warnings go 43 → 44, total findings do not change.
+- The other 9 errors stay as errors. Each has documented evidence (KNOWN_ISSUES, "Unresolved error-level findings") that the official source lacks the needed number. There is no suppression list: an artificial zero would hide real gaps.
+**Consequence.** M2 is complete with errors 37 → 9. Reaching 0 needs data from outside the API (rendered tooltips, patch notes, in-game measurements) or a matchup simulator.
+
 ## D-011 (2026-12-19): Error-level kit fixes are recorded as conditional, cited and unverified
 
 **Context.** M2 step 4 targets error-level findings. Most remaining errors were alternate-form or situational clauses that the parser could not number (Rek'Sai E full Fury, Shyvana E Inferno burn, Vel'Koz R vs Researched, Sett W off-centre, Pyke R above threshold, Gwen Q centre, Skarner passive).
