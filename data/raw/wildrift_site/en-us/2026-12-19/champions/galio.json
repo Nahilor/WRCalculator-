@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Every few seconds, Galio's next basic attack deals bonus magic damage in an area. Galio gains attack speed when Colossal Smash is up. When an ability hits an epic monster or enemy champion, it reduces the cooldown of Colossal Smash by 3 seconds. This effect can only be triggered once per cast.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/851f7de71dcac9acebd8714a73486e3a27a6b41a.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "COLOSSAL SMASH"
+    },
+    "label": "COLOSSAL SMASH",
+    "thumbnail": {
+     "colors": {
+      "label": "#020100",
+      "primary": "#312618",
+      "secondary": "#F9F2DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/3a2ee2db9d8184c2ecdcee4cf85d8f36cd97f8ae-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Galio fires two windblasts that converge into a large tornado that deals damage over time.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/5ddaffade320f7a8dc5ff4a216f513fdfc5a1d57.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "WINDS OF WAR"
+    },
+    "label": "WINDS OF WAR",
+    "thumbnail": {
+     "colors": {
+      "label": "#180706",
+      "primary": "#442422",
+      "secondary": "#F9F5DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/823b17647ae9b1ddfe90022a8b58f7c64974c95e-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Galio charges a defensive stance, moving slowly. Upon releasing the charge, Galio will taunt and damage nearby enemy champions.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/d6e0978e6158f5add09191cfc7a3f5084e7911c4.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "SHIELD OF DURAND"
+    },
+    "label": "SHIELD OF DURAND",
+    "thumbnail": {
+     "colors": {
+      "label": "#201A11",
+      "primary": "#B8893A",
+      "secondary": "#332D29"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a4cacd61c02fddb8147dc2c66356ea4bedb097f5-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Galio will briefly step back and charge, damaging and knocking up the first enemy champion he encounters.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/27fa497650c91dfa95c407f3ee0a35db586b309a.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "JUSTICE PUNCH"
+    },
+    "label": "JUSTICE PUNCH",
+    "thumbnail": {
+     "colors": {
+      "label": "#241909",
+      "primary": "#4E3D27",
+      "secondary": "#F9F2DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/e43d45e368c126f1442cff38d640cbecf168d33a-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Galio designates an ally's position as his landing spot, granting all allies in the area a magic shield. After a delay Galio smashes down location, knocking up nearby enemies.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/bf6af593101431b2558759616a0ab18417c945cc.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "HERO'S ENTRANCE"
+    },
+    "label": "HERO'S ENTRANCE",
+    "thumbnail": {
+     "colors": {
+      "label": "#3C260F",
+      "primary": "#624A31",
+      "secondary": "#F9F4DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/768f89f003877ad72f75ffe194454134f78d24b0-96x96.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/64ba88d52b51d4204fd91e3038ddcf12827b1f70.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "tank",
+     "name": "TANK"
+    },
+    {
+     "id": "mage",
+     "name": "MAGE"
+    }
+   ]
+  },
+  "subtitle": "the Colossus",
+  "title": "GALIO",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "GALIO",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/galio/"
+}

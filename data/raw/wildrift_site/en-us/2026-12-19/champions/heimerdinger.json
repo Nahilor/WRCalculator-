@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Gain Move Speed while near allied towers and turrets deployed by Heimerdinger.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/46d77ec880047c0ed5ef2a955e842e151a563913.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "HEXTECH AFFINITY"
+    },
+    "label": "HEXTECH AFFINITY",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#231E12",
+      "secondary": "#F8F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/54ba6a436e6d23a0ef69cb8f9d00e065e24eeb86-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Heimerdinger lays down a rapid-fire cannon turret equipped with a secondary pass-through beam attack (turrets deal half damage to towers).",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/a2930b16a7f79918bbb2968894805a5a0d5f3b19.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "H-28 G EVOLUTION TURRET"
+    },
+    "label": "H-28 G EVOLUTION TURRET",
+    "thumbnail": {
+     "colors": {
+      "label": "#170D06",
+      "primary": "#432E22",
+      "secondary": "#F9F0DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/b4a989e45a5f85a909bc78e98e1f64d5b4f8b166-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Heimerdinger fires long-range rockets that converge on his cursor.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/c662c7383352e5d8514abfb46ae5231c6bb46f9b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "HEXTECH MICRO-ROCKETS"
+    },
+    "label": "HEXTECH MICRO-ROCKETS",
+    "thumbnail": {
+     "colors": {
+      "label": "#060602",
+      "primary": "#35321A",
+      "secondary": "#F8F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/68a59d272e7e267b9eb67bf38b4ce9a72b807199-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Heimerdinger lobs a grenade at a location, dealing damage to enemy units, as well as stunning anyone directly hit and slowing surrounding units.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/ce4c92979bd902078f401ca5a12279aba00259b0.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "CH-2 ELECTRON STORM GRENADE"
+    },
+    "label": "CH-2 ELECTRON STORM GRENADE",
+    "thumbnail": {
+     "colors": {
+      "label": "#07141D",
+      "primary": "#243848",
+      "secondary": "#DCF4F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d399be64c3d6fe833038842e70f18bcfd16dfcc8-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Heimerdinger invents an upgrade, causing his next spell to have increased effects.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/26c7d1dc1dad0cb6cb77dc50285336861e71c420.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "UPGRADE!!!"
+    },
+    "label": "UPGRADE!!!",
+    "thumbnail": {
+     "colors": {
+      "label": "#06131A",
+      "primary": "#233A45",
+      "secondary": "#DCEFF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/ecdd57ea2714a6d37d60b36894d50796ccf4d07c-256x256.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/ce18e40c92a43ea415aa77dc79aebfd9586a263d.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "High",
+   "value": 3
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    },
+    {
+     "id": "support",
+     "name": "SUPPORT"
+    }
+   ]
+  },
+  "subtitle": "THE REVERED INVENTOR",
+  "title": "HEIMERDINGER",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "HEIMERDINGER",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/heimerdinger/"
+}

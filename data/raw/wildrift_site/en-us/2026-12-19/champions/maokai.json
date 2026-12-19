@@ -1,0 +1,258 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Maokai's basic attack also heals him and deals additional damage on a moderate cooldown. Each time Maokai casts a spell or is struck by an enemy's spell, this cooldown is reduced.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/debf32b49653060732122f1155e8ecc5a8946fbf.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "SAP MAGIC"
+    },
+    "label": "SAP MAGIC",
+    "thumbnail": {
+     "colors": {
+      "label": "#030A0A",
+      "primary": "#1C3838",
+      "secondary": "#DCF9EB"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/163cccfcace22f88bd8b98d968795eb5426164d5-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Maokai knocks back nearby enemies with a shockwave, dealing magic damage and slowing them.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/509551ba7d279883005bf7f006e18cdebe4d0e08.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "BRAMBLE SMASH"
+    },
+    "label": "BRAMBLE SMASH",
+    "thumbnail": {
+     "colors": {
+      "label": "#092223",
+      "primary": "#274B4D",
+      "secondary": "#DCF9F7"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/4209549d1a759cf019881bea7472e10de25433b0-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Maokai contorts into a mass of moving roots, becoming untargetable and dashing to the target. Upon arrival, he roots the target.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/ad8f0e783c97503a4dcd39cd7a39905b3f666772.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "TWISTED ADVANCE"
+    },
+    "label": "TWISTED ADVANCE",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#16292B",
+      "secondary": "#DCF9F5"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1229dc8ea14ddcaef25b843c15103da6cc05d9f7-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Maokai flings a sapling to the target area to stand guard. More effective in brush.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/a97b2095e63e53de0ed7d4f5067068aa22c09a0a.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "SAPLING TOSS"
+    },
+    "label": "SAPLING TOSS",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#172D2E",
+      "secondary": "#DCF9F8"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/36b807ee7b8560c834750774bbd159c6211b8e5b-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Maokai summons a colossal wall of brambles and thorns that slowly advances forwards, damaging and rooting any enemies in the path.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/224357dc25bd4f090626ad592657db98072e52fb.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "NATURE'S GRASP"
+    },
+    "label": "NATURE'S GRASP",
+    "thumbnail": {
+     "colors": {
+      "label": "#061617",
+      "primary": "#224043",
+      "secondary": "#DCF7F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b25608e1fdeca2bbf14df9d0a139eb365b97dafe-256x256.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/0fbd66e6f0f75e1725b84cefff33678bc5974470.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Low",
+   "value": 1
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "tank",
+     "name": "TANK"
+    }
+   ]
+  },
+  "subtitle": "The Twisted Treant",
+  "title": "MAOKAI",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "MAOKAI",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/maokai/"
+}

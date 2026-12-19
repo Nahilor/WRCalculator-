@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Alistar charges his roar by stunning or displacing enemy champions or when nearby enemies die. When fully charged he heals himself all nearby allied champions.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/d80c44ce6b0a19afe6ce4338a81cb69738869460.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "Triumphant Roar"
+    },
+    "label": "Triumphant Roar",
+    "thumbnail": {
+     "colors": {
+      "label": "#0C0903",
+      "primary": "#3A2E1D",
+      "secondary": "#F9F6DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2a233067fb7679958f9e9eee2c5a9088c05c63e2-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Alistar smashes the ground, dealing damage to nearby enemies and tossing them into the air.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/25cdb271ad8491e8d585baeb29d1f1ff7496ac22.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "Pulverize"
+    },
+    "label": "Pulverize",
+    "thumbnail": {
+     "colors": {
+      "label": "#020100",
+      "primary": "#311B18",
+      "secondary": "#F9EEDC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/74f01210c43ec2e508c7c37986015a015209d8e4-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Alistar rams a target with his head, dealing damage and knocking the target back. May also target turrets to deal bonus damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/77df76b1c6761ea2da1be0540dca0e9184be37d3.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "Headbutt"
+    },
+    "label": "Headbutt",
+    "thumbnail": {
+     "colors": {
+      "label": "#1C0B07",
+      "primary": "#472B24",
+      "secondary": "#F9EDDC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/f7ea40d65e43ad9c9c454342c444943c2d1bd1ac-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Alistar tramples nearby enemy units, ignoring unit collision and gaining stacks if he damages an enemy champion. At full stacks Alistar's next basic attack against an enemy champion deals additional magic damage and stuns them.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/3c469452aac5f82a275144dc82527de443375c4e.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "Trample"
+    },
+    "label": "Trample",
+    "thumbnail": {
+     "colors": {
+      "label": "#27110A",
+      "primary": "#503228",
+      "secondary": "#F9EDDC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c8d7240e6038834060ae3d9f0ff78b5373698fa3-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Alistar lets out a wild roar, removing all crowd control effects on himself, and reducing incoming physical and magical damage for the duration.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/660a6d02d6044f0c37d1b9369ecb09f05a3f504b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "Unbreakable Will"
+    },
+    "label": "Unbreakable Will",
+    "thumbnail": {
+     "colors": {
+      "label": "#2C110B",
+      "primary": "#54312A",
+      "secondary": "#F9E9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a8ebcb93ec42ca17735c5acdce29d07d1291728f-96x96.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/75b514833fc03a8a7fd18dcdfcd75517e6111e32.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Low",
+   "value": 1
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "tank",
+     "name": "TANK"
+    },
+    {
+     "id": "support",
+     "name": "SUPPORT"
+    }
+   ]
+  },
+  "subtitle": "the Minotaur",
+  "title": "ALISTAR",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "ALISTAR",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/alistar/"
+}

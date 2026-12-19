@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Braum's basic attacks apply Concussive Blows. Once the first stack is applied, ally basic attacks also stack Concussive Blows. Upon reaching 4 stacks, the target is stunned and takes magic damage. For the next few seconds they cannot receive new stacks, but take bonus magic damage from Braum's attacks.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/6e775d06e65279e00e0ed1e1e11cb7cf315adf05.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "Concussive Blows"
+    },
+    "label": "Concussive Blows",
+    "thumbnail": {
+     "colors": {
+      "label": "#0F161C",
+      "primary": "#397CB8",
+      "secondary": "#292C33"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a02ed9496ecb2abea5a5f6155adad3d364c8d881-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Braum propels freezing ice from his shield, slowing and dealing magic damage. Applies a stack of Concussive Blows.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/56d56e6e9a74884f16f73c95a6295708718c9678.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "Winter's Bite"
+    },
+    "label": "Winter's Bite",
+    "thumbnail": {
+     "colors": {
+      "label": "#0F243E",
+      "primary": "#324763",
+      "secondary": "#DCF0F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/4dbb7e9d62e639780af93f4fd99860b2caae2658-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Braum leaps to a target allied champion or minion. On arrival, Braum and the ally gain Armor and Magic Resist for a few seconds.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/bc466afe15ed3c498a6379b67b54cc260094494d.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "Stand Behind Me"
+    },
+    "label": "Stand Behind Me",
+    "thumbnail": {
+     "colors": {
+      "label": "#102640",
+      "primary": "#334965",
+      "secondary": "#DCF2F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/bd950a1381808356e13876f290c1542d2b7d2cf8-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Braum raises his shield in a direction for several seconds, intercepting all projectiles causing them to hit him and be destroyed. He negates the damage of the first attack completely and reduces the damage of all subsequent attacks from this direction.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/9f114ceaaf602e4525c1fd0b15cf26b30b7fad89.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "Unbreakable"
+    },
+    "label": "Unbreakable",
+    "thumbnail": {
+     "colors": {
+      "label": "#0B1B2A",
+      "primary": "#2A3F53",
+      "secondary": "#DCF9F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/45e02e412c681b26f4a170f022e5f4c4346c782d-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Braum slams the ground, knocking up enemies nearby and in a line in front of him. A fissure is left along the line that slows enemies.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/83bba8942417acc2eb6380c2f649d961b6be92a0.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "Glacial Fissure"
+    },
+    "label": "Glacial Fissure",
+    "thumbnail": {
+     "colors": {
+      "label": "#0D2635",
+      "primary": "#2E4A5C",
+      "secondary": "#DCF4F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/ddcc54008d13e59d8d8596395a712f95ecfdc629-96x96.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/dbdc080f4852d87442107bda03a24a03dfad021e.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "support",
+     "name": "SUPPORT"
+    },
+    {
+     "id": "tank",
+     "name": "TANK"
+    }
+   ]
+  },
+  "subtitle": "the Heart of the Freljord",
+  "title": "BRAUM",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "BRAUM",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/braum/"
+}

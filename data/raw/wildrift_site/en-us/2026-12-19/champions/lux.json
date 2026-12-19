@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Lux's damaging spells charge the target with energy for 5 seconds. Lux's next attack ignites the energy, dealing bonus magic damage (depending on Lux's level) to the target.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/c119461b59888cae6c77a4f4166ff3f886888a4c.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "Illumination"
+    },
+    "label": "Illumination",
+    "thumbnail": {
+     "colors": {
+      "label": "#3F2810",
+      "primary": "#644C32",
+      "secondary": "#F9F4DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/090fd8465f3f506ab1ddc5b2ae884acfa34aaa69-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Lux releases a sphere of light that binds and deals damage to up to two enemy units.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/1aa08ea6f34dfb0255c77291881f2d40480f0245.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "Light Binding"
+    },
+    "label": "Light Binding",
+    "thumbnail": {
+     "colors": {
+      "label": "#050102",
+      "primary": "#341A20",
+      "secondary": "#F9F2DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/3f3f744d2a2730e5bf6b7d507f88cc641cc67312-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Lux throws her wand and bends the light around any friendly target it touches, protecting them from enemy damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/f9cecde17c2c7e072358b6602e026a6887bd6e8b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "Prismatic Barrier"
+    },
+    "label": "Prismatic Barrier",
+    "thumbnail": {
+     "colors": {
+      "label": "#191D2E",
+      "primary": "#576AB8",
+      "secondary": "#302933"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/2c683da61dd7cc7bbba29448bf89b670339c1b16-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Fires an anomaly of twisted light to an area, which slows nearby enemies. Lux can detonate it to damage enemies in the area of effect.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/207e9ab4362556e6ad2a033d42add52dbfcee311.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "Lucent Singularity"
+    },
+    "label": "Lucent Singularity",
+    "thumbnail": {
+     "colors": {
+      "label": "#0E1036",
+      "primary": "#2F315D",
+      "secondary": "#F9F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/72411e62eff9d511b01253d60225dcb1207dcba0-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "After gathering energy, Lux fires a beam of light that deals damage to all targets in the area. In addition, triggers Lux's passive ability and refreshes the Illumination debuff duration.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/273a8741c07c0c76a1833d8f69ee0cac277f1125.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "Final Spark"
+    },
+    "label": "Final Spark",
+    "thumbnail": {
+     "colors": {
+      "label": "#20203B",
+      "primary": "#8180B8",
+      "secondary": "#312933"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/681b7dc3ab435f7684ac5288272dce4c88ba0807-96x96.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/d7c63924dcdc7668dd484ef6cd8b035e86864257.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Low",
+   "value": 1
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    },
+    {
+     "id": "support",
+     "name": "SUPPORT"
+    }
+   ]
+  },
+  "subtitle": "the Lady of Luminosity",
+  "title": "LUX",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "LUX",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/lux/"
+}

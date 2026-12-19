@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Fiora challenges nearby enemy Champions to dodge her. She calls out a direction from which she will try to strike. If she can complete her own challenge, she receives a small bonus and calls out a new direction.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/7af117514f994559fec28ac6a240149c53263966.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "Duelist's Dance"
+    },
+    "label": "Duelist's Dance",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#1A0D18",
+      "secondary": "#F9E8DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/670323b63d638d53c6e891d72014a4a4d4343dcb-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Fiora lunges in a direction and stabs a nearby enemy, dealing physical damage and applying on-hit effects.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/3cc05b307ff86611e64ae76182b4b199338c9554.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "Lunge"
+    },
+    "label": "Lunge",
+    "thumbnail": {
+     "colors": {
+      "label": "#1A1006",
+      "primary": "#453423",
+      "secondary": "#F9F0DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/b08a5e102f4d879f83ed1ce4f283a464ac9d4269-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Fiora parries all incoming damage and disables for a short time, then stabs in a direction. This stab slows the first enemy champion hit, or stuns them if Fiora blocked an immobilizing effect with this ability.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/32d21fb5968a596e4b2d2dcbc0151373d0920163.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "Riposte"
+    },
+    "label": "Riposte",
+    "thumbnail": {
+     "colors": {
+      "label": "#1D0E07",
+      "primary": "#482F24",
+      "secondary": "#F9ECDC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ee61fa9633bffc65d88847f42a45e51504bb90ba-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Fiora has increased attack speed for the next two attacks. The first attack slows the target, and the second attack will critically strike.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/703876c71e288b2a4286651aef62032c13d7f4fc.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "Bladework"
+    },
+    "label": "Bladework",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#1C101F",
+      "secondary": "#F9DCE7"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/2328754e8658352023701552af128c3320804987-96x96.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Fiora reveals all four Vitals on an enemy champion and gains movement speed while near them. If Fiora hits all 4 Vitals or if the target dies after she has hit at least one, Fiora and her allies in the area are healed over the next few seconds.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/d34ec1eac2fb77e8317e5bfef280672e7b2875c9.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "Grand Challenge"
+    },
+    "label": "Grand Challenge",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#16182B",
+      "secondary": "#F9EADC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 96,
+      "width": 96
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/77ad61038a528053c137eea65d75e87410ffd694-96x96.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/0c0c8e5445cc0ccd6f6d97fb620db67e5bb8f574.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "High",
+   "value": 3
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "fighter",
+     "name": "FIGHTER"
+    },
+    {
+     "id": "assassin",
+     "name": "ASSASSIN"
+    }
+   ]
+  },
+  "subtitle": "the Grand Duelist",
+  "title": "FIORA",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "FIORA",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/fiora/"
+}

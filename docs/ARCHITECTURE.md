@@ -11,6 +11,8 @@ data/ (JSON, patch-stamped)
   raw/tencent_lrlib/<version>/   committed raw API snapshot (source of every imported kit)
   kit_overrides.json             cited field-level manual corrections applied on import
   profiles/champion_classifications.json   manual champion classifications (status, rationale, evidence)
+  localization/en_us.json        generated English display text per stable id (status, source, Chinese original)
+  raw/wildrift_site/<locale>/<date>/   official English champion/ability text snapshot (immutable)
   history/<patch>/<timestamp>/   local safety copies made by the importer (git-ignored)
 
 src/wr_damage_lab/
@@ -29,6 +31,9 @@ src/wr_damage_lab/
   simulator/     yone_simulator, hwei_simulator, generic_simulator (event queue), timing, Monte Carlo.
   optimizer/     optimize_champion_build (in yone_optimizer.py), rune optimization, Pareto,
                  team-comp item weighting, sequence search, attribution, leaderboard.
+  localization/  NEW. English display text keyed by stable ids (champions, abilities, items, runes).
+                 Pure data + display helpers; imports no game-mechanics package. Used by the UI, CLI,
+                 simulator event descriptions and ChampionProfile.display_name/display_title.
   database/      SQLite saved builds / history.
   cli.py, ui/    `wr-lab` CLI and Streamlit app (the only layer importing streamlit/plotly).
 ```
@@ -41,6 +46,7 @@ src/wr_damage_lab/
 - `ui` is the only package allowed to import Streamlit/Plotly. Core tests must not import `ui.charts` at module level.
 - `profiles.data` must not import `champions` (the classifiers import it). `profiles.service` imports `champions`; `wr_damage_lab.profiles` exports the service lazily to keep that one-way.
 - Champion-specific *mechanics* (formulas, stacking, conversions in combat) belong in `champions/mechanic_plugins.py` and kit data, never in profile classifications.
+- `localization` is display-only. Calculations, references and stored configurations use internal ids (`ahri`, `ahri.q`, `infinity_edge`, `conqueror`) and never display names. Kit data keeps the Chinese tooltip as its mechanics source.
 
 ## Champion Profile Service (M3)
 

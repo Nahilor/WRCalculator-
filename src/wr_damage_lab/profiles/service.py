@@ -45,6 +45,7 @@ from wr_damage_lab.champions import (
 from wr_damage_lab.champions.combat_style import derived_combat_style
 from wr_damage_lab.champions.damage_profile import AnyChampionKit
 from wr_damage_lab.engine import DamageType
+from wr_damage_lab.localization import default_localization
 from wr_damage_lab.profiles.data import (
     ChampionClassificationData,
     ClassificationKind,
@@ -76,6 +77,8 @@ class ChampionProfile(BaseModel):
 
     champion_id: str
     patch_version: str
+    display_name: str | None = Field(None, description="English display name from the localization layer (None if absent).")
+    display_title: str | None = None
     archetype: ProfileValue
     combat_style: ProfileValue
     damage: KitDamageProfile
@@ -241,9 +244,13 @@ class ChampionProfileService:
             for name, spec in self.data.classifications.items()
             if name != "combat_style"
         }
+        loc = default_localization()
+        loc_entry = loc.champion(cid) if loc else None
         return ChampionProfile(
             champion_id=cid,
             patch_version=patch_version,
+            display_name=loc_entry.display_name() if loc_entry else None,
+            display_title=(loc_entry.en_title or loc_entry.zh_title) if loc_entry else None,
             archetype=ProfileValue(
                 value=_kit_archetype(kit),
                 status=ClassificationStatus.ASSUMED if dedicated else ClassificationStatus.DERIVED,

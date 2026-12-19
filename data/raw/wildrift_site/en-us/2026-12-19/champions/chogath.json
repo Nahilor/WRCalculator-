@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Whenever Cho'Gath kills an enemy unit, it recovers health and mana. The effect is doubled if the enemy is a champion, turret, or epic monster.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/4462ec48fbb7c2085358da65f949042f9c7efa3b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "CARNIVORE"
+    },
+    "label": "CARNIVORE",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#191224",
+      "secondary": "#DCEDF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/cc79ca54535607f30edf4c21395b81e918120ccd-800x800.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Cho’Gath ruptures the ground at target location, knocking enemy units into the air, dealing damage and slowing them.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/3576fe1a880cf3785095e6fb26a5fad04fb316af.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "RUPTURE"
+    },
+    "label": "RUPTURE",
+    "thumbnail": {
+     "colors": {
+      "label": "#2D0B1B",
+      "primary": "#552B3F",
+      "secondary": "#F9DCE9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b52ec0d5f211df0a8a550d5f883ef1e02cbdaa77-800x800.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Cho'Gath unleashes a terrible scream at enemies in a cone, dealing magic damage and Silencing enemies for a few seconds.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/6914b03843ff316ade513dc428e1938b9ae524dd.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "FERAL SCREAM"
+    },
+    "label": "FERAL SCREAM",
+    "thumbnail": {
+     "colors": {
+      "label": "#1A1040",
+      "primary": "#3D3365",
+      "secondary": "#DCECF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/94181b4966a60ba4ed63bdde1953cf012f81a0c5-800x800.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Cho'Gath's attacks release deadly spikes, dealing damage and slowing all enemy units in front of it.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/ab387b5fbfc4e66ad3ecbc1bf1f143d223f01ac5.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "VORPAL SPIKES"
+    },
+    "label": "VORPAL SPIKES",
+    "thumbnail": {
+     "colors": {
+      "label": "#1A071C",
+      "primary": "#442447",
+      "secondary": "#F5DCF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1faf41fbb304bf963a67f86de0f24b984bf29f54-800x800.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Cho’Gath devours an enemy unit, dealing a high amount of true damage. If the target is killed, Cho'Gath grows in size, gaining maximum health. This effect stacks with each enemy devoured.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/ce9481953894d09a31e0a907ca761e40ec81a831.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "FEAST"
+    },
+    "label": "FEAST",
+    "thumbnail": {
+     "colors": {
+      "label": "#1A0616",
+      "primary": "#45233F",
+      "secondary": "#F8DCF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/51cefa20574dfdd403cdf1d5bc44ce0a9f88feb8-800x800.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/c44855d195e7e0d95e3ba501bcbc629e8e192dc6.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "tank",
+     "name": "TANK"
+    },
+    {
+     "id": "mage",
+     "name": "MAGE"
+    }
+   ]
+  },
+  "subtitle": "The Terror of the Void",
+  "title": "CHO'GATH",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "CHO'GATH",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/chogath/"
+}

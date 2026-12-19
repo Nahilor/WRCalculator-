@@ -1,0 +1,732 @@
+{
+  "fetched_at_utc": "2026-12-19T12:11:21Z",
+  "site": "https://wildrift.leagueoflegends.com",
+  "locale": "en-us",
+  "files": {
+    "champions/aatrox.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/aatrox/",
+      "html_sha256": "c5032ca037088e7deb391adddf09354bf43b294967636114bbbc23f6359d6d1f",
+      "extract_sha256": "7cb3f885a3aeb42425ce90f625229ef7aa6265eee076e2ede2534b400e4050c9"
+    },
+    "champions/ahri.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ahri/",
+      "html_sha256": "c54e736bb307d34b448d31a275e0298f47ccdf4a1d7e4a4770bd86dceb7991eb",
+      "extract_sha256": "17e2fdfa369cdea22d5564c8373c3a833ec19ada1eb790dfae4fb231f8d7f4cc"
+    },
+    "champions/akali.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/akali/",
+      "html_sha256": "5313637af93b7e7b3d5b82ecb54a98e4ec350db4ee99a829d3fc2e9a022e8664",
+      "extract_sha256": "6d08bb036655689af75ecbc6de810fb464d32eb3c619ce398c76836b7ccc90d3"
+    },
+    "champions/akshan.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/akshan/",
+      "html_sha256": "1d55d6f12b8df48aff3a65ed747ddb5e1988145d0774fe8b2499e709d56fda1c",
+      "extract_sha256": "c9e50f39873e7e1026c96add9773ec7b1a80ac25d8b330c1a2355c68a538e4e5"
+    },
+    "champions/alistar.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/alistar/",
+      "html_sha256": "6670659a768eb9c2046b8a495ea4cfdab6b5b80fb53a299582d5bb9ae843115e",
+      "extract_sha256": "6e9504f46b6126a664f06b26881cab53d2ffedbd03d34e0ec22821e25ba2e6bd"
+    },
+    "champions/ambessa.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ambessa/",
+      "html_sha256": "4e9c21a685f2ffab9fa75d2d6e25b447ac2c8bfa7ed0a9852105d83408f9c5aa",
+      "extract_sha256": "0f7bedf4286e405d1df08cd8285d7cf93cc1a4df2769853c22cc9aaee9a0cd4b"
+    },
+    "champions/amumu.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/amumu/",
+      "html_sha256": "467d76b93cb74a774ad95c04547535ec8bd980e0a30ffa688758f3691cd38352",
+      "extract_sha256": "c94530c6e0e1ea54fb9372911495335dab934760486c9fde3f98aafc6d8d51fb"
+    },
+    "champions/annie.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/annie/",
+      "html_sha256": "16a594db7cd1b09b5c042ee9ca292c3e7f4423f934e02ba3f3a9fd54c1387696",
+      "extract_sha256": "e9820b22d393f95f6b5c3ff3d07f5388c678b511e59e98e923e0569581febfcf"
+    },
+    "champions/ashe.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ashe/",
+      "html_sha256": "88fe11681e106cfce861cebeb6b134208fba524dcbf18bc1b23d54ba77dc4ef0",
+      "extract_sha256": "c5a329773b4b183ef65d21b5a8a01f7aa978da453a14fd5a6835aa210c23ecda"
+    },
+    "champions/aurelion-sol.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/aurelion-sol/",
+      "html_sha256": "26865d5d0657ad81f93054162790fbfc87a8eabb62e343b569a537ede041ab2d",
+      "extract_sha256": "9dc6e485e5f3716813ea9b8472d3c9861a014a684fd964671ee5181cb90dd05e"
+    },
+    "champions/aurora.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/aurora/",
+      "html_sha256": "a6f1ae74a3d14c0df43c7214487336ddc418a118c1a1837ad52a45c417f02838",
+      "extract_sha256": "a34d3fe45aab289a2fba62c96ddef53928f725270ef069250364c4c8a6427e5d"
+    },
+    "champions/bard.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/bard/",
+      "html_sha256": "47a9865ac4c5645217686d859094d58f1efd29519aff92b8db688e463ecfe658",
+      "extract_sha256": "40dd4c7892bfb4433780b0137cbcaa7d4a3afac2f96363424ef5174af4ba8475"
+    },
+    "champions/blitzcrank.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/blitzcrank/",
+      "html_sha256": "4098f1a3f8da5fa635906423ace52fe148fa60dac029e0c2b406ebe641b70e86",
+      "extract_sha256": "e51e2dd7fd5cef20e8432f68b7f85479911d90b5d1547fd40dc9b4a68f64b09f"
+    },
+    "champions/brand.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/brand/",
+      "html_sha256": "2c050ad53ae7a26debb0cf987ff2972daccd13f4d759143bc362cfde8581e3e3",
+      "extract_sha256": "acb6d5b5fdc00d3569dcd94bc428d455c485cdd205ff658cbc0087243ed8b9ed"
+    },
+    "champions/braum.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/braum/",
+      "html_sha256": "c9569ad7b23ecaf0fce79a3401b8a439108ce5d4080acdc060fa337bb9890ad2",
+      "extract_sha256": "446deb4c6b6ef6aecdb3cf44c54366f759f6ef936b0216ef8c235c63d6f25fb5"
+    },
+    "champions/caitlyn.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/caitlyn/",
+      "html_sha256": "3674739b7178c86a38088f4f3b1c02b2ad47f97510f629a1d26fa44bbfddc23a",
+      "extract_sha256": "647cbf75e8ece18d086da738297d0918ee87a536ef10cd4e7aa4c124cceca1c1"
+    },
+    "champions/camille.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/camille/",
+      "html_sha256": "251da5a4c0909f0e6bf7f3adeb8318688865bdd7194a63c442a2291ac2a482db",
+      "extract_sha256": "fa844ce10968908ec4906742587e21646dbcccdd2a2058ed8b7d45eff1706134"
+    },
+    "champions/chogath.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/chogath/",
+      "html_sha256": "55e7d478a613681e43cbe79e834e69953718e5b056b381a98ae220af611f0b86",
+      "extract_sha256": "fa99b16ca3c4327f693485344bb64f5f7a148c6bed08b3561f2c17f3102b918c"
+    },
+    "champions/corki.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/corki/",
+      "html_sha256": "d7a26ca6eb90fc3145659b16dcbc7c0425443bd354f60ea5f85b3472b0844d4d",
+      "extract_sha256": "078ea55fd4e6133bfeea8d8378f570289ca02c474ff909b5bbe21e4a1d3aa8b4"
+    },
+    "champions/darius.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/darius/",
+      "html_sha256": "32f1737736665cf78d8f40f077ca5650d565816f26e61aaebd6f481c3163a7ae",
+      "extract_sha256": "f602026e8e32c095df987827bc1ea34592c9f258421d966691d284058e2a33d4"
+    },
+    "champions/diana.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/diana/",
+      "html_sha256": "233cd05bfe4579f4e8e4f9b28a74331042bd48e329a4ffaca6affc3681c5b3c1",
+      "extract_sha256": "d2d4fc459e1e44239b47a70b1e862db45b042da01443c29e3861e60be5bf7093"
+    },
+    "champions/dr-mundo.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/dr-mundo/",
+      "html_sha256": "6290f05577c9e97acdcdb4a1995492af3b1a2adc2f4f962d4885e387f1d7a18d",
+      "extract_sha256": "d2c48f9407780873a4fcbbeeeafc39dd8ac3d8a8cf041b30084891743bc5f63f"
+    },
+    "champions/draven.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/draven/",
+      "html_sha256": "c68a5dad8875afbed6c70759abf10f91b7d95179947681bfe1b51a703782e05d",
+      "extract_sha256": "ec6906acac3e798ff6a2666a5e0c147f628d25055937693c960d13e4d23b5eeb"
+    },
+    "champions/ekko.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ekko/",
+      "html_sha256": "68db70fb6a4855fe8428059dd19564377a7a5d3359ab231cea2b3175079ba390",
+      "extract_sha256": "fae1da33f2bf0efa3624356bbc09a095f548d33c27c56dff081b585af9f9f2d7"
+    },
+    "champions/evelynn.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/evelynn/",
+      "html_sha256": "0b1691aed41f4cef73046d6fb1654742b5fe16507fd831feb28ce3954f90a7b4",
+      "extract_sha256": "1e63440d6e1bb7f33d10b94ff608f05db0cb34753544205934ecbf3f534331e3"
+    },
+    "champions/ezreal.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ezreal/",
+      "html_sha256": "a1e5cbabdedd8eae9a35c801f828b1424e5a743c45be7640cdad2f146cb4896c",
+      "extract_sha256": "f2f323e21e68190bd0569517506278bbc0ec1db418d6a995f0674b8a7036327f"
+    },
+    "champions/fiddlesticks.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/fiddlesticks/",
+      "html_sha256": "57b6513d9092138aca3783d35f4237e572f0f3129732380ebc1b5815736f114c",
+      "extract_sha256": "ff5f31cad8ea791e80ba2c00a63fe718dd64fe522bb98585cfe8ac92374a9fb0"
+    },
+    "champions/fiora.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/fiora/",
+      "html_sha256": "fa65493c0ea069af0b44c019548e6562962769c2a4ee93126b7c60a56d174607",
+      "extract_sha256": "a689cbbabac9a2dda15c769a205980f46c2bbc586cff0a2a964de403d9248a22"
+    },
+    "champions/fizz.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/fizz/",
+      "html_sha256": "60edf718070b78015c58cbfa45693c27a77344f38cc66f18bea50877e17fe2b1",
+      "extract_sha256": "04cffd6d211e522543c341590dc4fbc9052ef3fc6f5171803e8fccc896bfe893"
+    },
+    "champions/galio.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/galio/",
+      "html_sha256": "b406b134e36aeaee9997dcecdfff0a195647a0bf1a64b2257ebb665ac767d6bb",
+      "extract_sha256": "a5a8be0900e584403ae396fd26ee089b860c22684aa11e77aa2a973206ebfd06"
+    },
+    "champions/garen.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/garen/",
+      "html_sha256": "bc73d68ae2d65081d06166738a55e53f9e9c6379d8212a27cd18a372ae116c3f",
+      "extract_sha256": "79da5fc80dbfef8e82d85962370568d857ae789d5b36ef9e8e84bf5076a73873"
+    },
+    "champions/gnar.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/gnar/",
+      "html_sha256": "54b0a4eb328e4781f7c17a893172266eeedea1a52fe0659e15669b706aa19cc2",
+      "extract_sha256": "86f50d8c21f70fcf1e83093c582c797209e2d25667fc3961e8c46b5d3568bb4a"
+    },
+    "champions/gragas.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/gragas/",
+      "html_sha256": "e5dcca8f3357707cbb610a8d5e5872d89350629738d932036ea26c54a595fb0e",
+      "extract_sha256": "7d65c35ad490d4b6778fd57f8cab189658dfcf401ba8f2038cbd5a89e722be8d"
+    },
+    "champions/graves.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/graves/",
+      "html_sha256": "b2a99e69f54383cce3606fc57a4e9c80a916127ef6dd0e7d424aca8f76dd6392",
+      "extract_sha256": "dfe8f329577a8a787750ff5b6603a958c5611ae67f8b7f410db0045f9bda36d6"
+    },
+    "champions/gwen.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/gwen/",
+      "html_sha256": "5515905cfa22c5e8ac23298c17a83e31da91038328933ac046955028b98a036f",
+      "extract_sha256": "6a631879fcc02f9ed787107be4eaa988c07bc05e0a2679dc03d89951305dfdb9"
+    },
+    "champions/hecarim.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/hecarim/",
+      "html_sha256": "ec588bcc46601a766d2ff0c5804da653f03dcfd72afb989be99931ac6e6f800f",
+      "extract_sha256": "28d6af3df477b7a40a7c19867d4d661b064fc37060fa1918fb6b3024be12e0bf"
+    },
+    "champions/heimerdinger.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/heimerdinger/",
+      "html_sha256": "7e1ff3a84f318e21ed6ef8694b199457407291b43e5476c081fef06e1e6fde2c",
+      "extract_sha256": "f73d7f01caf104dac82b072c692ff501e32e61728be485b40a00935283e581c2"
+    },
+    "champions/hwei.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/hwei/",
+      "html_sha256": "d2943eb16c16c8ebfc0a430651356170e5e216587d6497f5d231094e566e6b0b",
+      "extract_sha256": "8af36eb5732d8a6b0dbab631bdb7783d37858346b38c39b1f14a77e0008aa2ed"
+    },
+    "champions/irelia.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/irelia/",
+      "html_sha256": "2d0bec04bdac95c914713a2cc2b43e198b8b54710e9e68af178da5a2da8abc59",
+      "extract_sha256": "e324abc1103f06fc62f188a4443d1afaf5adad5918ffa810c94babf313e9cd7d"
+    },
+    "champions/janna.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/janna/",
+      "html_sha256": "908cdb04ab54dccf1380cb543bcb3ea1cd5513af72b59c7de7582ece0f188919",
+      "extract_sha256": "5b27b5c46439c20272419e3783a57cb49f4f30471e7795a87329151b5aee566e"
+    },
+    "champions/jarvan-iv.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/jarvan-iv/",
+      "html_sha256": "043101572bc58b950675bc9f9db985cd45dccef3a6fd8308b0f34921cb262c30",
+      "extract_sha256": "9589dbeb490f224523fd42f90d3ef11a53bd229b9e4345d40bd15c0adfb0168d"
+    },
+    "champions/jax.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/jax/",
+      "html_sha256": "8525890ac36fb414d97093f15d475b1d78799fe47f72335d16639cdb3416720d",
+      "extract_sha256": "143f329a4a0cf9fc4a25162977e62b0310fb01ac74fbec96c92132788bb56b84"
+    },
+    "champions/jayce.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/jayce/",
+      "html_sha256": "ad476bfaf1b44033dbec0de4de1037ea692087486b3a789cc10cb4bff3e4ae9f",
+      "extract_sha256": "54c48445f6fc0b184b5ed554e7453c86a8cc8f0f62fbd579bd58b82bfd9984a3"
+    },
+    "champions/jhin.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/jhin/",
+      "html_sha256": "186a1ce78360dca5d46e0e93e2be1564d2991c6ba945fabecdf560fdc745f169",
+      "extract_sha256": "5130f5ca22d6deebb9715ec86b359b75fb3e5a0b3db8c7d424abe0f8045939fc"
+    },
+    "champions/jinx.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/jinx/",
+      "html_sha256": "dba0db629051eb60e531f163311791eb9c1df74a56a8465930f71a04156e3eac",
+      "extract_sha256": "8c5457f796ec9522cffc06d29546831ee7156ba82dd71e9e673fd44a3d445b03"
+    },
+    "champions/kaisa.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kaisa/",
+      "html_sha256": "4c85cba5a41ea6913a0e7f1e49f21971effdde727cec26568902d4ca97af1158",
+      "extract_sha256": "fd08df2dc0bfbe11c5f35a683e8a391cfd982c0b5619cd65034bb729ac3a7571"
+    },
+    "champions/kalista.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kalista/",
+      "html_sha256": "8095135bc4168cb2bd7a9cdd764896b94636514aa675e2f9de617ed51b68eabc",
+      "extract_sha256": "2db680f43c73919e993b2b060f25bdc22fb5029921d28cfb2b512e525ad860c5"
+    },
+    "champions/karma.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/karma/",
+      "html_sha256": "aa1cdfb3e1b7ba581614b1d714f352e80d07e9297244ab8334265da7c4001ca2",
+      "extract_sha256": "91d2ca7ebcd44bccc3e8aa20c41079fae86c2ff53a0e443d6a1461504f035856"
+    },
+    "champions/kassadin.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kassadin/",
+      "html_sha256": "bc25eeb9433f3b095921c868a453471fe57aa1a8854d077b5de4fbd3154dd78f",
+      "extract_sha256": "b3901cc7f16ef59fe93eba04343dc0b6ee0fbfa7093d8cfa50cc9cee80070bfd"
+    },
+    "champions/katarina.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/katarina/",
+      "html_sha256": "2d25b81fec293a6ff9d77dbe4281414345ddde71dd7ceeb597c94d7a9f33c471",
+      "extract_sha256": "24d4683db45fa28b91bc4b519c1593cdff97db7387cb22a91d439b947d4cdc7c"
+    },
+    "champions/kayle.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kayle/",
+      "html_sha256": "5d402e54b63aa7ed40ee3d28407d6acff07c971a53f2ba09fe5131b08c605baa",
+      "extract_sha256": "ffd79befce5a2f4f8634b9bb3b99cb72531ec2200563096554b92d1d73f1d7bb"
+    },
+    "champions/kayn.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kayn/",
+      "html_sha256": "3fe674f29edcf24c7ece87e40bb65904e8ce4ef9b660db6e0f4091bd962dcf9e",
+      "extract_sha256": "3342e56165025aced21ffedad4e2b7d965d0a4d898fb489c96a808b81a11a4b7"
+    },
+    "champions/kennen.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kennen/",
+      "html_sha256": "52a71bf5f53d2bb25d22b81a7bd6a999f9fc41ce195351f64ac3594f1fc4ad48",
+      "extract_sha256": "cc80c4e5aa10830dced802dbb6b761e9d7a834c06afc9af90e9e8babcfbb58f6"
+    },
+    "champions/khazix.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/khazix/",
+      "html_sha256": "38a8695ebe421ae6e0eb9aa86b55434efe6f3ee51036109e3c13f03facf6414e",
+      "extract_sha256": "0a7442094b7fc7378d9bf5ca507de87c8c168efad94c88865f5d375d2d07e58e"
+    },
+    "champions/kindred.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kindred/",
+      "html_sha256": "739e3533d9e77d2466b7e912cfb4841def46c84def3c7d48813836a1124300cb",
+      "extract_sha256": "4ea9c66430a815c4cb3642ace0ebd3315e6af4bf445171395bc77258a428ef8d"
+    },
+    "champions/kogmaw.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/kogmaw/",
+      "html_sha256": "026a6d97d84e2ba02910199a0959df510201b1e525ad670cc2e5e9e2ec0a044a",
+      "extract_sha256": "ebbbcb8aa6efcbe454754491ef4021b8234bbd9cece9f45f2a0d23aaa3911661"
+    },
+    "champions/ksante.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ksante/",
+      "html_sha256": "7350845bb8ea8fe722ac666795995fdcc138f3aad91d2f5bf585b1bfc201cfa1",
+      "extract_sha256": "cca426a0b4d260d646ec9d1d1009829be4cb6acd3c3b9dcbc67362618ae10047"
+    },
+    "champions/lee-sin.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/lee-sin/",
+      "html_sha256": "a645e7a4a170da10d69ceb3fd4de7a9a4edcf812668cd3dc5b38abc761f45a5e",
+      "extract_sha256": "a51e0dfc3a0e38d9998539e7cfd6c1fcd98fcd89a2e8fff7e1032c340134d3fa"
+    },
+    "champions/leona.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/leona/",
+      "html_sha256": "5d81203bd461f5c4f8fdd16e9dff1fe752877ce423cd2724dd058a9e5cd4cb3d",
+      "extract_sha256": "ca794c729524e7820dc78637dbdded04393b28bf718e37f74d5109d3dec32e55"
+    },
+    "champions/lillia.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/lillia/",
+      "html_sha256": "b62ef7660c6c376e415fdb199b157fb61507fa20e541c037faa4828540f0e674",
+      "extract_sha256": "d4b050c29d72b95d10ecadde6d25c565690deb4f955ece48fd5301de7adaa3c7"
+    },
+    "champions/lissandra.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/lissandra/",
+      "html_sha256": "529dd61f8d0299f38e96876852fe16c90286c45e65674cca39f937b2aa1f5457",
+      "extract_sha256": "4c1540684e6dfa495c92909b64eea4a03e21e8fb5751a00af47eeb809b188ff2"
+    },
+    "champions/lucian.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/lucian/",
+      "html_sha256": "2e340aaea7b6d3349d674bfdca479f3a23a8ee7f3b93292fd7f203a448741f3f",
+      "extract_sha256": "1727de97c5a34e0c82d24c7652a74e43b45046a8794da7624bb6b236cfcac42b"
+    },
+    "champions/lulu.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/lulu/",
+      "html_sha256": "d3ec53a04560fd4f40aa79a04c42a86ad8cd5e3d2c48fb9ece22241792a7cbf6",
+      "extract_sha256": "0502c24b75f80ef119cd9502f02508e83c9fabfbac1ea52b4f2a55ac061abb09"
+    },
+    "champions/lux.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/lux/",
+      "html_sha256": "783bc2ce166e88afe3277e3e8da19b780a1f319bd9ee6b88e1c8f3dc35f72e9c",
+      "extract_sha256": "ea8827f7857a7ab31209248af449dce4fbfb6c184c6a8cccada1b943ade47e16"
+    },
+    "champions/malphite.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/malphite/",
+      "html_sha256": "a65bb082f903cd1758270b5090e32bd99d01bcfa3b2b31e96bf61557235f4cb5",
+      "extract_sha256": "ca0bd2eef3a00a1802926be9ed035e9de62708ef2224f7cdc8cfd9b3abd2ffd4"
+    },
+    "champions/maokai.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/maokai/",
+      "html_sha256": "e0ac6f3d2f6fda444dce3fce7bd8c0f797d89649a11e267d3281353a01240f89",
+      "extract_sha256": "6e43509325dd0a7ce832ce2102267589b3afcb53d329cfdccdb99c917cc0f4ba"
+    },
+    "champions/master-yi.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/",
+      "html_sha256": "a378970970b4c1992f5098a9d583a00a70d8c1c2deae50546c8caffd7e94c9a0",
+      "extract_sha256": "a28862ed0c2e300be6c0750fc8e4a8bc5b70dc4bbe4113b5f044ec51e643bb19"
+    },
+    "champions/mel.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/mel/",
+      "html_sha256": "dd99c09f71a7ba970ffb4ec25ec3342744c3bcabe1b1d613adcfb0b5a8d17fad",
+      "extract_sha256": "ddf7a9ce1326e78ae4be6452e2c18d1eb44741998a4c3d90fe7cccd63d5b24a9"
+    },
+    "champions/milio.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/milio/",
+      "html_sha256": "d31d96d62e2ad430dc11be126c8f35e67d5d648b67516e66540f9d032bca3a23",
+      "extract_sha256": "72491118028c50ef079868493734465dcfc26aa0ac950545139a498ecbe35cf6"
+    },
+    "champions/miss-fortune.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/miss-fortune/",
+      "html_sha256": "78017d5b276fdf38798a4c9d2c17c2dc09df0fb914cd016cab1017df0a84005f",
+      "extract_sha256": "425025b216a74ba342eff0c08ccc91b2f2d5befbbd7bc2d0696d4fb8031d5834"
+    },
+    "champions/mordekaiser.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/mordekaiser/",
+      "html_sha256": "d8324c920a29fdd2e023f8e6aa5641908c60fe0f4591acbd8d613f83b396f8b7",
+      "extract_sha256": "05715ce59a2adfbe1f3f23ef53de66a2d9d593dcd152066116dc967d87152d1f"
+    },
+    "champions/morgana.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/morgana/",
+      "html_sha256": "392793128985f2fb492f51ea7164427113ac05f48db3d7976c8a91b41ea02fe2",
+      "extract_sha256": "e5e9592151eba2f10c939f7d05f597cfadac0cf2c2285ac5b9b8d1aa7cf29963"
+    },
+    "champions/nami.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/nami/",
+      "html_sha256": "57d9fb0266e28c284a5beabe603e0d148fddbbf03c4757f52ed43ea522a97dff",
+      "extract_sha256": "6265fe2ca4f152fa183e42e0416292355bc499b5c9973cd066f4fb876a5dc109"
+    },
+    "champions/nasus.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/nasus/",
+      "html_sha256": "e81081566169a67e384b00f9525e79605f4794dad5024dce199b6533ea571b79",
+      "extract_sha256": "40c88b49b4fd052a0452785f0f5319b8b88dc87f44a713d046aab0e2d3d5f18f"
+    },
+    "champions/nautilus.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/nautilus/",
+      "html_sha256": "7c9d6f1a32adb1f03d8340da0bef5c1fc269e5e508dde3661cc8ba2d452606e0",
+      "extract_sha256": "ce77134b7fa327e7a30e0ace4eedf9406016f355d4c9d168aada41c92521fe80"
+    },
+    "champions/nidalee.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/nidalee/",
+      "html_sha256": "1dcd63b67db7e672911782456e9dcee3ab4f2023b9a782546bf5b123d1460681",
+      "extract_sha256": "dd172e74fb5794869f9b879664cce1fe437ab0e69a10e8cd17172855b68339a9"
+    },
+    "champions/nilah.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/nilah/",
+      "html_sha256": "a4cf55bce170814791e38b297f89a43e4f0fdc8b9cae131d8cdd00146480e23e",
+      "extract_sha256": "8c99a5789fc0726ee7be451e9514669249364def912580b58546422fb048cd8f"
+    },
+    "champions/nocturne.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/nocturne/",
+      "html_sha256": "2602d6e51f327df04cbca3aef1781a15d1501f2dbe3274b60d81795d1af594a3",
+      "extract_sha256": "d4597b1f4e97ea9e6f7c348425672af7015759582e4eaa27dd2c2b4a8fcf7eff"
+    },
+    "champions/norra.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/norra/",
+      "html_sha256": "124a62d097abd48b1cf5489e5a1a93d911ea1a82d4dd71fc849ca4a00da3da30",
+      "extract_sha256": "37ba697f1825a38bac4705212049b8ebe2523d0bb2111ca02c34b8f925c15c65"
+    },
+    "champions/nunu-and-willump.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/nunu-and-willump/",
+      "html_sha256": "f88bb61df21a6fbab115b42e983c2536db914322ec79d8159998c8437efef344",
+      "extract_sha256": "5d2a9a1149e7545d8ddf8b2340bd69a353fcddb43510c842975e50a4bf3c9a93"
+    },
+    "champions/olaf.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/olaf/",
+      "html_sha256": "93e43f4356bbe9a4daa5ec5a11581711e8e257247385ce0e471bbc12d9a9f640",
+      "extract_sha256": "26a8d8af88e7e357a6547171c2d735e9821d8a3709639f26932167aa65cf1288"
+    },
+    "champions/orianna.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/orianna/",
+      "html_sha256": "9526cbc26fc776f11a1737fc32476eab083a83784fecaf4efe5735369e042556",
+      "extract_sha256": "72f48f580b34669baabc38fe4ac87428e7dc0fa9df81e1969ef832673eeef9bf"
+    },
+    "champions/ornn.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ornn/",
+      "html_sha256": "ec0c12889c1559512f8628d514225b1eaab52d503db628dfa11705022829e6e0",
+      "extract_sha256": "a5c53510ccf07e44354ef319c8bf1be540189049b53ddbf99a893ea8d5957fad"
+    },
+    "champions/pantheon.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/pantheon/",
+      "html_sha256": "4ec5612a2a49b1c6c4ff8ccba4102594e10c9172c830f2974ae7a357a716a90c",
+      "extract_sha256": "236a940fab0b52e07b88c36019fb26c34e1ff10449e3ebc3c25c402c999a0f08"
+    },
+    "champions/poppy.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/poppy/",
+      "html_sha256": "06d766cb8b9d4257b045088ed9d17db362dcc8cb4f863adc23728cbea37edfa1",
+      "extract_sha256": "9e06d90217889e1ada21d91e8841f9c1daa4fae3ce6fba00843503abc26cf324"
+    },
+    "champions/pyke.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/pyke/",
+      "html_sha256": "06d70b66e12e8d5eacf787776078cde243bbeff4fd87b12f850ac04943851b3e",
+      "extract_sha256": "ad4217a3d1ffc8cf4c821fc30f63c2b66dd4cbd6d0725bcd40c445cb1e8c976e"
+    },
+    "champions/rakan.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/rakan/",
+      "html_sha256": "43991fd15250b2dc95e760aad80e4aa57a83be62d3b36428ab81a7a6ae176eae",
+      "extract_sha256": "1712c9451baa1a0dc4aebe324d27bad01ab17fe7c87215a69b84835ffb8ae69d"
+    },
+    "champions/rammus.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/rammus/",
+      "html_sha256": "d8b8860245cba8ca99712502fff64386fe55b3e137532a91d7b3dbeebec97302",
+      "extract_sha256": "13383be30491d3f63c25044b58305cb04d9c05d3c8a7e609a3b0195bc9e6f05b"
+    },
+    "champions/reksai.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/reksai/",
+      "html_sha256": "1688623d91af7c2a32df81c28af0e003c844775499a34c92ff3a91b7df74e1ee",
+      "extract_sha256": "ca596c0c52c290c90bfc7f4bbe9609701a9651c18278d7725542712e35a9a75c"
+    },
+    "champions/rell.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/rell/",
+      "html_sha256": "461dcba458fcb4b0c41011751d83b634df71320ebdb02cff838c7e5cf7580f91",
+      "extract_sha256": "4c3381f6325b4d5a5893f6827ad15a7f2c2011cb807618fec5c21d740b058a1d"
+    },
+    "champions/renekton.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/renekton/",
+      "html_sha256": "2dddf39ec4a1dfcd17e666bfa540d4c947210ef666155f9cf86a7f47c42db5d0",
+      "extract_sha256": "7a304cd6cbace20de2d7f24889485e913c8d8af2e74574b8d89216f43dbe8b42"
+    },
+    "champions/rengar.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/rengar/",
+      "html_sha256": "accfcdf0709cfbee98ace6763c3974e53a7c9b2b6292a289210ba389dbeba1b1",
+      "extract_sha256": "62a23afe8e02a8f70f4722731251dc2eab95655484a0238210113d4b644d95c3"
+    },
+    "champions/riven.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/riven/",
+      "html_sha256": "ca90cd8a7747022af290e65fd8cbedf84958ddd527aaeb1640e9258e37486fa3",
+      "extract_sha256": "182e6108327462901b21da2385bd02ccfe72e38c2060e3d651a6e9eefc17b8ac"
+    },
+    "champions/rumble.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/rumble/",
+      "html_sha256": "7d8f0cd2e16e3c5d83c891d62ed9b238b21c68e9063a723755a266286bcffe75",
+      "extract_sha256": "1644e4ceff1e8c1d7846571443ae10fe13fa96c1e58a8e0c6458c735999dd5b1"
+    },
+    "champions/ryze.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ryze/",
+      "html_sha256": "cd11ad07216264edfc7728c15b857f5defc8492d155e77a67fff0d88f752d556",
+      "extract_sha256": "16dd40c8c6391cf631813d8f9337cc212f552b3dd49c23070ccb68277426ba4e"
+    },
+    "champions/samira.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/samira/",
+      "html_sha256": "56bfd586f681e5cd5fef854330b9e9fe261e32f647fca7903bc4306115701147",
+      "extract_sha256": "f04482d5ba99b1a7eb6aba8c1c47a8d64a4b223b8a7553855333070d39bf2456"
+    },
+    "champions/senna.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/senna/",
+      "html_sha256": "871f3ed50fa4ecc869fe13454e2286c4736c3986c897df86a84af96092b13a7d",
+      "extract_sha256": "dc01e53545b5f20d138023c12281a3962b7bbe7f47b2364f3ff1e5ced9f42f3d"
+    },
+    "champions/seraphine.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/seraphine/",
+      "html_sha256": "31ffa15acd3519501a9f4deb650464d4c87f916c6e2809d7fd1dbcfb5de4ea66",
+      "extract_sha256": "8feaa63a828e9340310f960e30ffec122714354a9497853f4e5fece5528585ea"
+    },
+    "champions/sett.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/sett/",
+      "html_sha256": "d2334769e2d9d5537566e4a709e23b94328bbc5e0b7ef645774456a63516b967",
+      "extract_sha256": "2daaabe8598d7d8cd9075ea8148a977e9e8b599e393c5924153963b8254f1ff0"
+    },
+    "champions/shen.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/shen/",
+      "html_sha256": "36bbbc1c3821a9e0598b910563d13e1fdee0304a3754c512a13aee47505e3678",
+      "extract_sha256": "eb8603be5db2302d58f83fbcdc44d561043d30a700bc727868b4b13bae634dcc"
+    },
+    "champions/shyvana.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/shyvana/",
+      "html_sha256": "a0d74d3c31e0da2283af645a3c95feeb68fb8b6cb6d4aafe3bd661791d8b587b",
+      "extract_sha256": "b32e8fa364afd45c8e60909219c15ba8c99c1d5f568a67cf1c211248d152876f"
+    },
+    "champions/singed.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/singed/",
+      "html_sha256": "16cf24005ff15575cec935f9237077305a1ba61222ae6833aa49c384aa60a223",
+      "extract_sha256": "788f6678c7f54b85d877bf1bad5af85d8305d20dc764af7b705fce406e2798b3"
+    },
+    "champions/sion.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/sion/",
+      "html_sha256": "2d2d511d8101cb9e5e046411db86a25f29c8d80a7a945c9346a384e5b145fbc5",
+      "extract_sha256": "a236cdb2b7d7f6d3d65f9709d4c55da01df5d75301f0e231fe39caac91cea91c"
+    },
+    "champions/sivir.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/sivir/",
+      "html_sha256": "5c43020617a843b6fd3f4157e328feecf0c5ef70cb0dd2ecb2d2f9572ab75830",
+      "extract_sha256": "c70243f529fb4a9eb958f0873636f8618b8263065ca4a5810f4598c0b04ee88e"
+    },
+    "champions/skarner.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/skarner/",
+      "html_sha256": "2d4ab7e20f7732a0e55be01168f2a1667452e23b985b182449c22b5fc2ace142",
+      "extract_sha256": "193bdef47f6ed536a5b21b426cf715709f5b03f4ef4c50d83f3bbb2fe808196e"
+    },
+    "champions/smolder.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/smolder/",
+      "html_sha256": "da65e3fbd2d935421df03aa34f3ea507c7418eb0fa7c0a0581780497ac05e495",
+      "extract_sha256": "495275f5e99dae5e52fee2557c8f9bfacaf96b99d4d7bd51ed7e95ba2d24f991"
+    },
+    "champions/sona.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/sona/",
+      "html_sha256": "59c2d727a464883d62242ab0b63a042d818f5eda166298d54f12999d71d1ee8c",
+      "extract_sha256": "d4208cacf6c5aae1b9111213c964b815c5c8404a9d5e021cc1657a3e46eb2fa4"
+    },
+    "champions/soraka.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/soraka/",
+      "html_sha256": "8e6e734f389f375c31f03a85a55bfe76218cc7c6b2a2bb4285a995bbe1b80fc3",
+      "extract_sha256": "f02b0ae2b2569eaee0d8729cdf30739f6e6ab54a053a522bc70b8547a9b7d822"
+    },
+    "champions/swain.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/swain/",
+      "html_sha256": "62f37562b9af5ab86ed05e1970375f4b02504d46b2f917772cdd8b787812b55a",
+      "extract_sha256": "2418bc0bf4af5cf72379677c44b41a14656cd6883d44533570f931d371f6de8f"
+    },
+    "champions/sylas.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/sylas/",
+      "html_sha256": "bdee6e670cb411bcf0677f154635ceacd5fc34e3f875c0f692699d316a144443",
+      "extract_sha256": "360a975bc1f0aa40d35bc4c41842eadfb2e0fa8c803db1d3b45324e31d02dac3"
+    },
+    "champions/syndra.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/syndra/",
+      "html_sha256": "50d22715fa79649a8ff3570eeae24be9bc990fdb76b3d1ae958d9ba3d6ef1507",
+      "extract_sha256": "76b7fca5e1bb11a30f0c5faca4d26aa642c55232455e77f212e4aa02a708ae3b"
+    },
+    "champions/taliyah.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/taliyah/",
+      "html_sha256": "481a2ff64a8361daf9d5fa871872546f4041baf32636be71359d554cac6a9897",
+      "extract_sha256": "38c71bd059c5bcb7b951094a8923a0fd1d8f35e8b683b3779a2a199c4d018e9d"
+    },
+    "champions/talon.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/talon/",
+      "html_sha256": "7542ffcc825fbc7157c9a3fdae45c4de7d72b5a9d5afc2a33f9f74eec882d1b7",
+      "extract_sha256": "9a0209eed87ecb0dc7fd892de8beecd28672f96e375d662019be60d91000abd4"
+    },
+    "champions/teemo.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/teemo/",
+      "html_sha256": "c845209d7b77e0f9e0ef495d04a3de5f70644bd601bd676f9f4ff0d46aac4653",
+      "extract_sha256": "585022f7bd6126804f52b5b21d1f6bd4fe644771a0c0124f2f227e5ff294908e"
+    },
+    "champions/thresh.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/thresh/",
+      "html_sha256": "be7a4d7f5a93fb9fbdff2c55199c2c441c47841575815c02482dcca5104eddbb",
+      "extract_sha256": "ecd1a5ec888da613c120561f60518ad6778e8fe0de2934f674d98ee2027e1f11"
+    },
+    "champions/tristana.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/tristana/",
+      "html_sha256": "ef368420de0c1db451b731d43c00170b7962b7286fd20a24d9b5bc86e6b03245",
+      "extract_sha256": "300c428781b068392c98f1c2e41e91907e1deb75a23d37dc7a331010b9fb86d9"
+    },
+    "champions/tryndamere.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/tryndamere/",
+      "html_sha256": "5981aba22ecbb2429b88eb11f8c555a27ce0a5634193eb11257229ab72df50a3",
+      "extract_sha256": "bb5bbbd5c86b4129027897e7b4dbca1483afc89f4d3fe89c5c6d553f72b17e1a"
+    },
+    "champions/twisted-fate.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/twisted-fate/",
+      "html_sha256": "e82af61b3ded5bee3ac4b223ab36246e301c74c9a2ca950ecdd8987d79cb3107",
+      "extract_sha256": "575de25f0d13ee1f18b17ec90ae40f29e31af44887dd20ba1227409b8d758d0f"
+    },
+    "champions/twitch.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/twitch/",
+      "html_sha256": "9e1237bb3ccd90ed1ae86ea066b4ecaa3708c997a9270d8e402eab2eef0888f6",
+      "extract_sha256": "da154671202938ceeff67fe3cb83cc58c8316f4bfb685d7ca660eb6f4d1d5d4d"
+    },
+    "champions/urgot.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/urgot/",
+      "html_sha256": "39f77f9be16703b43af19b4df3920852caf984aa861c7064c1f8c925edd03774",
+      "extract_sha256": "c990375f59a7c08d189fa675cffffe600f0e1ca2f334ed5538e1048b75a00b1b"
+    },
+    "champions/varus.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/varus/",
+      "html_sha256": "b974d2a2949f1809ebfc051670c04e8c19f046c5ac97dfdc55fd567fe969103f",
+      "extract_sha256": "ae355ac619c5655862128712e924cba0ee1d1432b0c89d145c610e8d28885cf2"
+    },
+    "champions/vayne.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/vayne/",
+      "html_sha256": "cd35e94749ee13154eb13543d0892ad481a912aa732aa2e1bd08257f2e8c92db",
+      "extract_sha256": "cbfa8ed25b23fa08b9a547605a95d269e941aeecaefe213a280f847a7df80d11"
+    },
+    "champions/veigar.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/veigar/",
+      "html_sha256": "9758d27dbb0fadf1116b56db2166cc2199759baf53f5b2094578d23167bf9a56",
+      "extract_sha256": "93577dc69654655426fc5b22c8e5cad35eab2e73e8b50f9b0c4039ad980e9f0f"
+    },
+    "champions/velkoz.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/velkoz/",
+      "html_sha256": "0ec77d11e96b3a15cca583cc1475351c10c3a1b821c1dfba203838c8267ee808",
+      "extract_sha256": "460713e5702e63b9965500bc22e4105632cc56e54e124de87f2decb9c1370cc8"
+    },
+    "champions/vex.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/vex/",
+      "html_sha256": "b65d22c1f2b785b5f3c4add4a3e00ba84eb91e5c2ed6c33255fff9a71c0f361d",
+      "extract_sha256": "a4efe5a0bba83a8656cf8b23d454621c52aa4fd74884514dfb609b6e997d38ed"
+    },
+    "champions/vi.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/vi/",
+      "html_sha256": "8c386025627e30c24ca3eb8aabf717844e33f3ef0fca05d59c3a36d69a0088d2",
+      "extract_sha256": "195aa826946da31dcac4726141791dfd154278b1e7deb17602ad05a92018e5c0"
+    },
+    "champions/viego.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/viego/",
+      "html_sha256": "fa6b837185cbdfc5e7bfc1497e94ca6da3411cb9a2da01c9a2093373dfd2b788",
+      "extract_sha256": "d1edd95db5e0badfdb8470b5829e14a0ebfece828d6a59c5f10a65902d92a01e"
+    },
+    "champions/viktor.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/viktor/",
+      "html_sha256": "207450ee5d48d15b5a02aefb3614000febacdcf3373fcfb697263eb226e61f39",
+      "extract_sha256": "adcf63762192972c0daa86fbf8fa8867316f30a2871c3f6e7396d2722cfe1bb1"
+    },
+    "champions/vladimir.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/vladimir/",
+      "html_sha256": "de04997063a5fb0dce1cc1f83d55671743e8db2b2690a929b40faec6d8df7686",
+      "extract_sha256": "57245763ceeef4fdfbd2cb1d8234121c44119c268c46b5528b477dae076c5ca7"
+    },
+    "champions/volibear.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/volibear/",
+      "html_sha256": "b18012a8ac581f08e9bc4208960902464a35fc5d106f52e12c263c472332bff3",
+      "extract_sha256": "911b6663607f15ff3430eb9f8c4f8aa0e612f45bdee91ea1cc5e632d98dce716"
+    },
+    "champions/warwick.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/warwick/",
+      "html_sha256": "f865cd4c3a409a6496773eb2c234b2012c5275c772659ead8e4ffaeadee1ad9a",
+      "extract_sha256": "19301ad865e841bc88b4ab87d047e93a3db96c2c839046039ceb56dfeb1a2031"
+    },
+    "champions/wukong.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/wukong/",
+      "html_sha256": "3514dc0b606945b03dcb9068dcba30b73f067036669244bb9a9c3b92db5698d5",
+      "extract_sha256": "adb75e3e9a07904736cef6e553d89f5a92404e9d2f9281bbf0b0cbefa3d736b0"
+    },
+    "champions/xayah.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/xayah/",
+      "html_sha256": "f90e71eb3f459f6a06e9c54c7e6cc2fb1fb28ea50d04013446d31d5ca5c6c9e6",
+      "extract_sha256": "66e344c869c943f345f7566191e971f933289a149873dc0e94a19bf2799b3dad"
+    },
+    "champions/xin-zhao.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/xin-zhao/",
+      "html_sha256": "a9509b787c5a8ec28bd9d508cd302cc763681284e876903646ec8a1ba492566a",
+      "extract_sha256": "abe84161c3db862ae84a46f9db0279083774fd4fad0fb90dd20457b824571de1"
+    },
+    "champions/yasuo.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/yasuo/",
+      "html_sha256": "cff9d3c71b18ccef8412adcc61d3d663161de9266006bd40e8641b78e7749fd4",
+      "extract_sha256": "742426681e3119a3697ff45664e90efd3c07733de3101aed50bdec2d65e0acdc"
+    },
+    "champions/yone.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/yone/",
+      "html_sha256": "5d6c86e8d5794b05eb924f8fbdb9ad75c91a73ba13423dabc9cc36e373a62b30",
+      "extract_sha256": "5835ffb5be9b72685a59ae6d4e2bd78345493ba0918a2b898e9c17ae695b80a7"
+    },
+    "champions/yunara.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/yunara/",
+      "html_sha256": "ec84f2bb01eb189819004393056e26568f81fa1d41105f17e97964adf3865313",
+      "extract_sha256": "836a034916ff32dd1e3939c12169d37db5221d9674b16957c920b25854da11a2"
+    },
+    "champions/yuumi.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/yuumi/",
+      "html_sha256": "90561f6e394268f5c6f71ead3de53022f64c76d2826734a310a7d244dde2258b",
+      "extract_sha256": "d3684f6a112b56959af876145a52c8bfae40e9d44cb47c655c16943d1b0e884e"
+    },
+    "champions/zed.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/zed/",
+      "html_sha256": "8567124093d321e66ae018f4b096bbf1eaa4bc68b4d2d8dc56a94290abe94a34",
+      "extract_sha256": "d056ec48525a7a18ebf096c2de5585ae869f6ca0f876c7d26d72996e98881232"
+    },
+    "champions/zeri.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/zeri/",
+      "html_sha256": "6a57ebf03e40ac358f7d4cd43def371f06f3286299b3dccff540539bb1eb8b9d",
+      "extract_sha256": "25728d9fdbbb03fd50c4154bd09625bfe8780ac59728b16e03043a76aa5c4ec0"
+    },
+    "champions/ziggs.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/ziggs/",
+      "html_sha256": "06b2e3a7f2d7ed9b5734eb94139a5e6e58088928064ed419386734f11ad59d58",
+      "extract_sha256": "edfcc24d51d634f86c85b880832a59a0feb7d139e62635632ee0516751c635ff"
+    },
+    "champions/zilean.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/zilean/",
+      "html_sha256": "61e8be83212787dff560f1b6e9bef6264861f71cb401b8e14044572fe745f8ef",
+      "extract_sha256": "f8ecb6865adb5a495a99f6f7f97f0b25c9b2c7fe0386eab753040104bf02bfde"
+    },
+    "champions/zoe.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/zoe/",
+      "html_sha256": "dcb3a88c2318896474ba404182df3c2d41e38d69ae294c772c68b1df183a30d3",
+      "extract_sha256": "2eb625f6f39fe44c50bc9d75ee9d9404812f337e2e6af8e7c781b815304190c0"
+    },
+    "champions/zyra.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/zyra/",
+      "html_sha256": "4222ab1f16448d7d640d3cb26e4c7be55c2bc072a8201a797d20631b11561b8b",
+      "extract_sha256": "18183eb02dd2e2acaf58f84eb51d6b2982f369dd4b6eac456480c7122d8cd510"
+    },
+    "champions_list.json": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/",
+      "html_sha256": "bd450fdffdfdf5ff88a8c04954a1abfc186076cc3734a10f71139206a5773aaf",
+      "extract_sha256": "4c2810f3db00e3ae5c9cb77649d7ce477799f914bb6e97ac0487ca50872b63a0"
+    }
+  }
+}

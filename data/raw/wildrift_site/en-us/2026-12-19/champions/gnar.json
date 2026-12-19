@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Gnar generates Rage when dealing and receiving damage. At maximum Rage his next ability will transform him into Mega Gnar, granting increased health, armor, magic resistance, and attack. Back in his Mini Gnar form he will still gain move speed and attack speed and range.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/b901c6bb192c03061dc2834773b6744ba0220ad8.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "RAGE GENE"
+    },
+    "label": "RAGE GENE",
+    "thumbnail": {
+     "colors": {
+      "label": "#2D140B",
+      "primary": "#55352B",
+      "secondary": "#F9EDDC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/780f09821c45e23b9098fa8780b5d4338fb9b633-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Gnar throws a boomerang that damages and slows enemies it hits before returning to him. If he catches the boomerang its cooldown is reduced. Mega Gnar instead throws a boulder that stops on the first unit hit, damaging and slowing everything nearby. It can then be picked up to reduce the cooldown.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/64050c9bf0cd2ef4b28c5799c6b1c0d77724cc84.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "BOOMERANG THROW / BOULDER TOSS"
+    },
+    "label": "BOOMERANG THROW / BOULDER TOSS",
+    "thumbnail": {
+     "colors": {
+      "label": "#0B0603",
+      "primary": "#39281C",
+      "secondary": "#F9EEDC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d3180c6ae7decd93190653c7ada7cc89eae97e10-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Gnar's attacks and spells hype him up, dealing bonus damage and granting him Move Speed. Mega Gnar is too enraged to be hyper and instead can rear up on his hind legs and smash down on the area in front of him, stunning enemies in an area.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/be8af9ef3fa614c94447892c97bf94e2c61b73f4.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "HYPER / WALLOP"
+    },
+    "label": "HYPER / WALLOP",
+    "thumbnail": {
+     "colors": {
+      "label": "#0B0806",
+      "primary": "#B8601C",
+      "secondary": "#333229"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/862ff235e9023f526d2579c1259653a4d09a5ef5-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Gnar leaps to a location and bounces off the head of any unit he lands on, traveling further. Mega Gnar is too large to bounce and instead lands with earth-shattering force, dealing damage in an area around him.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/763f3ee2870ff154d3845b52625cbe3a71cf9480.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "HOP / CRUNCH"
+    },
+    "label": "HOP / CRUNCH",
+    "thumbnail": {
+     "colors": {
+      "label": "#28160A",
+      "primary": "#513929",
+      "secondary": "#F9F2DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d18caee7df90516fbd872c89b245f9dc88b3508a-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Mega Gnar throws everything around him in a chosen direction, dealing damage and slowing them. Any enemy that hits a wall is stunned and takes bonus damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/cb8bc7c905205dcda3495029e094eccc04d81960.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "GNAR!"
+    },
+    "label": "GNAR!",
+    "thumbnail": {
+     "colors": {
+      "label": "#080504",
+      "primary": "#B8411F",
+      "secondary": "#333029"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/84d5e92de7d9f434bdbb8ca35ded2d85a4ca00ed-128x128.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/7d46ded85d86505b2c526dc36fb80f6dcfcfe6c7.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "High",
+   "value": 3
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "fighter",
+     "name": "FIGHTER"
+    },
+    {
+     "id": "tank",
+     "name": "TANK"
+    }
+   ]
+  },
+  "subtitle": "The Missing Link",
+  "title": "GNAR",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "GNAR",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/gnar/"
+}

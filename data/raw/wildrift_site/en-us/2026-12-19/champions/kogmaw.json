@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Upon death, Kog’Maw continues moving, gaining Move Speed for a brief time. After a short period Kog’Maw explodes, dealing True Damage to nearby enemies.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/391c55e8aca3963179d21e77b1282c0b8cc53ff7.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "ICATHIAN SURPRISE"
+    },
+    "label": "ICATHIAN SURPRISE",
+    "thumbnail": {
+     "colors": {
+      "label": "#2A0B21",
+      "primary": "#532A47",
+      "secondary": "#F9DCED"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4ac81c154694c81a7df934e9a53956ad7ebaf683-800x800.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Kog'Maw launches a corrosive projectile which deals Magic Damage and weakens the target's Armor and Magic Resist for a short time.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/5317b61f251eaf5267528c2ff425e9b041b76b57.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "CAUSTIC SPITTLE"
+    },
+    "label": "CAUSTIC SPITTLE",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#122010",
+      "secondary": "#F1F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4d26e193295b0a4d596edba5ec697afd8e01498e-800x800.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Kog'Maw's basic attacks gain range and deal a percent of the target's maximum Health as Magic Damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/8a8a6e2c058f291c7e3c1715072ba3b47bf54236.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "BIO-ARCANE BARRAGE"
+    },
+    "label": "BIO-ARCANE BARRAGE",
+    "thumbnail": {
+     "colors": {
+      "label": "#020202",
+      "primary": "#0D1B11",
+      "secondary": "#FFF9D6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d16e24a94abb4793b1ba1481f3ea7166f561e01e-800x800.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Kog'Maw launches ooze in target direction damaging all enemies it passes through and leaves a trail slowing enemies.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/e433de8ce8d9c7555bd19d65ca2aadb12de0756d.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "VOID OOZE"
+    },
+    "label": "VOID OOZE",
+    "thumbnail": {
+     "colors": {
+      "label": "#172609",
+      "primary": "#3A4F27",
+      "secondary": "#F4F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/139235899b0a57dd87b9cdfe64a9f3929075b5dc-800x800.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Passive: Kog’Maw gains Attack Speed.\nKog'Maw fires acid in area dealing Magic Damage to and revealing enemies hit. Damage is increased when targeting low Health enemies. Additionally, multiple Living Artilleries in a short period of time cause them to cost additional Mana.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/fe27fcc17486630b3887d9ddcd5f01e13f8a5613.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "LIVING ARTILLERY"
+    },
+    "label": "LIVING ARTILLERY",
+    "thumbnail": {
+     "colors": {
+      "label": "#0A0A0A",
+      "primary": "#132617",
+      "secondary": "#F4FFD6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 800,
+      "width": 800
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1564a9f4cf196fb021278a874aafbadaa704fd24-800x800.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/0ae0927f50157921835af459a366f7370dffe713.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "marksman",
+     "name": "MARKSMAN"
+    },
+    {
+     "id": "mage",
+     "name": "MAGE"
+    }
+   ]
+  },
+  "subtitle": "THE MOUTH OF THE ABYSS",
+  "title": "KOG'MAW",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "KOG'MAW",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/kogmaw/"
+}

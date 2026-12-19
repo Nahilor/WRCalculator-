@@ -1,0 +1,258 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Enter a movement command while winding up Kalista's basic attack or Pierce to lunge a short distance when she launches her attack.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/56ea3ab4801785d8e4ff326c3b6d590dd81bd8ad.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "MARTIAL POISE"
+    },
+    "label": "MARTIAL POISE",
+    "thumbnail": {
+     "colors": {
+      "label": "#0A1D27",
+      "primary": "#284250",
+      "secondary": "#DCF5F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/f1701e112fb52ef14291bd6eb55af578e0179a05-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Throw a fast moving spear that passes through enemies it kills.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/79e16daa298ccf3c8f0dfd82fa02d1dab16b4e9d.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "PIERCE"
+    },
+    "label": "PIERCE",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#091213",
+      "secondary": "#D6FFFE"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3aa0e888fa1ca9712f4a4337bab6d91a2f6092f7-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Gain bonus damage when Kalista and her Oathsworn strike the same target. Activate to send a soul to scout out the path, revealing the area in front of it.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/9bbf1c19210edeb23ec22bee0f0aed81eed418cf.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "SENTINEL"
+    },
+    "label": "SENTINEL",
+    "thumbnail": {
+     "colors": {
+      "label": "#081B20",
+      "primary": "#25434A",
+      "secondary": "#DCF7F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/e5e63eb7386094d56b12def46cd8a2952edbc2b2-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Attacks impale their targets with spears. Activate to rip the spears out, slowing and dealing escalating damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/8e6b9b19060ae1a1111239e5b0a13022df4e15bf.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "REND"
+    },
+    "label": "REND",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#151F2A",
+      "secondary": "#DCF9F7"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/617efb12640afbb3db27a1e67bfa05379a589c49-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Kalista teleports the Oathsworn ally to herself. They gain the ability to dash toward a position, knocking enemy champions back.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/3ba5b40185f27d24a4b43a8aa9d5429981c54176.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "FATE'S CALL"
+    },
+    "label": "FATE'S CALL",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#0E1B1B",
+      "secondary": "#DCF9F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/daee36366c2a407d053908c0984082406aa509dd-256x256.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/e30ecd61270a32f0c815733e7662fa34fc1558d6.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "marksman",
+     "name": "MARKSMAN"
+    }
+   ]
+  },
+  "subtitle": "The Spear Of Vengeance",
+  "title": "KALISTA",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "KALISTA",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/kalista/"
+}

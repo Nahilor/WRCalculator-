@@ -11,7 +11,7 @@ uv run python scripts/audit_kit_data.py --check   # data-quality ratchet only
 
 Without Streamlit/Plotly installed, the core suite still runs. UI-dependent tests **skip**; they don't error.
 
-## Suite layout (192 tests at the end of M3)
+## Suite layout (211 tests after the localization layer)
 
 | Area | Location | Notes |
 |---|---|---|
@@ -20,6 +20,7 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 | Data loading | `tests/data_loader/` | |
 | Data quality | `tests/data_quality/` | **New in M1.** Detector unit tests, roster ratchet, importer offline tests, confidence integration. **M2:** `test_wr_tooltip_parser.py`: clause parser on real API tooltips, provenance (every component's `source_text` is in the raw API record), byte-level reproducibility of committed kits from `data/raw/`, override validation |
 | Profiles | `tests/profiles/` | **M3.** `test_profile_regression.py`: the pre-migration baseline (`tests/fixtures/profile_baseline.json`, from `scripts/snapshot_profile_baseline.py`) must be reproduced exactly. `test_profile_service.py`: data validity, quoted tooltip evidence, status model, new-champion handling, and proof that both consumers read through the service |
+| Localization | `tests/localization/` | Champion, ability, item and rune coverage; missing-translation rules; duplicate ids and invalid mappings rejected; patch/source versions; byte-level reproducibility of the layer and coverage report; both raw snapshots match their manifests; EN/ZH slot cross-check; simulator events in English while kit data is unchanged |
 | Tooltip-only plugins | `tests/champions/test_passive_plugins.py` | **M2.** Corki 16% true on attacks; Amumu curse (10% of later magic damage, 3 s, not the cursing attack) |
 | Plugin/kit overlap | `tests/champions/test_plugin_kit_overlap.py` | **M2.** Isolates each plugin's contribution (sim minus kit-only cast) to prove there is no double counting (KNOWN_ISSUES D10) |
 | Champions | `tests/champions/` | Yone, generic roster, CLI |
@@ -29,6 +30,8 @@ Without Streamlit/Plotly installed, the core suite still runs. UI-dependent test
 | UI | `tests/ui/`, parts of `tests/test_phase1_*` | need streamlit + plotly |
 
 ## Last recorded result
+
+2026-12-19 (localization layer), Windows, full UI stack: **211 passed, 0 skipped, 0 failed** (~115 s).
 
 2026-12-19 (end of M3), Windows, full UI stack: **192 passed, 0 skipped, 0 failed** (~140 s).
 

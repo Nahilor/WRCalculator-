@@ -1,0 +1,258 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "When an enemy champion dies near Lissandra they become a Frozen Thrall. Frozen Thralls slow nearby enemies and then, after a delay, shatter from the intense cold, dealing magic damage to nearby targets.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/96b227b070e7926dd0cfcd25f75ad2335efb7992.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "ICEBORN SUBJUGATION"
+    },
+    "label": "ICEBORN SUBJUGATION",
+    "thumbnail": {
+     "colors": {
+      "label": "#0C182E",
+      "primary": "#2B3A56",
+      "secondary": "#DCF2F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/2015c279d3734588e40472b75bf067b50d86b57d-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Throws a spear of ice that shatters when it hits an enemy, dealing magic damage and slowing Move Speed. Shards pass through the target, dealing the same damage to other enemies hit.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/fa875ea606f140b4f8c41bac0d96eb7e25762830.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "ICE SHARD"
+    },
+    "label": "ICE SHARD",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#0860B8",
+      "secondary": "#293133"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/08cadccf97eecb00123167bea77d4543e3259729-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Freezes nearby enemies in ice, dealing magic damage and rooting them.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/eaebd98cdb0ab9c820f5155b71310bfc89c9a9b3.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "RING OF FROST"
+    },
+    "label": "RING OF FROST",
+    "thumbnail": {
+     "colors": {
+      "label": "#03070E",
+      "primary": "#1E293B",
+      "secondary": "#DCEFF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/83bc1c59bdafd04646cd9e4e73f6a200ada612ab-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Lissandra creates an ice claw that deals magic damage. Reactivating this ability transports Lissandra to the claw's current location.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/1dc889562de2f5d662995372e9bf1f17deb01d1a.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "GLACIAL PATH"
+    },
+    "label": "GLACIAL PATH",
+    "thumbnail": {
+     "colors": {
+      "label": "#081221",
+      "primary": "#26344B",
+      "secondary": "#DCF3F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/1f65a7117fdee24a5f0c665d0737f9c8676ab5e6-256x256.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "If cast on an enemy champion, the target is frozen solid, stunning it. If cast on Lissandra, she encases herself in dark ice, healing herself while becoming untargetable and invulnerable. Dark ice then emanates from the target dealing magic damage to enemies and slowing Move Speed.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/65b1bbadcd5ee6e2d97eb91b8f422c7b61d989bc.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "FROZEN TOMB"
+    },
+    "label": "FROZEN TOMB",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#1362B8",
+      "secondary": "#293233"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/6755f83a30210fc7581499edb7647a8f6ea783de-256x256.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/3e7291ab6589e83687f82493dc992ac54ab8b1df.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    }
+   ]
+  },
+  "subtitle": "The Ice Witch",
+  "title": "LISSANDRA",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "LISSANDRA",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/lissandra/"
+}

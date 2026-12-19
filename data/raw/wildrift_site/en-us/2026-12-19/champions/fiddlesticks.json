@@ -1,0 +1,258 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "When participating in a takedown Fiddlesticks leaves behind a movable scarecrow. The scarecrow will move toward the nearest enemy champion and explode when killed or after several seconds, causing fear.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/b4112b98ed702466f7d7089f3facd44d6d7fb394.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "A HARMLESS SCARECROW"
+    },
+    "label": "A HARMLESS SCARECROW",
+    "thumbnail": {
+     "colors": {
+      "label": "#120D0A",
+      "primary": "#B8652A",
+      "secondary": "#33292C"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/6dac9830dd7bf34eb5bc4e84be5a797b87cd1358-512x512.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Passive: When Fiddlesticks is out of combat for a longer time period and is invisible to enemy units, or has been stationary for a short period, its next skill will fear the target.\n\nFiddlesticks launches a raven at a target, dealing magic damage and fear. The raven deals bonus damage if the unit has been terrified recently.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/e0a5676554882fbff640614d49826313088c49db.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "TERRIFY"
+    },
+    "label": "TERRIFY",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#2F1819",
+      "secondary": "#F9DCF0"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1dc7ce0dead322408e8f8845ff1063620f1f6b5f-512x512.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Fiddlesticks drains health from nearby enemies, dealing bonus execute damage at the end of the duration. During channeling, Fiddlestick is slowed and cannot cast any other abilities.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/a8ec76929b3c1b6abb161ce2f7d6133fa4fecf49.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "BOUNTIFUL HARVEST"
+    },
+    "label": "BOUNTIFUL HARVEST",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#24121B",
+      "secondary": "#F4DCF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/573a40d34b9cc23b8d30b2479f6d7503addb7e00-512x512.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Fiddlesticks slashes an area with its scythe, slowing all enemies hit and silencing enemies hit in the center of the slash.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/1dcc892a9f6dff0d06e6b21b713380dbeeda8ef0.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "REAP"
+    },
+    "label": "REAP",
+    "thumbnail": {
+     "colors": {
+      "label": "#090204",
+      "primary": "#371C24",
+      "secondary": "#F9DCF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/ea791ca077627e148df36589c627501b7609503a-512x512.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "A murder of crows flock wildly around Fiddlesticks, dealing damage per second to all enemy units in the area.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/c77d2619e9ca20612cfb4cce43a460157ba49cd5.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "CROWSTORM"
+    },
+    "label": "CROWSTORM",
+    "thumbnail": {
+     "colors": {
+      "label": "#020001",
+      "primary": "#311821",
+      "secondary": "#F9DCF4"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f9abcf2ad25eb471295e8dadd2f13554443b5272-512x512.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/0098e5bb16271d831afe861b2b5818e3a72bfca0.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "High",
+   "value": 3
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    }
+   ]
+  },
+  "subtitle": "The Ancient Fear",
+  "title": "FIDDLESTICKS",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "FIDDLESTICKS",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/fiddlesticks/"
+}

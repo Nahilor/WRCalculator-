@@ -2,6 +2,16 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-014 (2026-12-19): English localization is a separate, generated, display-only layer
+
+**Context.** Ability names and descriptions reached the UI and the simulator event log in Chinese, and Norra's title was Chinese. Items and runes had English names with no source or link to the official ids. English champion names came from PC Data Dragon.
+**Decision.**
+- **Sources:** an official English snapshot of the Riot Wild Rift site is stored like the Tencent one (immutable, dated, sha256 manifest). `build_localization.py` builds `data/localization/en_us.json` offline from both snapshots. Each entry is keyed by a stable internal id and carries the Chinese original, the English text, its source and version, a status (official / matched_unverified / unverified / missing), evidence and notes.
+- **Items and runes:** there is no official English source, so they are linked to Tencent ids only by documented one-to-one rules (stat signature; icon file name). Their English wording stays marked unverified. Unlinked official records are `missing` and display their Chinese name. The schema rejects English text on a missing entry and duplicate id mappings.
+- **Separation from mechanics:** kits, items and runes are not modified. Kits keep the Chinese tooltip as their mechanics source, and calculations use ids only. Display points (UI, CLI, simulator event descriptions, `ChampionProfile.display_name`) call the localization helpers, which fall back to the Chinese original and never invent text.
+- **Casing:** official names are upper case on the site. Project casing is used only when the letters are identical, and a note records it.
+**Consequence.** All 144 champions and 720 abilities have official English text. Item/rune English text remains a known gap (KNOWN_ISSUES D17), and the comparison exposed hand-entered item data that disagrees with official records (D18).
+
 ## D-013 (2026-12-19): Champion classifications are data with provenance, served by one profile service
 
 **Context.** Champion identity was spread across hard-coded sets with no rationale: `team_comp` (heavy heal/shield), `combat_style` (140 overrides), `damage_profile` (AP auto-attackers, non-AP tanks, Warwick and Mordekaiser special cases) and `champion_context` (crit conversion). The planned draft engine needs the same facts as the build optimizer.

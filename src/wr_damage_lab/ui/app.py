@@ -5,6 +5,12 @@ import html
 import pandas as pd
 import streamlit as st
 
+from wr_damage_lab.localization import (
+    ability_display_description,
+    ability_display_name,
+    champion_display_name,
+    champion_display_title,
+)
 from wr_damage_lab.champions import (
     CombatStyle,
     GenericChampionKitDefinition,
@@ -447,7 +453,10 @@ def _render_hero_banner(
         "Champion",
         options=champ_ids,
         key="hero_champ_select",
-        format_func=lambda cid: f"{db.get_champion(cid).name} — {db.get_champion(cid).title}",
+        format_func=lambda cid: (
+            f"{champion_display_name(cid, db.get_champion(cid).name)} — "
+            f"{champion_display_title(cid, db.get_champion(cid).title)}"
+        ),
     )
     if selected_champ_id != st.session_state.champion_id:
         _apply_starter_loadout(selected_champ_id, kits[selected_champ_id])
@@ -589,6 +598,8 @@ def _render_hero_banner(
                 st.caption(f"Source: {', '.join(kit.sources)} · Verification: {kit.verification_status.value}")
             for ab in (kit.passive, kit.q, kit.w, kit.e, kit.r):
                 slot_lbl = "Passive" if ab.slot == "passive" else ab.slot.upper()
+                ab_name = ability_display_name(kit.champion_id, ab.slot, ab.name)
+                ab_desc_en = ability_display_description(kit.champion_id, ab.slot)
                 cd_txt = f"CD: {'/'.join(f'{c:g}s' for c in ab.cooldown)}" if any(c > 0 for c in ab.cooldown) else "Passive / Toggle"
                 if ab.components:
                     comp_parts = []
@@ -612,9 +623,11 @@ def _render_hero_banner(
                             bits.append(f"{comp.magic_resist_ratio * 100:g}% MR")
                         formula = " + ".join(bits) if bits else "Special / Proc"
                         comp_parts.append(f"**{comp.damage_type.value.upper()}** ({formula})")
-                    st.markdown(f"- **{slot_lbl} — {ab.name}** ({cd_txt}): " + " · ".join(comp_parts))
+                    st.markdown(f"- **{slot_lbl} — {ab_name}** ({cd_txt}): " + " · ".join(comp_parts))
                 else:
-                    st.markdown(f"- **{slot_lbl} — {ab.name}** ({cd_txt}): Utility / Buff / Crowd Control")
+                    st.markdown(f"- **{slot_lbl} — {ab_name}** ({cd_txt}): Utility / Buff / Crowd Control")
+                if ab_desc_en:
+                    st.caption(ab_desc_en)
 
     if is_hwei_kit(kit):
         ranks: SkillRanks = HweiSkillRanks(q=q_rank, w=w_rank, e=e_rank, r=r_rank)
@@ -1567,7 +1580,10 @@ def _render_optimizer_tab(
             "Enemy Champion",
             options=all_enemy_ids,
             index=all_enemy_ids.index(default_enemy) if default_enemy in all_enemy_ids else 0,
-            format_func=lambda cid: f"{db.get_champion(cid).name} ({db.get_champion(cid).title})",
+            format_func=lambda cid: (
+                f"{champion_display_name(cid, db.get_champion(cid).name)} "
+                f"({champion_display_title(cid, db.get_champion(cid).title)})"
+            ),
         )
         enemy_lvl = int(e_col1.slider("Enemy Level", min_value=1, max_value=15, value=level, key="opt_enemy_1v1_lvl"))
         ec = analyze_ui_enemy_champion(db, kits, focus_id, enemy_level=enemy_lvl)

@@ -1,0 +1,258 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Sivir gains a short burst of Move Speed when she attacks an enemy champion.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/a1afd8d34af26ce795d31872edd58041a079d5fe.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "FLEET OF FOOT"
+    },
+    "label": "FLEET OF FOOT",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#162B1C",
+      "secondary": "#DCF9F0"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/17299554b18651045d3837d5d92a7ed616bae4f7-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Sivir hurls her crossblade like a boomerang, dealing damage each way.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/047e21ba1b259e61d13f79ed54c22f3802d7f088.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "BOOMERANG BLADE"
+    },
+    "label": "BOOMERANG BLADE",
+    "thumbnail": {
+     "colors": {
+      "label": "#0D330E",
+      "primary": "#2D5A2E",
+      "secondary": "#F6F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/9dc244cc9badaad48afb954320d8a95c24cd8239-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Sivir's next few basic attacks gain additional attack speed and bounce to nearby targets, dealing reduced damage while bouncing.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/4d27fa72392ead89ce0fdd16f8e7315b16d47a3b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "RICOCHET"
+    },
+    "label": "RICOCHET",
+    "thumbnail": {
+     "colors": {
+      "label": "#020608",
+      "primary": "#1B2F36",
+      "secondary": "#F9F8DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/3aca2a84f8315d60a4a03603cd6c544bdb77b2fe-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Creates a magical barrier that blocks a single enemy ability cast on Sivir. She receives health and a burst of movement speed if a spell is blocked.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/2d106b6213bf60dcdd8e22bc0a33d88b12939dc3.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "SPELL SHIELD"
+    },
+    "label": "SPELL SHIELD",
+    "thumbnail": {
+     "colors": {
+      "label": "#020608",
+      "primary": "#1B2C36",
+      "secondary": "#F9F8DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 256,
+      "width": 256
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/3f17fcf469571a496230ee7abbc9cd1b9525f578-256x256.jpg?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Sivir leads her allies in battle, granting them a burst of move speed for a short time. In addition, her ability cooldowns are reduced. \nSivir gains morale when damaging an enemy, granting a buff to allies and refreshing her ultimate at max morale.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/c344606399811ee4ada9b9ad6748cbc0b1795427.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "ON THE HUNT"
+    },
+    "label": "ON THE HUNT",
+    "thumbnail": {
+     "colors": {
+      "label": "#050301",
+      "primary": "#34241A",
+      "secondary": "#F9EBDC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/jpeg",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d2428cdf3e99a8d83cd6cb37391b5f9fea538838-512x512.jpg?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/b77ef8d644f2e3fef04793c9aa34072e56304ddb.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "marksman",
+     "name": "MARKSMAN"
+    }
+   ]
+  },
+  "subtitle": "The Battle Mistress",
+  "title": "SIVIR",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "SIVIR",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/sivir/"
+}

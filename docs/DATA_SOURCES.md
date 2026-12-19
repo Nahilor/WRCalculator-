@@ -12,6 +12,7 @@ Rule: never fabricate statistics, mechanics, matchup rates or predictions. Unkno
 | Mana costs | Same Tencent API: `costtype` + per-rank `variType=MP` | same importer (since M2) | via kit `sources` |
 | Raw API snapshot | `data/raw/tencent_lrlib/<version>/` (byte-for-byte responses + `manifest.json` with URL, UTC fetch time, sha256) | `import_wr_champions.py fetch` | Yes |
 | Official item / rune lists (snapshot only) | Tencent lrlib `equip/equip.js` (186 entries: stats, price, build path, Chinese description) and `rune/rune.js` (55 entries: Chinese description with numbers) in the same snapshot | `import_wr_champions.py fetch` | Yes. **Not yet used:** `data/items` and `data/runes` are still hand-entered (D8) |
+| English localization | `data/localization/en_us.json`, built offline by `scripts/build_localization.py` from `data/raw/wildrift_site/en-us/<date>/` (official Riot WR site: champion names/titles, ability names + descriptions) and the Tencent snapshot (Chinese originals, item/rune ids) | `scripts/fetch_wr_localization.py` (needs network), then `build_localization.py` | Per entry: status, source, source version, evidence. Coverage: `docs/LOCALIZATION_COVERAGE.md` |
 | Champion classifications (M3) | `data/profiles/champion_classifications.json`: manual tags (heavy healing/shielding, combat style, AP auto-attacker, AD-itemized tank, crit conversion, …) with status, rationale, `last_reviewed_patch` and, where available, tooltip evidence quoted from the raw snapshot | hand-maintained (migrated from code in M3) | Per assignment. All `assumed`; none `verified` yet |
 | Manual kit corrections | `data/kit_overrides.json` (field-level; `reason` + `source` required) | applied by the importer | Yes, copied into the kit's `unverified_notes` |
 | Yone, Hwei kits | Hand-built | manual | Patch-stamped; notes in `docs/formulas.md` |
@@ -28,6 +29,25 @@ Every new statistics record (matchups, synergies, champion win rates) must carry
 `source`, `source_url`, `collected_at` (UTC), `patch`, `region`, `rank_bracket`, `sample_size`, `data_version`, `validation_status`.
 
 Game-mechanics records (items, runes, kits) must carry `sources` and `last_verified_date`, and must not use `verification_status: verified` unless a human checked them against the game or an official patch note.
+
+## Localization source hierarchy
+
+English text is taken from the first available source. Nothing is machine-translated, and PC League of Legends text is never substituted.
+
+1. **Official Riot Wild Rift English text** (`wildrift.leagueoflegends.com/en-us`): champion names and titles, ability names and short descriptions. Status `official`. The site shows names in upper case; casing is taken from the project record only when the letters are identical.
+2. **Project records linked to an official Tencent id by a documented rule.** Status `matched_unverified`.
+   - Items: an identical stat signature, unique on both sides.
+   - Runes: the rune name appears in the official icon file name, unique on both sides.
+   The English wording is the project's own (hand-entered, unsourced).
+3. **Project records with no link to an official record.** Status `unverified`.
+4. **Nothing found.** Status `missing`: the original Chinese is kept and shown, and the entry is listed in the coverage report.
+
+### Updating translations for a new patch
+
+1. `uv run python scripts/import_wr_champions.py fetch` creates a new Tencent snapshot folder.
+2. `uv run python scripts/fetch_wr_localization.py` creates a new dated English snapshot. Existing folders are never overwritten.
+3. `uv run python scripts/build_localization.py` uses the newest snapshots and writes the layer and the coverage report.
+4. Review the coverage diff (new `missing` entries, changed names, new EN/ZH notes), run the tests and commit. Internal ids never change, so calculations and saved builds are unaffected by a renamed display string.
 
 ## Snapshot policy
 

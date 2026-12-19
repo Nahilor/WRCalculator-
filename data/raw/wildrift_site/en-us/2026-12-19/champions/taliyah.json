@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "When not in combat, Taliyah gains Move Speed near walls.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/b773d2d448cac56beeac50e58ac83316e82ec61e.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "ROCK SURFING"
+    },
+    "label": "ROCK SURFING",
+    "thumbnail": {
+     "colors": {
+      "label": "#2F1A0C",
+      "primary": "#573D2B",
+      "secondary": "#F9F4DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2aa6cbe71e60bc3cf879f21f9ce1f24be5cc3f5f-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Taliyah throws a volley of rocks in a target direction, each rock dealing magic damage to the first enemy hit and creating a quarry in the area around them. \nIf Taliyah casts Threaded Volley in a quarry, she consumes the ground to throw a stronger boulder that damages and slows enemies.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/a0c2e9b3d8926958f538e0a967f6bcdb5d5c2460.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "THREADED VOLLEY"
+    },
+    "label": "THREADED VOLLEY",
+    "thumbnail": {
+     "colors": {
+      "label": "#28170A",
+      "primary": "#513A29",
+      "secondary": "#F9F6DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca4e1f0f2480b17723ca84014626fd3de5eb30b6-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Taliyah causes an area of ground to erupt and throws enemies within it in a direction of her choosing.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/f758e8b8b36d50ab82aefc2d2137c4459b8ea01d.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "SEISMIC SHOVE"
+    },
+    "label": "SEISMIC SHOVE",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#2A1E15",
+      "secondary": "#F9F4DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bdb0ed908613d0ad12113fee39f96aeb414477e0-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Taliyah creates a slowing minefield. If enemies dash through it or are knocked through it, the mines explode, damaging and slowing them.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/94009345c350b772856e46f292d9c39b69649b40.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "UNRAVELED EARTH"
+    },
+    "label": "UNRAVELED EARTH",
+    "thumbnail": {
+     "colors": {
+      "label": "#030201",
+      "primary": "#322519",
+      "secondary": "#F9F6DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e89929c23626fe4d0f46d3a91e384770407cd262-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Taliyah summons a massive wall. If she immediately casts it again, she steps on and surfs along it. \nThe wall knocks back enemies. Once it’s fully formed, Taliyah can cast again to destroy it early.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/f498039e618769e9200aef84cbf7db944e7fd71f.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "WEAVER'S WALL"
+    },
+    "label": "WEAVER'S WALL",
+    "thumbnail": {
+     "colors": {
+      "label": "#3B220F",
+      "primary": "#614531",
+      "secondary": "#F9F0DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/69fd6704e3575f30acbde478f5d531d2da38fb43-128x128.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/f6a7d614032c44671d51b2364edf46de7f268edf.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    },
+    {
+     "id": "support",
+     "name": "SUPPORT"
+    }
+   ]
+  },
+  "subtitle": "The Stoneweaver",
+  "title": "TALIYAH",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "TALIYAH",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/taliyah/"
+}

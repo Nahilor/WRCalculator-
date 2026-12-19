@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Vel'Koz's abilities apply Organic Deconstruction to enemies on hit. If 3 stacks are accumulated, the enemy will take a burst of true damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/198d069ff5c3a5d7ff98a9bafcebebaced3b5e5e.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "ORGANIC DECONSTRUCTION"
+    },
+    "label": "ORGANIC DECONSTRUCTION",
+    "thumbnail": {
+     "colors": {
+      "label": "#100820",
+      "primary": "#32254A",
+      "secondary": "#F1DCF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/44779c39dd2de75f7d7574bb0a9d562c60684045-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Vel'Koz shoots a bolt of plasma that splits in two on reactivation or upon hitting an enemy. The bolt slows and damages on hit.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/bc3b163a0432cef27a415f27e11c5d8d79faa77b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "PLASMA FISSION"
+    },
+    "label": "PLASMA FISSION",
+    "thumbnail": {
+     "colors": {
+      "label": "#13081E",
+      "primary": "#372549",
+      "secondary": "#F1DCF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/48a81cec0b6ff6ad180ec53907b245d31c1e3504-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Vel'Koz opens a rift to the void that deals an initial burst of damage, then explodes for a second burst of damage after a delay.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/b669a8975014b11fb18bad55ca92de451e869b94.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "VOID RIFT"
+    },
+    "label": "VOID RIFT",
+    "thumbnail": {
+     "colors": {
+      "label": "#100A13",
+      "primary": "#8437B8",
+      "secondary": "#312933"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b9eaa4db859b94bc5cadec17cea252e545dc304e-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Vel'Koz causes an explosive anomaly at target location, knocking up enemies and knocking close enemies slightly away. The closer the anomaly is to Vel’Koz the stronger the knockback effect.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/5aef9fcdf6e4a0e4db1d68fb4a5461ccb3be0d63.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "TECTONIC DISRUPTION"
+    },
+    "label": "TECTONIC DISRUPTION",
+    "thumbnail": {
+     "colors": {
+      "label": "#170E1A",
+      "primary": "#9C46B8",
+      "secondary": "#2E2933"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c9028236ab551ec1553cfd1293a309e5bf758c98-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Passive: Apply 3 Deconstruction stacks to an enemy champion marking them as Researched for 7 seconds.\nActive: Vel'Koz unleashes a channelled beam that he can steer in a target direction to deal magic damage and slow enemies hit. Researched enemy champions take true damage instead.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/ed96950d2ac53441161ea9d12b377335193329c2.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "LIFE FORM DISINTEGRATION RAY"
+    },
+    "label": "LIFE FORM DISINTEGRATION RAY",
+    "thumbnail": {
+     "colors": {
+      "label": "#2A0C2E",
+      "primary": "#502B56",
+      "secondary": "#F9DCF7"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7d1fbc9407f2529f12d0c0a3a8d3aaf6cf4773dd-128x128.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/9bc102a945b1d8cfba825d982cabd16a5f521abe.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "High",
+   "value": 3
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    },
+    {
+     "id": "support",
+     "name": "SUPPORT"
+    }
+   ]
+  },
+  "subtitle": "THE EYE OF THE VOID",
+  "title": "VEL'KOZ",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "VEL'KOZ",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/velkoz/"
+}

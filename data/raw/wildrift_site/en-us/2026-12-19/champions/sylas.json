@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "After using an ability, Sylas stores a charge, stacking up to three. Sylas’ basic attacks expend a charge, whirling his chains and dealing bonus magic damage to enemies hit. If Sylas has at least one charge, he gains attack speed.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/b5ffb5aa19273b7d2831be4dd6ed3d1b659ff619.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "PETRICITE BURST"
+    },
+    "label": "PETRICITE BURST",
+    "thumbnail": {
+     "colors": {
+      "label": "#0C0A27",
+      "primary": "#2B2850",
+      "secondary": "#DCE3F9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f9fe3f8b98bde4f52a1c713055681ba175d58a5c-512x512.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Sylas lashes out with his chains, dealing damage and slowing enemies. After a delay, energy explodes from the chains’ intersection point, dealing magic damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/204fc9e01de3cc02ffa49ebefe3de19fb09a1348.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "CHAIN LASH"
+    },
+    "label": "CHAIN LASH",
+    "thumbnail": {
+     "colors": {
+      "label": "#3B2A20",
+      "primary": "#B86E40",
+      "secondary": "#332929"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c617c652a581ec99405240226ca677467b6cb5d-512x512.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Sylas lunges at an enemy with magical force, dealing magic damage and healing himself against enemy champions.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/0834092c9ba29fa0c7baefa86847b25f363c4054.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "KINGSLAYER"
+    },
+    "label": "KINGSLAYER",
+    "thumbnail": {
+     "colors": {
+      "label": "#1A1B31",
+      "primary": "#4B4CB8",
+      "secondary": "#292D33"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e5f020d67d7861a00eb7146673a858d05c2bae93-512x512.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Sylas dashes to a location and prepares a recast. He can recast the ability, throwing his chains out, pulling himself to the first enemy hit, and dealing damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/3bb485bb8e7e7f147df78f964f037c7d44a4b9ba.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "ABSCOND/ABDUCT"
+    },
+    "label": "ABSCOND/ABDUCT",
+    "thumbnail": {
+     "colors": {
+      "label": "#120C32",
+      "primary": "#332D59",
+      "secondary": "#F9F5DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2c965de8330fe73c80088eec10762fcf121ab8a9-512x512.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Sylas hijacks an enemy champion, stealing their ultimate ability to use freely.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/59fd2254b8b62de66bdc1803746b74f490812af8.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "HIJACK"
+    },
+    "label": "HIJACK",
+    "thumbnail": {
+     "colors": {
+      "label": "#160D34",
+      "primary": "#382E5B",
+      "secondary": "#DCEBF9"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 512,
+      "width": 512
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2539d88abcace84ef274d79c15dd660b7af491c2-512x512.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/d224822f886ba6b804239197af0c82ef9ff281a0.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    },
+    {
+     "id": "assassin",
+     "name": "ASSASSIN"
+    }
+   ]
+  },
+  "subtitle": "The Unshackled",
+  "title": "SYLAS",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "SYLAS",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/sylas/"
+}

@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Poppy throws her buckler that bounces off the target. Poppy can pick it up to gain a temporary shield.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/41caaaee3af703abdbb053b90a7e75ea98b8dd92.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "IRON AMBASSADOR"
+    },
+    "label": "IRON AMBASSADOR",
+    "thumbnail": {
+     "colors": {
+      "label": "#28190A",
+      "primary": "#513C29",
+      "secondary": "#F9F3DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c281b1897574bb81fdc0ad763140c81d0699db75-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Poppy swings her hammer, dealing damage and creating a zone that will slow enemies and explode after a delay.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/5eed9ed1feccb691b57f8dc2ae91a6326e8de3fd.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "HAMMER SHOCK"
+    },
+    "label": "HAMMER SHOCK",
+    "thumbnail": {
+     "colors": {
+      "label": "#33240D",
+      "primary": "#5A482D",
+      "secondary": "#F9F6DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d424d808d8f0bca2795d9ac312f8db8221153c1b-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Poppy passively gains Armor and Magic Resist. This bonus increases when she is low on Health. Poppy can activate Steadfast Presence to gain Move Speed and stop enemy dashes around her. If a dash is stopped, the enemy is slowed and grounded.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/96e014e7c4e57ce99d6d34f56440f0b31158444b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "STEADFAST PRESENCE"
+    },
+    "label": "STEADFAST PRESENCE",
+    "thumbnail": {
+     "colors": {
+      "label": "#33230D",
+      "primary": "#5A472D",
+      "secondary": "#F9F6DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e8f9cb32a27898071f4523e8a68aab58963d97e2-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Poppy dashes to the target and pushes it back. If the target is pushed into a wall, it is stunned.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/33af463702babae89127ffa93fdf35f2e6271d99.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "HEROIC CHARGE"
+    },
+    "label": "HEROIC CHARGE",
+    "thumbnail": {
+     "colors": {
+      "label": "#1A1306",
+      "primary": "#453823",
+      "secondary": "#F9F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7f4baf69cf41e550f0e04b3da83b5e676d0df0d8-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Poppy channels a hammer strike that knocks enemies very far away.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/0343252eea458b4e6e458ecaf09d788f15376db6.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "KEEPER'S VERDICT"
+    },
+    "label": "KEEPER'S VERDICT",
+    "thumbnail": {
+     "colors": {
+      "label": "#1E1708",
+      "primary": "#493D25",
+      "secondary": "#F9F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c0914102996462a76c3032c9eddcdf03e6650a30-128x128.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/2736606b8b581915a5fb6a1288aa3718fb71c3d6.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "Medium",
+   "value": 2
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "tank",
+     "name": "TANK"
+    },
+    {
+     "id": "fighter",
+     "name": "FIGHTER"
+    }
+   ]
+  },
+  "subtitle": "KEEPER OF THE HAMMER",
+  "title": "POPPY",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "POPPY",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/poppy/"
+}

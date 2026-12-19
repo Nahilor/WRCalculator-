@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 import random
 
+from wr_damage_lab.localization import ability_display_name
 from wr_damage_lab.champions import (
     ChampionMechanic,
     CombatStyle,
@@ -631,7 +632,7 @@ class _GenericComboExecutor:
             )
             self._record_event(
                 ComboActionType.PASSIVE,
-                f"{self.kit.passive.name} (PASSIVE)",
+                f"{ability_display_name(self.kit.champion_id, 'passive', self.kit.passive.name)} (PASSIVE)",
                 self.elapsed,
                 p_res.physical_damage,
                 p_res.magical_damage,
@@ -1318,7 +1319,7 @@ class _GenericComboExecutor:
                     self.state.buff_as_until,
                     EventKind.BUFF_EXPIRE,
                     source_id="buff_as",
-                    description=f"{ab.name} AS Buff Expire",
+                    description=f"{ability_display_name(self.kit.champion_id, ab.slot, ab.name)} AS Buff Expire",
                 )
         if ab.buff_ad_pct and self.options.dynamic_stacking:
             idx = max(0, min(len(ab.buff_ad_pct) - 1, rank - 1))
@@ -1330,7 +1331,7 @@ class _GenericComboExecutor:
                     self.state.buff_ad_until,
                     EventKind.BUFF_EXPIRE,
                     source_id="buff_ad",
-                    description=f"{ab.name} AD Buff Expire",
+                    description=f"{ability_display_name(self.kit.champion_id, ab.slot, ab.name)} AD Buff Expire",
                 )
 
         is_skillshot = ability_is_skillshot(ab)
@@ -1418,7 +1419,8 @@ class _GenericComboExecutor:
                 true_d *= hit_mult
             if self.options.dynamic_stacking:
                 self.mechanic.on_damage_dealt(self.mechanic_ctx, phys + mag + true_d)
-            desc = ab.name if not self.collect_events else f"{ab.name} ({ab.slot.upper()} R{rank})"
+            ab_label = ability_display_name(self.kit.champion_id, ab.slot, ab.name)  # display text only
+            desc = ab_label if not self.collect_events else f"{ab_label} ({ab.slot.upper()} R{rank})"
             if ab_timing is not None and ab_timing.projectile_travel > 0.0 and (phys + mag + true_d) > 0.0:
                 self.event_queue.schedule(
                     self.elapsed + ab_timing.impact_offset,

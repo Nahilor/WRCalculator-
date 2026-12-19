@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Moving through brush increases Nidalee's Move Speed, increasing when moving towards an enemy. Hitting champions or monsters with Javelin Toss or Bushwhack triggers a Hunt, granting brief True Sight of them. During this time, Nidalee gains Move Speed (increased when moving towards the Hunted target) and her Takedown and Pounce are enhanced against them.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/d09a6805b0e2e5bb4e4f7d8ecbd607a2198f260e.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "PROWL"
+    },
+    "label": "PROWL",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#1B190E",
+      "secondary": "#F9F4DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b35d69ee96123c008b442d4acb2aa05c4cd00b55-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "In human form, Nidalee throws a javelin at her target dealing Magic Damage, that gains damage as it flies. \nIn cougar form, her next attack will wound her target, dealing more damage the lower their health is.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/d1abe920fc142d65237f027e2bb63ff415911c2f.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "JAVELIN TOSS / TAKEDOWN"
+    },
+    "label": "JAVELIN TOSS / TAKEDOWN",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#192412",
+      "secondary": "#F1F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8f64c5277ff50e5f66314b2911597603264ee46f-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "In human form, Nidalee lays a stealthed trap, dealing Magic Damage and revealing its target when sprung. \nIn cougar form, she leaps in a target location, dealing Magic Damage to nearby enemies.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/e0d74c1a65437c88d99e6f092f23b018f4ede41b.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "BUSHWHACK / POUNCE"
+    },
+    "label": "BUSHWHACK / POUNCE",
+    "thumbnail": {
+     "colors": {
+      "label": "#070707",
+      "primary": "#1D2211",
+      "secondary": "#F7FFD6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5c888c843e4bd8355348a848bc113e08a571e61-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "In human form, Nidalee heals the target and imbues Attack Speed for a short duration. \nIn cougar form, she claws in a target direction, dealing Magic Damage to enemies hit.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/9240878f94e79ba46c1ccd6332316fa1cb49449a.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "PRIMAL SURGE / SWIPE"
+    },
+    "label": "PRIMAL SURGE / SWIPE",
+    "thumbnail": {
+     "colors": {
+      "label": "#080B03",
+      "primary": "#2E391C",
+      "secondary": "#F4F9DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/01df99fb71aa6e66e03fedf2a506cbfb995b9508-128x128.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Passive: While in Human Form, marking enemies as hunted will reset Aspect of the Cougar’s cooldown.\nActive: Nidalee transforms between cougar and human, gaining new abilities.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/752cc7f942b300a4dbf2770da2c63e18751b48a2.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "ASPECT OF THE COUGAR"
+    },
+    "label": "ASPECT OF THE COUGAR",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#291F14",
+      "secondary": "#F9F4DC"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 128,
+      "width": 128
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c77c11417c28ac0b9216aca20ca454da69bfe6bb-128x128.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/d1ccff21e4ec9ec99f8d557b1e63b6cdc4bfc8e2.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "High",
+   "value": 3
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "assassin",
+     "name": "ASSASSIN"
+    },
+    {
+     "id": "mage",
+     "name": "MAGE"
+    }
+   ]
+  },
+  "subtitle": "THE BESTIAL HUNTRESS",
+  "title": "NIDALEE",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "NIDALEE",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/nidalee/"
+}

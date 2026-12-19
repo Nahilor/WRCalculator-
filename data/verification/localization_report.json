@@ -1,0 +1,3625 @@
+{
+ "patch_version": "7.3h",
+ "groups": {
+  "champions": {
+   "total": 144,
+   "official": 144,
+   "matched_unverified": 0,
+   "unverified": 0,
+   "missing": 0
+  },
+  "abilities": {
+   "total": 720,
+   "official": 720,
+   "matched_unverified": 0,
+   "unverified": 0,
+   "missing": 0
+  },
+  "items": {
+   "total": 225,
+   "official": 0,
+   "matched_unverified": 64,
+   "unverified": 39,
+   "missing": 122
+  },
+  "runes": {
+   "total": 77,
+   "official": 0,
+   "matched_unverified": 31,
+   "unverified": 22,
+   "missing": 24
+  }
+ },
+ "findings": [
+  {
+   "group": "champions",
+   "id": "aatrox",
+   "status": "official",
+   "zh_name": "亚托克斯",
+   "en_name": "Aatrox",
+   "notes": [
+    "casing from project record ('Aatrox'); official text: 'AATROX'",
+    "casing from project record ('the Darkin Blade'); official text: 'The Darkin Blade'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ahri",
+   "status": "official",
+   "zh_name": "阿狸",
+   "en_name": "Ahri",
+   "notes": [
+    "casing from project record ('Ahri'); official text: 'AHRI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "akali",
+   "status": "official",
+   "zh_name": "阿卡丽",
+   "en_name": "Akali",
+   "notes": [
+    "casing from project record ('Akali'); official text: 'AKALI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "akshan",
+   "status": "official",
+   "zh_name": "阿克尚",
+   "en_name": "Akshan",
+   "notes": [
+    "casing from project record ('Akshan'); official text: 'AKSHAN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "alistar",
+   "status": "official",
+   "zh_name": "阿利斯塔",
+   "en_name": "Alistar",
+   "notes": [
+    "casing from project record ('Alistar'); official text: 'ALISTAR'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ambessa",
+   "status": "official",
+   "zh_name": "安蓓萨",
+   "en_name": "Ambessa",
+   "notes": [
+    "casing from project record ('Ambessa'); official text: 'AMBESSA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "amumu",
+   "status": "official",
+   "zh_name": "阿木木",
+   "en_name": "Amumu",
+   "notes": [
+    "casing from project record ('Amumu'); official text: 'AMUMU'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "annie",
+   "status": "official",
+   "zh_name": "安妮",
+   "en_name": "Annie",
+   "notes": [
+    "casing from project record ('Annie'); official text: 'ANNIE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ashe",
+   "status": "official",
+   "zh_name": "艾希",
+   "en_name": "Ashe",
+   "notes": [
+    "casing from project record ('Ashe'); official text: 'ASHE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "aurelion_sol",
+   "status": "official",
+   "zh_name": "奥瑞利安·索尔",
+   "en_name": "Aurelion Sol",
+   "notes": [
+    "casing from project record ('Aurelion Sol'); official text: 'AURELION SOL'",
+    "casing from project record ('The Star Forger'); official text: 'the Star Forger'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "aurora",
+   "status": "official",
+   "zh_name": "阿萝拉",
+   "en_name": "Aurora",
+   "notes": [
+    "casing from project record ('Aurora'); official text: 'AURORA'",
+    "casing from project record ('the Witch Between Worlds'); official text: 'THE WITCH BETWEEN WORLDS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "bard",
+   "status": "official",
+   "zh_name": "巴德",
+   "en_name": "Bard",
+   "notes": [
+    "casing from project record ('Bard'); official text: 'BARD'",
+    "casing from project record ('the Wandering Caretaker'); official text: 'THE WANDERING CARETAKER'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "blitzcrank",
+   "status": "official",
+   "zh_name": "布里茨",
+   "en_name": "Blitzcrank",
+   "notes": [
+    "casing from project record ('Blitzcrank'); official text: 'BLITZCRANK'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "brand",
+   "status": "official",
+   "zh_name": "布兰德",
+   "en_name": "Brand",
+   "notes": [
+    "casing from project record ('Brand'); official text: 'BRAND'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "braum",
+   "status": "official",
+   "zh_name": "布隆",
+   "en_name": "Braum",
+   "notes": [
+    "casing from project record ('Braum'); official text: 'BRAUM'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "caitlyn",
+   "status": "official",
+   "zh_name": "凯特琳",
+   "en_name": "Caitlyn",
+   "notes": [
+    "casing from project record ('Caitlyn'); official text: 'CAITLYN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "camille",
+   "status": "official",
+   "zh_name": "卡蜜尔",
+   "en_name": "Camille",
+   "notes": [
+    "casing from project record ('Camille'); official text: 'CAMILLE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "chogath",
+   "status": "official",
+   "zh_name": "科加斯",
+   "en_name": "Cho'Gath",
+   "notes": [
+    "casing from project record (\"Cho'Gath\"); official text: \"CHO'GATH\"",
+    "casing from project record ('the Terror of the Void'); official text: 'The Terror of the Void'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "corki",
+   "status": "official",
+   "zh_name": "库奇",
+   "en_name": "Corki",
+   "notes": [
+    "casing from project record ('Corki'); official text: 'CORKI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "darius",
+   "status": "official",
+   "zh_name": "德莱厄斯",
+   "en_name": "Darius",
+   "notes": [
+    "casing from project record ('Darius'); official text: 'DARIUS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "diana",
+   "status": "official",
+   "zh_name": "黛安娜",
+   "en_name": "Diana",
+   "notes": [
+    "casing from project record ('Diana'); official text: 'DIANA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "dr_mundo",
+   "status": "official",
+   "zh_name": "蒙多医生",
+   "en_name": "Dr. Mundo",
+   "notes": [
+    "casing from project record ('Dr. Mundo'); official text: 'DR. MUNDO'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "draven",
+   "status": "official",
+   "zh_name": "德莱文",
+   "en_name": "Draven",
+   "notes": [
+    "casing from project record ('Draven'); official text: 'DRAVEN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ekko",
+   "status": "official",
+   "zh_name": "艾克",
+   "en_name": "Ekko",
+   "notes": [
+    "casing from project record ('Ekko'); official text: 'EKKO'",
+    "casing from project record ('the Boy Who Shattered Time'); official text: 'the Boy who Shattered Time'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "evelynn",
+   "status": "official",
+   "zh_name": "伊芙琳",
+   "en_name": "Evelynn",
+   "notes": [
+    "casing from project record ('Evelynn'); official text: 'EVELYNN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ezreal",
+   "status": "official",
+   "zh_name": "伊泽瑞尔",
+   "en_name": "Ezreal",
+   "notes": [
+    "casing from project record ('Ezreal'); official text: 'EZREAL'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "fiddlesticks",
+   "status": "official",
+   "zh_name": "费德提克",
+   "en_name": "Fiddlesticks",
+   "notes": [
+    "casing from project record ('Fiddlesticks'); official text: 'FIDDLESTICKS'",
+    "casing from project record ('the Ancient Fear'); official text: 'The Ancient Fear'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "fiora",
+   "status": "official",
+   "zh_name": "菲奥娜",
+   "en_name": "Fiora",
+   "notes": [
+    "casing from project record ('Fiora'); official text: 'FIORA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "fizz",
+   "status": "official",
+   "zh_name": "菲兹",
+   "en_name": "Fizz",
+   "notes": [
+    "casing from project record ('Fizz'); official text: 'FIZZ'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "galio",
+   "status": "official",
+   "zh_name": "加里奥",
+   "en_name": "Galio",
+   "notes": [
+    "casing from project record ('Galio'); official text: 'GALIO'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "garen",
+   "status": "official",
+   "zh_name": "盖伦",
+   "en_name": "Garen",
+   "notes": [
+    "casing from project record ('Garen'); official text: 'GAREN'",
+    "casing from project record ('The Might of Demacia'); official text: 'the Might of Demacia'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "gnar",
+   "status": "official",
+   "zh_name": "纳尔",
+   "en_name": "Gnar",
+   "notes": [
+    "casing from project record ('Gnar'); official text: 'GNAR'",
+    "casing from project record ('the Missing Link'); official text: 'The Missing Link'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "gragas",
+   "status": "official",
+   "zh_name": "古拉加斯",
+   "en_name": "Gragas",
+   "notes": [
+    "casing from project record ('Gragas'); official text: 'GRAGAS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "graves",
+   "status": "official",
+   "zh_name": "格雷福斯",
+   "en_name": "Graves",
+   "notes": [
+    "casing from project record ('Graves'); official text: 'GRAVES'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "gwen",
+   "status": "official",
+   "zh_name": "格温",
+   "en_name": "Gwen",
+   "notes": [
+    "casing from project record ('Gwen'); official text: 'GWEN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "hecarim",
+   "status": "official",
+   "zh_name": "赫卡里姆",
+   "en_name": "Hecarim",
+   "notes": [
+    "casing from project record ('Hecarim'); official text: 'HECARIM'",
+    "casing from project record ('the Shadow of War'); official text: 'The Shadow of War'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "heimerdinger",
+   "status": "official",
+   "zh_name": "黑默丁格",
+   "en_name": "Heimerdinger",
+   "notes": [
+    "casing from project record ('Heimerdinger'); official text: 'HEIMERDINGER'",
+    "casing from project record ('the Revered Inventor'); official text: 'THE REVERED INVENTOR'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "hwei",
+   "status": "official",
+   "zh_name": "彗",
+   "en_name": "Hwei",
+   "notes": [
+    "casing from project record ('Hwei'); official text: 'HWEI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "irelia",
+   "status": "official",
+   "zh_name": "艾瑞莉娅",
+   "en_name": "Irelia",
+   "notes": [
+    "casing from project record ('Irelia'); official text: 'IRELIA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "janna",
+   "status": "official",
+   "zh_name": "迦娜",
+   "en_name": "Janna",
+   "notes": [
+    "casing from project record ('Janna'); official text: 'JANNA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "jarvan_iv",
+   "status": "official",
+   "zh_name": "嘉文四世",
+   "en_name": "Jarvan IV",
+   "notes": [
+    "casing from project record ('Jarvan IV'); official text: 'JARVAN IV'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "jax",
+   "status": "official",
+   "zh_name": "贾克斯",
+   "en_name": "Jax",
+   "notes": [
+    "casing from project record ('Jax'); official text: 'JAX'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "jayce",
+   "status": "official",
+   "zh_name": "杰斯",
+   "en_name": "Jayce",
+   "notes": [
+    "casing from project record ('Jayce'); official text: 'JAYCE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "jhin",
+   "status": "official",
+   "zh_name": "烬",
+   "en_name": "Jhin",
+   "notes": [
+    "casing from project record ('Jhin'); official text: 'JHIN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "jinx",
+   "status": "official",
+   "zh_name": "金克丝",
+   "en_name": "Jinx",
+   "notes": [
+    "casing from project record ('Jinx'); official text: 'JINX'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kaisa",
+   "status": "official",
+   "zh_name": "卡莎",
+   "en_name": "Kai'Sa",
+   "notes": [
+    "casing from project record (\"Kai'Sa\"); official text: \"KAI'SA\""
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kalista",
+   "status": "official",
+   "zh_name": "卡莉丝塔",
+   "en_name": "Kalista",
+   "notes": [
+    "casing from project record ('Kalista'); official text: 'KALISTA'",
+    "casing from project record ('the Spear of Vengeance'); official text: 'The Spear Of Vengeance'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "karma",
+   "status": "official",
+   "zh_name": "卡尔玛",
+   "en_name": "Karma",
+   "notes": [
+    "casing from project record ('Karma'); official text: 'KARMA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kassadin",
+   "status": "official",
+   "zh_name": "卡萨丁",
+   "en_name": "Kassadin",
+   "notes": [
+    "casing from project record ('Kassadin'); official text: 'KASSADIN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "katarina",
+   "status": "official",
+   "zh_name": "卡特琳娜",
+   "en_name": "Katarina",
+   "notes": [
+    "casing from project record ('Katarina'); official text: 'KATARINA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kayle",
+   "status": "official",
+   "zh_name": "凯尔",
+   "en_name": "Kayle",
+   "notes": [
+    "casing from project record ('Kayle'); official text: 'KAYLE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kayn",
+   "status": "official",
+   "zh_name": "凯隐",
+   "en_name": "Kayn",
+   "notes": [
+    "casing from project record ('Kayn'); official text: 'KAYN'",
+    "casing from project record ('the Shadow Reaper'); official text: 'The Shadow Reaper'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kennen",
+   "status": "official",
+   "zh_name": "凯南",
+   "en_name": "Kennen",
+   "notes": [
+    "casing from project record ('Kennen'); official text: 'KENNEN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "khazix",
+   "status": "official",
+   "zh_name": "卡兹克",
+   "en_name": "Kha'Zix",
+   "notes": [
+    "casing from project record (\"Kha'Zix\"); official text: \"KHA'ZIX\""
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kindred",
+   "status": "official",
+   "zh_name": "千珏",
+   "en_name": "Kindred",
+   "notes": [
+    "casing from project record ('Kindred'); official text: 'KINDRED'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "kog_maw",
+   "status": "official",
+   "zh_name": "克格莫",
+   "en_name": "Kog'Maw",
+   "notes": [
+    "casing from project record (\"Kog'Maw\"); official text: \"KOG'MAW\"",
+    "casing from project record ('the Mouth of the Abyss'); official text: 'THE MOUTH OF THE ABYSS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ksante",
+   "status": "official",
+   "zh_name": "奎桑提",
+   "en_name": "K'Sante",
+   "notes": [
+    "casing from project record ('the Pride of Nazumah'); official text: 'The Pride of Nazumah'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "lee_sin",
+   "status": "official",
+   "zh_name": "李青",
+   "en_name": "Lee Sin",
+   "notes": [
+    "casing from project record ('Lee Sin'); official text: 'LEE SIN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "leona",
+   "status": "official",
+   "zh_name": "蕾欧娜",
+   "en_name": "Leona",
+   "notes": [
+    "casing from project record ('Leona'); official text: 'LEONA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "lillia",
+   "status": "official",
+   "zh_name": "莉莉娅",
+   "en_name": "Lillia",
+   "notes": [
+    "casing from project record ('Lillia'); official text: 'LILLIA'",
+    "casing from project record ('the Bashful Bloom'); official text: 'The Bashful Bloom'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "lissandra",
+   "status": "official",
+   "zh_name": "丽桑卓",
+   "en_name": "Lissandra",
+   "notes": [
+    "casing from project record ('Lissandra'); official text: 'LISSANDRA'",
+    "casing from project record ('the Ice Witch'); official text: 'The Ice Witch'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "lucian",
+   "status": "official",
+   "zh_name": "卢锡安",
+   "en_name": "Lucian",
+   "notes": [
+    "casing from project record ('Lucian'); official text: 'LUCIAN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "lulu",
+   "status": "official",
+   "zh_name": "璐璐",
+   "en_name": "Lulu",
+   "notes": [
+    "casing from project record ('Lulu'); official text: 'LULU'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "lux",
+   "status": "official",
+   "zh_name": "拉克丝",
+   "en_name": "Lux",
+   "notes": [
+    "casing from project record ('Lux'); official text: 'LUX'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "malphite",
+   "status": "official",
+   "zh_name": "墨菲特",
+   "en_name": "Malphite",
+   "notes": [
+    "casing from project record ('Malphite'); official text: 'MALPHITE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "maokai",
+   "status": "official",
+   "zh_name": "茂凯",
+   "en_name": "Maokai",
+   "notes": [
+    "casing from project record ('Maokai'); official text: 'MAOKAI'",
+    "casing from project record ('the Twisted Treant'); official text: 'The Twisted Treant'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "master_yi",
+   "status": "official",
+   "zh_name": "易",
+   "en_name": "Master Yi",
+   "notes": [
+    "casing from project record ('Master Yi'); official text: 'MASTER YI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "mel",
+   "status": "official",
+   "zh_name": "梅尔",
+   "en_name": "Mel",
+   "notes": [
+    "casing from project record ('Mel'); official text: 'MEL'",
+    "casing from project record (\"the Soul's Reflection\"); official text: \"The Soul's Reflection\""
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "milio",
+   "status": "official",
+   "zh_name": "米利欧",
+   "en_name": "Milio",
+   "notes": [
+    "casing from project record ('Milio'); official text: 'MILIO'",
+    "casing from project record ('The Gentle Flame'); official text: 'THE GENTLE FLAME'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "miss_fortune",
+   "status": "official",
+   "zh_name": "厄运小姐",
+   "en_name": "Miss Fortune",
+   "notes": [
+    "casing from project record ('Miss Fortune'); official text: 'MISS FORTUNE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "mordekaiser",
+   "status": "official",
+   "zh_name": "莫德凯撒",
+   "en_name": "Mordekaiser",
+   "notes": [
+    "casing from project record ('Mordekaiser'); official text: 'MORDEKAISER'",
+    "casing from project record ('the Iron Revenant'); official text: 'THE IRON REVENANT'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "morgana",
+   "status": "official",
+   "zh_name": "莫甘娜",
+   "en_name": "Morgana",
+   "notes": [
+    "casing from project record ('Morgana'); official text: 'MORGANA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "nami",
+   "status": "official",
+   "zh_name": "娜美",
+   "en_name": "Nami",
+   "notes": [
+    "casing from project record ('Nami'); official text: 'NAMI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "nasus",
+   "status": "official",
+   "zh_name": "内瑟斯",
+   "en_name": "Nasus",
+   "notes": [
+    "casing from project record ('Nasus'); official text: 'NASUS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "nautilus",
+   "status": "official",
+   "zh_name": "诺提勒斯",
+   "en_name": "Nautilus",
+   "notes": [
+    "casing from project record ('Nautilus'); official text: 'NAUTILUS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "nidalee",
+   "status": "official",
+   "zh_name": "奈德丽",
+   "en_name": "Nidalee",
+   "notes": [
+    "casing from project record ('Nidalee'); official text: 'NIDALEE'",
+    "casing from project record ('the Bestial Huntress'); official text: 'THE BESTIAL HUNTRESS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "nilah",
+   "status": "official",
+   "zh_name": "尼菈",
+   "en_name": "Nilah",
+   "notes": [
+    "casing from project record ('Nilah'); official text: 'NILAH'",
+    "casing from project record ('the Joy Unbound'); official text: 'The Joy Unbound'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "nocturne",
+   "status": "official",
+   "zh_name": "魔腾",
+   "en_name": "Nocturne",
+   "notes": [
+    "casing from project record ('Nocturne'); official text: 'NOCTURNE'",
+    "casing from project record ('the Eternal Nightmare'); official text: 'THE ETERNAL NIGHTMARE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "norra",
+   "status": "official",
+   "zh_name": "诺拉",
+   "en_name": "Norra",
+   "notes": [
+    "casing from project record ('Norra'); official text: 'NORRA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "nunu",
+   "status": "official",
+   "zh_name": "努努和威朗普",
+   "en_name": "Nunu & Willump",
+   "notes": [
+    "casing from project record ('Nunu & Willump'); official text: 'NUNU & WILLUMP'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "olaf",
+   "status": "official",
+   "zh_name": "奥拉夫",
+   "en_name": "Olaf",
+   "notes": [
+    "casing from project record ('Olaf'); official text: 'OLAF'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "orianna",
+   "status": "official",
+   "zh_name": "奥莉安娜",
+   "en_name": "Orianna",
+   "notes": [
+    "casing from project record ('Orianna'); official text: 'ORIANNA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ornn",
+   "status": "official",
+   "zh_name": "奥恩",
+   "en_name": "Ornn",
+   "notes": [
+    "casing from project record ('Ornn'); official text: 'ORNN'",
+    "casing from project record ('The Fire below the Mountain'); official text: 'The Fire Below The Mountain'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "pantheon",
+   "status": "official",
+   "zh_name": "潘森",
+   "en_name": "Pantheon",
+   "notes": [
+    "casing from project record ('Pantheon'); official text: 'PANTHEON'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "poppy",
+   "status": "official",
+   "zh_name": "波比",
+   "en_name": "Poppy",
+   "notes": [
+    "casing from project record ('Poppy'); official text: 'POPPY'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "pyke",
+   "status": "official",
+   "zh_name": "派克",
+   "en_name": "Pyke",
+   "notes": [
+    "casing from project record ('Pyke'); official text: 'PYKE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "rakan",
+   "status": "official",
+   "zh_name": "洛",
+   "en_name": "Rakan",
+   "notes": [
+    "casing from project record ('Rakan'); official text: 'RAKAN'",
+    "casing from project record ('The Charmer'); official text: 'the Charmer'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "rammus",
+   "status": "official",
+   "zh_name": "拉莫斯",
+   "en_name": "Rammus",
+   "notes": [
+    "casing from project record ('Rammus'); official text: 'RAMMUS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "rek_sai",
+   "status": "official",
+   "zh_name": "雷克塞",
+   "en_name": "Rek'Sai",
+   "notes": [
+    "casing from project record (\"Rek'Sai\"); official text: \"REK'SAI\"",
+    "casing from project record ('the Void Burrower'); official text: 'The Void Burrower'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "rell",
+   "status": "official",
+   "zh_name": "芮尔",
+   "en_name": "Rell",
+   "notes": [
+    "casing from project record ('Rell'); official text: 'RELL'",
+    "casing from project record ('the Iron Maiden'); official text: 'THE IRON MAIDEN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "renekton",
+   "status": "official",
+   "zh_name": "雷克顿",
+   "en_name": "Renekton",
+   "notes": [
+    "casing from project record ('Renekton'); official text: 'RENEKTON'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "rengar",
+   "status": "official",
+   "zh_name": "雷恩加尔",
+   "en_name": "Rengar",
+   "notes": [
+    "casing from project record ('Rengar'); official text: 'RENGAR'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "riven",
+   "status": "official",
+   "zh_name": "锐雯",
+   "en_name": "Riven",
+   "notes": [
+    "casing from project record ('Riven'); official text: 'RIVEN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "rumble",
+   "status": "official",
+   "zh_name": "兰博",
+   "en_name": "Rumble",
+   "notes": [
+    "casing from project record ('Rumble'); official text: 'RUMBLE'",
+    "casing from project record ('the Mechanized Menace'); official text: 'THE MECHANIZED MENACE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ryze",
+   "status": "official",
+   "zh_name": "瑞兹",
+   "en_name": "Ryze",
+   "notes": [
+    "casing from project record ('Ryze'); official text: 'RYZE'",
+    "casing from project record ('the Rune Mage'); official text: 'THE RUNE MAGE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "samira",
+   "status": "official",
+   "zh_name": "莎弥拉",
+   "en_name": "Samira",
+   "notes": [
+    "casing from project record ('Samira'); official text: 'SAMIRA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "senna",
+   "status": "official",
+   "zh_name": "赛娜",
+   "en_name": "Senna",
+   "notes": [
+    "casing from project record ('Senna'); official text: 'SENNA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "seraphine",
+   "status": "official",
+   "zh_name": "萨勒芬妮",
+   "en_name": "Seraphine",
+   "notes": [
+    "casing from project record ('Seraphine'); official text: 'SERAPHINE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "sett",
+   "status": "official",
+   "zh_name": "瑟提",
+   "en_name": "Sett",
+   "notes": [
+    "casing from project record ('Sett'); official text: 'SETT'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "shen",
+   "status": "official",
+   "zh_name": "慎",
+   "en_name": "Shen",
+   "notes": [
+    "casing from project record ('Shen'); official text: 'SHEN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "shyvana",
+   "status": "official",
+   "zh_name": "希瓦娜",
+   "en_name": "Shyvana",
+   "notes": [
+    "casing from project record ('Shyvana'); official text: 'SHYVANA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "singed",
+   "status": "official",
+   "zh_name": "辛吉德",
+   "en_name": "Singed",
+   "notes": [
+    "casing from project record ('Singed'); official text: 'SINGED'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "sion",
+   "status": "official",
+   "zh_name": "赛恩",
+   "en_name": "Sion",
+   "notes": [
+    "casing from project record ('Sion'); official text: 'SION'",
+    "casing from project record ('The Undead Juggernaut'); official text: 'the Undead Juggernaut'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "sivir",
+   "status": "official",
+   "zh_name": "希维尔",
+   "en_name": "Sivir",
+   "notes": [
+    "casing from project record ('Sivir'); official text: 'SIVIR'",
+    "casing from project record ('the Battle Mistress'); official text: 'The Battle Mistress'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "skarner",
+   "status": "official",
+   "zh_name": "斯卡纳",
+   "en_name": "Skarner",
+   "notes": [
+    "casing from project record ('Skarner'); official text: 'SKARNER'",
+    "casing from project record ('the Primordial Sovereign'); official text: 'The Primordial Sovereign'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "smolder",
+   "status": "official",
+   "zh_name": "斯莫德",
+   "en_name": "Smolder",
+   "notes": [
+    "casing from project record ('Smolder'); official text: 'SMOLDER'",
+    "casing from project record ('the Fiery Fledgling'); official text: 'The Fiery Fledgling'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "sona",
+   "status": "official",
+   "zh_name": "娑娜",
+   "en_name": "Sona",
+   "notes": [
+    "casing from project record ('Sona'); official text: 'SONA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "soraka",
+   "status": "official",
+   "zh_name": "索拉卡",
+   "en_name": "Soraka",
+   "notes": [
+    "casing from project record ('Soraka'); official text: 'SORAKA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "swain",
+   "status": "official",
+   "zh_name": "斯维因",
+   "en_name": "Swain",
+   "notes": [
+    "casing from project record ('Swain'); official text: 'SWAIN'",
+    "casing from project record ('the Noxian Grand General'); official text: 'The Noxian Grand General'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "sylas",
+   "status": "official",
+   "zh_name": "塞拉斯",
+   "en_name": "Sylas",
+   "notes": [
+    "casing from project record ('Sylas'); official text: 'SYLAS'",
+    "casing from project record ('the Unshackled'); official text: 'The Unshackled'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "syndra",
+   "status": "official",
+   "zh_name": "辛德拉",
+   "en_name": "Syndra",
+   "notes": [
+    "casing from project record ('Syndra'); official text: 'SYNDRA'",
+    "casing from project record ('the Dark Sovereign'); official text: 'The Dark Sovereign'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "taliyah",
+   "status": "official",
+   "zh_name": "塔莉垭",
+   "en_name": "Taliyah",
+   "notes": [
+    "casing from project record ('Taliyah'); official text: 'TALIYAH'",
+    "casing from project record ('the Stoneweaver'); official text: 'The Stoneweaver'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "talon",
+   "status": "official",
+   "zh_name": "泰隆",
+   "en_name": "Talon",
+   "notes": [
+    "casing from project record ('Talon'); official text: 'TALON'",
+    "casing from project record (\"the Blade's Shadow\"); official text: \"The Blade's Shadow\""
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "teemo",
+   "status": "official",
+   "zh_name": "提莫",
+   "en_name": "Teemo",
+   "notes": [
+    "casing from project record ('Teemo'); official text: 'TEEMO'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "thresh",
+   "status": "official",
+   "zh_name": "锤石",
+   "en_name": "Thresh",
+   "notes": [
+    "casing from project record ('Thresh'); official text: 'THRESH'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "tristana",
+   "status": "official",
+   "zh_name": "崔丝塔娜",
+   "en_name": "Tristana",
+   "notes": [
+    "casing from project record ('Tristana'); official text: 'TRISTANA'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "tryndamere",
+   "status": "official",
+   "zh_name": "泰达米尔",
+   "en_name": "Tryndamere",
+   "notes": [
+    "casing from project record ('Tryndamere'); official text: 'TRYNDAMERE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "twisted_fate",
+   "status": "official",
+   "zh_name": "崔斯特",
+   "en_name": "Twisted Fate",
+   "notes": [
+    "casing from project record ('Twisted Fate'); official text: 'TWISTED FATE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "twitch",
+   "status": "official",
+   "zh_name": "图奇",
+   "en_name": "Twitch",
+   "notes": [
+    "casing from project record ('Twitch'); official text: 'TWITCH'",
+    "casing from project record ('the Plague Rat'); official text: 'THE PLAGUE RAT'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "urgot",
+   "status": "official",
+   "zh_name": "厄加特",
+   "en_name": "Urgot",
+   "notes": [
+    "casing from project record ('Urgot'); official text: 'URGOT'",
+    "casing from project record ('the Dreadnought'); official text: 'THE DREADNOUGHT'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "varus",
+   "status": "official",
+   "zh_name": "韦鲁斯",
+   "en_name": "Varus",
+   "notes": [
+    "casing from project record ('Varus'); official text: 'VARUS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "vayne",
+   "status": "official",
+   "zh_name": "薇恩",
+   "en_name": "Vayne",
+   "notes": [
+    "casing from project record ('Vayne'); official text: 'VAYNE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "veigar",
+   "status": "official",
+   "zh_name": "维迦",
+   "en_name": "Veigar",
+   "notes": [
+    "casing from project record ('Veigar'); official text: 'VEIGAR'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "velkoz",
+   "status": "official",
+   "zh_name": "维克兹",
+   "en_name": "Vel'Koz",
+   "notes": [
+    "casing from project record (\"Vel'Koz\"); official text: \"VEL'KOZ\"",
+    "casing from project record ('the Eye of the Void'); official text: 'THE EYE OF THE VOID'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "vex",
+   "status": "official",
+   "zh_name": "薇古丝",
+   "en_name": "Vex",
+   "notes": [
+    "casing from project record ('Vex'); official text: 'VEX'",
+    "casing from project record ('the Gloomist'); official text: 'The Gloomist'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "vi",
+   "status": "official",
+   "zh_name": "蔚",
+   "en_name": "Vi",
+   "notes": [
+    "casing from project record ('Vi'); official text: 'VI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "viego",
+   "status": "official",
+   "zh_name": "佛耶戈",
+   "en_name": "Viego",
+   "notes": [
+    "casing from project record ('Viego'); official text: 'VIEGO'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "viktor",
+   "status": "official",
+   "zh_name": "维克托",
+   "en_name": "Viktor",
+   "notes": [
+    "casing from project record ('Viktor'); official text: 'VIKTOR'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "vladimir",
+   "status": "official",
+   "zh_name": "弗拉基米尔",
+   "en_name": "Vladimir",
+   "notes": [
+    "casing from project record ('Vladimir'); official text: 'VLADIMIR'",
+    "casing from project record ('the Crimson Reaper'); official text: 'The Crimson Reaper'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "volibear",
+   "status": "official",
+   "zh_name": "沃利贝尔",
+   "en_name": "Volibear",
+   "notes": [
+    "casing from project record ('Volibear'); official text: 'VOLIBEAR'",
+    "casing from project record ('the Relentless Storm'); official text: 'The Relentless Storm'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "warwick",
+   "status": "official",
+   "zh_name": "沃里克",
+   "en_name": "Warwick",
+   "notes": [
+    "casing from project record ('Warwick'); official text: 'WARWICK'",
+    "casing from project record ('the Uncaged Wrath of Zaun'); official text: 'The Uncaged Wrath Of Zaun'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "wukong",
+   "status": "official",
+   "zh_name": "孙悟空",
+   "en_name": "Wukong",
+   "notes": [
+    "casing from project record ('Wukong'); official text: 'WUKONG'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "xayah",
+   "status": "official",
+   "zh_name": "霞",
+   "en_name": "Xayah",
+   "notes": [
+    "casing from project record ('Xayah'); official text: 'XAYAH'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "xin_zhao",
+   "status": "official",
+   "zh_name": "赵信",
+   "en_name": "Xin Zhao",
+   "notes": [
+    "casing from project record ('Xin Zhao'); official text: 'XIN ZHAO'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "yasuo",
+   "status": "official",
+   "zh_name": "亚索",
+   "en_name": "Yasuo",
+   "notes": [
+    "casing from project record ('Yasuo'); official text: 'YASUO'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "yone",
+   "status": "official",
+   "zh_name": "永恩",
+   "en_name": "Yone",
+   "notes": [
+    "casing from project record ('Yone'); official text: 'YONE'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "yunara",
+   "status": "official",
+   "zh_name": "芸阿娜",
+   "en_name": "Yunara",
+   "notes": [
+    "casing from project record ('Yunara'); official text: 'YUNARA'",
+    "casing from project record ('the Unbroken Faith'); official text: 'The Unbroken Faith'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "yuumi",
+   "status": "official",
+   "zh_name": "悠米",
+   "en_name": "Yuumi",
+   "notes": [
+    "casing from project record ('Yuumi'); official text: 'YUUMI'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "zed",
+   "status": "official",
+   "zh_name": "劫",
+   "en_name": "Zed",
+   "notes": [
+    "casing from project record ('Zed'); official text: 'ZED'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "zeri",
+   "status": "official",
+   "zh_name": "泽丽",
+   "en_name": "Zeri",
+   "notes": [
+    "casing from project record ('Zeri'); official text: 'ZERI'",
+    "casing from project record ('The Spark of Zaun'); official text: 'THE SPARK OF ZAUN'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "ziggs",
+   "status": "official",
+   "zh_name": "吉格斯",
+   "en_name": "Ziggs",
+   "notes": [
+    "casing from project record ('Ziggs'); official text: 'ZIGGS'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "zilean",
+   "status": "official",
+   "zh_name": "基兰",
+   "en_name": "Zilean",
+   "notes": [
+    "casing from project record ('Zilean'); official text: 'ZILEAN'",
+    "casing from project record ('the Chronokeeper'); official text: 'THE CHRONOKEEPER'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "zoe",
+   "status": "official",
+   "zh_name": "佐伊",
+   "en_name": "Zoe",
+   "notes": [
+    "casing from project record ('Zoe'); official text: 'ZOE'",
+    "casing from project record ('the Aspect of Twilight'); official text: 'The Aspect Of Twilight'"
+   ]
+  },
+  {
+   "group": "champions",
+   "id": "zyra",
+   "status": "official",
+   "zh_name": "婕拉",
+   "en_name": "Zyra",
+   "notes": [
+    "casing from project record ('Zyra'); official text: 'ZYRA'",
+    "casing from project record ('Rise of the Thorns'); official text: 'Rise of The Thorns'"
+   ]
+  },
+  {
+   "group": "abilities",
+   "id": "corki.passive",
+   "status": "official",
+   "zh_name": "海克斯科技军备",
+   "en_name": "HEXTECH MUNITIONS",
+   "notes": [
+    "official EN text names ['magical'] damage, official ZH tooltip names ['true']"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "armorcrusher_boots",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Armorcrusher Boots",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "berserkers_greaves",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Berserker's Greaves",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "blade_of_the_ruined_king",
+   "status": "matched_unverified",
+   "zh_name": "破败王者之刃",
+   "en_name": "Blade of the Ruined King",
+   "notes": [
+    "price differs: project 3000 vs official 3100"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "boots_of_mana",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Boots of Mana",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "chempunk_chainsword",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Chempunk Chainsword",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "crimson_lucidity",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Crimson Lucidity",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "dead_mans_plate",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Dead Man's Plate",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "essence_reaver",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Essence Reaver",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "gargoyle_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Gargoyle Enchant",
+   "notes": [
+    "not linked to an official record: no comparable stats"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "glorious_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Glorious Enchant",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "gluttonous_greaves",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Gluttonous Greaves",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "goredrinker",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Goredrinker",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "gunmetal_greaves",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Gunmetal Greaves",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "harmonic_echo",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Harmonic Echo",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "heartsteel",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Heartsteel",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "hexoptics_c44",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Hexoptics C44",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "hullbreaker",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Hullbreaker",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "immortal_shieldbow",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Immortal Shieldbow",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "immortal_treads",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Immortal Treads",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "infinity_edge",
+   "status": "matched_unverified",
+   "zh_name": "无尽之刃",
+   "en_name": "Infinity Edge",
+   "notes": [
+    "price differs: project 3500 vs official 3400"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "ionian_boots_of_lucidity",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Ionian Boots of Lucidity",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "locket_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Locket Enchant",
+   "notes": [
+    "not linked to an official record: no comparable stats"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "mejais_soulstealer",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Mejai's Soulstealer",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "mercurys_treads",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Mercury's Treads",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "meteor_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Meteor Enchant",
+   "notes": [
+    "not linked to an official record: no comparable stats"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "navori_quickblades",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Navori Quickblades",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "oceanids_trident",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Oceanid's Trident",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "plated_steelcaps",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Plated Steelcaps",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "protobelt_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Protobelt Enchant",
+   "notes": [
+    "not linked to an official record: no comparable stats"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "quicksilver_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Quicksilver Enchant",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "rapid_firecannon",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Rapid Firecannon",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "redemption",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Redemption",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "repulsor_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Repulsor Enchant",
+   "notes": [
+    "not linked to an official record: no comparable stats"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "rod_of_ages",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Rod of Ages",
+   "notes": [
+    "not linked to an official record: no stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "runaans_hurricane",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Runaan's Hurricane",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "rylais_crystal_scepter",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Rylai's Crystal Scepter",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "spear_of_shojin",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Spear of Shojin",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "staff_of_flowing_waters",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Staff of Flowing Waters",
+   "notes": [
+    "not linked to an official record: no comparable stats"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "stasis_enchant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Stasis Enchant",
+   "notes": [
+    "not linked to an official record: no comparable stats"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2104",
+   "status": "missing",
+   "zh_name": "增幅典籍",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2105",
+   "status": "missing",
+   "zh_name": "以太精魂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2107",
+   "status": "missing",
+   "zh_name": "圣物之盾",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2108",
+   "status": "missing",
+   "zh_name": "恶魔法典",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2111",
+   "status": "missing",
+   "zh_name": "幽魂镰刀",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2113",
+   "status": "missing",
+   "zh_name": "天启戒指",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2118",
+   "status": "missing",
+   "zh_name": "耳语头环",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2119",
+   "status": "missing",
+   "zh_name": "歌之权冠",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2120",
+   "status": "missing",
+   "zh_name": "禁忌雕像",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2121",
+   "status": "missing",
+   "zh_name": "女神之泪",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2122",
+   "status": "missing",
+   "zh_name": "耀光",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2123",
+   "status": "missing",
+   "zh_name": "幽魂面具",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2124",
+   "status": "missing",
+   "zh_name": "无用大棒",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2125",
+   "status": "missing",
+   "zh_name": "爆裂魔杖",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2126",
+   "status": "missing",
+   "zh_name": "万世催化石",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2127",
+   "status": "missing",
+   "zh_name": "遗失的章节",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2128",
+   "status": "missing",
+   "zh_name": "冰川护甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2129",
+   "status": "missing",
+   "zh_name": "虚空紫晶",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2130",
+   "status": "missing",
+   "zh_name": "探索者的护臂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2136",
+   "status": "missing",
+   "zh_name": "海克斯科技发电机",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2138",
+   "status": "missing",
+   "zh_name": "命定灰烬",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2140",
+   "status": "missing",
+   "zh_name": "翠绿屏障",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2142",
+   "status": "missing",
+   "zh_name": "大天使之杖",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2146",
+   "status": "missing",
+   "zh_name": "瑞莱的冰晶节杖",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2147",
+   "status": "missing",
+   "zh_name": "时光之杖",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2153",
+   "status": "missing",
+   "zh_name": "湮灭宝珠",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2155",
+   "status": "missing",
+   "zh_name": "和音之律",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2160",
+   "status": "missing",
+   "zh_name": "流水法杖",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2164",
+   "status": "missing",
+   "zh_name": "黑雾巨镰",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2165",
+   "status": "missing",
+   "zh_name": "山脉壁垒",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2170",
+   "status": "missing",
+   "zh_name": "海灵之戟",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2171",
+   "status": "missing",
+   "zh_name": "梅贾的窃魂卷",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2179",
+   "status": "missing",
+   "zh_name": "救赎",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2183",
+   "status": "missing",
+   "zh_name": "璀璨回响",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2185",
+   "status": "missing",
+   "zh_name": "黄昏与黎明",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2188",
+   "status": "missing",
+   "zh_name": "海力亚的回响",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2189",
+   "status": "missing",
+   "zh_name": "班德尔玻璃镜",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2201",
+   "status": "missing",
+   "zh_name": "长剑",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2202",
+   "status": "missing",
+   "zh_name": "格斗手套",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2204",
+   "status": "missing",
+   "zh_name": "短剑",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2206",
+   "status": "missing",
+   "zh_name": "反曲之弓",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2207",
+   "status": "missing",
+   "zh_name": "考尔菲德的战锤",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2209",
+   "status": "missing",
+   "zh_name": "锯齿短匕",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2210",
+   "status": "missing",
+   "zh_name": "缚炉之斧",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2221",
+   "status": "missing",
+   "zh_name": "掠魂节杖",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2222",
+   "status": "missing",
+   "zh_name": "狂热",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2224",
+   "status": "missing",
+   "zh_name": "暴风之剑",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2225",
+   "status": "missing",
+   "zh_name": "最后的轻语",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2226",
+   "status": "missing",
+   "zh_name": "海克斯饮魔刀",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2227",
+   "status": "missing",
+   "zh_name": "净蚀",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2229",
+   "status": "missing",
+   "zh_name": "绝境制裁",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2231",
+   "status": "missing",
+   "zh_name": "基舍艾斯碎片",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2233",
+   "status": "missing",
+   "zh_name": "正午箭袋",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2235",
+   "status": "missing",
+   "zh_name": "十字镐",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2237",
+   "status": "missing",
+   "zh_name": "海克斯镜片 C44",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2250",
+   "status": "missing",
+   "zh_name": "疾射火炮",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2251",
+   "status": "missing",
+   "zh_name": "卢安娜的飓风",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2252",
+   "status": "missing",
+   "zh_name": "炼金朋克链锯剑",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2263",
+   "status": "missing",
+   "zh_name": "魔切",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2267",
+   "status": "missing",
+   "zh_name": "夺萃之镰",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2271",
+   "status": "missing",
+   "zh_name": "纳沃利迅刃",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2278",
+   "status": "missing",
+   "zh_name": "多米尼克领主的致意",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2279",
+   "status": "missing",
+   "zh_name": "不朽盾弓",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2281",
+   "status": "missing",
+   "zh_name": "朔极之矛",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2291",
+   "status": "missing",
+   "zh_name": "鬼索的狂暴之刃",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2292",
+   "status": "missing",
+   "zh_name": "海妖杀手",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2294",
+   "status": "missing",
+   "zh_name": "渴血战斧",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2295",
+   "status": "missing",
+   "zh_name": "水银饰带",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2296",
+   "status": "missing",
+   "zh_name": "狂风之力",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2297",
+   "status": "missing",
+   "zh_name": "水银弯刀",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2301",
+   "status": "missing",
+   "zh_name": "布甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2302",
+   "status": "missing",
+   "zh_name": "红水晶",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2304",
+   "status": "missing",
+   "zh_name": "抗魔斗篷",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2305",
+   "status": "missing",
+   "zh_name": "锁子甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2306",
+   "status": "missing",
+   "zh_name": "燃烧宝石",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2307",
+   "status": "missing",
+   "zh_name": "斑比的熔渣",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2309",
+   "status": "missing",
+   "zh_name": "负极斗篷",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2322",
+   "status": "missing",
+   "zh_name": "巨人腰带",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2323",
+   "status": "missing",
+   "zh_name": "守望者铠甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2324",
+   "status": "missing",
+   "zh_name": "幽魂斗篷",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2325",
+   "status": "missing",
+   "zh_name": "棘刺背心",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2326",
+   "status": "missing",
+   "zh_name": "紫雨林之拳",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2327",
+   "status": "missing",
+   "zh_name": "带翼的月板甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2344",
+   "status": "missing",
+   "zh_name": "狂徒铠甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2346",
+   "status": "missing",
+   "zh_name": "亡者的板甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2355",
+   "status": "missing",
+   "zh_name": "冬之降临",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2363",
+   "status": "missing",
+   "zh_name": "午时斗篷",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2366",
+   "status": "missing",
+   "zh_name": "心之钢",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2367",
+   "status": "missing",
+   "zh_name": "巨型九头蛇",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2374",
+   "status": "missing",
+   "zh_name": "约德尔诱捕装置",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2375",
+   "status": "missing",
+   "zh_name": "破舰者",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2377",
+   "status": "missing",
+   "zh_name": "辉耀美德",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2379",
+   "status": "missing",
+   "zh_name": "骑士之誓",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2380",
+   "status": "missing",
+   "zh_name": "钢铁烈阳之匣",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2381",
+   "status": "missing",
+   "zh_name": "舒瑞娅的战歌",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2383",
+   "status": "missing",
+   "zh_name": "石像鬼石板甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2385",
+   "status": "missing",
+   "zh_name": "海克斯科技火箭腰带",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2386",
+   "status": "missing",
+   "zh_name": "中娅沙漏",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2387",
+   "status": "missing",
+   "zh_name": "米凯尔的祝福",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2403",
+   "status": "missing",
+   "zh_name": "狂战士胫甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2405",
+   "status": "missing",
+   "zh_name": "水银之靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2406",
+   "status": "missing",
+   "zh_name": "铁板靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2407",
+   "status": "missing",
+   "zh_name": "明朗之靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2408",
+   "status": "missing",
+   "zh_name": "贪婪之靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2409",
+   "status": "missing",
+   "zh_name": "法力之靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2412",
+   "status": "missing",
+   "zh_name": "炮铜胫甲",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2415",
+   "status": "missing",
+   "zh_name": "猩红明朗",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2416",
+   "status": "missing",
+   "zh_name": "不朽战靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2418",
+   "status": "missing",
+   "zh_name": "碎甲者之靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2601",
+   "status": "missing",
+   "zh_name": "速度之靴",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2611",
+   "status": "missing",
+   "zh_name": "救赎",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2701",
+   "status": "missing",
+   "zh_name": "风暴狂涌",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2804",
+   "status": "missing",
+   "zh_name": "黯炎火炬",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2906",
+   "status": "missing",
+   "zh_name": "潜行药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2907",
+   "status": "missing",
+   "zh_name": "军团药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2908",
+   "status": "missing",
+   "zh_name": "水银药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2909",
+   "status": "missing",
+   "zh_name": "闪现药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2910",
+   "status": "missing",
+   "zh_name": "重生药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2911",
+   "status": "missing",
+   "zh_name": "驱散药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2912",
+   "status": "missing",
+   "zh_name": "龙魂药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2913",
+   "status": "missing",
+   "zh_name": "祖安药剂",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "tencent_equip_2963",
+   "status": "missing",
+   "zh_name": "放血者的诅咒",
+   "en_name": null,
+   "notes": [
+    "no one-to-one stat match with a project item record"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "titanic_hydra",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Titanic Hydra",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "items",
+   "id": "warmogs_armor",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Warmog's Armor",
+   "notes": [
+    "not linked to an official record: ambiguous stat match"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "axiom_arcanist",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Axiom Arcanist",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "battle_zeal",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Battle Zeal",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "botanist",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Botanist",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "celerity",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Celerity",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "chain_assault",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Chain Assault",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "dark_harvest",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Dark Harvest",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "empowerment",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Empowerment",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "eyeball_collector",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Eyeball Collector",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "fleet_footwork",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Fleet Footwork",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "gathering_storm",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Gathering Storm",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "giant_slayer",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Giant Slayer",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "hexflash",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Hexflash",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "hubris",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Hubris",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "ice_overlord",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Ice Overlord",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "ixtali_seedjar",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Ixtali Seedjar",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "perseverance",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Perseverance",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "relentless_hunter",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Relentless Hunter",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "second_wind",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Second Wind",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "summon_aery",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Summon Aery",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572114001",
+   "status": "missing",
+   "zh_name": "艾黎",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572116001",
+   "status": "missing",
+   "zh_name": "迅捷步法",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572123001",
+   "status": "missing",
+   "zh_name": "强攻",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572126001",
+   "status": "missing",
+   "zh_name": "黑暗收割",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572127001",
+   "status": "missing",
+   "zh_name": "冰霜领主",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572215001",
+   "status": "missing",
+   "zh_name": "风暴聚集",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572225001",
+   "status": "missing",
+   "zh_name": "战意",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572311001",
+   "status": "missing",
+   "zh_name": "适应性外壳",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572315001",
+   "status": "missing",
+   "zh_name": "调节",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572316001",
+   "status": "missing",
+   "zh_name": "坚韧",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572318001",
+   "status": "missing",
+   "zh_name": "复苏之风",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572319001",
+   "status": "missing",
+   "zh_name": "终极护盾",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572326001",
+   "status": "missing",
+   "zh_name": "坚定壁垒",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572416001",
+   "status": "missing",
+   "zh_name": "植物学家",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572418001",
+   "status": "missing",
+   "zh_name": "超然",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572421001",
+   "status": "missing",
+   "zh_name": "海克斯闪现",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572424001",
+   "status": "missing",
+   "zh_name": "公理秘术",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572425001",
+   "status": "missing",
+   "zh_name": "迅捷",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572516001",
+   "status": "missing",
+   "zh_name": "眼球收集器",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572520001",
+   "status": "missing",
+   "zh_name": "以绪塔尔种子罐",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572523001",
+   "status": "missing",
+   "zh_name": "连破",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572524001",
+   "status": "missing",
+   "zh_name": "凌弱",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572526001",
+   "status": "missing",
+   "zh_name": "无情猎手",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tencent_rune_572527001",
+   "status": "missing",
+   "zh_name": "狂妄",
+   "en_name": null,
+   "notes": [
+    "icon file name does not identify a project rune record one-to-one"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "transcendence",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Transcendence",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "tyrant",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Tyrant",
+   "notes": [
+    "not linked to an official record"
+   ]
+  },
+  {
+   "group": "runes",
+   "id": "unshakeable",
+   "status": "unverified",
+   "zh_name": null,
+   "en_name": "Unshakeable",
+   "notes": [
+    "not linked to an official record"
+   ]
+  }
+ ]
+}

@@ -34,6 +34,13 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ Behaviour preserved: a pre-migration baseline (all 144 profiles, enemy analyses at two levels, 5 team analyses, 5 optimizer top-3 results) is reproduced exactly.
 - Carried forward: C7 (define "heavy"), C8 (review style assignments), C9 (archetype-level assumptions), C10 (optimizer build quality). Later profile fields: engage/peel, mobility, range, scaling curve. Add them when the draft engine needs them, with the same status model.
 
+## Localization layer (between M3 and M4) ✅
+
+- ✅ Official English champion and ability text snapshot (Riot WR site), immutable and manifest-hashed
+- ✅ `wr_damage_lab.localization` + `data/localization/en_us.json`: stable ids → Chinese original, English name/title/description, source, version and status. Coverage report in `docs/LOCALIZATION_COVERAGE.md`
+- ✅ UI, CLI, simulator event descriptions and profiles show English names
+- Open: official English item/rune text (D17), item data vs official records (D18), partial slot-order verification (D19)
+
 ## M4: Draft engine v0, heuristic and transparent ⏳
 
 - Enemy 5 (by position) → composition analysis: damage split, frontline, CC, engage/peel, burst/DPS, scaling.

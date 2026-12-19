@@ -1,0 +1,262 @@
+{
+ "abilities": {
+  "groups": [
+   {
+    "content": {
+     "description": {
+      "body": "Hwei damages enemy champions, priming them for his signature finisher. The second hit completes his signature, which detonates after a delay, dealing magic damage to enemies in range.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/b28a33cacc4b88059fc2febaaf33c6b58d3bbc31.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "PASSIVE",
+     "title": "SIGNATURE OF THE VISIONARY"
+    },
+    "label": "SIGNATURE OF THE VISIONARY",
+    "thumbnail": {
+     "colors": {
+      "label": "#010101",
+      "primary": "#1A0D17",
+      "secondary": "#FFF2D6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 650,
+      "width": 650
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/52e66b4b6326bf330913b0293c230c22ac2b9139-650x650.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Hwei replaces his abilities with damaging powers:\n\nDevastating Fire – fires a flaming projectile.\nSevering Bolt – casts a long range lightning strike.\nMolten Fissure – shoot a fiery path that keeps erupting.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/6f6157f8dc49ffe56c1945076b29094e285276c8.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "1",
+     "title": "SUBJECT: DISASTER"
+    },
+    "label": "SUBJECT: DISASTER",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#080407",
+      "secondary": "#FFF5D6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 650,
+      "width": 650
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d06e045810edd5dfe365a61834da83dab2267baf-650x650.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Hwei replaces abilities with utility buffs:\n\nFleeting Current – increases move speed.\nPool of Reflection – creates water shields.\nStirring Lights – restores mana and inflicts bonus damage.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/cb11ae3de82ca2434fa99fd874e4fd0ed3646aa4.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "2",
+     "title": "SUBJECT: SERENITY"
+    },
+    "label": "SUBJECT: SERENITY",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#09070F",
+      "secondary": "#FFEFD6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 650,
+      "width": 650
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ff240447e932c37fc4549eb821d31418e5210a27-650x650.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Hwei replaces abilities with crowd control powers:\n\nGrim Visage – fears and slows.\nGaze of the Abyss – sends homing missile eye with True Sight.\nCrushing Maw – draws in foes to damage and slow.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/6778017c2890eb240c687145820de637abe11539.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "3",
+     "title": "SUBJECT: TORMENT"
+    },
+    "label": "SUBJECT: TORMENT",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#110913",
+      "secondary": "#FFF2D6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 650,
+      "width": 650
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dbe6a82a9cb269a918f9558fa47f1a3710762382-650x650.png?accountingTag=WR"
+    }
+   },
+   {
+    "content": {
+     "description": {
+      "body": "Hwei captures enemy champions in an expanding field that slows and damages, exploding upon reaching maximum size, or the champion’s demise.",
+      "type": "html"
+     },
+     "media": {
+      "dimensions": {
+       "height": 900,
+       "width": 1600
+      },
+      "provider": "sanity",
+      "sources": [
+       {
+        "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/7bf7441b6ebed225db495e930e524728729580cc.mp4?accountingTag=WR",
+        "type": "video/mp4"
+       }
+      ],
+      "type": "video"
+     },
+     "subtitle": "ULTIMATE",
+     "title": "SPIRALING DESPAIR"
+    },
+    "label": "SPIRALING DESPAIR",
+    "thumbnail": {
+     "colors": {
+      "label": "#000000",
+      "primary": "#17140B",
+      "secondary": "#FFFDD6"
+     },
+     "dimensions": {
+      "aspectRatio": 1,
+      "height": 650,
+      "width": 650
+     },
+     "mimeType": "image/png",
+     "provider": "sanity",
+     "type": "image",
+     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f6562e76ee86e0cc66d8f219915a95b0d73975d8-650x650.png?accountingTag=WR"
+    }
+   }
+  ],
+  "header": {
+   "title": "ABILITIES"
+  },
+  "layout": "arNativeBordered",
+  "palette": "palette2",
+  "type": "iconTab"
+ },
+ "characterMasthead": {
+  "backdrop": {
+   "background": {
+    "dimensions": {
+     "height": 900,
+     "width": 1600
+    },
+    "provider": "sanity",
+    "sources": [
+     {
+      "src": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/fe5e1e729cee83fa6ed09376b4fa35ebfd86c89d.mp4?accountingTag=WR",
+      "type": "video/mp4"
+     }
+    ],
+    "type": "video"
+   }
+  },
+  "difficulty": {
+   "label": "Difficulty",
+   "maxValue": 3,
+   "name": "High",
+   "value": 3
+  },
+  "links": [],
+  "palette": "palette2",
+  "role": {
+   "label": "Role",
+   "roles": [
+    {
+     "id": "mage",
+     "name": "MAGE"
+    },
+    {
+     "id": "support",
+     "name": "SUPPORT"
+    }
+   ]
+  },
+  "subtitle": "The Visionary",
+  "title": "HWEI",
+  "type": "characterMasthead"
+ },
+ "locale": "en-us",
+ "title": "HWEI",
+ "url": "https://wildrift.leagueoflegends.com/en-us/champions/hwei/"
+}

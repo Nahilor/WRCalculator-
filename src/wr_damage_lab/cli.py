@@ -3,6 +3,7 @@
 import argparse
 from collections.abc import Sequence
 
+from wr_damage_lab.localization import champion_display_name, champion_display_title
 from wr_damage_lab.champions import (
     GenericSkillRanks,
     HweiSkillRanks,
@@ -357,7 +358,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         for cid in sorted(db.champions.keys()):
             c = db.champions[cid]
             arch = champion_archetype(kits[cid]) if cid in kits else "-"
-            print(f"{c.id:<18} | {c.name:<18} | {arch:<9} | {c.title}")
+            print(f"{c.id:<18} | {champion_display_name(c.id, c.name):<18} | {arch:<9} | {champion_display_title(c.id, c.title)}")
         return 0
 
     if args.audit_data:
