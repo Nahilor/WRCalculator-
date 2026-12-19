@@ -350,7 +350,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Also output the 1->5 item buy-order path in --optimize mode",
     )
 
+    draft = parser.add_argument_group("draft engine (M4, heuristic composition score; not a win probability)")
+    draft.add_argument("--draft", action="store_true", help="Analyze/complete a draft instead of simulating")
+    draft.add_argument("--enemy", default="", help="Enemy picks, e.g. 'baron=garen,jungle=amumu,mid=ahri'")
+    draft.add_argument("--allies", default="", help="Own fixed picks, same format")
+    draft.add_argument("--bans", default="", help="Comma-separated banned champion IDs")
+    draft.add_argument("--draft-method", choices=["exhaustive", "beam"], default="exhaustive",
+                       help="exhaustive (exact over the reduced candidate sets, default) or beam")
+    draft.add_argument("--draft-candidates", type=int, default=6, help="Candidates kept per open position")
+    draft.add_argument("--draft-beam", type=int, default=25, help="Beam width for --draft-method beam")
+
     args = parser.parse_args(argv)
+    if args.draft:
+        return _run_draft(args)
     db = load_game_database()
 
     if args.list_champions:
@@ -633,6 +645,59 @@ def main(argv: Sequence[str] | None = None) -> int:
             options=sim_options,
         )
     print(format_simulation_report(result))
+    return 0
+
+
+def _parse_picks(text: str) -> dict[str, str]:
+    picks: dict[str, str] = {}
+    for part in filter(None, (p.strip() for p in text.split(","))):
+        pos, _, cid = part.partition("=")
+        if not cid:
+            raise SystemExit(f"bad pick {part!r}; use position=champion_id")
+        picks[pos.strip().lower()] = cid.strip().lower()
+    return picks
+
+
+def _format_score(score: object) -> list[str]:
+    from wr_damage_lab.draft import HeuristicScore
+
+    assert isinstance(score, HeuristicScore)
+    lines = [f"  Heuristic composition score: {score.value:.1f}/100 (not a win probability)"]
+    for d in score.analysis.dimensions:
+        shown = "n/a" if d.score is None else f"{d.score:.2f}"
+        lines.append(f"    {d.label:<42} {shown:>5}  w={d.weight:<4}  {d.value}  [{', '.join(e.value for e in d.evidence)}]")
+    return lines
+
+
+def _run_draft(args: argparse.Namespace) -> int:
+    from wr_damage_lab.draft import DraftRequest, beam_search, exhaustive_search, load_draft_traits, score_composition
+
+    traits = load_draft_traits()
+    req = DraftRequest(
+        enemy=_parse_picks(args.enemy), allies=_parse_picks(args.allies),
+        bans={b.strip().lower() for b in args.bans.split(",") if b.strip()},
+        candidates_per_position=args.draft_candidates, beam_width=args.draft_beam, results=args.top_k,
+    )
+    if req.enemy:
+        enemy = score_composition(req.enemy, traits)
+        print("Enemy composition:", ", ".join(f"{p}={traits[c].display_name}" for p, c in req.enemy.items()))
+        print("\n".join(_format_score(enemy)))
+    if len(req.allies) == 5:
+        print("\nOwn composition:")
+        print("\n".join(_format_score(score_composition(req.allies, traits, enemy_members=req.enemy or None))))
+        return 0
+    search = exhaustive_search if args.draft_method == "exhaustive" else beam_search
+    result = search(req, traits)
+    print(f"\n{result.label}")
+    print(f"Method: {result.method}; evaluated {result.evaluated} drafts in {result.seconds:.2f}s; "
+          f"{result.tied_at_top} share the top score (ties are ordered alphabetically, not by preference).")
+    for i, opt in enumerate(result.options, 1):
+        picks = {**req.allies, **opt.picks}
+        print(f"\n#{i}: " + ", ".join(f"{p}={traits[c].display_name}" for p, c in picks.items()))
+        print("\n".join(_format_score(opt.score)))
+    print("\nWarnings:")
+    for w in result.options[0].score.warnings if result.options else []:
+        print(f"  - {w}")
     return 0
 
 

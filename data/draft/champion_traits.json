@@ -1,0 +1,6752 @@
+{
+ "schema_version": 1,
+ "source": "Tencent Wild Rift lrlib API 7.3 (data/raw/tencent_lrlib/7.3, fetched 2026-12-19T11:43:48Z)",
+ "source_patch": "7.3f",
+ "statuses": {
+  "positions": "official (hero_list.js lane, listed order)",
+  "ratings": "official (hero_list.js damage / surviveL / assistL / difficultyL, 1-3 champion-select ratings)",
+  "abilities": "derived (keyword match in the official Chinese tooltip; see scripts/build_draft_data.py)"
+ },
+ "keywords": {
+  "hard_cc": {
+   "stun": "眩晕|晕眩|击晕",
+   "knockup": "击飞|浮空",
+   "root": "禁锢|束缚|定身",
+   "taunt": "嘲讽",
+   "fear": "恐惧",
+   "charm": "魅惑",
+   "silence": "沉默",
+   "suppress": "压制",
+   "sleep": "睡眠|昏睡",
+   "knockback": "击退",
+   "pull": "拉向|拉回|拖拽|勾住|拉至"
+  },
+  "slow": "减速|降低[^。；]{0,12}移(?:动)?速|移(?:动)?速(?:度)?降低",
+  "mobility": "冲刺|冲锋|跃向|跳跃|突进|闪烁|位移|飞跃|跃至|冲向|跃起|拽向|拉到|传送至",
+  "ignored_immunity_clauses": "免疫[^。；，,]{0,10}|不受[^。；，,]{0,10}"
+ },
+ "champions": {
+  "aatrox": {
+   "tencent_id": "10002",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "拖拽"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "恐惧"
+     ]
+    }
+   }
+  },
+  "ahri": {
+   "tencent_id": "10038",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "charm"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "魅惑"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "charm"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "魅惑"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    }
+   }
+  },
+  "akali": {
+   "tencent_id": "10031",
+   "positions": [
+    "mid",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    }
+   }
+  },
+  "akshan": {
+   "tencent_id": "10100",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "勾住"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "alistar": {
+   "tencent_id": "10081",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "击退"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "眩晕"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "ambessa": {
+   "tencent_id": "10082",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "定身"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "减速"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "stun",
+      "suppress"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "压制",
+      "眩晕"
+     ]
+    }
+   }
+  },
+  "amumu": {
+   "tencent_id": "10004",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "击晕",
+      "拽向"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕"
+     ]
+    }
+   }
+  },
+  "annie": {
+   "tencent_id": "10036",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    }
+   }
+  },
+  "ashe": {
+   "tencent_id": "10079",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "晕眩"
+     ]
+    }
+   }
+  },
+  "aurelion_sol": {
+   "tencent_id": "10023",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockup",
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "击飞",
+      "眩晕"
+     ]
+    }
+   }
+  },
+  "aurora": {
+   "tencent_id": "10085",
+   "positions": [
+    "baron",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跳跃"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "位移",
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "移速降低",
+      "跳跃"
+     ]
+    }
+   }
+  },
+  "bard": {
+   "tencent_id": "10105",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "晕眩",
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "blitzcrank": {
+   "tencent_id": "10033",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "拉向"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "silence"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "沉默"
+     ]
+    }
+   }
+  },
+  "brand": {
+   "tencent_id": "10119",
+   "positions": [
+    "mid",
+    "support"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "晕眩"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    }
+   }
+  },
+  "braum": {
+   "tencent_id": "10021",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跃向"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移速降低"
+     ]
+    }
+   }
+  },
+  "caitlyn": {
+   "tencent_id": "10112",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "束缚"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "camille": {
+   "tencent_id": "10055",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "pull",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "击晕",
+      "拉至"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跃向"
+     ]
+    }
+   }
+  },
+  "chogath": {
+   "tencent_id": "10088",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "silence"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "沉默"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "corki": {
+   "tencent_id": "10060",
+   "positions": [
+    "dragon",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "darius": {
+   "tencent_id": "10071",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "拉至",
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "diana": {
+   "tencent_id": "10013",
+   "positions": [
+    "mid",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "dr_mundo": {
+   "tencent_id": "10062",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "draven": {
+   "tencent_id": "10077",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "ekko": {
+   "tencent_id": "10011",
+   "positions": [
+    "mid",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "晕眩",
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "evelynn": {
+   "tencent_id": "10029",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "charm"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低",
+      "魅惑"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "拉向"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "位移"
+     ]
+    }
+   }
+  },
+  "ezreal": {
+   "tencent_id": "10098",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "fiddlesticks": {
+   "tencent_id": "10133",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "恐惧"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "silence"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "沉默"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "闪烁"
+     ]
+    }
+   }
+  },
+  "fiora": {
+   "tencent_id": "10032",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "root",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "定身",
+      "晕眩"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "fizz": {
+   "tencent_id": "10086",
+   "positions": [
+    "mid",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "移动速度降低",
+      "跳跃"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移速降低"
+     ]
+    }
+   }
+  },
+  "galio": {
+   "tencent_id": "10099",
+   "positions": [
+    "mid",
+    "support"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "taunt"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "嘲讽",
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "击飞",
+      "跃向"
+     ]
+    }
+   }
+  },
+  "garen": {
+   "tencent_id": "10001",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "silence"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "沉默"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "gnar": {
+   "tencent_id": "10078",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "眩晕"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "减速",
+      "跃向"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "击退",
+      "眩晕"
+     ]
+    }
+   }
+  },
+  "gragas": {
+   "tencent_id": "10089",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲锋",
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "graves": {
+   "tencent_id": "10072",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退"
+     ]
+    }
+   }
+  },
+  "gwen": {
+   "tencent_id": "10054",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "hecarim": {
+   "tencent_id": "10019",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "击退"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲锋",
+      "恐惧"
+     ]
+    }
+   }
+  },
+  "heimerdinger": {
+   "tencent_id": "10127",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "晕眩"
+     ]
+    }
+   }
+  },
+  "hwei": {
+   "tencent_id": "10147",
+   "positions": [
+    "mid",
+    "support"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "定身"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "fear",
+      "pull",
+      "root"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "减速",
+      "恐惧",
+      "拖拽",
+      "拽向",
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "irelia": {
+   "tencent_id": "10094",
+   "positions": [
+    "mid",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低90%的移速"
+     ]
+    }
+   }
+  },
+  "janna": {
+   "tencent_id": "10075",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退"
+     ]
+    }
+   }
+  },
+  "jarvan_iv": {
+   "tencent_id": "10056",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "击飞"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跃向"
+     ]
+    }
+   }
+  },
+  "jax": {
+   "tencent_id": "10040",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跃向"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "jayce": {
+   "tencent_id": "10101",
+   "positions": [
+    "baron",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "移速降低",
+      "跃向"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "jhin": {
+   "tencent_id": "10022",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "jinx": {
+   "tencent_id": "10018",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "束缚"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "kaisa": {
+   "tencent_id": "10026",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    }
+   }
+  },
+  "kalista": {
+   "tencent_id": "10134",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup",
+      "pull"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "拖拽"
+     ]
+    }
+   }
+  },
+  "karma": {
+   "tencent_id": "10007",
+   "positions": [
+    "support",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "束缚"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "移动速度降低"
+     ]
+    }
+   }
+  },
+  "kassadin": {
+   "tencent_id": "10103",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "silence"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "沉默"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "katarina": {
+   "tencent_id": "10095",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "kayle": {
+   "tencent_id": "10041",
+   "positions": [
+    "baron",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "kayn": {
+   "tencent_id": "10005",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "kennen": {
+   "tencent_id": "10061",
+   "positions": [
+    "baron",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "khazix": {
+   "tencent_id": "10017",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "恐惧"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跃至"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "kindred": {
+   "tencent_id": "10073",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "kog_maw": {
+   "tencent_id": "10110",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "ksante": {
+   "tencent_id": "10152",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "pull",
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "拉向",
+      "晕眩",
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "knockback",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "晕眩"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "root"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "击退",
+      "禁锢"
+     ]
+    }
+   }
+  },
+  "lee_sin": {
+   "tencent_id": "10059",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "击飞"
+     ]
+    }
+   }
+  },
+  "leona": {
+   "tencent_id": "10044",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "晕眩"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "晕眩",
+      "降低目标区域内敌人的移动速"
+     ]
+    }
+   }
+  },
+  "lillia": {
+   "tencent_id": "10135",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "sleep"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "昏睡"
+     ]
+    }
+   }
+  },
+  "lissandra": {
+   "tencent_id": "10109",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "眩晕",
+      "移速降低"
+     ]
+    }
+   }
+  },
+  "lucian": {
+   "tencent_id": "10042",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "lulu": {
+   "tencent_id": "10048",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移动速度降低"
+     ]
+    }
+   }
+  },
+  "lux": {
+   "tencent_id": "10003",
+   "positions": [
+    "support",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "束缚"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "malphite": {
+   "tencent_id": "10083",
+   "positions": [
+    "support",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低目标移速"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    }
+   }
+  },
+  "maokai": {
+   "tencent_id": "10074",
+   "positions": [
+    "jungle",
+    "baron",
+    "support"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "击退"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "禁锢",
+      "突进"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    }
+   }
+  },
+  "master_yi": {
+   "tencent_id": "10070",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "mel": {
+   "tencent_id": "10139",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "milio": {
+   "tencent_id": "10108",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "knockup",
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "击飞",
+      "定身"
+     ]
+    }
+   }
+  },
+  "miss_fortune": {
+   "tencent_id": "10066",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低40%移动速"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "mordekaiser": {
+   "tencent_id": "10035",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "拉向"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "morgana": {
+   "tencent_id": "10028",
+   "positions": [
+    "support",
+    "mid",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "root",
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "眩晕",
+      "禁锢"
+     ]
+    }
+   }
+  },
+  "nami": {
+   "tencent_id": "10091",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移动速度降低"
+     ]
+    }
+   }
+  },
+  "nasus": {
+   "tencent_id": "10065",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低敌人35%移动速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "nautilus": {
+   "tencent_id": "10132",
+   "positions": [
+    "support",
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "拉到",
+      "拉至"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "眩晕"
+     ]
+    }
+   }
+  },
+  "nidalee": {
+   "tencent_id": "10084",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "nilah": {
+   "tencent_id": "10027",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "拉向",
+      "移动速度降低"
+     ]
+    }
+   }
+  },
+  "nocturne": {
+   "tencent_id": "10151",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "恐惧",
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    }
+   }
+  },
+  "norra": {
+   "tencent_id": "10166",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "位移",
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "nunu": {
+   "tencent_id": "10008",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "禁锢",
+      "移动速度降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低50%移动速"
+     ]
+    }
+   }
+  },
+  "olaf": {
+   "tencent_id": "10106",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低其20%移动速"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "orianna": {
+   "tencent_id": "10012",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "拉向"
+     ]
+    }
+   }
+  },
+  "ornn": {
+   "tencent_id": "10136",
+   "positions": [
+    "baron",
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "knockback",
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "定身"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲锋",
+      "击飞"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "移动速度降低"
+     ]
+    }
+   }
+  },
+  "pantheon": {
+   "tencent_id": "10030",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "击晕"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    }
+   }
+  },
+  "poppy": {
+   "tencent_id": "10076",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "knockup"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "击退",
+      "击飞"
+     ]
+    }
+   }
+  },
+  "pyke": {
+   "tencent_id": "10124",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "拉向",
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "rakan": {
+   "tencent_id": "10052",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 2,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "击飞"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "charm"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "魅惑"
+     ]
+    }
+   }
+  },
+  "rammus": {
+   "tencent_id": "10064",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "taunt"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "嘲讽"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "移速降低",
+      "跃向"
+     ]
+    }
+   }
+  },
+  "rek_sai": {
+   "tencent_id": "10145",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    }
+   }
+  },
+  "rell": {
+   "tencent_id": "10116",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "眩晕"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "拉向"
+     ]
+    }
+   }
+  },
+  "renekton": {
+   "tencent_id": "10121",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "rengar": {
+   "tencent_id": "10006",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "禁锢",
+      "跳跃",
+      "降低其30%的移速"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跳跃"
+     ]
+    }
+   }
+  },
+  "riven": {
+   "tencent_id": "10092",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "rumble": {
+   "tencent_id": "10140",
+   "positions": [
+    "baron",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "ryze": {
+   "tencent_id": "10137",
+   "positions": [
+    "mid",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "禁锢",
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "knockup",
+      "root",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "击飞",
+      "定身",
+      "眩晕"
+     ]
+    }
+   }
+  },
+  "samira": {
+   "tencent_id": "10104",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    }
+   }
+  },
+  "senna": {
+   "tencent_id": "10123",
+   "positions": [
+    "dragon",
+    "support"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "seraphine": {
+   "tencent_id": "10034",
+   "positions": [
+    "support",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "root",
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "眩晕",
+      "禁锢",
+      "移动速度降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "charm"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低",
+      "魅惑"
+     ]
+    }
+   }
+  },
+  "sett": {
+   "tencent_id": "10068",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "suppress"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "减速",
+      "压制"
+     ]
+    }
+   }
+  },
+  "shen": {
+   "tencent_id": "10118",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "taunt"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "嘲讽"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "传送至"
+     ]
+    }
+   }
+  },
+  "shyvana": {
+   "tencent_id": "10049",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "singed": {
+   "tencent_id": "10096",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "位移",
+      "减速",
+      "禁锢"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockback",
+      "root"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向",
+      "击退",
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "sion": {
+   "tencent_id": "10125",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup",
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "击飞",
+      "晕眩",
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "击退"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕",
+      "击飞"
+     ]
+    }
+   }
+  },
+  "sivir": {
+   "tencent_id": "10107",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "skarner": {
+   "tencent_id": "10117",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 3,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "pull",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲锋",
+      "拖拽",
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "suppress"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "压制"
+     ]
+    }
+   }
+  },
+  "smolder": {
+   "tencent_id": "10138",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "sona": {
+   "tencent_id": "10047",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "眩晕"
+     ]
+    }
+   }
+  },
+  "soraka": {
+   "tencent_id": "10097",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "root",
+      "silence"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "沉默",
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "swain": {
+   "tencent_id": "10126",
+   "positions": [
+    "mid",
+    "support",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "定身",
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "pull",
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "拉向",
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "sylas": {
+   "tencent_id": "10120",
+   "positions": [
+    "mid",
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "跃向"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockup",
+      "pull",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "击飞",
+      "拉向",
+      "晕眩",
+      "突进"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "syndra": {
+   "tencent_id": "10024",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockback",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "眩晕"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "taliyah": {
+   "tencent_id": "10146",
+   "positions": [
+    "mid",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "晕眩",
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "位移"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "晕眩",
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "定身"
+     ]
+    }
+   }
+  },
+  "talon": {
+   "tencent_id": "10128",
+   "positions": [
+    "mid",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "teemo": {
+   "tencent_id": "10046",
+   "positions": [
+    "baron",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "thresh": {
+   "tencent_id": "10130",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 2,
+    "utility": 3,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "pull",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕",
+      "拉向"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    }
+   }
+  },
+  "tristana": {
+   "tencent_id": "10045",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退"
+     ]
+    }
+   }
+  },
+  "tryndamere": {
+   "tencent_id": "10015",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "taunt"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "嘲讽"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "twisted_fate": {
+   "tencent_id": "10025",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "晕眩",
+      "移速降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "twitch": {
+   "tencent_id": "10053",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "urgot": {
+   "tencent_id": "10102",
+   "positions": [
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [
+      "knockback",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕",
+      "击退"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "恐惧",
+      "降低其75%移动速"
+     ]
+    }
+   }
+  },
+  "varus": {
+   "tencent_id": "10093",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低敌人25%的移动速"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    }
+   }
+  },
+  "vayne": {
+   "tencent_id": "10010",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "knockback",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "veigar": {
+   "tencent_id": "10122",
+   "positions": [
+    "mid",
+    "support"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "晕眩"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "velkoz": {
+   "tencent_id": "10129",
+   "positions": [
+    "mid",
+    "support"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "knockback",
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "击飞"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    }
+   }
+  },
+  "vex": {
+   "tencent_id": "10141",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "恐惧"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲向"
+     ]
+    }
+   }
+  },
+  "vi": {
+   "tencent_id": "10050",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "击退"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockback",
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退",
+      "击飞"
+     ]
+    }
+   }
+  },
+  "viego": {
+   "tencent_id": "10057",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "眩晕",
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "传送至",
+      "减速",
+      "击退"
+     ]
+    }
+   }
+  },
+  "viktor": {
+   "tencent_id": "10144",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "眩晕"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "vladimir": {
+   "tencent_id": "10090",
+   "positions": [
+    "mid",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "volibear": {
+   "tencent_id": "10058",
+   "positions": [
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 3,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "root",
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击晕",
+      "定身"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移动速度降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "减速",
+      "跳跃"
+     ]
+    }
+   }
+  },
+  "warwick": {
+   "tencent_id": "10131",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "pull"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "拖拽"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "fear"
+     ],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速",
+      "恐惧"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "suppress"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "压制"
+     ]
+    }
+   }
+  },
+  "wukong": {
+   "tencent_id": "10009",
+   "positions": [
+    "jungle",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    }
+   }
+  },
+  "xayah": {
+   "tencent_id": "10051",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "xin_zhao": {
+   "tencent_id": "10016",
+   "positions": [
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 2,
+    "utility": 1,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "冲锋",
+      "移动速度降低"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "冲锋",
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲锋",
+      "击退"
+     ]
+    }
+   }
+  },
+  "yasuo": {
+   "tencent_id": "10037",
+   "positions": [
+    "mid",
+    "baron"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "击飞",
+      "突进"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "击飞",
+      "闪烁"
+     ]
+    }
+   }
+  },
+  "yone": {
+   "tencent_id": "10069",
+   "positions": [
+    "mid",
+    "baron",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "击飞",
+      "突进"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "传送至",
+      "击飞"
+     ]
+    }
+   }
+  },
+  "yunara": {
+   "tencent_id": "10148",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 2,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    }
+   }
+  },
+  "yuumi": {
+   "tencent_id": "10020",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 1,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 1
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "w": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺",
+      "定身"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    }
+   }
+  },
+  "zed": {
+   "tencent_id": "10039",
+   "positions": [
+    "mid",
+    "jungle"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "降低敌人移动速"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "冲刺"
+     ]
+    }
+   }
+  },
+  "zeri": {
+   "tencent_id": "10067",
+   "positions": [
+    "dragon"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "减速"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": true,
+     "evidence": [
+      "突进"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "ziggs": {
+   "tencent_id": "10087",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [
+      "knockback"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击退"
+     ]
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "zilean": {
+   "tencent_id": "10080",
+   "positions": [
+    "support"
+   ],
+   "ratings": {
+    "damage": 2,
+    "durability": 1,
+    "utility": 3,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [
+      "stun"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "晕眩"
+     ]
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [],
+     "slow": true,
+     "mobility": false,
+     "evidence": [
+      "移速降低"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "zoe": {
+   "tencent_id": "10014",
+   "positions": [
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 3
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "sleep"
+     ],
+     "slow": true,
+     "mobility": true,
+     "evidence": [
+      "减速",
+      "昏睡",
+      "飞跃"
+     ]
+    },
+    "r": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    }
+   }
+  },
+  "zyra": {
+   "tencent_id": "10063",
+   "positions": [
+    "support",
+    "mid"
+   ],
+   "ratings": {
+    "damage": 3,
+    "durability": 1,
+    "utility": 1,
+    "difficulty": 2
+   },
+   "abilities": {
+    "q": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "w": {
+     "hard_cc": [],
+     "slow": false,
+     "mobility": false,
+     "evidence": []
+    },
+    "e": {
+     "hard_cc": [
+      "root"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "禁锢"
+     ]
+    },
+    "r": {
+     "hard_cc": [
+      "knockup"
+     ],
+     "slow": false,
+     "mobility": false,
+     "evidence": [
+      "击飞"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -48,11 +48,13 @@ Ordered by dependency and impact. Status: ✅ done · 🔄 in progress · ⏳ pl
 - ✅ Item mapping: second pass (stat signature + price) links 8 more; ambiguous candidates listed for review
 - ✅ D21 resolved by versioned patch overlays (D-016): Tencent baseline 7.3f + 7.3g + 7.3h overlays = effective 7.3h
 
-## M4: Draft engine v0, heuristic and transparent ⏳
+## M4: Draft engine v0, heuristic and transparent ✅ (v0)
 
-- Enemy 5 (by position) → composition analysis: damage split, frontline, CC, engage/peel, burst/DPS, scaling.
-- Candidate generation per position; full-composition search (exhaustive on reduced sets, beam search), benchmarked against each other.
-- Output labelled as a **heuristic composition score**, never as win probability.
+- ✅ Composition analysis (1–5 champions by position): position fit, damage split, frontline, hard CC, engage, damage threat, utility, and enemy-response rules. Scaling is shown as unknown. Every dimension carries its evidence status
+- ✅ Candidate generation per position (official positions, bans, picks); exhaustive search on reduced sets, beam search, and a benchmark comparing them (`scripts/benchmark_draft_search.py`)
+- ✅ Output labelled **heuristic composition score**, never a win probability; ties at the top are reported
+- ✅ CLI `--draft`
+- Open: UI page; reviewed per-ability CC table (D24); calibration of weights needs M5 data (D25)
 
 ## M5: Statistics layer ⏳ (blocked on a permitted WR-specific data source)
 

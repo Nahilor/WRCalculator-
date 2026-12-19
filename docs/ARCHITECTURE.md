@@ -14,6 +14,7 @@ data/ (JSON, patch-stamped)
   localization/en_us.json        generated English display text per stable id (status, source, Chinese original)
   patches/manifest.json, <patch>.json   baselines (effective patch + evidence) and per-patch overlays with provenance
   mechanics/parameters.json      patch-sensitive mechanic constants (read via patching.mechanic_param)
+  draft/champion_traits.json, heuristics.json   M4 draft traits (generated) and assumed heuristic weights
   raw/wildrift_site/<locale>/<date>/   official English champion/ability text snapshot (immutable)
   history/<patch>/<timestamp>/   local safety copies made by the importer (git-ignored)
 
@@ -33,6 +34,10 @@ src/wr_damage_lab/
   simulator/     yone_simulator, hwei_simulator, generic_simulator (event queue), timing, Monte Carlo.
   optimizer/     optimize_champion_build (in yone_optimizer.py), rune optimization, Pareto,
                  team-comp item weighting, sequence search, attribution, leaderboard.
+  draft/         NEW (M4). Draft engine v0: traits (official positions/ratings, derived tooltip CC, profile
+                 damage split and style) -> composition analysis -> heuristic composition score (0-100, never a
+                 win probability) -> candidate generation, exhaustive and beam search, benchmark. Uses data_loader,
+                 profiles and localization; nothing imports it except the CLI.
   patching/      NEW. Versioned patch overlays: baseline records + data/patches -> effective data at a target
                  patch (forward or reverse, previous-value checked), field-level provenance, mechanic constants.
                  Imports no game-mechanics package; used by data_loader (all champion/kit/item/rune loading).
@@ -69,7 +74,7 @@ data/profiles/champion_classifications.json ──> profiles.data (validated, ca
    yone_optimizer (AP preference, boots style)              team_comp.analyze_enemy_champion / _team
    leaderboard (AP preference, style pools)                 (archetype, damage split, CC, heavy
    champion_context (style, crit_conversion)                 healing/shielding, enemy loadout style)
-                                                            M4 draft engine (planned, same API)
+                                                            M4 draft engine v0 (wr_damage_lab.draft)
 ```
 
 Each `ChampionProfile` field is a `ProfileValue(value, status, rationale, source, evidence)`. `status` is one of:

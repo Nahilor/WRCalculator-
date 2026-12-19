@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "label": "Heuristic composition score (0-100). Rule-based and transparent; it is NOT a win probability and is not calibrated against match results.",
+ "status": "assumed",
+ "status_note": "Weights and targets are design assumptions of this project, not measured from match data (no permitted Wild Rift match-statistics source exists yet; ROADMAP M5). Change them here, never in code.",
+ "dimensions": {
+  "position_fit": {
+   "label": "Position fit",
+   "weight": 2.0,
+   "rationale": "Each champion plays a position the official data lists for it (Tencent lane field).",
+   "inputs": "positions (official)"
+  },
+  "damage_mix": {
+   "label": "Damage mix",
+   "weight": 1.5,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "rationale": "A team whose damage is mostly one type is easier to itemize against. Full score while the rating-weighted magic share is inside the band.",
+   "inputs": "kit damage split (derived) weighted by official damage rating"
+  },
+  "frontline": {
+   "label": "Frontline",
+   "weight": 1.5,
+   "target_points": 3,
+   "rationale": "Points = sum of (durability rating - 1); a durability-3 tank plus a durability-2 bruiser reach the target.",
+   "inputs": "durability rating (official)"
+  },
+  "hard_cc": {
+   "label": "Hard crowd control",
+   "weight": 1.0,
+   "target_abilities": 6,
+   "rationale": "Number of active abilities whose tooltip names hard crowd control.",
+   "inputs": "tooltip keywords (derived)"
+  },
+  "engage": {
+   "label": "Engage tools",
+   "weight": 1.0,
+   "target_abilities": 2,
+   "rationale": "Abilities that both move the caster and apply hard crowd control.",
+   "inputs": "tooltip keywords (derived)"
+  },
+  "damage_threat": {
+   "label": "Damage threat",
+   "weight": 1.0,
+   "rationale": "Mean official damage rating, scaled from 1 (0.0) to 3 (1.0).",
+   "inputs": "damage rating (official)"
+  },
+  "utility": {
+   "label": "Utility",
+   "weight": 0.75,
+   "target_points": 2,
+   "rationale": "Points = sum of (utility rating - 1); one utility-3 enchanter reaches the target.",
+   "inputs": "utility rating (official)"
+  },
+  "peel_vs_engage": {
+   "label": "Peel against enemy engage",
+   "weight": 1.0,
+   "trigger_enemy_engage": 2,
+   "target_abilities": 2,
+   "rationale": "Only when the enemy has at least 2 engage tools: hard-CC abilities on own champions with utility or durability rating >= 2.",
+   "inputs": "enemy engage (derived); own ratings (official) and tooltip keywords (derived)"
+  },
+  "sustained_vs_frontline": {
+   "label": "Sustained damage against enemy frontline",
+   "weight": 1.0,
+   "trigger_enemy_frontline_points": 3,
+   "target_champions": 2,
+   "rationale": "Only when the enemy frontline reaches 3 points: own champions whose combat style is auto-attack carry or ability fighter.",
+   "inputs": "enemy durability (official); own combat style (assumed classification)"
+  },
+  "scaling": {
+   "label": "Scaling / power curve",
+   "weight": 0.0,
+   "rationale": "Not scored: no reliable Wild Rift power-curve or win-rate-by-time data is available. Shown as unknown.",
+   "inputs": "none (unknown)"
+  }
+ }
+}

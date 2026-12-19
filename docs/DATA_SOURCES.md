@@ -36,6 +36,14 @@ Game-mechanics records (items, runes, kits) must carry `sources` and `last_verif
 - **Official global patch notes** (wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-<x-y>/) are the authority for which sub-patch a value belongs to. They are not snapshotted; decisions cite them by URL and quote.
 - **Official site champion pages:** ability descriptions are not maintained per patch (Corki's still describes his pre-6.0c kit). They are display text only, never a mechanics source.
 
+## Draft engine data (M4)
+
+| Data | File | Built by | Status |
+|---|---|---|---|
+| Positions, 1–3 damage/durability/utility/difficulty ratings | `data/draft/champion_traits.json` | `scripts/build_draft_data.py` from `data/raw/tencent_lrlib/7.3/hero_list.js` | official (Tencent champion-select data) |
+| Per-ability hard CC / slow / mobility | same file | keyword match in official tooltips (`hero/<id>.js`) | derived (evidence: matched word) |
+| Heuristic weights and targets | `data/draft/heuristics.json` | hand-maintained | assumed (not calibrated; M5) |
+
 ## Patch overlays (effective data)
 
 Committed records in `data/champions`, `data/kits`, `data/items`, `data/runes` and `data/mechanics` are **baseline** data. The loader applies `data/patches/` to produce effective data at `target_patch`.

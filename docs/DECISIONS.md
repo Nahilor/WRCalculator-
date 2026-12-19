@@ -2,6 +2,26 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-017 (2026-12-19): Draft engine v0 is a transparent heuristic over evidenced traits
+
+**Context.** M4 needs composition analysis and draft search, but no Wild Rift match statistics are available, kit CC flags are unreliable (Amumu shows no CC), and the score must never be presented as a win probability.
+**Decision.**
+- **Traits** (`data/draft/champion_traits.json`, built reproducibly by `scripts/build_draft_data.py` from the raw Tencent snapshot):
+  - official positions (the `lane` field, in listed order) and official 1–3 damage, durability, utility and difficulty ratings;
+  - per-ability hard CC, slows and mobility from keyword matches in the official tooltips, with the matched word kept as evidence and immunity clauses ignored (derived).
+- **Kit-derived traits:** damage split and combat style come from the Champion Profile Service over effective 7.3h kits.
+- **Score:** a weighted mean of documented dimensions (`data/draft/heuristics.json`, all weights `assumed`):
+  - position fit, damage mix, frontline, hard CC, engage, damage threat and utility;
+  - two enemy-response rules that apply only when triggered: peel against enemy engage, and sustained damage against enemy frontline;
+  - scaling, shown as unknown and unscored.
+- **Evidence and targets:** each dimension carries its evidence statuses. Targets scale with team size, so partial drafts are comparable.
+- **Search:** candidates per open position are champions officially listed there, minus bans and picks, ranked by marginal score; the top *k* form the reduced set. Exhaustive search is exact over the reduced sets and is the default; beam search is available. `benchmark` and `scripts/benchmark_draft_search.py` compare the two.
+- **Label:** output is always "Heuristic composition score (0–100) … NOT a win probability", with warnings and the size of any tie at the top score.
+**Consequence.**
+- `--draft` in the CLI.
+- No UI yet.
+- Known limits: D24 (coarse traits), D25 (saturation and ties, uncalibrated), D26 (beam gap).
+
 ## D-016 (2026-12-19): Versioned patch overlays; Tencent data is a 7.3f baseline
 
 **Context.** D21: the Tencent snapshot is global 7.3f balance, but the records imported from it were labelled 7.3h. Relabelling alone would make the application run 7.3f data while claiming 7.3h.
