@@ -63,6 +63,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -122,6 +123,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -176,15 +178,43 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
-        "can_crit": true,
+        "can_crit": false,
         "applies_on_hit": false,
         "source_text": "造成物理伤害，伤害等同于（90+80%额外攻击力）"
       }
     ],
-    "conditional_components": [],
+    "conditional_components": [
+      {
+        "label": "e_physical_2",
+        "damage_type": "physical",
+        "base_damage": [
+          90.0,
+          115.0,
+          140.0,
+          165.0
+        ],
+        "total_ad_ratio": 0.0,
+        "bonus_ad_ratio": 0.8,
+        "ap_ratio": 0.0,
+        "target_max_hp_ratio": [],
+        "target_current_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.0,
+        "max_missing_hp_multiplier": 1.0,
+        "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
+        "armor_ratio": 0.0,
+        "magic_resist_ratio": 0.0,
+        "mana_ratio": 0.0,
+        "can_crit": false,
+        "applies_on_hit": false,
+        "source_text": "狼灵的攻击还将对生命值低于25%（25%+40%暴击率）的敌人造成额外物理伤害，伤害等同于（90+80%额外攻击力）",
+        "condition": "unclassified"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -226,6 +256,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "E: tooltip base damage [90.0, 115.0, 140.0, 165.0] differs from the API field 基础伤害 [80.0, 105.0, 130.0, 155.0]; tooltip value kept, needs in-game verification."
+    "E: tooltip base damage [90.0, 115.0, 140.0, 165.0] differs from the API field 基础伤害 [80.0, 105.0, 130.0, 155.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] E e_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025)."
   ]
 }

@@ -379,18 +379,20 @@ class GenericChampionCalculator:
         missing_hp = max(0.0, target.max_hp - cur_hp)
         missing_pct = missing_hp / target.max_hp if target.max_hp > 0.0 else 0.0
 
+        r = spec.ratio_at  # per-rank ratios where the tooltip gives them (D-025)
         raw = (
             base
-            + spec.total_ad_ratio * self.effective_stats.effective_total_ad
-            + spec.bonus_ad_ratio * self.effective_stats.effective_bonus_ad
-            + spec.ap_ratio * self.effective_stats.effective_ap
+            + r("total_ad_ratio", rank) * self.effective_stats.effective_total_ad
+            + r("bonus_ad_ratio", rank) * self.effective_stats.effective_bonus_ad
+            + r("ap_ratio", rank) * self.effective_stats.effective_ap
             + hp_pct * target.max_hp
             + spec.target_current_hp_ratio * cur_hp
             + spec.target_missing_hp_ratio * missing_hp
-            + spec.bonus_hp_ratio * s.bonus_health
-            + spec.armor_ratio * s.total_armor
-            + spec.magic_resist_ratio * s.total_magic_resist
-            + spec.mana_ratio * s.total_mana
+            + r("bonus_hp_ratio", rank) * s.bonus_health
+            + r("max_hp_ratio", rank) * s.total_health
+            + r("armor_ratio", rank) * s.total_armor
+            + r("magic_resist_ratio", rank) * s.total_magic_resist
+            + r("mana_ratio", rank) * s.total_mana
         )
         if spec.max_missing_hp_multiplier > 1.0:
             raw *= 1.0 + (spec.max_missing_hp_multiplier - 1.0) * missing_pct

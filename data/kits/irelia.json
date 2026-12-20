@@ -29,6 +29,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -83,6 +84,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -137,6 +139,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -191,6 +194,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -242,6 +246,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -267,6 +272,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -290,6 +296,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "Q: tooltip base damage [10.0, 40.0, 70.0, 100.0] differs from the API field 基础伤害 [15.0, 45.0, 75.0, 105.0]; tooltip value kept, needs in-game verification."
+    "Q: tooltip base damage [10.0, 40.0, 70.0, 100.0] differs from the API field 基础伤害 [15.0, 45.0, 75.0, 105.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] W w_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025)."
   ]
 }

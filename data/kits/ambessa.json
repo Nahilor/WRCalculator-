@@ -29,6 +29,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -85,6 +86,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -113,6 +115,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -140,6 +143,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -191,6 +195,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -242,12 +247,21 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
         "applies_on_hit": false,
-        "source_text": "对命中的敌人造成40物理伤害（40+50%额外攻击力）"
+        "source_text": "对命中的敌人造成40物理伤害（40+50%额外攻击力）",
+        "ratio_by_rank": {
+          "bonus_ad_ratio": [
+            0.5,
+            0.55,
+            0.6,
+            0.65
+          ]
+        }
       }
     ],
     "conditional_components": [],
@@ -284,13 +298,14 @@
           400.0
         ],
         "total_ad_ratio": 0.0,
-        "bonus_ad_ratio": 0.0005,
-        "ap_ratio": 0.0005,
+        "bonus_ad_ratio": 0.0,
+        "ap_ratio": 0.0,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
-        "target_missing_hp_ratio": 0.0,
+        "target_missing_hp_ratio": 0.1,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -314,6 +329,8 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "Q: tooltip base damage [30.0, 40.0, 50.0, 60.0] differs from the API field 基础伤害 [35.0, 50.0, 65.0, 80.0]; tooltip value kept, needs in-game verification."
+    "Q: tooltip base damage [30.0, 40.0, 50.0, 60.0] differs from the API field 基础伤害 [35.0, 50.0, 65.0, 80.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] Q q_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
+    "[inferred] R r_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025)."
   ]
 }

@@ -618,6 +618,8 @@ def _render_hero_banner(
                             bits.append(f"{'/'.join(f'{x * 100:g}%' for x in comp.target_max_hp_ratio)} Max HP")
                         if comp.bonus_hp_ratio:
                             bits.append(f"{comp.bonus_hp_ratio * 100:g}% Bonus HP")
+                        if comp.max_hp_ratio:
+                            bits.append(f"{comp.max_hp_ratio * 100:g}% Max HP (own)")
                         if comp.armor_ratio:
                             bits.append(f"{comp.armor_ratio * 100:g}% Armor")
                         if comp.magic_resist_ratio:

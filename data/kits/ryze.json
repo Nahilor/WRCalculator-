@@ -61,9 +61,10 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
-        "mana_ratio": 0.0,
+        "mana_ratio": 0.02,
         "can_crit": false,
         "applies_on_hit": false,
         "source_text": "对命中的首名敌人造成70魔法伤害（70+45%法术强度+2%额外）"
@@ -115,9 +116,10 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
-        "mana_ratio": 0.0,
+        "mana_ratio": 0.03,
         "can_crit": false,
         "applies_on_hit": false,
         "source_text": "对目标造成50魔法伤害（50+55%法术强度+3%额外）"
@@ -169,9 +171,10 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
-        "mana_ratio": 0.0,
+        "mana_ratio": 0.02,
         "can_crit": false,
         "applies_on_hit": false,
         "source_text": "造成80魔法伤害（80+40%法术强度+2%额外）"
@@ -219,6 +222,9 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "W: tooltip base damage [50.0, 90.0, 130.0, 170.0] differs from the API field 基础伤害 [70.0, 110.0, 150.0, 190.0]; tooltip value kept, needs in-game verification."
+    "W: tooltip base damage [50.0, 90.0, 130.0, 170.0] differs from the API field 基础伤害 [70.0, 110.0, 150.0, 190.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] Q q_primary: bare '2%额外' read as bonus mana (Ryze's official passive: his abilities deal extra damage based on bonus mana, 基于额外法力值); verify in game (D-025).",
+    "[inferred] W w_primary: bare '3%额外' read as bonus mana (Ryze's official passive: his abilities deal extra damage based on bonus mana, 基于额外法力值); verify in game (D-025).",
+    "[inferred] E e_primary: bare '2%额外' read as bonus mana (Ryze's official passive: his abilities deal extra damage based on bonus mana, 基于额外法力值); verify in game (D-025)."
   ]
 }

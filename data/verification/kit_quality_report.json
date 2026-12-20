@@ -11,7 +11,7 @@
   "mixed_damage_types_collapsed": 4,
   "damage_type_mismatch": 0,
   "damage_described_no_component": 7,
-  "no_scaling_ratio": 26,
+  "no_scaling_ratio": 13,
   "rank_length_mismatch": 5,
   "mana_cost_missing": 0,
   "zero_cooldown_active": 11,
@@ -20,7 +20,7 @@
  },
  "severity_counts": {
   "error": 9,
-  "warning": 44,
+  "warning": 31,
   "info": 852
  },
  "audits": [
@@ -36,38 +36,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "ahri",
-     "slot": "q",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "q_primary"
-     }
-    },
-    {
-     "champion_id": "ahri",
-     "slot": "q",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'q_true_2' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "q_true_2"
-     }
-    },
-    {
-     "champion_id": "ahri",
-     "slot": "w",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "w_primary"
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "akali",
@@ -204,16 +173,6 @@
      "evidence": {
       "component": "passive_primary"
      }
-    },
-    {
-     "champion_id": "braum",
-     "slot": "q",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "q_primary"
-     }
     }
    ]
   },
@@ -287,36 +246,6 @@
      "evidence": {
       "component": "passive_primary"
      }
-    },
-    {
-     "champion_id": "diana",
-     "slot": "q",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "q_primary"
-     }
-    },
-    {
-     "champion_id": "diana",
-     "slot": "w",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "w_primary"
-     }
-    },
-    {
-     "champion_id": "diana",
-     "slot": "e",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "e_primary"
-     }
     }
    ]
   },
@@ -325,28 +254,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "dr_mundo",
-     "slot": "w",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "w_primary"
-     }
-    },
-    {
-     "champion_id": "dr_mundo",
-     "slot": "e",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "e_primary"
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "draven",
@@ -416,18 +324,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "gnar",
-     "slot": "e",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "e_primary"
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "gragas",
@@ -698,16 +595,6 @@
       "modeled": [
        "physical"
       ]
-     }
-    },
-    {
-     "champion_id": "ksante",
-     "slot": "r",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'r_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "r_primary"
      }
     }
    ]
@@ -1140,18 +1027,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "shen",
-     "slot": "e",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "e_primary"
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "shyvana",
@@ -1165,18 +1041,7 @@
    "patch_version": "7.3h",
    "kit_kind": "generic",
    "has_mechanic_plugin": false,
-   "issues": [
-    {
-     "champion_id": "singed",
-     "slot": "q",
-     "code": "no_scaling_ratio",
-     "severity": "warning",
-     "message": "Component 'q_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-     "evidence": {
-      "component": "q_primary"
-     }
-    }
-   ]
+   "issues": []
   },
   {
    "champion_id": "sion",

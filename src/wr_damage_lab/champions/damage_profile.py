@@ -85,7 +85,7 @@ def classify_kit_damage_profile(
 
     ap_sum = sum(c.ap_ratio for c in comps)
     ad_sum = sum(c.total_ad_ratio + c.bonus_ad_ratio for c in comps)
-    tank_sum = sum(c.bonus_hp_ratio + c.armor_ratio + c.magic_resist_ratio for c in comps)
+    tank_sum = sum(c.bonus_hp_ratio + c.max_hp_ratio + c.armor_ratio + c.magic_resist_ratio for c in comps)
 
     base_p = sum(max(c.base_damage) if c.base_damage else 0.0 for c in comps if c.damage_type.value == "physical")
     base_m = sum(max(c.base_damage) if c.base_damage else 0.0 for c in comps if c.damage_type.value == "magical")

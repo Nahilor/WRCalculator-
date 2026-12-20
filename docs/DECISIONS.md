@@ -2,6 +2,59 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-025 (2026-12-20): Port of the external importer patch: parser fixes kept, PC text and liberal summing rejected
+
+**Context.** A two-commit patch (`fix-imported-champion-data.patch`, written by another session on the old `main`) re-parsed every kit. It applies cleanly only to `main` (95841a4), not to this branch, whose importer builds offline from raw snapshots and keeps situational damage as `conditional_components`.
+
+The audit compared each of its kit changes with ours on a fixed stat profile:
+- 80 abilities differ at rank 1;
+- in 34 of them our parser has a real gap;
+- in the others the patch either sums hits we deliberately keep conditional, or it is wrong:
+  - Nunu R: it took the shield value (65) as the damage;
+  - Ornn W: it took the minion damage floor;
+  - Kindred E: it read the wrong numbers;
+  - Fiora R, Jayce E, Kog'Maw W, Evelynn E: it dropped the %-max-health part.
+
+**Decision.** Port the parser fixes into `importers/wr_tooltip.py` and `scripts/import_wr_champions.py`, rebuild the kits from the 7.3 raw snapshot, and do not apply the patch.
+
+*Ported.* Every number comes from official Tencent 7.3 tooltips.
+1. **Percent-of-health with per-stat growth (D15).** "1.2%（1.2+0.4%法术强度）最大生命值" was read as base 1.2 + 0.4% AP; it is now 25 + 1.2% max health. Fixed: Amumu W, K'Sante W, Rell E, Sett Q, Aurora passive and others. The tiny per-stat growth is not modelled (noted per kit).
+2. **`armour_ratio`.** This placeholder printed in official tooltips is read as armour (Malphite W/E).
+3. **Per-rank ratios (D32).** `DamageComponentSpec.ratio_by_rank` comes from the rank 1–4 tooltips and is used by the generic calculator (`ratio_at`). Scalar fields keep the rank-1 value. 35 components in 33 kits, plus the Darius Q override (blade 100/115/130/145% AD).
+4. **Own max health.** New `max_hp_ratio`: a scaling block without 目标/其, or an explicit 自身, is the caster's health. Every case is checked by level-1 arithmetic: Vladimir E 49 = 30 + 3% × 630, Gnar E 86 = 50 + 6% × 600, Braum Q 79 = 60 + 3% × 630.
+   - The 7.3h overlay "Tides of Blood – Max Health Damage Ratio 3% → 2%" now maps to `max_hp_ratio`. Its official text is unchanged.
+5. **A per-tick hit with a stated total** uses the total, with the tick's ratios scaled by total/tick (Fiddlesticks R ×20, Corki W ×2.5, Corki E ×4). Full duration is assumed and noted; the tick is kept as a `per_tick` conditional.
+6. **Shyvana Q's second hit** (20/40/60/80% AD) is a cited, unverified override, not a parser rule. Teaching the parser that phrasing would loosen the conservative same-type rule for every kit.
+
+*Inferred.* Each inference is written to the kit's `unverified_notes` as `[inferred]` or `[unknown]`, and listed in the in-game checklist as priority 1.
+- **Bare ratio** "（40+45%）": the official data never names the stat.
+  - If the level-1 value exceeds the base, the excess pins the stat (Braum Q → own max health).
+  - If it equals the base, AP is used only when every named damage ratio in the kit is AP (Ahri, Diana, Singed).
+  - Otherwise it is not applied: Leona Q/W/E/R are `[unknown]`.
+- **Bare "额外"** ("60+15%额外"): the caster's bonus health, but only if every such clause in the kit shows exactly base + total-AD part at level 1, when bonus health is 0.
+  - Lee Sin R contradicts this (shown 150 vs base 125), so it is not applied there.
+  - Ryze's are bonus mana: his official passive says his abilities deal extra damage based on bonus mana (基于额外法力值).
+
+*Not ported.*
+- **PC League names and descriptions** (Data Dragon, and a fan wiki for Norra). Wild Rift text stays; English names come from the official Wild Rift site localisation.
+- **Summing extra hits that we keep as conditional** (Kalista W, Twisted Fate E passive effects per D14, Pyke R, Sylas Q, Graves Q, …). Promoting one remains a cited override (D16).
+- **Hard-coded Kog'Maw R fix.** The parser already models the missing-health amplifier.
+- **Camille benchmark 150 → 125.** Already fixed here in M2 (130 with the 1.6 s Q2 wait).
+- **Online fetching in `main()`.** This branch builds offline from snapshots.
+
+**Consequences.**
+- Rank-1 damage changed for 34 abilities and max-rank damage for 61 (fixed stat profile).
+- Kit audit: `no_scaling_ratio` 26 → 13, and no category grew. The report was regenerated.
+- **Profile regression baseline** regenerated (`tests/fixtures/profile_baseline.json`); every change traces to the items above:
+  - **Ahri:** Q and W now scale with AP (inferred). Her top builds change: Rabadon's Deathcap and Infinity Orb replace Malignance; scores 3831 → 5278.
+  - **Darius:** per-rank Q ratios. Same builds; scores 5609 → 5917, 5518 → 5801, 5481 → 5794.
+  - **Corki and Shyvana:** the damage mix moves from magical to mixed (stated totals; second hit).
+  - **Ratio sums:** 23 more champions' damage-profile ratio sums change (Diana, Fiddlesticks, Singed AP; Malphite, Shen, Gnar and others tank/HP).
+  - **Teams:** one team analysis changes, through Corki's damage mix.
+- **Next-pick benchmark:** one top pick changes. mobile_enemy goes Riven → K'Sante (83.7; K'Sante W's 8% max-health hit raises his lane score). Agreement with the M4.1 exhaustive search: 4 → 5 of 10.
+- **Trade-reliability and patch-overlay reports** regenerated. The Vladimir overlay assertion in `tests/patching/test_patch_overlays.py` now checks `max_hp_ratio` (deliberate).
+- 31 tests in `tests/data_quality/test_import_port_d025.py`.
+
 ## D-024 (2026-12-19): Disengage is not self-escape; kill threat counts each ability once
 
 **Context.** KNOWN_ISSUES D34. The lane engine credited an ability graded *disengage* as the caster's own escape, so a knock-back that only moves the enemy (Maokai Q, Janna R) counted as escape. Kill threat summed hard CC, engage and 0.5 × gap closer for the same ability, so Maokai W (root + engage + gap closer) counted 2.5 times.

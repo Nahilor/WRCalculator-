@@ -451,14 +451,10 @@
   },
   {
    "entity": "kit:vladimir",
-   "field": "e.components[label=e_primary].target_max_hp_ratio",
+   "field": "e.components[label=e_primary].max_hp_ratio",
    "patch": "7.3h",
-   "before": [
-    0.03
-   ],
-   "after": [
-    0.02
-   ],
+   "before": 0.03,
+   "after": 0.02,
    "status": "official_explicit",
    "notes_text": "Tides of Blood - Max Health Damage Ratio: 3% → 2%",
    "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"

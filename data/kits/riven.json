@@ -27,6 +27,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -78,12 +79,21 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
         "applies_on_hit": false,
-        "source_text": "每段剑式可对附近敌人造成66物理伤害（30 +55%攻击力）"
+        "source_text": "每段剑式可对附近敌人造成66物理伤害（30 +55%攻击力）",
+        "ratio_by_rank": {
+          "total_ad_ratio": [
+            0.55,
+            0.6,
+            0.65,
+            0.7
+          ]
+        }
       }
     ],
     "conditional_components": [],
@@ -129,6 +139,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -204,6 +215,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,

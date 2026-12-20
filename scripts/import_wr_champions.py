@@ -203,6 +203,83 @@ def _base_damage_conflict(components: list[dict[str, object]], vari_map: dict[st
     return None
 
 
+# Champions whose tooltips write bonus *mana* (not health) as a bare "额外" ratio ("+2%额外", Ryze Q):
+# Ryze's other tooltips scale with 法力值 and none with health.
+BARE_BONUS_IS_MANA = {"ryze"}
+_RATIO_FIELDS = ("total_ad_ratio", "bonus_ad_ratio", "ap_ratio", "bonus_hp_ratio", "max_hp_ratio", "armor_ratio",
+                 "magic_resist_ratio", "mana_ratio")
+
+
+def resolve_inferred_ratios(kit_json: dict[str, object], *, health_l1: float, ad_l1: float) -> list[str]:
+    """Resolve what the tooltip parser could only record (D-025), and return kit notes for each inference.
+
+    * Bare ratio "（40+45%）": the stat is not named. If the level-1 value shown in the tooltip exceeds
+      the base, the excess pins the stat (Braum Q: 60 + 3% of his level-1 health = 79 -> own max health;
+      or total AD). If it equals the base, the stat is 0 at level 1 (AP, bonus AD, bonus HP): AP is used
+      only when every explicitly named damage ratio in the same kit is AP; otherwise no ratio is applied.
+    * Bare "额外" ("60+15%额外"): the caster's bonus health (Ryze: bonus mana, stated by his passive). Bonus
+      health is 0 at level 1, so every such clause must show exactly base + total-AD part at level 1; if any
+      clause in the kit contradicts that (Lee Sin R's second hit), no bare "额外" ratio of the kit is applied.
+    """
+    slug = str(kit_json["champion_id"])
+    comps = [c for slot in ("passive", "q", "w", "e", "r") for key in ("components", "conditional_components")
+             for c in kit_json[slot].get(key, [])]  # type: ignore[union-attr]
+    named = {k for c in comps if "_bare_ratio" not in c and "_bare_bonus" not in c for k in _RATIO_FIELDS if c.get(k)}
+    bonus = [c for c in comps if "_bare_bonus" in c]
+    clash = next((c for c in bonus if c["_bare_bonus"]["has_number"] and abs(
+        float(c["_bare_bonus"]["shown"]) - float(c["_bare_bonus"]["base"]) - float(c.get("total_ad_ratio") or 0) * ad_l1
+    ) >= 1.0), None)
+    consistent = clash is None
+    clash_vals = dict(clash["_bare_bonus"]) if clash is not None else None
+    notes: list[str] = []
+    for slot in ("passive", "q", "w", "e", "r"):
+        for key in ("components", "conditional_components"):
+            for c in kit_json[slot].get(key, []):  # type: ignore[union-attr]
+                where = f"{slot.upper()} {c['label']}"
+                for n in c.pop("_notes", []) or []:
+                    notes.append(f"[inferred] {where}: {n}; verify in game (D-025).")
+                if (bb := c.pop("_bare_bonus", None)) is not None:
+                    pct = float(c["bonus_hp_ratio"])
+                    if slug in BARE_BONUS_IS_MANA:
+                        c["mana_ratio"], c["bonus_hp_ratio"] = pct, 0.0
+                        notes.append(f"[inferred] {where}: bare '{pct * 100:g}%额外' read as bonus mana (Ryze's official "
+                                     "passive: his abilities deal extra damage based on bonus mana, 基于额外法力值); "
+                                     "verify in game (D-025).")
+                    elif consistent:
+                        notes.append(f"[inferred] {where}: bare '{pct * 100:g}%额外' read as bonus health (consistent "
+                                     "with every level-1 value in this kit); verify in game (D-025).")
+                    else:
+                        c["bonus_hp_ratio"] = 0.0
+                        ratios = c.get("ratio_by_rank") or {}
+                        ratios.pop("bonus_hp_ratio", None)
+                        if not ratios:
+                            c.pop("ratio_by_rank", None)
+                        cb = clash_vals or bb
+                        notes.append(f"[unknown] {where}: bare '{pct * 100:g}%额外' not applied: a level-1 value in this "
+                                     f"kit (shown {cb['shown']:g} vs base {cb['base']:g}) rules out the caster's bonus "
+                                     "health (D-025).")
+                bare = c.pop("_bare_ratio", None)
+                if not bare:
+                    continue
+                pct, extra = float(bare["pct"]), float(bare["shown"]) - float(bare["base"])
+                text = f"bare ratio '{bare['base']:g}+{pct * 100:g}%' names no stat"
+                if abs(extra) >= 0.6 and abs(extra - pct * health_l1) <= 1.0:
+                    c["max_hp_ratio"] = round(pct, 4)
+                    notes.append(f"[inferred] {where}: {text}; level-1 value {bare['shown']:g} = {bare['base']:g} + "
+                                 f"{pct * 100:g}% of level-1 health {health_l1:g}, read as own max health (D-025).")
+                elif abs(extra) >= 0.6 and abs(extra - pct * ad_l1) <= 1.0:
+                    c["total_ad_ratio"] = round(pct, 4)
+                    notes.append(f"[inferred] {where}: {text}; level-1 excess matches {pct * 100:g}% AD (D-025).")
+                elif abs(extra) < 0.6 and named == {"ap_ratio"}:
+                    c["ap_ratio"] = round(pct, 4)
+                    notes.append(f"[inferred] {where}: {text}; the stat is 0 at level 1 and every named damage ratio "
+                                 "in this kit is AP, so read as AP; verify in game (D-025).")
+                else:
+                    notes.append(f"[unknown] {where}: {text}; not applied (level-1 value {bare['shown']:g} does not "
+                                 "identify the stat and the kit's named ratios do not settle it) (D-025).")
+    return notes
+
+
 def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, object]:
     details = list(spell.get("detail") or [])  # type: ignore[arg-type]
     vari_map: dict[str, str] = {}
@@ -507,6 +584,7 @@ def build(
             ],
         }
         kit_json["unverified_notes"].extend(import_notes)  # type: ignore[union-attr]
+        kit_json["unverified_notes"].extend(resolve_inferred_ratios(kit_json, health_l1=hp_l1, ad_l1=ad_l1))  # type: ignore[union-attr]
         if slug in overrides:
             kit_json["unverified_notes"].extend(apply_overrides(kit_json, overrides[slug]))  # type: ignore[union-attr]
         kit_json["unverified_notes"].extend(_audit_notes_for_kit(kit_json))  # type: ignore[union-attr]

@@ -68,7 +68,7 @@
    "combat_style": "artillery_mage",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 0.85,
+    "ap_ratio_sum": 2.1,
     "damage_output": "Magic",
     "magical_components": 4,
     "physical_components": 0,
@@ -323,8 +323,8 @@
   "ambessa": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 1.851,
-    "ap_ratio_sum": 0.001,
+    "ad_ratio_sum": 1.85,
+    "ap_ratio_sum": 0.0,
     "damage_output": "Physical",
     "magical_components": 0,
     "physical_components": 5,
@@ -388,7 +388,7 @@
    "combat_style": "tank_vanguard",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 1.904,
+    "ap_ratio_sum": 1.9,
     "damage_output": "Magic",
     "magical_components": 4,
     "physical_components": 0,
@@ -644,7 +644,7 @@
    "combat_style": "artillery_mage",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 1.5,
+    "ap_ratio_sum": 1.48,
     "damage_output": "Magic",
     "magical_components": 4,
     "physical_components": 0,
@@ -907,7 +907,7 @@
     "prefers_ap": true,
     "prefers_defense_pool": true,
     "scaling_summary": "Tank / AP",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.03,
     "true_components": 0
    },
    "enemy_l15": {
@@ -1155,8 +1155,8 @@
   "corki": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 2.9,
-    "ap_ratio_sum": 1.6,
+    "ad_ratio_sum": 5.45,
+    "ap_ratio_sum": 2.5,
     "damage_output": "Mixed",
     "magical_components": 2,
     "physical_components": 2,
@@ -1170,13 +1170,13 @@
     "archetype": "marksman",
     "champion_id": "corki",
     "champion_name": "Corki",
-    "damage_bias": "magical",
+    "damage_bias": "mixed",
     "has_heavy_cc": false,
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": false,
-    "magical_share": 0.733,
-    "physical_share": 0.267,
+    "magical_share": 0.642,
+    "physical_share": 0.358,
     "priority_weight": 1.35,
     "target_profile": {
      "armor": 125.0,
@@ -1194,13 +1194,13 @@
     "archetype": "marksman",
     "champion_id": "corki",
     "champion_name": "Corki",
-    "damage_bias": "magical",
+    "damage_bias": "mixed",
     "has_heavy_cc": false,
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": false,
-    "magical_share": 0.733,
-    "physical_share": 0.267,
+    "magical_share": 0.642,
+    "physical_share": 0.358,
     "priority_weight": 1.35,
     "target_profile": {
      "armor": 86.4,
@@ -1284,7 +1284,7 @@
    "combat_style": "auto_dps_carry",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 0.4,
+    "ap_ratio_sum": 1.6,
     "damage_output": "Magic",
     "magical_components": 5,
     "physical_components": 0,
@@ -1303,8 +1303,8 @@
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": false,
-    "magical_share": 0.929,
-    "physical_share": 0.071,
+    "magical_share": 0.932,
+    "physical_share": 0.068,
     "priority_weight": 1.2,
     "target_profile": {
      "armor": 132.0,
@@ -1327,8 +1327,8 @@
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": false,
-    "magical_share": 0.929,
-    "physical_share": 0.071,
+    "magical_share": 0.932,
+    "physical_share": 0.068,
     "priority_weight": 1.2,
     "target_profile": {
      "armor": 92.6,
@@ -1355,7 +1355,7 @@
     "prefers_ap": true,
     "prefers_defense_pool": true,
     "scaling_summary": "Tank / AP",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.1,
     "true_components": 0
    },
    "enemy_l15": {
@@ -1668,7 +1668,7 @@
    "combat_style": "artillery_mage",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 0.9,
+    "ap_ratio_sum": 2.8,
     "damage_output": "Magic",
     "magical_components": 4,
     "physical_components": 0,
@@ -1731,7 +1731,7 @@
   "fiora": {
    "combat_style": "auto_dps_carry",
    "damage_profile": {
-    "ad_ratio_sum": 2.801,
+    "ad_ratio_sum": 2.8,
     "ap_ratio_sum": 1.0,
     "damage_output": "Mixed",
     "magical_components": 1,
@@ -1923,7 +1923,7 @@
   "garen": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 0.701,
+    "ad_ratio_sum": 0.7,
     "ap_ratio_sum": 0.0,
     "damage_output": "Physical",
     "magical_components": 0,
@@ -1995,7 +1995,7 @@
     "prefers_ap": false,
     "prefers_defense_pool": false,
     "scaling_summary": "AD / Crit",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.06,
     "true_components": 0
    },
    "enemy_l15": {
@@ -2180,7 +2180,7 @@
    "combat_style": "auto_dps_carry",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 0.34,
+    "ap_ratio_sum": 0.37,
     "damage_output": "Magic",
     "magical_components": 4,
     "physical_components": 0,
@@ -3595,7 +3595,7 @@
     "prefers_ap": false,
     "prefers_defense_pool": false,
     "scaling_summary": "AD",
-    "tank_ratio_sum": 0.701,
+    "tank_ratio_sum": 0.75,
     "true_components": 0
    },
    "enemy_l15": {
@@ -4107,7 +4107,7 @@
     "prefers_ap": true,
     "prefers_defense_pool": true,
     "scaling_summary": "Tank / AP",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.55,
     "true_components": 0
    },
    "enemy_l15": {
@@ -4171,7 +4171,7 @@
     "prefers_ap": true,
     "prefers_defense_pool": true,
     "scaling_summary": "Tank / AP",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.06,
     "true_components": 0
    },
    "enemy_l15": {
@@ -5067,7 +5067,7 @@
     "prefers_ap": true,
     "prefers_defense_pool": true,
     "scaling_summary": "Tank / AP",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.05,
     "true_components": 0
    },
    "enemy_l15": {
@@ -6275,7 +6275,7 @@
   "sett": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 2.103,
+    "ad_ratio_sum": 2.1,
     "ap_ratio_sum": 0.0,
     "damage_output": "Physical",
     "magical_components": 0,
@@ -6340,14 +6340,14 @@
    "combat_style": "tank_vanguard",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 0.015,
+    "ap_ratio_sum": 0.0,
     "damage_output": "Physical",
     "magical_components": 1,
     "physical_components": 1,
     "prefers_ap": false,
     "prefers_defense_pool": true,
     "scaling_summary": "Tank / Defense",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.15,
     "true_components": 0
    },
    "enemy_l15": {
@@ -6403,11 +6403,11 @@
   "shyvana": {
    "combat_style": "ability_fighter",
    "damage_profile": {
-    "ad_ratio_sum": 1.8,
+    "ad_ratio_sum": 2.0,
     "ap_ratio_sum": 1.6,
     "damage_output": "Magic",
     "magical_components": 3,
-    "physical_components": 1,
+    "physical_components": 2,
     "prefers_ap": false,
     "prefers_defense_pool": false,
     "scaling_summary": "AD (Hybrid Ratios)",
@@ -6418,13 +6418,13 @@
     "archetype": "fighter",
     "champion_id": "shyvana",
     "champion_name": "Shyvana",
-    "damage_bias": "magical",
+    "damage_bias": "mixed",
     "has_heavy_cc": false,
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": true,
-    "magical_share": 0.722,
-    "physical_share": 0.278,
+    "magical_share": 0.634,
+    "physical_share": 0.366,
     "priority_weight": 1.0,
     "target_profile": {
      "armor": 171.0,
@@ -6442,13 +6442,13 @@
     "archetype": "fighter",
     "champion_id": "shyvana",
     "champion_name": "Shyvana",
-    "damage_bias": "magical",
+    "damage_bias": "mixed",
     "has_heavy_cc": false,
     "has_heavy_healing": false,
     "has_heavy_shields": false,
     "is_tank": false,
-    "magical_share": 0.722,
-    "physical_share": 0.278,
+    "magical_share": 0.634,
+    "physical_share": 0.366,
     "priority_weight": 1.0,
     "target_profile": {
      "armor": 117.4,
@@ -6468,7 +6468,7 @@
    "combat_style": "tank_vanguard",
    "damage_profile": {
     "ad_ratio_sum": 0.0,
-    "ap_ratio_sum": 0.75,
+    "ap_ratio_sum": 1.05,
     "damage_output": "Magic",
     "magical_components": 3,
     "physical_components": 0,
@@ -6667,7 +6667,7 @@
     "prefers_ap": false,
     "prefers_defense_pool": false,
     "scaling_summary": "AD (Hybrid Ratios)",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.04,
     "true_components": 0
    },
    "enemy_l15": {
@@ -8203,7 +8203,7 @@
     "prefers_ap": true,
     "prefers_defense_pool": false,
     "scaling_summary": "AP",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.04,
     "true_components": 0
    },
    "enemy_l15": {
@@ -8267,7 +8267,7 @@
     "prefers_ap": false,
     "prefers_defense_pool": false,
     "scaling_summary": "AD (Hybrid Ratios)",
-    "tank_ratio_sum": 0.0,
+    "tank_ratio_sum": 0.065,
     "true_components": 0
    },
    "enemy_l15": {
@@ -9224,38 +9224,38 @@
     {
      "item_ids": [
       "spellslingers_shoes",
+      "morellonomicon",
       "oceanids_trident",
-      "malignance",
-      "lich_bane",
-      "infinity_orb",
-      "morellonomicon"
-     ],
-     "keystone_id": null,
-     "score": 3830.677089
-    },
-    {
-     "item_ids": [
-      "spellslingers_shoes",
-      "oceanids_trident",
-      "malignance",
-      "lich_bane",
-      "void_staff",
-      "morellonomicon"
-     ],
-     "keystone_id": null,
-     "score": 3693.514001
-    },
-    {
-     "item_ids": [
-      "spellslingers_shoes",
-      "oceanids_trident",
-      "malignance",
-      "lich_bane",
       "rabadons_deathcap",
-      "morellonomicon"
+      "infinity_orb",
+      "lich_bane"
      ],
      "keystone_id": null,
-     "score": 3656.855764
+     "score": 5278.245948
+    },
+    {
+     "item_ids": [
+      "spellslingers_shoes",
+      "morellonomicon",
+      "oceanids_trident",
+      "rabadons_deathcap",
+      "infinity_orb",
+      "malignance"
+     ],
+     "keystone_id": null,
+     "score": 5237.235227
+    },
+    {
+     "item_ids": [
+      "spellslingers_shoes",
+      "morellonomicon",
+      "oceanids_trident",
+      "rabadons_deathcap",
+      "infinity_orb",
+      "void_staff"
+     ],
+     "keystone_id": null,
+     "score": 5134.363889
     }
    ],
    "recommended_enchant_id": "protobelt_enchant"
@@ -9273,7 +9273,7 @@
       "infinity_edge"
      ],
      "keystone_id": null,
-     "score": 5609.169732
+     "score": 5917.140747
     },
     {
      "item_ids": [
@@ -9285,7 +9285,7 @@
       "the_collector"
      ],
      "keystone_id": null,
-     "score": 5518.013894
+     "score": 5801.436585
     },
     {
      "item_ids": [
@@ -9297,7 +9297,7 @@
       "the_collector"
      ],
      "keystone_id": null,
-     "score": 5481.333333
+     "score": 5794.083333
     }
    ],
    "recommended_enchant_id": "stasis_enchant"
@@ -9734,13 +9734,13 @@
      "archetype": "marksman",
      "champion_id": "corki",
      "champion_name": "Corki",
-     "damage_bias": "magical",
+     "damage_bias": "mixed",
      "has_heavy_cc": false,
      "has_heavy_healing": false,
      "has_heavy_shields": false,
      "is_tank": false,
-     "magical_share": 0.733,
-     "physical_share": 0.267,
+     "magical_share": 0.642,
+     "physical_share": 0.358,
      "priority_weight": 1.35,
      "target_profile": {
       "armor": 125.0,
@@ -9781,10 +9781,10 @@
    ],
    "frontline_count": 1,
    "healing_threats": [],
-   "magical_threat_share": 0.915,
-   "physical_threat_share": 0.085,
+   "magical_threat_share": 0.895,
+   "physical_threat_share": 0.105,
    "recommended_counters": [
-    "Heavy Magic Threat (91% AP): Mercury's Treads / Chainlaced, Maw of Malmortius, Kaenic Rookern, Wit's End.",
+    "Heavy Magic Threat (90% AP): Mercury's Treads / Chainlaced, Maw of Malmortius, Kaenic Rookern, Wit's End.",
     "Shield Threat (Malphite, Ekko, Lux): Anti-Shield via Serpent's Fang or Oceanid's Trident."
    ],
    "shield_threats": [

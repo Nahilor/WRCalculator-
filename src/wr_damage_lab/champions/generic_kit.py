@@ -25,16 +25,30 @@ class DamageComponentSpec(BaseModel):
     target_missing_hp_ratio: float = 0.0
     max_missing_hp_multiplier: float = 1.0
     bonus_hp_ratio: float = 0.0
+    # Ratio of the caster's own maximum health ("3%最大生命值" in a scaling block, no "目标"/"其").
+    max_hp_ratio: float = 0.0
     armor_ratio: float = 0.0
     magic_resist_ratio: float = 0.0
     mana_ratio: float = 0.0
     can_crit: bool = False
     applies_on_hit: bool = False
+    # Per-rank values of ratios that grow with ability rank (Graves Q blast 110/130/150/170% bonus AD),
+    # keyed by ratio field name, from the official per-rank tooltips (D-025). The scalar field keeps the
+    # rank-1 value for heuristics that read one number.
+    ratio_by_rank: dict[str, list[float]] = Field(default_factory=dict)
     # Why the damage only applies in some situations (see ComponentCondition). ``None`` means
     # it is dealt on every cast; that is the only kind the calculator sums from ``components``.
     condition: str | None = None
     # The exact tooltip clause the numbers were parsed from (provenance; empty for hand-built data).
     source_text: str = ""
+
+
+    def ratio_at(self, name: str, rank: int) -> float:
+        """Ratio ``name`` at ability ``rank`` (1-based); the scalar field when it does not grow with rank."""
+        values = self.ratio_by_rank.get(name)
+        if values:
+            return float(values[max(0, min(rank, len(values)) - 1)])
+        return float(getattr(self, name))
 
 
 class ComponentCondition:

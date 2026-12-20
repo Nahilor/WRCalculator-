@@ -333,7 +333,9 @@ def test_effective_7_3h_values_match_the_official_notes(db, kits) -> None:  # ty
     assert kits["lulu"].q.components[0].base_damage == [60.0, 105.0, 150.0, 195.0]
     assert kits["lulu"].q.components[0].ap_ratio == pytest.approx(0.50)
     assert kits["lulu"].e.cooldown == [10.0, 9.5, 9.0, 8.5]
-    assert kits["vladimir"].e.components[0].target_max_hp_ratio == [0.02]
+    # D-025: the 3% -> 2% is Vladimir's own max health (7.3 tooltip: 49 = 30 + 3% x 630), not the target's.
+    assert kits["vladimir"].e.components[0].max_hp_ratio == 0.02
+    assert kits["vladimir"].e.components[0].target_max_hp_ratio == []
     assert kits["nocturne"].r.components[0].bonus_ad_ratio == pytest.approx(1.1)
     assert kits["rek_sai"].q.cooldown == [3.5, 3.0, 2.5, 2.0]
     r = kits["rek_sai"].r.components[0]

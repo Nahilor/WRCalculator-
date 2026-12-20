@@ -61,12 +61,21 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
         "applies_on_hit": true,
-        "source_text": "此后6秒内的下一次普攻将造成额外45物理伤害（45+90%额外攻击力）"
+        "source_text": "此后6秒内的下一次普攻将造成额外45物理伤害（45+90%额外攻击力）",
+        "ratio_by_rank": {
+          "bonus_ad_ratio": [
+            0.9,
+            1.0,
+            1.1,
+            1.2
+          ]
+        }
       }
     ],
     "conditional_components": [],
@@ -149,6 +158,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -200,6 +210,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,

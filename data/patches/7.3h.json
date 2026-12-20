@@ -231,16 +231,13 @@
   {
    "entity_type": "kit",
    "entity_id": "vladimir",
-   "field": "e.components[label=e_primary].target_max_hp_ratio",
+   "field": "e.components[label=e_primary].max_hp_ratio",
    "action": "set",
-   "previous": [
-    0.03
-   ],
-   "value": [
-    0.02
-   ],
+   "previous": 0.03,
+   "value": 0.02,
    "notes_text": "Tides of Blood - Max Health Damage Ratio: 3% → 2%",
-   "status": "official_explicit"
+   "status": "official_explicit",
+   "explanation": "Vladimir's own max health (D-025: the 7.3 tooltip's 49 = 30 + 3% of his level-1 health 630); previously mapped to the target's max health."
   },
   {
    "entity_type": "champion",

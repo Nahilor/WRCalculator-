@@ -29,6 +29,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -72,14 +73,17 @@
           35.0,
           50.0
         ],
-        "total_ad_ratio": 0.0001,
+        "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
-        "target_max_hp_ratio": [],
+        "target_max_hp_ratio": [
+          0.016
+        ],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -124,13 +128,14 @@
           155.0
         ],
         "total_ad_ratio": 0.0,
-        "bonus_ad_ratio": 0.0028,
+        "bonus_ad_ratio": 0.0,
         "ap_ratio": 0.0,
         "target_max_hp_ratio": [],
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -208,6 +213,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -257,6 +263,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -280,6 +287,9 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "Manual override (unverified) W conditional_components: Tooltip: enemies outside the centre take the Haymaker damage as physical instead of true. Same base as the true clause (the Grit part is modelled by SettMechanic for the centre hit only). Source: Tencent Wild Rift lrlib hero/10068.js (version 7.3), W tooltip; data/raw/tencent_lrlib/7.3."
+    "[inferred] Q q_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
+    "[inferred] W w_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
+    "Manual override (unverified) W conditional_components: Tooltip: enemies outside the centre take the Haymaker damage as physical instead of true. Same base as the true clause (the Grit part is modelled by SettMechanic for the centre hit only). Source: Tencent Wild Rift lrlib hero/10068.js (version 7.3), W tooltip; data/raw/tencent_lrlib/7.3.",
+    "[audit:no_scaling_ratio] W: Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed."
   ]
 }

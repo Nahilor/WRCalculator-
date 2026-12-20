@@ -50,6 +50,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -100,7 +101,8 @@
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
-        "bonus_hp_ratio": 0.0,
+        "bonus_hp_ratio": 0.05,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -127,6 +129,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -177,7 +180,8 @@
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
-        "bonus_hp_ratio": 0.0,
+        "bonus_hp_ratio": 0.05,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -226,7 +230,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "[audit:no_scaling_ratio] W: Component 'w_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed.",
-    "[audit:no_scaling_ratio] E: Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed."
+    "[inferred] W w_primary: bare '5%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025).",
+    "[inferred] E e_primary: bare '5%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025)."
   ]
 }

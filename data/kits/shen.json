@@ -45,14 +45,14 @@
         "label": "q_primary",
         "damage_type": "magical",
         "base_damage": [
-          3.0,
-          3.5,
-          4.0,
-          4.5
+          12.0,
+          12.0,
+          12.0,
+          12.0
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.015,
+        "ap_ratio": 0.0,
         "target_max_hp_ratio": [
           0.03,
           0.035,
@@ -63,6 +63,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -76,14 +77,14 @@
         "label": "q_magical_2",
         "damage_type": "magical",
         "base_damage": [
-          5.5,
-          6.0,
-          6.5,
-          7.0
+          12.0,
+          12.0,
+          12.0,
+          12.0
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.02,
+        "ap_ratio": 0.0,
         "target_max_hp_ratio": [
           0.055
         ],
@@ -91,6 +92,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -167,7 +169,8 @@
         "target_current_hp_ratio": 0.0,
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
-        "bonus_hp_ratio": 0.0,
+        "bonus_hp_ratio": 0.15,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -216,6 +219,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "[audit:no_scaling_ratio] E: Component 'e_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed."
+    "[inferred] Q q_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
+    "[inferred] E e_primary: bare '15%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025)."
   ]
 }

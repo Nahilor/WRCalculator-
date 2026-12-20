@@ -175,6 +175,7 @@ def _has_scaling(component: object) -> bool:
         "target_current_hp_ratio",
         "target_missing_hp_ratio",
         "bonus_hp_ratio",
+        "max_hp_ratio",
         "armor_ratio",
         "magic_resist_ratio",
         "mana_ratio",

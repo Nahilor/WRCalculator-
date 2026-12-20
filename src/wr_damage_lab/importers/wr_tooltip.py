@@ -61,6 +61,78 @@ _CONDITIONAL_RE = re.compile(
 _ALTERNATE_FORM_RE = re.compile(r"超级|强化|转化为|变身|形态")
 
 
+# "1.2%（1.2+0.4%法术强度）最大生命值": a percentage followed by a block that restates it and adds a tiny
+# per-stat growth. The old parser read the block as the scaling (base 1.2, 0.4% AP): KNOWN_ISSUES D15.
+_PCT_GROWTH_AFTER_PCT_RE = re.compile(r"(\d+(?:\.\d+)?\s*[%％])\s*[（(]\s*\d+(?:\.\d+)?\s*[%％]?\s*\+[^（）()]*[)）]")
+# The same block written after the damage word ("造成55加上目标2%最大生命值的魔法伤害（2%+0.01%法术强度）"): dropped.
+_PCT_GROWTH_AFTER_DAMAGE_RE = re.compile(r"(伤害)\s*[（(]\s*\d+(?:\.\d+)?\s*[%％]\s*\+[^（）()]*[)）]")
+# Or standing in for the percentage ("造成（2.5%+2%法术强度）目标最大生命值的魔法伤害"): keeps its percentage.
+_PCT_GROWTH_BLOCK_RE = re.compile(r"[（(]\s*(\d+(?:\.\d+)?\s*[%％])\s*\+[^（）()]*[)）]")
+
+
+def _sub_mapped(pattern: re.Pattern[str], repl: str, text: str, pos: list[int]) -> tuple[str, list[int], int]:
+    """``pattern.sub`` that also carries, for every output character, its index in the original text."""
+    out: list[str] = []
+    new_pos: list[int] = []
+    last, n = 0, 0
+    for m in pattern.finditer(text):
+        out.append(text[last : m.start()])
+        new_pos.extend(pos[last : m.start()])
+        rep = m.expand(repl)
+        out.append(rep)
+        if m.re.groups and rep == m.group(1):
+            new_pos.extend(pos[m.start(1) : m.end(1)])  # a kept group keeps its own positions
+        else:
+            new_pos.extend([pos[m.start()]] * (len(rep) - 1) + [pos[m.end() - 1]])  # whole match stands behind it
+        last, n = m.end(), n + 1
+    out.append(text[last:])
+    new_pos.extend(pos[last:])
+    return "".join(out), new_pos, n
+
+
+def normalize_tooltip_mapped(text: str) -> tuple[str, list[int], list[str]]:
+    """``normalize_tooltip`` plus, for each output character, its index in the official text (provenance)."""
+    pos = list(range(len(text)))
+    notes: list[str] = []
+    out, pos, n1 = _sub_mapped(_PCT_GROWTH_AFTER_PCT_RE, r"\1", text, pos)
+    out, pos, n2 = _sub_mapped(_PCT_GROWTH_AFTER_DAMAGE_RE, r"\1", out, pos)
+    out, pos, n3 = _sub_mapped(_PCT_GROWTH_BLOCK_RE, r"\1", out, pos)
+    if n1 or n2 or n3:
+        notes.append("percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled")
+    out, pos, n4 = _sub_mapped(re.compile("armour_ratio"), "护甲", out, pos)
+    if n4:
+        notes.append("the official tooltip prints the placeholder 'armour_ratio'; read as armour")
+    return out, pos, notes
+
+
+def original_span(official: str, pos: list[int], start: int, end: int) -> str:
+    """The official text behind normalized characters ``start:end`` (verbatim, for ``source_text``)."""
+    if not pos or start >= end:
+        return official[start:end]
+    a = pos[min(start, len(pos) - 1)]
+    b = pos[min(end, len(pos)) - 1] + 1
+    return official[a:b].strip()
+
+
+def normalize_tooltip(text: str) -> tuple[str, list[str]]:
+    """Rewrite official tooltip quirks the clause parser cannot read, and say what was rewritten.
+
+    * a percent-of-health whose percentage grows with a stat ("8%（8%+0.02%额外护甲）目标最大生命值")
+      keeps the percentage; the per-stat growth is dropped (not modelled, reported);
+    * the literal placeholder ``armour_ratio`` that some official tooltips print is armour.
+    """
+    notes: list[str] = []
+    out, n1 = _PCT_GROWTH_AFTER_PCT_RE.subn(r"\1", text)
+    out, n2 = _PCT_GROWTH_AFTER_DAMAGE_RE.subn(r"\1", out)
+    out, n3 = _PCT_GROWTH_BLOCK_RE.subn(r"\1", out)
+    if n1 or n2 or n3:
+        notes.append("percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled")
+    if "armour_ratio" in out:
+        out = out.replace("armour_ratio", "护甲")
+        notes.append("the official tooltip prints the placeholder 'armour_ratio'; read as armour")
+    return out, notes
+
+
 @dataclass(frozen=True)
 class Clause:
     """One "<number> <type>伤害 (scaling)" clause found in a tooltip."""
@@ -253,8 +325,8 @@ def clause_condition(clause: Clause, primary: Clause, *, slot: str) -> str | Non
 # --------------------------------------------------------------------------- ratios
 
 
-def _ratios_from(text: str) -> dict[str, float]:
-    """Scaling ratios written as 'N%<stat>' in a scaling block (or a sentence)."""
+def _ratios_from(text: str, *, block: bool = True) -> dict[str, float]:
+    """Scaling ratios written as 'N%<stat>' in a scaling block (``block``) or in a clause's own text."""
     r: dict[str, float] = {}
     if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*额外\s*攻击力", text):
         r["bonus_ad_ratio"] = float(m.group(1)) / 100.0
@@ -264,6 +336,17 @@ def _ratios_from(text: str) -> dict[str, float]:
         r["ap_ratio"] = float(m.group(1)) / 100.0
     if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:额外|总)?\s*生命值", text):
         r["bonus_hp_ratio"] = float(m.group(1)) / 100.0
+    elif m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*额外\s*(?=[+＋)）]|$)", text):
+        # A bare "额外" ("60+15%额外", Shen E): bonus health in these tooltips; Ryze's is bonus mana and is
+        # remapped by the importer. Inferred, so the importer adds a kit note (D-025).
+        r["bonus_hp_ratio"] = float(m.group(1)) / 100.0
+        r["_bare_bonus"] = 1.0
+    if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*自身最大生命值", text):
+        r["max_hp_ratio"] = float(m.group(1)) / 100.0  # explicitly the caster's own ("6%自身最大生命值", Gnar E)
+    elif block and "目标" not in text and "其" not in text and (
+        m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*最大生命值", text)
+    ):
+        r["max_hp_ratio"] = float(m.group(1)) / 100.0  # inside a scaling block: the caster's (Vladimir E)
     if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:额外)?护甲", text):
         r["armor_ratio"] = float(m.group(1)) / 100.0
     if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:额外)?魔法抗性", text):
@@ -306,6 +389,7 @@ def _component_dict(label: str, damage_type: str, base: list[float], ratios: dic
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": round(ratios.get("bonus_hp_ratio", 0.0), 4),
+        "max_hp_ratio": round(ratios.get("max_hp_ratio", 0.0), 4),
         "armor_ratio": round(ratios.get("armor_ratio", 0.0), 4),
         "magic_resist_ratio": round(ratios.get("magic_resist_ratio", 0.0), 4),
         "mana_ratio": round(ratios.get("mana_ratio", 0.0), 4),
@@ -315,7 +399,8 @@ def _component_dict(label: str, damage_type: str, base: list[float], ratios: dic
 
 
 def _has_numbers(comp: dict[str, object]) -> bool:
-    keys = ("total_ad_ratio", "bonus_ad_ratio", "ap_ratio", "bonus_hp_ratio", "armor_ratio", "magic_resist_ratio", "mana_ratio")
+    keys = ("total_ad_ratio", "bonus_ad_ratio", "ap_ratio", "bonus_hp_ratio", "max_hp_ratio", "armor_ratio",
+            "magic_resist_ratio", "mana_ratio")
     # A component must carry real numbers; a zero placeholder would only hide the gap from the audit.
     return any(float(b) > 0 for b in comp["base_damage"]) or any(float(x) > 0 for x in comp["target_max_hp_ratio"]) or any(  # type: ignore[union-attr]
         float(comp[k]) != 0.0 for k in keys + ("target_current_hp_ratio", "target_missing_hp_ratio")  # type: ignore[arg-type]
@@ -340,7 +425,16 @@ def extract_damage_components(
     vari_map = vari_map or {}
     if not detail_ranks:
         return [], []
+    official0 = detail_ranks[0]
+    norm = [normalize_tooltip_mapped(t) for t in detail_ranks]
+    detail_ranks = [t for t, _, _ in norm]
+    pos0 = norm[0][1]
+    notes = sorted({n for _, _, ns in norm for n in ns})
     first_text = detail_ranks[0]
+
+    def quote(c: Clause) -> str:
+        return original_span(official0, pos0, c.start, c.end)
+
     clauses0 = find_damage_clauses(first_text)
     if not clauses0:
         return [], []
@@ -349,6 +443,7 @@ def extract_damage_components(
         conditional = []
         for i, c0 in enumerate(clauses0):
             comp = _extra_component(c0, i, slot, [None])
+            comp["source_text"] = quote(c0)
             if _has_numbers(comp):
                 comp["condition"] = ComponentCondition.PASSIVE_EFFECT
                 conditional.append(comp)
@@ -365,7 +460,7 @@ def extract_damage_components(
     if primary0.paren is not None and primary0.has_scaling_block:
         ratios = _ratios_from(primary0.paren)
     else:
-        ratios = _ratios_from(primary0.text)  # the clause only, never unrelated parts of the sentence
+        ratios = _ratios_from(primary0.text, block=False)  # the clause only, never unrelated parts of the sentence
         if primary0.is_percent and primary0.damage_type == "physical" and "total_ad_ratio" not in ratios:
             ratios["total_ad_ratio"] = primary0.value / 100.0  # "造成115%物理伤害" = 115% AD
     for r_idx, text in enumerate(detail_ranks):
@@ -412,7 +507,7 @@ def extract_damage_components(
         r"(?:基于|根据)(?:目标)?已损失生命值[^。；]{0,12}?(?:提升|提高|增加)[^。；]{0,8}?0\s*[%％]\s*[~～至]\s*(\d+(?:\.\d+)?)\s*[%％]\s*的?伤害",
         first_text,
     )
-    hp0 = _hp_ratios(primary0.text)
+    hp0 = _hp_ratios(_target_hp_text(primary0))
     if not target_max_hp_by_rank and "target_max_hp" in hp0:
         target_max_hp_by_rank = [hp0["target_max_hp"]]
     if target_missing_hp_ratio == 0.0 and "target_missing_hp_ratio" in hp0 and "~" not in first_text:
@@ -430,9 +525,11 @@ def extract_damage_components(
     if amp_m:
         primary["max_missing_hp_multiplier"] = round(1.0 + float(amp_m.group(1)) / 100.0, 4)
         primary["target_missing_hp_ratio"] = 0.0  # the amplifier replaces a flat missing-HP ratio
-    primary["source_text"] = primary0.text
+    primary["source_text"] = quote(primary0)
+    _add_rank_ratios(primary, [cl[p] if cl else None for cl in aligned], ratios)
+    _mark_bare_ratio(primary, primary0, ratios)
 
-    components: list[dict[str, object]] = [primary] if _has_numbers(primary) else []
+    components: list[dict[str, object]] = [primary] if _has_numbers(primary) or "_bare_ratio" in primary else []
     conditional: list[dict[str, object]] = []
 
     # ---- extra clauses ----
@@ -440,6 +537,7 @@ def extract_damage_components(
         if i == p:
             continue
         comp = _extra_component(c0, i, slot, aligned)
+        comp["source_text"] = quote(c0)
         if not _has_numbers(comp):
             continue  # nothing quantitative to record (e.g. "转为受到物理伤害")
         cond = clause_condition(c0, primary0, slot=slot)
@@ -448,7 +546,97 @@ def extract_damage_components(
         else:
             comp["condition"] = cond
             conditional.append(comp)
+    components, conditional = _use_stated_total(components, conditional, primary0)
+    if notes and (components or conditional):
+        (components + conditional)[0].setdefault("_notes", []).extend(notes)  # type: ignore[union-attr]
     return components, conditional
+
+
+def _target_hp_text(clause: Clause) -> str:
+    """Clause text for target-health percentages: a scaling block without "目标"/"其" is the caster's own
+    stats ("（30+35%法术强度+3%最大生命值）" is Vladimir's health), so it is left out."""
+    if clause.paren and clause.has_scaling_block and "目标" not in clause.paren and "其" not in clause.paren:
+        return clause.text.replace(clause.paren, "")
+    return clause.text
+
+
+def _add_rank_ratios(comp: dict[str, object], rank_clauses: list[Clause | None], ratios: dict[str, float]) -> None:
+    """``ratio_by_rank`` for ratios that differ between the official per-rank tooltips (D32, D-025)."""
+    if len(rank_clauses) < 2 or any(c is None or not c.paren for c in rank_clauses):
+        return
+    per_rank = [_ratios_from(c.paren) for c in rank_clauses if c is not None and c.paren]
+    by_rank: dict[str, list[float]] = {}
+    for key in ratios:
+        if key.startswith("_"):
+            continue
+        vals = [r.get(key) for r in per_rank]
+        if all(v is not None for v in vals) and len({round(float(v), 4) for v in vals}) > 1:  # type: ignore[arg-type]
+            by_rank[key] = [round(float(v), 4) for v in vals]  # type: ignore[arg-type]
+    if by_rank:
+        comp["ratio_by_rank"] = by_rank
+
+
+_BARE_PCT_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*\+\s*(\d+(?:\.\d+)?)\s*[%％]\s*$")
+
+
+def _mark_bare_ratio(comp: dict[str, object], clause: Clause, ratios: dict[str, float]) -> None:
+    """A ratio written without a stat ("（40+45%）", Ahri Q). The stat is not stated, so the parser only
+    records it; the importer resolves it from level-1 arithmetic or the kit's own ratios, or leaves it out
+    (D-025)."""
+    if ratios.get("_bare_bonus"):
+        lead, _ = _paren_base(clause.paren or "")
+        comp["_bare_bonus"] = {"base": lead if lead is not None else 0.0, "shown": clause.value,
+                               "has_number": clause.has_number}
+    if ratios or not clause.paren:
+        return
+    if m := _BARE_PCT_RE.match(clause.paren):
+        comp["_bare_ratio"] = {"pct": float(m.group(2)) / 100.0, "base": float(m.group(1)), "shown": clause.value}
+
+
+def _use_stated_total(
+    components: list[dict[str, object]], conditional: list[dict[str, object]], primary0: Clause
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    """A per-tick hit followed by its stated total ("每0.25秒造成30（30+10%法术强度），最多造成600"):
+    the total is what the ability deals over its full duration, with the tick's ratios scaled by
+    total / tick. The tick is kept as a ``per_tick`` conditional for provenance (D-025)."""
+    if not components or components[0].get("label", "").endswith("_primary") is False:  # type: ignore[union-attr]
+        return components, conditional
+    tick = components[0]
+    if not _PER_TICK_RE.search(primary0.context + primary0.text):
+        return components, conditional
+    total = next((c for c in conditional if c.get("condition") == ComponentCondition.UPPER_BOUND
+                  and c["damage_type"] == tick["damage_type"] and c["base_damage"]), None)
+    t_base, s_base = list(tick["base_damage"]), list(total["base_damage"]) if total else []  # type: ignore[arg-type]
+    if total is None or not t_base or not s_base or any(float(b) <= 0 for b in t_base):
+        return components, conditional
+    if any(float(total.get(k, 0.0) or 0.0) for k in ("total_ad_ratio", "bonus_ad_ratio", "ap_ratio")):
+        return components, conditional  # the total states its own scaling: not a plain sum of ticks
+    n = min(len(t_base), len(s_base))
+    scales = [float(s_base[i]) / float(t_base[i]) for i in range(n)]
+    new = dict(tick)
+    new["base_damage"] = s_base
+    # source_text stays the tick's official clause (with its scaling); the total is named in the note.
+    by_rank: dict[str, list[float]] = {}
+    for key in ("total_ad_ratio", "bonus_ad_ratio", "ap_ratio", "bonus_hp_ratio", "max_hp_ratio", "armor_ratio",
+                "magic_resist_ratio", "mana_ratio"):
+        if not tick.get(key):
+            continue
+        base_vals = tick.get("ratio_by_rank", {}).get(key) or [float(tick[key])] * n  # type: ignore[union-attr]
+        vals = [round(float(base_vals[min(i, len(base_vals) - 1)]) * scales[i], 4) for i in range(n)]
+        new[key] = vals[0]
+        if len(set(vals)) > 1:
+            by_rank[key] = vals
+    new.pop("ratio_by_rank", None)
+    if by_rank:
+        new["ratio_by_rank"] = by_rank
+    new.setdefault("_notes", []).append(  # type: ignore[union-attr]
+        "per-tick damage replaced by the tooltip's stated total (full duration assumed), ratios scaled by "
+        f"total/tick = {scales[0]:g}; total clause: {total.get('source_text', '')}"
+    )
+    tick_c = dict(tick)
+    tick_c["label"] = f"{tick['label']}_tick"
+    tick_c["condition"] = ComponentCondition.PER_TICK
+    return [new, *components[1:]], [tick_c, *[c for c in conditional if c is not total]]
 
 
 def _hp_ratios(text: str) -> dict[str, float]:
@@ -460,6 +648,8 @@ def _hp_ratios(text: str) -> dict[str, float]:
         r["target_max_hp"] = float(m.group(1)) / 100.0
     if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:的)?(?:目标)?已损失生命值", text):
         r["target_missing_hp_ratio"] = float(m.group(1)) / 100.0
+    elif m := re.search(r"已损失生命值(?:的)?\s*(\d+(?:\.\d+)?)\s*[%％]", text):
+        r["target_missing_hp_ratio"] = float(m.group(1)) / 100.0  # "相当于已损失生命值3%的魔法伤害" (Ekko W)
     if m := re.search(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:的)?(?:目标)?当前生命值", text):
         r["target_current_hp_ratio"] = float(m.group(1)) / 100.0
     return r
@@ -478,8 +668,10 @@ def _extra_component(c0: Clause, i: int, slot: str, aligned: list[list[Clause] |
     ratios = _ratios_from(c0.paren) if c0.paren else {}
     if c0.is_percent and c0.damage_type == "physical" and not ratios:
         ratios = {"total_ad_ratio": c0.value / 100.0}
-    hp = _hp_ratios(c0.text)
+    hp = _hp_ratios(_target_hp_text(c0))
     comp = _component_dict(f"{slot}_{c0.damage_type}_{i + 1}", c0.damage_type, base, ratios)
+    _add_rank_ratios(comp, [cl[i] if cl is not None else None for cl in aligned], ratios)
+    _mark_bare_ratio(comp, c0, ratios)
     if "target_max_hp" in hp:
         comp["target_max_hp_ratio"] = [round(hp["target_max_hp"], 4)]
     for key in ("target_missing_hp_ratio", "target_current_hp_ratio"):

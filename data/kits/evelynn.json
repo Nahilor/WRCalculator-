@@ -61,6 +61,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -115,6 +116,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -163,7 +165,7 @@
         ],
         "total_ad_ratio": 0.0,
         "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.0001,
+        "ap_ratio": 0.0,
         "target_max_hp_ratio": [
           0.02
         ],
@@ -171,36 +173,16 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
         "can_crit": false,
         "applies_on_hit": true,
-        "source_text": "造成55加上目标2%最大生命值的魔法伤害（2%+0.01%法术强度）"
+        "source_text": "造成55加上目标2%最大生命值的魔法伤害"
       }
     ],
-    "conditional_components": [
-      {
-        "label": "e_magical_2",
-        "damage_type": "magical",
-        "base_damage": [],
-        "total_ad_ratio": 0.0,
-        "bonus_ad_ratio": 0.0,
-        "ap_ratio": 0.0001,
-        "target_max_hp_ratio": [],
-        "target_current_hp_ratio": 0.0,
-        "target_missing_hp_ratio": 0.0,
-        "max_missing_hp_multiplier": 1.0,
-        "bonus_hp_ratio": 0.0,
-        "armor_ratio": 0.0,
-        "magic_resist_ratio": 0.0,
-        "mana_ratio": 0.0,
-        "can_crit": false,
-        "applies_on_hit": false,
-        "source_text": "对其和沿途敌人造成额外魔法伤害，伤害值相当于80加上目标的4% (4%+0.015%法术强度)",
-        "condition": "alternate_form"
-      }
-    ],
+    "conditional_components": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -243,6 +225,7 @@
         "target_missing_hp_ratio": 0.0,
         "max_missing_hp_multiplier": 1.0,
         "bonus_hp_ratio": 0.0,
+        "max_hp_ratio": 0.0,
         "armor_ratio": 0.0,
         "magic_resist_ratio": 0.0,
         "mana_ratio": 0.0,
@@ -267,6 +250,7 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "Q: tooltip base damage [40.0, 47.5, 55.0, 62.5] differs from the API field 基础伤害 [40.0, 45.0, 50.0, 55.0]; tooltip value kept, needs in-game verification.",
-    "R: tooltip base damage [150.0, 260.0, 370.0] differs from the API field 基础伤害 [120.0, 240.0, 360.0]; tooltip value kept, needs in-game verification."
+    "R: tooltip base damage [150.0, 260.0, 370.0] differs from the API field 基础伤害 [120.0, 240.0, 360.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] E e_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025)."
   ]
 }

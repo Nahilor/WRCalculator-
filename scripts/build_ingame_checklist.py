@@ -29,6 +29,7 @@ SLOT = {"passive": "Passive", "q": "Q", "w": "W", "e": "E", "r": "R"}
 CATEGORY = {
     "base_damage_conflict": "Base damage: official tooltip and official data field disagree",
     "unverified_override": "Manual kit corrections not yet checked in game",
+    "inferred_ratio": "Ratios the importer inferred or left unknown (D-025)",
     "item_rune_value": "Item and rune values flagged for checking",
     "practice_tool_benchmark": "Formula benchmarks (computed, never measured)",
     "base_stats": "Champion level-1 stats (attack speed came from non-Wild Rift metadata)",
@@ -109,6 +110,12 @@ def build_rows() -> list[dict[str, str]]:
                     f"Which base damage is live: rank 1 = {tip[0]:g} (tooltip) or {api[0]:g} (data field)?",
                     f"{_ranks(tip)}{ratio} (official tooltip, used now)", f"{_ranks(api)} (official API field)",
                     DAMAGE_TEST, "Tencent Wild Rift API 7.3 (KNOWN_ISSUES D13)")
+            elif n.startswith("[inferred]") or n.startswith("[unknown]"):
+                m2 = re.match(r"\[(inferred|unknown)\] (PASSIVE|Q|W|E|R) (\S+): (.*)", n)
+                slot = m2.group(2).lower() if m2 else ""
+                add(cid, "inferred_ratio", 1, slot, m2.group(4) if m2 else n,
+                    "inferred (applied)" if n.startswith("[inferred]") else "unknown (not applied)",
+                    how=DAMAGE_TEST, src=f"data/kits/{cid}.json", suffix=hashlib.sha1(n.encode()).hexdigest()[:6])
             elif n.startswith(generic) or n.startswith("[audit") or n.startswith("Manual override") \
                     or n.startswith("M4.3 (D-023)"):
                 continue
