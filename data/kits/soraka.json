@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +72,22 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          60.0,
+          90.0,
+          120.0,
+          150.0
+        ],
+        "ap_ratio": 0.45,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "60生命值（60+45%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -100,6 +117,36 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "ally",
+        "base": [
+          50.0,
+          85.0,
+          120.0,
+          155.0
+        ],
+        "ap_ratio": 0.55,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "50生命值（50+55%法术强度）"
+      },
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          50.0,
+          85.0,
+          120.0,
+          155.0
+        ],
+        "ap_ratio": 0.55,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "护盾值最大为50(50+55%法术强度)"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -182,6 +229,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -209,6 +257,21 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "ally",
+        "base": [
+          150.0,
+          225.0,
+          300.0
+        ],
+        "ap_ratio": 0.45,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "150生命值（150+45%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

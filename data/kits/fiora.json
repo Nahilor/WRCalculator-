@@ -39,6 +39,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -102,6 +103,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -157,6 +159,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -207,6 +210,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [
       0.6,
       0.7,
@@ -262,6 +266,21 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self_and_ally",
+        "base": [
+          80.0,
+          110.0,
+          140.0
+        ],
+        "bonus_ad_ratio": 0.6,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "80生命值（80+60%额外攻击力）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

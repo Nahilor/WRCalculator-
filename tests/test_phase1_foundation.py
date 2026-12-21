@@ -158,7 +158,7 @@ def test_root_app_py_entrypoint_and_plotly_figures() -> None:
     assert len(damage_type_donut_figure(sim.totals.physical, sim.totals.magical, sim.totals.true).data) == 1
     assert len(build_comparison_figure([{"Metric": "DPS", "Build": "A", "Value": 500.0}]).data) == 1
 
-    app_py = Path(__file__).resolve().parents[1] / "app.py"
+    app_py = Path(__file__).resolve().parents[1] / "legacy" / "streamlit_app" / "app.py"  # moved in D-026
     at = AppTest.from_file(str(app_py), default_timeout=45)
     at.run()
     assert not at.exception

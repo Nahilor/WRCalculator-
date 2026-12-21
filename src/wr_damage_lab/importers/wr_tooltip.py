@@ -698,3 +698,123 @@ def parse_mana_costs(spell: dict[str, object], max_rank: int) -> list[float] | N
         return [float(str(spell.get("costvalue")))]
     except (TypeError, ValueError):
         return None
+
+
+# ---- heals and shields (D-026) ------------------------------------------------------------------------
+_SCALE_BLOCK = r"\s*[（(](?P<block>[^（）()]{1,120})[)）]"
+_UTILITY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    # "对一名我方英雄进行50生命值（50+55%法术强度）的治疗" (Soraka W); "回复35生命值（35+20%法术强度）" (Sona W)
+    ("heal", re.compile(r"(?P<n>\d+(?:\.\d+)?)\s*(?:点)?生命值" + _SCALE_BLOCK)),
+    # "给自身回复13（7+10%攻击力+40%法术强度）生命值" (Xin Zhao passive)
+    ("heal", re.compile(r"(?:回复|治疗|恢复)\s*(?P<n>\d+(?:\.\d+)?)" + _SCALE_BLOCK + r"\s*(?:点)?(?:的)?生命")),
+    # "可吸收80伤害（80+50%法术强度）的护盾" (Janna E); "可以免受50伤害（50+30%法术强度）的护盾" (Seraphine W)
+    ("shield", re.compile(r"(?:吸收|免受)\s*(?:额外)?\s*(?P<n>\d+(?:\.\d+)?)\s*(?:点)?伤害" + _SCALE_BLOCK)),
+    # "获得可吸收80伤害的护盾（80+40%法术强度）" (Yuumi E)
+    ("shield", re.compile(r"吸收\s*(?P<n>\d+(?:\.\d+)?)\s*(?:点)?伤害的护盾" + _SCALE_BLOCK)),
+    # "为一名我方英雄提供60护盾（60+65%法术强度）" (Karma E)
+    ("shield", re.compile(r"(?P<n>\d+(?:\.\d+)?)\s*(?:点)?护盾(?:值)?" + _SCALE_BLOCK)),
+    # "可吸收105（35+15%损失生命值）伤害的护盾" (Olaf E)
+    ("shield", re.compile(r"吸收\s*(?P<n>\d+(?:\.\d+)?)" + _SCALE_BLOCK + r"\s*(?:点)?(?:的)?伤害")),
+    # "护盾值最大为50(50+55%法术强度)" (Soraka W overflow)
+    ("shield", re.compile(r"护盾值(?:最大)?为\s*(?P<n>\d+(?:\.\d+)?)" + _SCALE_BLOCK)),
+)
+_HEAL_WORD_RE = re.compile(r"治疗|回复|恢复")
+_ALLY_RE = re.compile(r"我方|友方|友军|队友|盟友")
+_SELF_RE = re.compile(r"自身|自己")
+_UTIL_CONDITIONAL_RE = re.compile(r"溢出|最多|最高|至多|最大为|上限|提升至|增至")
+_UTIL_FORM_RE = re.compile(r"梵咒")  # Karma's Mantra-empowered cast: needs R first
+_BARE_TRAILING_PCT_RE = re.compile(r"[+＋]\s*(\d+(?:\.\d+)?)\s*[%％]\s*(?=[+＋]|$)")  # "75+40%法术强度+10%"
+_BARE_MAX_RE = re.compile(r"^\s*\d+(?:\.\d+)?\s*\+\s*(\d+(?:\.\d+)?)\s*[%％]\s*最大\s*$")
+_STAT_PCT_RE = re.compile(r"\d+(?:\.\d+)?\s*[%％]\s*([\u4e00-\u9fff]*)")
+
+
+def _sentence_around(text: str, start: int, end: int) -> str:
+    a = max((m.end() for m in _SENTENCE_END_RE.finditer(text, 0, start)), default=0)
+    m = _SENTENCE_END_RE.search(text, end)
+    return text[a : m.start() if m else len(text)]
+
+
+def _utility_matches(text: str) -> list[tuple[str, re.Match[str]]]:
+    """Heal/shield amounts with a scaling block, in text order, each span claimed once."""
+    found: list[tuple[str, re.Match[str]]] = []
+    for kind, pat in _UTILITY_PATTERNS:
+        for m in pat.finditer(text):
+            if any(m.start() < o.end() and o.start() < m.end() for _, o in found):
+                continue
+            sentence = _sentence_around(text, m.start(), m.end())
+            if kind == "heal" and (not _HEAL_WORD_RE.search(sentence) or "伤害" in m.group(0)):
+                continue  # a health stat or a damage number, not a heal
+            if kind == "shield" and "护盾" not in sentence:
+                continue
+            found.append((kind, m))
+    return sorted(found, key=lambda km: km[1].start())
+
+
+def extract_utility(detail_ranks: list[str], slot: str) -> tuple[list[dict[str, object]], list[str]]:
+    """Heals and shields in an ability's rank tooltips: (utility dicts, kit notes).
+
+    Ratios come from the scaling block, base amounts from each rank's block. A block stat the
+    ratio parser does not know (e.g. missing health) is left out and noted, never guessed.
+    """
+    if not detail_ranks:
+        return [], []
+    official0 = detail_ranks[0]
+    norm = [normalize_tooltip_mapped(t) for t in detail_ranks]
+    texts = [t for t, _, _ in norm]
+    pos0 = norm[0][1]
+    per_rank = [_utility_matches(t) for t in texts]
+    out: list[dict[str, object]] = []
+    notes: list[str] = []
+    for i, (kind, m) in enumerate(per_rank[0]):
+        block = m.group("block")
+        lead, _ = _paren_base(block)
+        ratios = _ratios_from(block)
+        bare: dict[str, float] = {}
+        if ratios.pop("_bare_bonus", None):
+            bare["_bare_bonus"] = ratios["bonus_hp_ratio"]
+        if mb := _BARE_MAX_RE.match(block):
+            bare["_bare_max"] = float(mb.group(1)) / 100.0  # "70+11%最大" (Nautilus W): resolved by the importer
+        elif not ratios and (mb := _BARE_PCT_RE.match(block)):
+            bare["_bare_pct"] = float(mb.group(2)) / 100.0  # "45+45%" (Zilean W): resolved by the importer
+        elif mb := _BARE_TRAILING_PCT_RE.search(block):
+            bare["_bare_pct"] = float(mb.group(1)) / 100.0  # "75+40%法术强度+10%" (Sion W): resolved by the importer
+        if lead is None and not ratios and not bare:
+            continue  # "（随等级成长）": scales with level only, no per-rank number to read
+        base: list[float] = []
+        for rank_matches in per_rank:
+            if len(rank_matches) == len(per_rank[0]) and rank_matches[i][0] == kind:
+                b, _ = _paren_base(rank_matches[i][1].group("block"))
+                base.append(b if b is not None else 0.0)
+        if len(base) != len(per_rank):
+            base = [lead or 0.0]
+            notes.append(f"{slot.upper()} {kind}: rank tooltips do not align; rank-1 amount used for every rank")
+        sentence = _sentence_around(texts[0], m.start(), m.end())
+        ally, own = bool(_ALLY_RE.search(sentence)), bool(_SELF_RE.search(sentence))
+        target = "self_and_ally" if ally and own else ("ally" if ally else "self")
+        before = texts[0][max(0, m.start() - 12) : m.start()]
+        conditional = bool(
+            _UTIL_CONDITIONAL_RE.search(before) or _CONDITIONAL_RE.search(sentence) or _ALTERNATE_FORM_RE.search(sentence)
+            or _UTIL_FORM_RE.search(sentence)
+        )
+        known = {"法术强度", "攻击力", "额外攻击力", "生命值", "额外生命值", "最大生命值", "自身最大生命值", "额外", "最大"}
+        unknown = [s for s in _STAT_PCT_RE.findall(block) if s and s not in known]
+        if unknown:
+            notes.append(f"[unknown] {slot.upper()} {kind}: scaling with {'、'.join(sorted(set(unknown)))} not modelled "
+                         f"('{block}'); only the parsed part is used (D-026)")
+        bare["_shown"] = float(m.group("n"))  # level-1 amount, for the importer's arithmetic checks
+        dup = next((u for u in out if u["kind"] == kind and u["base"] == base
+                    and all(u.get(k) == v for k, v in ratios.items())), None)
+        if dup is not None:  # the same amount written for two cast modes (Milio W: self cast / ally cast)
+            dup["target"] = "self_and_ally" if dup["target"] != target else target
+            continue
+        out.append({
+            "kind": kind,
+            "target": target,
+            "base": base,
+            **ratios,
+            **bare,
+            "conditional": conditional,
+            "source": "tencent_7.3",
+            "source_text": original_span(official0, pos0, m.start(), m.end()),
+        })
+    return out, notes

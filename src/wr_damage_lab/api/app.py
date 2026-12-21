@@ -127,6 +127,7 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
         steps = parse_combo_string(str(combo)) if combo else []
         cfg = OptimizerConfig(
             fight_duration_seconds=fight,
+            survivability_weight=float(defaults["survivability_weight"]) if req.goal is None else 0.0,
             objective=goal, num_core_items=req.num_core_items, include_boots=req.include_boots,
             fixed_item_ids=req.fixed_item_ids, excluded_item_ids=req.excluded_item_ids, max_gold=req.max_gold,
             top_k=req.top_k, beam_width=10, analyze_attribution=True,

@@ -61,6 +61,19 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          40.0
+        ],
+        "bonus_ad_ratio": 0.4,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "吸收40伤害（40+40%额外攻击力）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -116,6 +129,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -145,6 +159,7 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -200,6 +215,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -278,6 +294,7 @@
         "condition": "non_champion"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

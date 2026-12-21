@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +72,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -126,6 +128,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -149,6 +152,22 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          50.0,
+          100.0,
+          150.0,
+          200.0
+        ],
+        "ap_ratio": 0.4,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收50伤害的护盾（50+40%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -252,6 +271,7 @@
         "condition": "recast"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

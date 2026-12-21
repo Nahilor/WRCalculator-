@@ -63,6 +63,7 @@
         "condition": "conditional"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -118,6 +119,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -173,6 +175,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -222,6 +225,22 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "ally",
+        "base": [
+          60.0,
+          110.0,
+          160.0,
+          210.0
+        ],
+        "ap_ratio": 0.4,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "免受60伤害（60+40%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -274,6 +293,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

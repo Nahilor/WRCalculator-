@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +72,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -126,6 +128,22 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          5.0,
+          10.0,
+          15.0,
+          20.0
+        ],
+        "bonus_hp_ratio": 0.01,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "5生命值（5+1%额外）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -181,6 +199,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -233,6 +252,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -247,6 +267,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "W: tooltip base damage [12.0, 18.0, 24.0, 30.0] differs from the API field 基础伤害 [15.0, 20.0, 25.0, 30.0]; tooltip value kept, needs in-game verification."
+    "W: tooltip base damage [12.0, 18.0, 24.0, 30.0] differs from the API field 基础伤害 [15.0, 20.0, 25.0, 30.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] W heal '5生命值（5+1%额外）': bare '额外' read as bonus health (0.01); verify in game (D-026)."
   ]
 }

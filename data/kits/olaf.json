@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +72,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -100,6 +102,21 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          35.0,
+          70.0,
+          105.0,
+          140.0
+        ],
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收105（35+15%损失生命值）伤害"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -179,6 +196,7 @@
         "condition": "conditional"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -204,6 +222,7 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -219,6 +238,7 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "Q: tooltip base damage [50.0, 115.0, 180.0, 245.0] differs from the API field 基础伤害 [50.0, 110.0, 170.0, 230.0]; tooltip value kept, needs in-game verification.",
+    "[unknown] W shield: scaling with 损失生命值 not modelled ('35+15%损失生命值'); only the parsed part is used (D-026)",
     "E: tooltip base damage [45.0, 95.0, 145.0, 195.0] differs from the API field 基础伤害 [55.0, 115.0, 175.0, 235.0]; tooltip value kept, needs in-game verification."
   ]
 }

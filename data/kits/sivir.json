@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +72,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -123,6 +125,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -149,6 +152,23 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total_ad_ratio": 0.65,
+        "ap_ratio": 0.5,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "39生命值（65%攻击力+50%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -176,6 +196,7 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

@@ -16,6 +16,7 @@ from wr_damage_lab.optimizer.models import OptimizationObjective
 
 ONE_ROTATION = "Q, W, E, R, AA"
 FIGHT_SECONDS = 6.0
+TANK_SURVIVABILITY_WEIGHT = 0.65  # Balanced Bruiser gives fighters 0.35; a tank's first job is to survive
 YONE_COMBO = "E, AA, Q, AA, W, R, AA, Q, AA, E2"
 HWEI_COMBO = "WE, EE, QQ, R, QW, AA"
 
@@ -24,6 +25,7 @@ class RoleDefaults(BaseModel):
     goal: OptimizationObjective
     combo: str | None  # one scripted combo, or None for a timed fight
     fight_seconds: float | None  # timed fight (attack speed and cooldown aware), or None
+    survivability_weight: float = 0.0  # share of the score given to effective HP (OptimizerConfig)
     reason: str
 
 
@@ -38,7 +40,7 @@ _BY_ROLE: dict[str, tuple[OptimizationObjective, bool, str]] = {
     "assassin": (OptimizationObjective.BURST_TTK, False,
                  "Assassins burst with a rotation: scored on how fast one rotation kills the target."),
     "tank": (OptimizationObjective.BALANCED_BRUISER, True,
-             "Tanks must survive and still threaten: scored on effective HP plus damage in a 6-second fight."),
+             "Tanks must survive first: scored 65% on effective HP and 35% on damage in a 6-second fight."),
     "support": (OptimizationObjective.ENCHANTER_UTILITY, True,
                 "Supports win fights through heals, shields and utility: scored on utility output."),
 }
@@ -48,10 +50,11 @@ def role_defaults(kit: ChampionKit) -> RoleDefaults:
     """Default goal and fight model for this champion's role."""
     role = champion_archetype(kit)
     goal, timed, why = _BY_ROLE.get(role, _BY_ROLE["fighter"])
+    surv = TANK_SURVIVABILITY_WEIGHT if role == "tank" else 0.0
     if is_yone_kit(kit):
-        return RoleDefaults(goal=goal, combo=YONE_COMBO, fight_seconds=None, reason=why + " (Yone's own all-in combo.)")
+        return RoleDefaults(goal=goal, combo=YONE_COMBO, fight_seconds=None, survivability_weight=surv, reason=why + " (Yone's own all-in combo.)")
     if is_hwei_kit(kit):
-        return RoleDefaults(goal=goal, combo=HWEI_COMBO, fight_seconds=None, reason=why + " (Hwei's own combo.)")
+        return RoleDefaults(goal=goal, combo=HWEI_COMBO, fight_seconds=None, survivability_weight=surv, reason=why + " (Hwei's own combo.)")
     if timed:
-        return RoleDefaults(goal=goal, combo=None, fight_seconds=FIGHT_SECONDS, reason=why)
-    return RoleDefaults(goal=goal, combo=ONE_ROTATION, fight_seconds=None, reason=why)
+        return RoleDefaults(goal=goal, combo=None, fight_seconds=FIGHT_SECONDS, survivability_weight=surv, reason=why)
+    return RoleDefaults(goal=goal, combo=ONE_ROTATION, fight_seconds=None, survivability_weight=surv, reason=why)

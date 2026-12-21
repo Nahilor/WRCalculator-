@@ -39,6 +39,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -94,6 +95,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -143,6 +145,22 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收146伤害（70+11%最大）",
+        "max_hp_ratio": 0.11
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -198,6 +216,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -276,6 +295,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -292,6 +312,7 @@
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "Q: tooltip base damage [90.0, 150.0, 210.0, 270.0] differs from the API field 基础伤害 [70.0, 130.0, 190.0, 250.0]; tooltip value kept, needs in-game verification.",
     "E: tooltip base damage [70.0, 110.0, 150.0, 190.0] differs from the API field 基础伤害 [60.0, 100.0, 140.0, 180.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] W shield '吸收146伤害（70+11%最大）': level-1 amount 146 = 70 + 11% of level-1 health 690, read as own max health (D-026).",
     "[audit:no_scaling_ratio] PASSIVE: Component 'passive_primary' has base damage but no AD/AP/HP/resist scaling; most Wild Rift damage scales, so a ratio was probably not parsed."
   ]
 }

@@ -39,6 +39,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -94,6 +95,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -157,6 +159,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -212,6 +215,23 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          70.0,
+          100.0,
+          130.0,
+          160.0
+        ],
+        "bonus_ad_ratio": 1.5,
+        "bonus_hp_ratio": 0.15,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收70伤害（70+150%额外攻击力+15%额外）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -264,6 +284,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -278,6 +299,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "Q: tooltip base damage [40.0, 95.0, 150.0, 205.0] differs from the API field 基础伤害 [25.0, 85.0, 145.0, 205.0]; tooltip value kept, needs in-game verification."
+    "Q: tooltip base damage [40.0, 95.0, 150.0, 205.0] differs from the API field 基础伤害 [25.0, 85.0, 145.0, 205.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] E shield '吸收70伤害（70+150%额外攻击力+15%额外）': bare '额外' read as bonus health (0.15); verify in game (D-026)."
   ]
 }

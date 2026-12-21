@@ -16,6 +16,19 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          17.0
+        ],
+        "ap_ratio": 0.075,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "17生命值（17+7.5%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +84,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -126,6 +140,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -183,6 +198,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -235,6 +251,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

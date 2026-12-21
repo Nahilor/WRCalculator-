@@ -59,6 +59,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -141,6 +142,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -196,6 +198,38 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          30.0,
+          60.0,
+          90.0,
+          120.0
+        ],
+        "ap_ratio": 0.3,
+        "bonus_hp_ratio": 0.05,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "30生命值（30+30%法术强度+5%额外）"
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          60.0,
+          120.0,
+          180.0,
+          240.0
+        ],
+        "ap_ratio": 0.6,
+        "bonus_hp_ratio": 0.1,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "60生命值（60+60%法术强度+10%额外）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -251,6 +285,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -278,6 +313,7 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -293,6 +329,8 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "W: tooltip base damage [75.0, 125.0, 175.0, 225.0] differs from the API field 基础伤害 [75.0, 120.0, 165.0, 210.0]; tooltip value kept, needs in-game verification.",
-    "E: tooltip base damage [80.0, 150.0, 220.0, 290.0] differs from the API field 基础伤害 [80.0, 140.0, 200.0, 260.0]; tooltip value kept, needs in-game verification."
+    "E: tooltip base damage [80.0, 150.0, 220.0, 290.0] differs from the API field 基础伤害 [80.0, 140.0, 200.0, 260.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] W heal '30生命值（30+30%法术强度+5%额外）': bare '额外' read as bonus health (0.05); verify in game (D-026).",
+    "[inferred] W heal '60生命值（60+60%法术强度+10%额外）': bare '额外' read as bonus health (0.1); verify in game (D-026)."
   ]
 }

@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -68,6 +69,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -94,6 +96,22 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          65.0,
+          95.0,
+          125.0,
+          155.0
+        ],
+        "bonus_hp_ratio": 0.2,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收65伤害的护盾（65+20%额外）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -151,6 +169,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -227,6 +246,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -241,6 +261,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "[inferred] R r_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025)."
+    "[inferred] R r_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
+    "[inferred] W shield '吸收65伤害的护盾（65+20%额外）': bare '额外' read as bonus health (0.2); verify in game (D-026)."
   ]
 }

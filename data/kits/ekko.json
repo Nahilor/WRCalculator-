@@ -39,6 +39,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -121,6 +122,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -170,6 +172,22 @@
         "applies_on_hit": false,
         "source_text": "针对低生命值目标的普攻可额外造成相当于已损失生命值3%的魔法伤害",
         "condition": "passive_effect"
+      }
+    ],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          70.0,
+          100.0,
+          130.0,
+          160.0
+        ],
+        "ap_ratio": 1.5,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "吸收70伤害（70+150%法术强度）"
       }
     ],
     "buff_attack_speed": [],
@@ -227,6 +245,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -279,6 +298,21 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          150.0,
+          200.0,
+          250.0
+        ],
+        "ap_ratio": 0.5,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "150生命值（150+50%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

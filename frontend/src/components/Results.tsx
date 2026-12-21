@@ -1,5 +1,7 @@
 import type { Build, Item, OptimizeResponse } from '../api'
 
+const signed = (n: number, unit = '') => `${n > 0 ? '+' : ''}${n}${unit}`
+
 const ACTION_LABELS: Record<string, string> = { aa: 'Basic attacks', passive: 'Passive', e_start: 'E' }
 
 function ItemRow({ build, itemsById, big }: { build: Build; itemsById: Map<string, Item>; big?: boolean }) {
@@ -67,11 +69,11 @@ export function Results({ res, itemsById }: { res: OptimizeResponse; itemsById: 
               </span>
               <span className="bar"><span style={{ width: `${(Math.abs(w.score_pct) / maxWhy) * 100}%` }} /></span>
               <span className="val">
-                {w.score_pct > 0 ? '+' : ''}{w.score_pct}%
+                {signed(w.score_pct, '%')}
                 <small>
-                  {w.damage_pct ? ` dmg ${w.damage_pct > 0 ? '+' : ''}${w.damage_pct}%` : ''}
-                  {w.ehp ? ` · EHP ${w.ehp > 0 ? '+' : ''}${w.ehp}` : ''}
-                  {w.heal_shield ? ` · heal/shield +${w.heal_shield}` : ''}
+                  {w.damage_pct ? ` dmg ${signed(w.damage_pct, '%')}` : ''}
+                  {w.ehp ? ` · EHP ${signed(w.ehp)}` : ''}
+                  {Math.abs(w.heal_shield) >= 1 ? ` · heal/shield ${signed(w.heal_shield)}` : ''}
                 </small>
               </span>
             </li>

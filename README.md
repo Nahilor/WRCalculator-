@@ -40,19 +40,26 @@ src/wr_damage_lab/
 uv sync
 ```
 
-### 2. Launch the Streamlit Web App
+### 2. Launch the Build Optimizer (React + FastAPI)
 
 ```powershell
-uv run streamlit run app.py
+cd frontend; npm install; npm run build; cd ..
+uv run uvicorn wr_damage_lab.api:app --port 8000
 ```
 
-(`streamlit_app.py` is also preserved for Streamlit Community Cloud.)
+Open http://127.0.0.1:8000. The API serves the built frontend from `frontend/dist`.
 
-### 3. Deploy to Streamlit Community Cloud
+For frontend development, run the API as above and `npm run dev` in `frontend/` (Vite on http://localhost:5173, proxying `/api` and `/icons` to port 8000).
 
-1. Push this repository (including `data/`, `assets/`, `src/`, `streamlit_app.py`, `requirements.txt`, and `.streamlit/config.toml`) to GitHub.
-2. Open [share.streamlit.io](https://share.streamlit.io/) → **Create app** → select your repository & branch.
-3. Set **Main file path** to `streamlit_app.py` and click **Deploy**.
+### 3. Legacy Streamlit app
+
+The previous Streamlit app (all tabs, including the Draft / lane / next-pick optimizer) was moved, unchanged, to `legacy/streamlit_app/`:
+
+```powershell
+uv run streamlit run legacy/streamlit_app/app.py
+```
+
+For Streamlit Community Cloud, the main file path is `legacy/streamlit_app/streamlit_app.py`. The draft engine itself stays in `src/wr_damage_lab/draft/` and is still tested.
 
 ### 4. Run the CLI
 

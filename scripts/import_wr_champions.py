@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from wr_damage_lab.data_quality.kit_audit import damage_types_in_text  # noqa: E402
-from wr_damage_lab.importers.wr_tooltip import extract_damage_components, parse_mana_costs  # noqa: E402
+from wr_damage_lab.importers.wr_tooltip import extract_damage_components, extract_utility, parse_mana_costs  # noqa: E402
 DATA_DIR = ROOT / "data"
 CHAMP_DIR = DATA_DIR / "champions"
 KIT_DIR = DATA_DIR / "kits"
@@ -210,6 +210,65 @@ _RATIO_FIELDS = ("total_ad_ratio", "bonus_ad_ratio", "ap_ratio", "bonus_hp_ratio
                  "magic_resist_ratio", "mana_ratio")
 
 
+def resolve_utility_ratios(kit_json: dict[str, object], *, health_l1: float, ad_l1: float) -> list[str]:
+    """Resolve unnamed heal/shield ratios with the D-025 evidence rules, and note each one (D-026).
+
+    * "70+11%最大": own max health if the level-1 amount equals base + pct x level-1 health, else unknown.
+    * "45+45%": AP when the level-1 amount equals the base (the stat is 0 at level 1) and every named
+      damage or utility ratio in the kit is AP; own max health when the excess matches level-1 health.
+    * "51+14%额外": bonus health, as for damage (Ryze: bonus mana, not modelled for utility -> dropped).
+    * "N%生命值" is read as bonus health, but bonus health is 0 at level 1: when the level-1 amount
+      exceeds the base by exactly N% of level-1 health, it is max health (Gragas passive).
+    """
+    slug = str(kit_json["champion_id"])
+    utils = [(slot, u) for slot in ("passive", "q", "w", "e", "r") for u in kit_json[slot].get("utility", [])]  # type: ignore[union-attr]
+    comps = [c for slot in ("passive", "q", "w", "e", "r") for key in ("components", "conditional_components")
+             for c in kit_json[slot].get(key, [])]  # type: ignore[union-attr]
+    named = {k for c in comps for k in _RATIO_FIELDS if c.get(k)} | {
+        k for _, u in utils if not any(x in u for x in ("_bare_max", "_bare_pct")) for k in _RATIO_FIELDS if u.get(k)}
+    notes: list[str] = []
+    for slot, u in utils:
+        shown = float(u.pop("_shown", 0.0))
+        base0 = float(u["base"][0]) if u["base"] else 0.0  # type: ignore[index]
+        where = f"{slot.upper()} {u['kind']} '{u['source_text']}'"
+        # level-1 part of the amount we already know (AP and bonus stats are 0 at level 1)
+        known_l1 = float(u.get("total_ad_ratio", 0.0)) * ad_l1 + float(u.get("max_hp_ratio", 0.0)) * health_l1
+        excess = shown - base0 - known_l1
+        was_bare_bonus = "_bare_bonus" in u
+        if (b := u.pop("_bare_bonus", None)) is not None:
+            if slug in BARE_BONUS_IS_MANA:
+                u.pop("bonus_hp_ratio", None)
+                notes.append(f"[unknown] {where}: bonus-mana scaling is not modelled for heals/shields (D-026).")
+            else:
+                notes.append(f"[inferred] {where}: bare '额外' read as bonus health ({b:g}); verify in game (D-026).")
+        if (pct := u.pop("_bare_max", None)) is not None:
+            if abs(shown - base0 - pct * health_l1) < 1.0:
+                u["max_hp_ratio"] = pct
+                notes.append(f"[inferred] {where}: level-1 amount {shown:g} = {base0:g} + {pct:.0%} of level-1 "
+                             f"health {health_l1:g}, read as own max health (D-026).")
+            else:
+                notes.append(f"[unknown] {where}: '最大' names no stat and level-1 arithmetic does not settle it; "
+                             "not applied (D-026).")
+        hp = float(u.get("bonus_hp_ratio", 0.0))
+        if hp and not was_bare_bonus and excess >= 1.0 and abs(excess - hp * health_l1) < 1.0:
+            u["max_hp_ratio"] = u.pop("bonus_hp_ratio")
+            notes.append(f"[inferred] {where}: level-1 amount {shown:g} exceeds the base by {hp:.1%} of level-1 "
+                         f"health {health_l1:g}, so the health ratio is max health, not bonus health (D-026).")
+            excess = 0.0
+        if (pct := u.pop("_bare_pct", None)) is not None:
+            if abs(excess - pct * health_l1) < 1.0 and excess >= 1.0:
+                u["max_hp_ratio"] = pct
+                notes.append(f"[inferred] {where}: level-1 amount {shown:g} = {base0:g} + {pct:.0%} of level-1 "
+                             f"health {health_l1:g}, read as own max health (D-026).")
+            elif abs(excess) < 0.6 and not any(u.get(k) for k in _RATIO_FIELDS) and named == {"ap_ratio"}:
+                u["ap_ratio"] = pct
+                notes.append(f"[inferred] {where}: bare ratio; the stat is 0 at level 1 and every named ratio in "
+                             "this kit is AP, so read as AP; verify in game (D-026).")
+            else:
+                notes.append(f"[unknown] {where}: bare ratio names no stat; not applied (D-026).")
+    return notes
+
+
 def resolve_inferred_ratios(kit_json: dict[str, object], *, health_l1: float, ad_l1: float) -> list[str]:
     """Resolve what the tooltip parser could only record (D-025), and return kit notes for each inference.
 
@@ -301,6 +360,7 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
     first = details[0] if details else str(spell.get("description") or "")
 
     components, conditional = extract_damage_components(details, slot, vari_map)
+    utility, utility_notes = extract_utility(details, slot)
     mana = parse_mana_costs(spell, max_rank) if slot != "passive" else None
     conflict = _base_damage_conflict(components, vari_map, slot)
 
@@ -322,6 +382,7 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
         "cast_time": 0.0 if slot == "passive" else 0.25,
         "components": components,
         "conditional_components": conditional,
+        "utility": utility,
         "buff_attack_speed": as_buffs[:max_rank],
         "buff_ad_pct": ad_pct_buffs[:max_rank],
         "buff_ap_pct": [],
@@ -330,7 +391,7 @@ def _parse_spell(spell: dict[str, object], slot: str, slug: str) -> dict[str, ob
         "is_dash": bool(re.search(r"突进|冲刺|闪烁|位移|跃向", first)),
         "cooldown_scales_with_as": bool(slot == "q" and re.search(r"(?:攻击速度|攻速).*(?:缩短|减少).*(?:冷却)", first)),
         "description": str(spell.get("description") or "").strip(),
-        "_import_notes": [conflict] if conflict else [],
+        "_import_notes": ([conflict] if conflict else []) + utility_notes,
     }
 
 
@@ -585,6 +646,7 @@ def build(
         }
         kit_json["unverified_notes"].extend(import_notes)  # type: ignore[union-attr]
         kit_json["unverified_notes"].extend(resolve_inferred_ratios(kit_json, health_l1=hp_l1, ad_l1=ad_l1))  # type: ignore[union-attr]
+        kit_json["unverified_notes"].extend(resolve_utility_ratios(kit_json, health_l1=hp_l1, ad_l1=ad_l1))  # type: ignore[union-attr]
         if slug in overrides:
             kit_json["unverified_notes"].extend(apply_overrides(kit_json, overrides[slug]))  # type: ignore[union-attr]
         kit_json["unverified_notes"].extend(_audit_notes_for_kit(kit_json))  # type: ignore[union-attr]

@@ -41,6 +41,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -127,6 +128,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -153,6 +155,38 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          40.0,
+          80.0,
+          120.0,
+          160.0
+        ],
+        "ap_ratio": 0.35,
+        "max_hp_ratio": 0.04,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收67伤害的护盾（40+4%最大生命值+35%法术强度）"
+      },
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          60.0,
+          120.0,
+          180.0,
+          240.0
+        ],
+        "ap_ratio": 0.525,
+        "max_hp_ratio": 0.06,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收100伤害的护盾（60+6%最大生命值+52.5%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -232,6 +266,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -284,6 +319,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

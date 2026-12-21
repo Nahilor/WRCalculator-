@@ -16,6 +16,19 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          51.0
+        ],
+        "bonus_hp_ratio": 0.14,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收51（51+14%额外）伤害"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -102,6 +115,7 @@
         "condition": "upper_bound"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -128,6 +142,7 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -180,6 +195,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -205,6 +221,22 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "ally",
+        "base": [
+          160.0,
+          260.0,
+          360.0
+        ],
+        "ap_ratio": 1.35,
+        "bonus_hp_ratio": 0.15,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收160伤害（160+135%法术强度+15%额外）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -220,6 +252,8 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "[inferred] Q q_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
-    "[inferred] E e_primary: bare '15%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025)."
+    "[inferred] E e_primary: bare '15%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025).",
+    "[inferred] PASSIVE shield '吸收51（51+14%额外）伤害': bare '额外' read as bonus health (0.14); verify in game (D-026).",
+    "[inferred] R shield '吸收160伤害（160+135%法术强度+15%额外）': bare '额外' read as bonus health (0.15); verify in game (D-026)."
   ]
 }

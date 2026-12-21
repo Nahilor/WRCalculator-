@@ -16,6 +16,19 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          0.0
+        ],
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "57生命值（8.5% 生命值）",
+        "max_hp_ratio": 0.085
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +84,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -149,6 +163,7 @@
         "condition": "alternate_form"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -204,6 +219,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -256,6 +272,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -270,6 +287,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
-    "[inferred] W w_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025)."
+    "[inferred] W w_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
+    "[inferred] PASSIVE heal '57生命值（8.5% 生命值）': level-1 amount 57 exceeds the base by 8.5% of level-1 health 660, so the health ratio is max health, not bonus health (D-026)."
   ]
 }

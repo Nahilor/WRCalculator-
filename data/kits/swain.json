@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -98,6 +99,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -153,6 +155,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -229,6 +232,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -305,6 +309,21 @@
         "applies_on_hit": false,
         "source_text": "对敌人造成150魔法伤害 （150+45%法术强度）",
         "condition": "recast"
+      }
+    ],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          15.0,
+          30.0,
+          45.0
+        ],
+        "ap_ratio": 0.1,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "15生命值（15+10%法术强度）"
       }
     ],
     "buff_attack_speed": [],

@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -71,6 +72,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -100,6 +102,22 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self_and_ally",
+        "base": [
+          45.0,
+          70.0,
+          95.0,
+          120.0
+        ],
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收45伤害的护盾（45+45%）",
+        "ap_ratio": 0.45
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -129,6 +147,7 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -156,6 +175,21 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          600.0,
+          850.0,
+          1100.0
+        ],
+        "ap_ratio": 2.0,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "600生命值（600+200%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -171,6 +205,7 @@
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "Q: tooltip base damage [60.0, 125.0, 190.0, 255.0] differs from the API field 基础伤害 [70.0, 140.0, 210.0, 280.0]; tooltip value kept, needs in-game verification.",
+    "[inferred] W shield '吸收45伤害的护盾（45+45%）': bare ratio; the stat is 0 at level 1 and every named ratio in this kit is AP, so read as AP; verify in game (D-026).",
     "[audit:zero_cooldown_active] Q: Active ability has no positive cooldown."
   ]
 }

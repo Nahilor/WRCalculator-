@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -90,6 +91,64 @@
         "applies_on_hit": false,
         "source_text": "伤害提升至120物理伤害（120+135%额外攻击力）",
         "condition": "upper_bound"
+      }
+    ],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          4.0,
+          6.0,
+          8.0,
+          10.0
+        ],
+        "bonus_ad_ratio": 0.05,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "4生命值（4+ 5%额外攻击力）"
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          50.0,
+          85.0,
+          120.0,
+          155.0
+        ],
+        "bonus_ad_ratio": 0.25,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "50生命值（50+ 25%额外攻击力）"
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          12.0,
+          18.0,
+          24.0,
+          30.0
+        ],
+        "bonus_ad_ratio": 0.15,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "12生命值（12+ 15%额外攻击力）"
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          200.0,
+          350.0,
+          500.0,
+          650.0
+        ],
+        "bonus_ad_ratio": 1.0,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "200生命值（200+ 100%额外攻击力）"
       }
     ],
     "buff_attack_speed": [],
@@ -171,6 +230,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -250,6 +310,7 @@
         "condition": "upper_bound"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -300,6 +361,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

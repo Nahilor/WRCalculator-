@@ -2,6 +2,51 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-026 (2026-12-21): React Build Optimizer; role-aware defaults; heals and shields from the kit
+
+**Context.** A 32-champion diagnostic of the Build Optimizer on its defaults found 5 distinct top builds across 32 champions, from 27 of 103 items:
+- Every champion was scored on the total damage of one 8-step burst combo ("R, Q, E, W, AA, AA, Q, AA") against a dummy.
+- Effective HP and heals/shields contributed nothing to the score.
+- So supports got mage or lethality builds and tanks got damage builds. Leona got AD lethality because her abilities carry no known ratios and 73% of her combo damage was basic attacks.
+- The Enchanter goal was a fixed formula (320 + 0.65 AP + 0.12 bonus HP), the same for every champion.
+
+**Decision.**
+1. **Product UI.** The app is now only the Build Optimizer:
+   - a FastAPI backend (`src/wr_damage_lab/api`) and a React + TypeScript frontend (`frontend/`);
+   - the Streamlit app, with the Draft/matchup optimizer, moved unchanged to `legacy/streamlit_app/`;
+   - the draft engine and all its tests stay in `src/` and keep running.
+2. **Role-aware defaults** (`optimizer/role_defaults.py`). Each role's default follows its job; no item choice is encoded, and nothing was tuned to the diagnostic:
+   - marksman: DPS in a 6 s timed fight;
+   - fighter: damage + effective HP (Balanced Bruiser) in a 6 s fight;
+   - mage and assassin: fastest kill on one rotation ("Q, W, E, R, AA");
+   - tank: Balanced Bruiser with survivability weight 0.65 (fighters get the goal's 0.35);
+   - support: Enchanter utility.
+   - The user can override goal, fight model and combo.
+3. **Heals and shields imported from official 7.3 tooltips.** New `utility` list per ability: kind, target, per-rank base, ratios, `conditional`, verbatim `source_text`.
+   - Overflow, upper bounds, empowered forms and "if" clauses are conditional and not scored.
+   - Duplicate cast modes are merged (Milio W).
+   - Unnamed stats follow the D-025 evidence rules, each noted `[inferred]` or `[unknown]`. Level-1 arithmetic gives own max health for Nautilus W (146 = 70 + 11% × 690), Sion W, Rell W and Gragas passive. AP is used where every named ratio in the kit is AP (Zilean W, Diana W). Bare "额外" is read as bonus health.
+   - Scaling the parser does not know (missing health, Thresh souls) is noted, not guessed.
+4. **Enchanter score from the kit.** The fixed formula is replaced by the kit's own unconditional heals and shields:
+   - each amount uses the build's stats, times the casts that fit in the fight (cooldown after ability haste), times heal and shield power;
+   - the old `haste × 6` stand-in for extra casts is dropped, since casts are now modelled;
+   - support-item effects remain fixed estimates (KNOWN_ISSUES D35).
+5. **WildRiftFire as a secondary source.** The user allowed it for values that are missing or only available in another language. Official Tencent numbers stay primary; any WildRiftFire value must carry `source: "wildriftfire"` and is never marked verified. No value needed it in this change.
+
+**Consequences.** Same 32 champions, Practice Dummy, level 15:
+
+| | Before | Fix 1 | Fix 1 + 2 |
+|---|---|---|---|
+| Distinct top builds | 5/32 | 24/32 | 23/32 |
+| Items used in top-5 builds | 27 | 49 | 57 |
+| Defensive items in tank builds (avg) | 0/6 | 1.2/6 | 6.0/6 |
+| Distinct enchanter builds | 2/4 | 2/4 | 4/4 |
+
+- Fix 2 changes no marksman, mage, assassin or fighter build.
+- Tanks now share one or two defensive builds: crowd control and engage are not scored, and the default enemy is a 50/50 damage mix (D36).
+- Item and rune scoring for explicit goals is unchanged, so the profile baseline (fixed Total Damage runs) does not move.
+- Tests: `tests/api`, `tests/optimizer/test_role_defaults.py`, `tests/optimizer/test_kit_utility.py`.
+
 ## D-025 (2026-12-20): Port of the external importer patch: parser fixes kept, PC text and liberal summing rejected
 
 **Context.** A two-commit patch (`fix-imported-champion-data.patch`, written by another session on the old `main`) re-parsed every kit. It applies cleanly only to `main` (95841a4), not to this branch, whose importer builds offline from raw snapshots and keeps situational damage as `conditional_components`.

@@ -39,6 +39,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -94,6 +95,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -123,6 +125,22 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self_and_ally",
+        "base": [
+          70.0,
+          95.0,
+          120.0,
+          145.0
+        ],
+        "ap_ratio": 0.15,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "70生命值（70+15%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -152,6 +170,22 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self_and_ally",
+        "base": [
+          60.0,
+          100.0,
+          140.0,
+          180.0
+        ],
+        "ap_ratio": 0.3,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收60伤害（60+30%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -179,6 +213,21 @@
     "cast_time": 0.25,
     "components": [],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self_and_ally",
+        "base": [
+          150.0,
+          250.0,
+          350.0
+        ],
+        "ap_ratio": 0.5,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "150生命值（150+50%法术强度）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],

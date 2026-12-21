@@ -138,15 +138,52 @@ def score_simulation(
     raise ValueError(f"Unsupported objective: {objective}")
 
 
+UTILITY_WINDOW_SECONDS = 6.0  # fight length used for kit heals/shields when the run is a scripted combo
+
+
+def kit_utility_output(
+    kit: ChampionKit,
+    ranks: ChampionSkillRanks,
+    agg: AggregatedStats,
+    eff_ap: float,
+    window_seconds: float,
+) -> float:
+    """Heals and shields the champion's own kit grants in a fight window (D-026).
+
+    Sums every unconditional heal/shield in the kit's tooltips (``utility``): its amount with the
+    build's stats, times the casts that fit in the window (cooldown after ability haste; one for a
+    passive), times heal and shield power. Kits without parsed heals/shields give 0.
+    """
+    if not is_generic_kit(kit):
+        return 0.0
+    rank_of = {"passive": 1, "q": ranks.q, "w": ranks.w, "e": ranks.e, "r": ranks.r}  # type: ignore[union-attr]
+    total = 0.0
+    for slot, rank in rank_of.items():
+        ability = getattr(kit, slot)
+        for u in ability.utility:
+            if u.conditional:
+                continue
+            amount = u.amount(rank, ap=eff_ap, total_ad=agg.total_ad, bonus_ad=agg.bonus_ad,
+                              bonus_hp=agg.bonus_health, max_hp=agg.total_health)
+            casts = 1.0
+            if slot != "passive" and ability.cooldown:
+                cd = ability.cooldown[min(rank, len(ability.cooldown)) - 1]
+                haste = agg.ability_haste + (agg.ultimate_haste if slot == "r" else 0.0)
+                cd_hasted = cd / (1.0 + max(0.0, haste) / 100.0)
+                if cd_hasted > 0.0:
+                    casts = 1.0 + math.floor(window_seconds / cd_hasted)
+            total += max(0.0, amount) * casts
+    return total * (1.0 + max(0.0, agg.heal_and_shield_power))
+
+
 def _compute_support_utility_score(
     agg: AggregatedStats,
     item_ids: set[str],
     eff_ap: float,
     avg_ehp: float,
+    kit_utility: float,
 ) -> float:
-    """Estimate enchanter shield/heal utility output for support optimization."""
-    hsp_mult = 1.0 + max(0.0, agg.heal_and_shield_power)
-    base_kit_utility = 320.0 + 0.65 * eff_ap + 0.12 * agg.bonus_health
+    """Enchanter utility: the kit's own heals/shields (kit_utility_output) plus support-item effects."""
     item_utility = 0.0
     if "ardent_censer" in item_ids:
         item_utility += 250.0
@@ -160,7 +197,8 @@ def _compute_support_utility_score(
         item_utility += 220.0
     if "locket_enchant" in item_ids:
         item_utility += 260.0
-    return (base_kit_utility * hsp_mult) + item_utility + agg.ability_haste * 6.0 + 0.05 * avg_ehp
+    # Item effects are still fixed estimates (not yet modelled from item data); see KNOWN_ISSUES.
+    return kit_utility + item_utility + 0.05 * avg_ehp
 
 
 def _candidate_minor_rune_pages(
@@ -941,7 +979,8 @@ def _evaluate_loadout(
 
     goal_bonus = 0.0
     duel_margin: float | None = None
-    support_util = _compute_support_utility_score(agg, item_ids, eff_ap, avg_ehp)
+    kit_util = kit_utility_output(kit, ranks, agg, eff_ap, config.fight_duration_seconds or UTILITY_WINDOW_SECONDS)
+    support_util = _compute_support_utility_score(agg, item_ids, eff_ap, avg_ehp, kit_util)
 
     if config.enemy_incoming_dps > 0.0:
         enemy_p = config.enemy_damage_phys_share

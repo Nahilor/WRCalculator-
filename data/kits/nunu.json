@@ -16,6 +16,7 @@
     "cast_time": 0.0,
     "components": [],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [
       0.4
     ],
@@ -100,6 +101,23 @@
         "condition": "non_champion"
       }
     ],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          80.0,
+          115.0,
+          150.0,
+          185.0
+        ],
+        "ap_ratio": 0.7,
+        "bonus_hp_ratio": 0.1,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "80生命值（80+70%法术强度+10%额外）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -155,6 +173,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -234,6 +253,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -286,6 +306,22 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          65.0,
+          75.0,
+          85.0
+        ],
+        "ap_ratio": 1.8,
+        "bonus_hp_ratio": 0.35,
+        "conditional": false,
+        "source": "tencent_7.3",
+        "source_text": "吸收65伤害（65+180%法术强度+35%额外生命值）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -302,6 +338,7 @@
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
     "E: tooltip base damage [8.0, 12.0, 16.0, 20.0] differs from the API field 基础伤害 [10.0, 14.0, 18.0, 22.0]; tooltip value kept, needs in-game verification.",
     "[inferred] Q q_primary: bare '5%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025).",
-    "[inferred] E e_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025)."
+    "[inferred] E e_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
+    "[inferred] Q heal '80生命值（80+70%法术强度+10%额外）': bare '额外' read as bonus health (0.1); verify in game (D-026)."
   ]
 }

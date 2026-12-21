@@ -40,6 +40,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -95,6 +96,7 @@
       }
     ],
     "conditional_components": [],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -177,6 +179,21 @@
         "condition": "non_champion"
       }
     ],
+    "utility": [
+      {
+        "kind": "heal",
+        "target": "self",
+        "base": [
+          20.0,
+          30.0,
+          40.0,
+          50.0
+        ],
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "20生命值（20+5%已损失生命值）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -237,6 +254,23 @@
       }
     ],
     "conditional_components": [],
+    "utility": [
+      {
+        "kind": "shield",
+        "target": "self",
+        "base": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ap_ratio": 0.75,
+        "max_hp_ratio": 0.14,
+        "conditional": true,
+        "source": "tencent_7.3",
+        "source_text": "吸收97伤害的护盾（75%法术强度+14%自身最大生命值）"
+      }
+    ],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -315,6 +349,7 @@
         "condition": "unclassified"
       }
     ],
+    "utility": [],
     "buff_attack_speed": [],
     "buff_ad_pct": [],
     "buff_ap_pct": [],
@@ -329,6 +364,7 @@
   ],
   "unverified_notes": [
     "Spell ratios & cooldowns extracted automatically from official Wild Rift rank tooltips; complex multi-hit, form-swap, or stack mechanics require bespoke champion modeling and Practice Tool verification.",
+    "[unknown] W heal: scaling with 已损失生命值 not modelled ('20+5%已损失生命值'); only the parsed part is used (D-026)",
     "[inferred] PASSIVE passive_primary: percent-of-health growth per stat point (e.g. +0.02% per bonus armour) is not modelled; verify in game (D-025).",
     "[inferred] W w_primary: bare '6.5%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025).",
     "[inferred] W w_physical_2: bare '10.4%额外' read as bonus health (consistent with every level-1 value in this kit); verify in game (D-025)."

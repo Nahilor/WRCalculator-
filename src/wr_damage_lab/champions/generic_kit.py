@@ -11,6 +11,31 @@ ChampionArchetype = Literal["fighter", "assassin", "marksman", "mage", "tank", "
 SkillSlotName = Literal["passive", "q", "w", "e", "r"]
 
 
+class UtilitySpec(BaseModel):
+    """A heal or shield an ability grants, as stated in its tooltip (D-026).
+
+    ``amount(rank) = base[rank] + sum(ratio * stat)``. ``conditional`` marks amounts that need a
+    condition beyond casting (overflow, an upper bound, a second form); scoring ignores them.
+    """
+
+    kind: Literal["heal", "shield"]
+    target: Literal["self", "ally", "self_and_ally"]
+    base: list[float] = Field(default_factory=list)
+    ap_ratio: float = 0.0
+    total_ad_ratio: float = 0.0
+    bonus_ad_ratio: float = 0.0
+    bonus_hp_ratio: float = 0.0
+    max_hp_ratio: float = 0.0
+    conditional: bool = False
+    source: str = "tencent_7.3"  # or "wildriftfire" (fallback source, never verified)
+    source_text: str = ""
+
+    def amount(self, rank: int, *, ap: float, total_ad: float, bonus_ad: float, bonus_hp: float, max_hp: float) -> float:
+        base = self.base[min(max(rank, 1), len(self.base)) - 1] if self.base else 0.0
+        return (base + self.ap_ratio * ap + self.total_ad_ratio * total_ad + self.bonus_ad_ratio * bonus_ad
+                + self.bonus_hp_ratio * bonus_hp + self.max_hp_ratio * max_hp)
+
+
 class DamageComponentSpec(BaseModel):
     """Structured formula for one damage instance within a Wild Rift ability."""
 
@@ -79,6 +104,7 @@ class GenericAbilitySpec(BaseModel):
     # (typed, with numbers and source text) for auditing and future modelling, but no simulator
     # adds them. Optional: kits written before M2 simply omit it.
     conditional_components: list[DamageComponentSpec] = Field(default_factory=list)
+    utility: list[UtilitySpec] = Field(default_factory=list)  # heals and shields (D-026)
     buff_attack_speed: list[float] = Field(default_factory=list)
     buff_ad_pct: list[float] = Field(default_factory=list)
     buff_ap_pct: list[float] = Field(default_factory=list)
