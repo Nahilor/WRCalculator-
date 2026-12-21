@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api } from './api'
 import type { Champion, Item, OptimizeRequest, OptimizeResponse, Options } from './api'
 import { ChampionPicker } from './components/ChampionPicker'
+import { Builds } from './components/Builds'
 import { Results } from './components/Results'
 import { Settings } from './components/Settings'
 
@@ -93,6 +94,7 @@ export default function App() {
           ) : (
             <>
               <Settings champion={champion} champions={champions} options={options} items={items} req={req} setReq={setReq} onRun={run} running={running} />
+              <Builds key={champion.id} req={req} items={items} itemsById={itemsById} />
               {runError && <section className="panel error">{runError}</section>}
               {running && !result && <section className="panel loading">Searching thousands of builds…</section>}
               {result && result.champion_id === champion.id && <Results res={result} itemsById={itemsById} champions={champions} />}

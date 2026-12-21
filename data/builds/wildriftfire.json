@@ -1,0 +1,128 @@
+{
+  "source": "WildRiftFire guide pages (community; user-approved as a source)",
+  "authority": "community_guide",
+  "note": "What a guide author recommends, not measured win rates. Not verified.",
+  "champions": {
+    "yone": {
+      "patch": "7.3h",
+      "author": "iTzSTU4RT",
+      "builds": [
+        {
+          "name": "Mid Build",
+          "guide_tier": "A",
+          "final": [
+            "berserkers_greaves",
+            "blade_of_the_ruined_king",
+            "essence_reaver",
+            "lord_dominiks_regard",
+            "navori_quickblades",
+            "guardian_angel"
+          ],
+          "core": [
+            "blade_of_the_ruined_king",
+            "essence_reaver",
+            "lord_dominiks_regard"
+          ],
+          "boots": [
+            "berserkers_greaves"
+          ],
+          "situational": [
+            {
+              "when": "vs Healing",
+              "replace": "lord_dominiks_regard",
+              "with": "mortal_reminder"
+            },
+            {
+              "when": "vs Crowd Control",
+              "replace": "navori_quickblades",
+              "with": "mercurial_scimitar"
+            },
+            {
+              "when": "vs Shielding",
+              "replace": "navori_quickblades",
+              "with": "serpents_fang"
+            }
+          ]
+        },
+        {
+          "name": "Jungle Build",
+          "guide_tier": "B",
+          "final": [
+            "berserkers_greaves",
+            "blade_of_the_ruined_king",
+            "essence_reaver",
+            "lord_dominiks_regard",
+            "infinity_edge",
+            "guardian_angel"
+          ],
+          "core": [
+            "blade_of_the_ruined_king",
+            "essence_reaver",
+            "lord_dominiks_regard"
+          ],
+          "boots": [
+            "berserkers_greaves"
+          ],
+          "situational": [
+            {
+              "when": "vs Healing",
+              "replace": "lord_dominiks_regard",
+              "with": "mortal_reminder"
+            },
+            {
+              "when": "vs Crowd Control",
+              "replace": "infinity_edge",
+              "with": "mercurial_scimitar"
+            },
+            {
+              "when": "vs Shielding",
+              "replace": "infinity_edge",
+              "with": "serpents_fang"
+            }
+          ]
+        },
+        {
+          "name": "Solo Build",
+          "guide_tier": "A",
+          "final": [
+            "berserkers_greaves",
+            "blade_of_the_ruined_king",
+            "essence_reaver",
+            "lord_dominiks_regard",
+            "deaths_dance",
+            "guardian_angel"
+          ],
+          "core": [
+            "blade_of_the_ruined_king",
+            "essence_reaver",
+            "lord_dominiks_regard"
+          ],
+          "boots": [
+            "berserkers_greaves"
+          ],
+          "situational": [
+            {
+              "when": "vs Healing",
+              "replace": "lord_dominiks_regard",
+              "with": "mortal_reminder"
+            },
+            {
+              "when": "vs Crowd Control",
+              "replace": "deaths_dance",
+              "with": "mercurial_scimitar"
+            },
+            {
+              "when": "vs Shielding",
+              "replace": "deaths_dance",
+              "with": "serpents_fang"
+            }
+          ]
+        }
+      ],
+      "unmatched": [],
+      "url": "https://www.wildriftfire.com/guide/yone",
+      "snapshot": "data/raw/wildriftfire/2026-12-21/guide_yone.html",
+      "fetched": "2026-12-21"
+    }
+  }
+}

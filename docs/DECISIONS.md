@@ -2,6 +2,26 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-030 (2026-12-21): player builds as the baseline; build calculator
+
+Context: the optimizer's own picks are only as good as the model (item passives not simulated, D42-D44). Players'
+builds are a better starting point; the simulator's job is to compare them, and changes to them, against your fight.
+
+Decision:
+- `scripts/import_wrf_builds.py` reads saved WildRiftFire guide pages (`data/raw/wildriftfire/<date>/guide_<id>.html`,
+  never edited) into `data/builds/wildriftfire.json`: each build's final items, core, boots and situational swaps
+  ("vs Healing: Lord Dominik's -> Mortal Reminder"), with author, patch, URL and date. Item names are matched to the
+  catalog by name; unmatched names are listed, never guessed. Only Yone so far (author iTzSTU4RT, 7.3h).
+- `GET /api/builds/{id}` returns them; `POST /api/evaluate` scores up to 6 given builds against the same fight as the
+  optimizer (enemy team, focus, fight length with averaging) and suggests the best single swap for each item of the
+  first build. `optimize` and `evaluate` share one request-to-fight step (`_Fight`) so both score the same way.
+- UI: a "Builds to compare" panel. Guide builds are loaded and editable, and users can add their own. Items whose
+  passive is not simulated are marked.
+
+Labelled as what a guide author recommends, not win rates. Swaps are a heuristic comparison, not advice to trust
+blindly. Against Zed and Jinx, most suggested swaps are Gargoyle Stoneplate, the same toughness bias as D42; its
+active is not simulated.
+
 ## D-029 (2026-12-21): 23 missing finished items added; community wiki approved for English item names
 
 Context: real Yone builds (WildRiftFire, 7.3h) use Lord Dominik's Regard and Mercurial Scimitar, which were not in

@@ -100,6 +100,42 @@ export type OptimizeResponse = {
   kit_notes: string[]
 }
 
+export type PlayerBuild = {
+  name: string
+  guide_tier: string
+  final: string[]
+  core: string[]
+  boots: string[]
+  situational: { when: string; replace: string; with: string }[]
+}
+
+export type PlayerBuilds = {
+  builds: PlayerBuild[]
+  author?: string | null
+  patch?: string | null
+  url?: string
+  fetched?: string
+  source?: string
+  note?: string
+}
+
+export type EvaluatedBuild = Omit<Build, 'rank' | 'items'> & {
+  label: string
+  items: { id: string; name: string; cost: number; simulated: boolean }[]
+}
+
+export type Swap = {
+  replace: { id: string; name: string }
+  with: { id: string; name: string }
+  score_change_pct: number
+  vs_current: VsBest
+}
+
+export type EvaluateResponse = Omit<OptimizeResponse, 'builds' | 'why_top_build' | 'boot_options' | 'evaluated_builds' | 'elapsed_ms'> & {
+  builds: EvaluatedBuild[]
+  swaps?: Swap[]
+}
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, init)
   if (!res.ok) {
@@ -113,6 +149,17 @@ export const api = {
   champions: () => call<Champion[]>('/api/champions'),
   items: () => call<Item[]>('/api/items'),
   options: () => call<Options>('/api/options'),
+  playerBuilds: (championId: string) => call<PlayerBuilds>(`/api/builds/${championId}`),
+  evaluate: (req: OptimizeRequest, builds: { label: string; items: string[] }[]) =>
+    call<EvaluateResponse>('/api/evaluate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        champion_id: req.champion_id, level: req.level, goal: req.goal, target_preset: req.target_preset,
+        target: req.target, combo: req.combo, fight_seconds: req.fight_seconds, enemies: req.enemies,
+        focus_count: req.focus_count, builds,
+      }),
+    }),
   optimize: (req: OptimizeRequest) =>
     call<OptimizeResponse>('/api/optimize', {
       method: 'POST',

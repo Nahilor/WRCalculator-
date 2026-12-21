@@ -3,7 +3,7 @@ import type { Build, Champion, Item, OptimizeResponse, VsBest } from '../api'
 const signed = (n: number, unit = '') => `${n > 0 ? '+' : ''}${n}${unit}`
 
 /** Real differences from the best build; the score itself is only for ranking. */
-function Delta({ v, utility }: { v: VsBest; utility: boolean }) {
+export function Delta({ v, utility }: { v: VsBest; utility: boolean }) {
   const parts: [string, number][] = [['damage', v.damage_pct], ['toughness', v.ehp_pct]]
   if (utility && v.utility_pct !== undefined) parts.unshift(['heal/shield', v.utility_pct])
   const shown = parts.filter(([, n]) => Math.abs(n) >= 0.5)

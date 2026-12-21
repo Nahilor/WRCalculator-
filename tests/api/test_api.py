@@ -56,3 +56,42 @@ def test_optimize_rejects_unknown_input() -> None:
     assert client.post("/api/optimize", json={"champion_id": "ahri", "target_preset": "Moon"}).status_code == 422
     assert client.post("/api/optimize", json={"champion_id": "ahri", "excluded_item_ids": ["not_an_item"],
                                               "fixed_item_ids": ["not_an_item"]}).status_code == 422
+
+
+# --- D-030: player builds and the build calculator ---------------------------------------------
+
+def test_player_builds_come_from_the_saved_guide_with_provenance() -> None:
+    j = client.get("/api/builds/yone").json()
+    assert j["author"] and j["patch"] and j["url"].startswith("https://www.wildriftfire.com/guide/")
+    assert "not measured win rates" in j["note"]
+    items = client.get("/api/items").json()
+    known = {i["id"] for i in items}
+    for b in j["builds"]:
+        assert len(b["final"]) == 6 and set(b["final"]) <= known
+        assert all(s["replace"] in b["final"] for s in b["situational"])
+    assert client.get("/api/builds/no_such_champion").json() == {"builds": []}
+
+
+def test_evaluate_scores_given_builds_and_suggests_one_swap_per_item() -> None:
+    build = ["berserkers_greaves", "blade_of_the_ruined_king", "essence_reaver", "lord_dominiks_regard",
+             "navori_quickblades", "guardian_angel"]
+    other = build[:4] + ["infinity_edge", "guardian_angel"]
+    r = client.post("/api/evaluate", json={"champion_id": "yone", "enemies": ["zed", "leona"],
+                                           "builds": [{"label": "a", "items": build}, {"label": "b", "items": other}]})
+    assert r.status_code == 200, r.text
+    j = r.json()
+    assert [b["label"] for b in j["builds"]] == ["a", "b"]  # in the order given, not reranked
+    assert [i["id"] for i in j["builds"][0]["items"]] == build
+    assert any(not i["simulated"] for i in j["builds"][0]["items"])  # Lord Dominik's passive is text only (D44)
+    best = max(j["builds"], key=lambda b: b["score"])
+    assert best["vs_best"]["damage_pct"] == 0.0 and best["vs_best"]["ehp_pct"] == 0.0
+    swaps = j["swaps"]
+    assert {s["replace"]["id"] for s in swaps} == set(build)
+    for s in swaps:
+        assert s["with"]["id"] not in build
+    assert j["enemies"]["focus"] and "not a win probability" in j["assumptions"][-1]
+
+
+def test_evaluate_rejects_unknown_items() -> None:
+    r = client.post("/api/evaluate", json={"champion_id": "yone", "builds": [{"items": ["no_such_item"]}]})
+    assert r.status_code == 422 and "no_such_item" in r.text
