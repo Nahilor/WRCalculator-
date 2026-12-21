@@ -6,7 +6,7 @@ export type Champion = {
   title: string
   archetype: string
   icon: string | null
-  defaults: { goal: string; combo: string; reason: string }
+  defaults: { goal: string; combo: string | null; fight_seconds: number | null; reason: string }
 }
 
 export type Item = {
@@ -33,6 +33,7 @@ export type OptimizeRequest = {
   target_preset: string | null
   target: Target | null
   combo: string | null
+  fight_seconds: number | null
   num_core_items: number
   include_boots: boolean
   fixed_item_ids: string[]
@@ -68,7 +69,8 @@ export type Why = {
 export type OptimizeResponse = {
   champion_id: string
   goal: { id: string; label: string }
-  combo: string
+  combo: string | null
+  fight_seconds: number | null
   defaults_reason: string | null
   target: Target
   builds: Build[]

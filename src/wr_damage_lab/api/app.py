@@ -13,15 +13,13 @@ from wr_damage_lab.champions.yone import TargetProfile
 from wr_damage_lab.data_loader import load_all_kits, load_game_database
 from wr_damage_lab.optimizer import OptimizationObjective, OptimizerConfig, optimize_champion_build
 from wr_damage_lab.optimizer.leaderboard import champion_archetype
+from wr_damage_lab.optimizer.role_defaults import role_defaults
 from wr_damage_lab.simulator import parse_combo_string
 from wr_damage_lab.ui.helpers import OBJECTIVE_LABELS, TARGET_PRESETS
 
 ROOT = Path(__file__).resolve().parents[3]
 ICONS = ROOT / "assets" / "icons"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
-
-DEFAULT_COMBO = "R, Q, E, W, AA, AA, Q, AA"
-DEFAULT_GOAL = OptimizationObjective.TOTAL_DAMAGE
 
 app = FastAPI(title="Wild Rift Build Optimizer API")
 
@@ -45,7 +43,9 @@ class OptimizeRequest(BaseModel):
     goal: OptimizationObjective | None = None  # None: the champion's default goal
     target_preset: str | None = "Practice Dummy"
     target: TargetIn | None = None  # overrides target_preset
-    combo: str | None = None  # None: the champion's default combo
+    combo: str | None = None  # a scripted combo; overrides fight_seconds
+    fight_seconds: float | None = Field(default=None, gt=0, le=30)  # a timed fight
+    # combo and fight_seconds both None: the champion's role default
     num_core_items: int = Field(default=5, ge=1, le=5)
     include_boots: bool = True
     fixed_item_ids: list[str] = Field(default_factory=list)
@@ -54,9 +54,10 @@ class OptimizeRequest(BaseModel):
     top_k: int = Field(default=5, ge=1, le=10)
 
 
-def champion_defaults(champion_id: str) -> dict[str, str]:
-    """Default goal and combo for a champion, with the reason shown to the user."""
-    return {"goal": DEFAULT_GOAL.value, "combo": DEFAULT_COMBO, "reason": "Same default for every champion."}
+def champion_defaults(champion_id: str) -> dict[str, object]:
+    """Role-aware default goal and fight model, with the reason shown to the user (D-026)."""
+    _, kits = _data()
+    return role_defaults(kits[champion_id]).model_dump(mode="json")
 
 
 @app.get("/api/champions")
@@ -114,11 +115,18 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
     else:
         raise HTTPException(422, f"Unknown target preset '{req.target_preset}'")
     defaults = champion_defaults(req.champion_id)
-    goal = req.goal or OptimizationObjective(defaults["goal"])
-    combo = req.combo or defaults["combo"]
+    goal = req.goal or OptimizationObjective(str(defaults["goal"]))
+    if req.combo:
+        combo, fight = req.combo, None
+    elif req.fight_seconds:
+        combo, fight = None, req.fight_seconds
+    else:
+        combo, fight = defaults["combo"], defaults["fight_seconds"]
+    fight_text = f"a {fight:g}-second timed fight (attack speed and cooldowns)" if fight else f"one combo ({combo})"
     try:
-        steps = parse_combo_string(combo)
+        steps = parse_combo_string(str(combo)) if combo else []
         cfg = OptimizerConfig(
+            fight_duration_seconds=fight,
             objective=goal, num_core_items=req.num_core_items, include_boots=req.include_boots,
             fixed_item_ids=req.fixed_item_ids, excluded_item_ids=req.excluded_item_ids, max_gold=req.max_gold,
             top_k=req.top_k, beam_width=10, analyze_attribution=True,
@@ -161,14 +169,15 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
         "champion_id": req.champion_id,
         "goal": {"id": goal.value, "label": OBJECTIVE_LABELS.get(goal.value, goal.value)},
         "combo": combo,
-        "defaults_reason": defaults["reason"] if req.goal is None else None,
+        "fight_seconds": fight,
+        "defaults_reason": defaults["reason"] if req.goal is None and not req.combo and not req.fight_seconds else None,
         "target": target.model_dump(include={"max_hp", "armor", "magic_resist", "bonus_hp"}),
         "builds": builds,
         "why_top_build": why,
         "evaluated_builds": res.evaluated_builds,
         "elapsed_ms": round(res.elapsed_ms),
         "assumptions": [
-            f"Level {req.level}, one combo ({combo}) against a stationary target; no runes.",
+            f"Level {req.level}, {fight_text} against a stationary target that does not fight back; no runes.",
             "The score is a heuristic for comparing builds, not a win probability.",
         ],
         "kit_notes": [n for n in getattr(kit, "unverified_notes", []) if n.startswith(("[inferred]", "[unknown]"))],

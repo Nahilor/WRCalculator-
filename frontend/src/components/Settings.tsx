@@ -22,6 +22,9 @@ export function Settings({ champion, options, items, req, setReq, onRun, running
   const custom = req.target !== null
   const target: Target = req.target ?? options.target_presets[req.target_preset ?? 'Practice Dummy']
   const setTarget = (k: keyof Target, v: number) => set('target', { ...target, [k]: v })
+  const mode = req.combo ? 'combo' : req.fight_seconds ? 'fight' : 'auto'
+  const d = champion.defaults
+  const recommended = d.fight_seconds ? `${d.fight_seconds}-second fight` : `combo ${d.combo}`
 
   return (
     <section className="panel settings">
@@ -71,13 +74,34 @@ export function Settings({ champion, options, items, req, setReq, onRun, running
       <details className="advanced">
         <summary>Advanced options</summary>
         <div className="field">
-          <label>Ability combo</label>
-          <input
-            value={req.combo ?? ''}
-            placeholder={`Recommended: ${champion.defaults.combo}`}
-            onChange={e => set('combo', e.target.value || null)}
-          />
-          <p className="hint">Comma-separated, e.g. “Q, AA, E, R”. Leave empty for the recommended combo.</p>
+          <label>How each build is tested</label>
+          <div className="chips">
+            <button className={`chip ${mode === 'auto' ? 'on' : ''}`} onClick={() => setReq({ ...req, combo: null, fight_seconds: null })}>
+              Recommended ({recommended})
+            </button>
+            <button className={`chip ${mode === 'fight' ? 'on' : ''}`}
+              onClick={() => setReq({ ...req, combo: null, fight_seconds: req.fight_seconds ?? 6 })}>
+              Timed fight
+            </button>
+            <button className={`chip ${mode === 'combo' ? 'on' : ''}`}
+              onClick={() => setReq({ ...req, fight_seconds: null, combo: req.combo ?? champion.defaults.combo ?? 'Q, W, E, R, AA' })}>
+              Scripted combo
+            </button>
+          </div>
+          {mode === 'fight' && (
+            <label className="mini">
+              Fight length (seconds)
+              <input type="number" min={1} max={30} step={0.5} value={req.fight_seconds ?? 6}
+                onChange={e => set('fight_seconds', Number(e.target.value) || null)} />
+            </label>
+          )}
+          {mode === 'combo' && (
+            <>
+              <input value={req.combo ?? ''} onChange={e => set('combo', e.target.value || null)} />
+              <p className="hint">Comma-separated, in cast order, e.g. “Q, AA, E, R”.</p>
+            </>
+          )}
+          <p className="hint">A timed fight uses attack speed and cooldowns; a combo casts exactly what you list once.</p>
         </div>
         <div className="row">
           <label className="mini">

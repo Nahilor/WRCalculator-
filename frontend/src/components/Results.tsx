@@ -109,7 +109,8 @@ export function Results({ res, itemsById }: { res: OptimizeResponse; itemsById: 
         <h3>Assumptions</h3>
         <ul>
           {res.assumptions.map(a => <li key={a}>{a}</li>)}
-          <li>Combo: {res.combo}. Searched {res.evaluated_builds.toLocaleString()} builds in {(res.elapsed_ms / 1000).toFixed(1)} s.</li>
+          {res.defaults_reason && <li>Why this goal: {res.defaults_reason}</li>}
+          <li>Searched {res.evaluated_builds.toLocaleString()} builds in {(res.elapsed_ms / 1000).toFixed(1)} s.</li>
         </ul>
         {res.kit_notes.length > 0 && (
           <details>

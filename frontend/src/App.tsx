@@ -12,6 +12,7 @@ const baseRequest = (championId: string): OptimizeRequest => ({
   target_preset: 'Practice Dummy',
   target: null,
   combo: null,
+  fight_seconds: null,
   num_core_items: 5,
   include_boots: true,
   fixed_item_ids: [],
