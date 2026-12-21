@@ -134,31 +134,40 @@ def test_new_optimization_goals_and_team_comp_progression() -> None:
         db.champions,
         kits,
     )
-    hwei_opt = optimize_champion_build(
-        champion=hwei,
-        kit=hwei_kit,
-        item_catalog=list(db.items.values()),
-        steps=[],
-        level=15,
-        runes=db.get_runes(["electrocute", "scorch", "transcendence", "coup_de_grace"]),
-        config=OptimizerConfig(
-            objective=OptimizationObjective.ANTI_TANK,
-            num_core_items=5,
-            include_boots=True,
-            candidate_item_ids=mag_pool,
-            fight_duration_seconds=5.0,
-            target_weights=shield_comp.weighted_targets,
-            physical_threat_share=shield_comp.physical_threat_share,
-            magical_threat_share=shield_comp.magical_threat_share,
-            enemy_heal_threat_count=len(shield_comp.healing_threats),
-            enemy_shield_threat_count=len(shield_comp.shield_threats),
-            beam_width=4,
-            beam_shortlist_core=12,
-            beam_shortlist_boots=2,
-            top_k=1,
-        ),
-    )
-    assert set(hwei_opt.recommendations[0].item_ids) & ANTI_SHIELD_ITEMS
+    # D-027: Oceanid's Trident lost an unsourced 7% magic pen (official 7.3 record), so it no longer
+    # wins this search outright. What this checks is the counter mechanism: the shield threat adds a
+    # bonus to the anti-shield build and raises its score.
+    def _hwei(shields: int):  # type: ignore[no-untyped-def]
+        return optimize_champion_build(
+            champion=hwei,
+            kit=hwei_kit,
+            item_catalog=list(db.items.values()),
+            steps=[],
+            level=15,
+            runes=db.get_runes(["electrocute", "scorch", "transcendence", "coup_de_grace"]),
+            config=OptimizerConfig(
+                objective=OptimizationObjective.ANTI_TANK,
+                num_core_items=5,
+                include_boots=True,
+                candidate_item_ids=mag_pool,
+                fixed_item_ids=["oceanids_trident"],
+                fight_duration_seconds=5.0,
+                target_weights=shield_comp.weighted_targets,
+                physical_threat_share=shield_comp.physical_threat_share,
+                magical_threat_share=shield_comp.magical_threat_share,
+                enemy_heal_threat_count=len(shield_comp.healing_threats),
+                enemy_shield_threat_count=shields,
+                beam_width=4,
+                beam_shortlist_core=12,
+                beam_shortlist_boots=2,
+                top_k=1,
+            ),
+        ).recommendations[0]
+
+    with_threat, without = _hwei(len(shield_comp.shield_threats)), _hwei(0)
+    assert shield_comp.shield_threats and set(with_threat.item_ids) & ANTI_SHIELD_ITEMS
+    assert with_threat.counter_bonus > 0.0 == without.counter_bonus
+    assert with_threat.score > without.score
 
 
 def test_cli_enemy_team_and_matchup_optimization(capsys) -> None:

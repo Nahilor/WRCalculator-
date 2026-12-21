@@ -715,6 +715,44 @@ def _run_simulation(
     config: OptimizerConfig,
     collect_events: bool = False,
 ) -> ComboSimulationResult:
+    """One simulation, or for a timed fight with ``fight_length_spread`` the average of three lengths (D-027).
+
+    A fixed fight length counts a cast at 5.97 s fully and one at 6.01 s not at all. Averaging the
+    damage *rate* over T - spread, T and T + spread removes most of that edge effect. The returned
+    result is the T run with its damage totals and DPS rescaled to the averaged rate.
+    """
+    kw = dict(level=level, loadout=loadout, runes=runes, ranks=ranks, target=target, sim_options=sim_options)
+    spread = config.fight_length_spread
+    T = config.fight_duration_seconds
+    main = _run_simulation_once(champion, kit, steps, config=config, collect_events=collect_events, **kw)
+    if T is None or spread <= 0.0 or T - spread <= 0.0:
+        return main
+    rates = [main.totals.total / T]
+    for w in (T - spread, T + spread):
+        other = _run_simulation_once(champion, kit, steps, config=config.model_copy(update={"fight_duration_seconds": w}), **kw)
+        rates.append(other.totals.total / w)
+    if main.totals.total <= 0.0:
+        return main
+    f = (sum(rates) / len(rates)) * T / main.totals.total
+    t = main.totals
+    totals = t.model_copy(update={"physical": t.physical * f, "magical": t.magical * f, "true": t.true * f, "total": t.total * f})
+    return main.model_copy(update={"totals": totals, "dps": main.dps * f})
+
+
+def _run_simulation_once(
+    champion: ChampionDefinition,
+    kit: ChampionKit,
+    steps: Sequence[ComboStep],
+    *,
+    level: int,
+    loadout: Sequence[ItemDefinition],
+    runes: Sequence[RuneDefinition],
+    ranks: ChampionSkillRanks,
+    target: TargetProfile,
+    sim_options: SimulationOptions,
+    config: OptimizerConfig,
+    collect_events: bool = False,
+) -> ComboSimulationResult:
     if is_hwei_kit(kit):
         h_ranks = HweiSkillRanks(q=ranks.q, w=ranks.w, e=ranks.e, r=ranks.r)
         if config.fight_duration_seconds is not None:
@@ -2420,6 +2458,49 @@ def optimize_hwei_build(
         config=config,
         rune_catalog=rune_catalog,
     )
+
+
+def evaluate_builds(
+    champion: ChampionDefinition,
+    kit: ChampionKit,
+    item_catalog: Sequence[ItemDefinition],
+    steps: Sequence[ComboStep],
+    builds: Sequence[Sequence[str]],
+    *,
+    level: int = 15,
+    target: TargetProfile | None = None,
+    config: OptimizerConfig | None = None,
+) -> list[BuildRecommendation]:
+    """Score given builds (item id lists) on one fixed reference, best first (D-027).
+
+    Unlike the search's final scores, which are rescaled against the other results, these scores
+    use one reference (the champion with no items), so a build's score does not depend on which
+    other builds are in the list. Used to rerank the search's finalists, compare boots and explain
+    each item.
+    """
+    cfg = config or OptimizerConfig()
+    opts = SimulationOptions()
+    if is_hwei_kit(kit):
+        skill_ranks: ChampionSkillRanks = HweiSkillRanks()
+    elif is_generic_kit(kit):
+        skill_ranks = GenericSkillRanks()
+    else:
+        skill_ranks = YoneSkillRanks()
+    tgt = target or TargetProfile()
+    by_id = {i.id: i for i in item_catalog}
+    common = dict(champion=champion, kit=kit, steps=steps, level=level, runes=[], ranks=skill_ranks,
+                  target=tgt, sim_options=opts, config=cfg)
+    base = _evaluate_loadout([], **common)  # type: ignore[arg-type]
+    gold = max(1, base.total_gold_cost)
+    ref = ScoringReference(
+        base_total_damage=max(200.0, base.simulation.totals.total),
+        base_dps=max(40.0, base.simulation.dps),
+        base_gold_efficiency=max(50.0, (base.simulation.totals.total / gold) * 1000.0),
+        base_ehp=max(1200.0, base.threat_ehp or base.average_ehp),
+        base_support_utility=max(320.0, base.support_utility_score),
+    )
+    recs = [_evaluate_loadout([by_id[i] for i in b], score_ref=ref, **common) for b in builds]  # type: ignore[arg-type]
+    return sorted(recs, key=lambda r: r.score, reverse=True)
 
 
 def optimize_champion_build_progression(

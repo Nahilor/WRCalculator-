@@ -45,6 +45,9 @@
           "name": "Conversion",
           "description": "Grants 5% Omnivamp, plus 0.5% per takedown up to 10% total."
         }
+      ],
+      "unverified_notes": [
+        "[unknown] The official 7.3 record gives the adaptive AD/AP as a {0} placeholder; the 12 AD here is unsourced (D-027). Check in-game."
       ]
     },
     {
@@ -194,6 +197,9 @@
           "name": "Now and Forever",
           "description": "Tier 3 upgrade of Gluttonous Greaves (10:00+): deal +5% bonus damage above 50% HP; +12% heal/shield below 50% HP."
         }
+      ],
+      "unverified_notes": [
+        "[unknown] The official 7.3 record gives the adaptive AD/AP as a {0} placeholder; the 12 AD here is unsourced (D-027). Check in-game."
       ]
     },
     {
@@ -1551,10 +1557,7 @@
       "stats": {
         "ability_power": 80.0,
         "health": 200.0,
-        "ability_haste": 10.0,
-        "pct_magic_pen": [
-          0.07
-        ]
+        "ability_haste": 10.0
       },
       "passives": [
         {
@@ -1562,6 +1565,9 @@
           "name": "Lethal Weapon",
           "description": "Ability damage reduces enemy shields for 3s."
         }
+      ],
+      "unverified_notes": [
+        "[corrected] Set to the official Tencent 7.3 snapshot (equip.js [2170]): pct_magic_pen [0.07] -> removed. No 7.3g/7.3h patch overlay touches this item, so the snapshot is the newest evidence (D-027). Not yet checked in-game."
       ]
     },
     {

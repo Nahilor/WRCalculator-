@@ -47,6 +47,16 @@ export function Settings({ champion, champions, options, items, req, setReq, onR
             ? 'Builds are tested against these champions, and you take their damage: armor, magic resist and toughness now count.'
             : 'Without a team, builds are tested on a single target that does not fight back.'}
         </p>
+        {req.enemies.length > 0 && (
+          <label className="mini focus">
+            Enemies hitting you at once
+            <select value={req.focus_count} onChange={e => set('focus_count', Number(e.target.value))}>
+              {[1, 2, 3, 4, 5].slice(0, req.enemies.length).map(n => (
+                <option key={n} value={n}>{n === 1 ? '1 (the hardest hitter, a duel)' : `${n} (the ${n} hardest hitters)`}</option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
 
       {req.enemies.length === 0 && <div className="field">

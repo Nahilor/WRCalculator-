@@ -15168,17 +15168,22 @@
    "notes": []
   },
   "berserkers_greaves": {
-   "id": "berserkers_greaves",
    "kind": "item",
+   "tencent_id": "2403",
+   "zh_name": "狂战士胫甲",
+   "zh_description": "攻击速度 +35% 攻击速度\n移动速度 +45 移动速度\n\n锋愈：每次普攻命中为自身回复10点生命值。",
+   "id": "berserkers_greaves",
    "internal_id": "berserkers_greaves",
-   "tencent_id": null,
    "en_name": "Berserker's Greaves",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
+   "en_description": "Basic attacks restore 5 Health on hit (Patch 7.3g).",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (锋愈 heal on hit; AS differs by the 7.3g change (35% -> 30%)); not by stats (D-027)"
+   ],
    "notes": [
-    "not linked to an official record: no stat match",
-    "review candidates (same stat fields, not linked): 狂战士胫甲 [2403] 1200g {'attack_speed': 0.35, 'move_speed_flat': 45.0}, 炮铜胫甲 [2412] 2200g {'attack_speed': 0.5, 'move_speed_flat': 45.0}"
+    "stats differ (official vs project): {'attack_speed': (0.35, 0.3)}"
    ]
   },
   "black_cleaver": {
@@ -15318,18 +15323,21 @@
    "notes": []
   },
   "crimson_lucidity": {
-   "id": "crimson_lucidity",
    "kind": "item",
+   "tencent_id": "2415",
+   "zh_name": "猩红明朗",
+   "zh_description": "+75% 基础法力回复\n冷却 +25 技能急速\n移动速度 +45 移动速度\n\n召唤：召唤师技能冷却时间减少20%。\n\n诺克萨斯的急速：当你为队友提供治疗、护盾、自身使用召唤师技能或使用技能对敌人造成伤害时，自身获得10%（近战）/8%（远程）的移速，持续4秒。\n同一技能10秒内只会触发一次。",
+   "id": "crimson_lucidity",
    "internal_id": "crimson_lucidity",
-   "tencent_id": null,
    "en_name": "Crimson Lucidity",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 猩红明朗 [2415] 2000g {'move_speed_flat': 45.0}, 不朽战靴 [2416] 2000g {'move_speed_flat': 45.0}, 明朗之靴 [2407] 1000g {'move_speed_flat': 45.0}"
-   ]
+   "en_description": "Tier 3 upgrade of Ionian Boots (10:00+): +20% Summoner Haste and +10% MS on ability/heal.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (Tier 3 of 2407, 诺克萨斯的急速); not by stats (D-027)"
+   ],
+   "notes": []
   },
   "cryptbloom": {
    "kind": "item",
@@ -15468,18 +15476,21 @@
    "notes": []
   },
   "essence_reaver": {
-   "id": "essence_reaver",
    "kind": "item",
+   "tencent_id": "2267",
+   "zh_name": "夺萃之镰",
+   "zh_description": "攻击力 +55 攻击力\n暴击率 +25% 暴击率\n冷却 +20 技能急速\n\n咒刃：施放技能后，10秒内你的下一次普攻会造成135%基础攻击力+0~80（每1%暴击率提高0.8）的额外物理伤害并回复50%上述伤害值的法力值。（1.5秒冷却时间）",
+   "id": "essence_reaver",
    "internal_id": "essence_reaver",
-   "tencent_id": null,
    "en_name": "Essence Reaver",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 夺萃之镰 [2267] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 不朽盾弓 [2279] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 正午箭袋 [2233] 1300g {'attack_damage': 20.0, 'crit_chance': 0.15}"
-   ]
+   "en_description": "After an ability cast, next attack deals 135% base AD (+ Crit Rate scaling) bonus physical damage.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (咒刃 spellblade that restores mana, 20 ability haste); not by stats (D-027)"
+   ],
+   "notes": []
   },
   "experimental_hexplate": {
    "kind": "item",
@@ -15593,16 +15604,22 @@
    ]
   },
   "gluttonous_greaves": {
-   "id": "gluttonous_greaves",
    "kind": "item",
+   "tencent_id": "2408",
+   "zh_name": "贪婪之靴",
+   "zh_description": "移动速度 +45 移动速度\n\n均势：获得{0}攻击力或{1}法术强度（自适应）。\n转化：获得{0}%全能吸血，每次参与击杀敌方英雄额外获得{1}%全能吸血，最多额外获得{2}%。",
+   "id": "gluttonous_greaves",
    "internal_id": "gluttonous_greaves",
-   "tencent_id": null,
    "en_name": "Gluttonous Greaves",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
+   "en_description": "Grants 12 AD or 20 AP (adaptive). Grants 5% Omnivamp, plus 0.5% per takedown up to 10% total.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (均势 adaptive AD/AP and 转化 omnivamp (amounts are {0} placeholders)); not by stats (D-027)"
+   ],
    "notes": [
-    "not linked to an official record: no stat match"
+    "stats differ (official vs project): {'attack_damage': (0.0, 12.0)}"
    ]
   },
   "goredrinker": {
@@ -15640,31 +15657,41 @@
    "notes": []
   },
   "gunmetal_greaves": {
-   "id": "gunmetal_greaves",
    "kind": "item",
+   "tencent_id": "2412",
+   "zh_name": "炮铜胫甲",
+   "zh_description": "攻击速度 +50% 攻击速度\n移动速度 +45 移动速度\n\n诺克萨斯的步法：普攻命中英雄时获得10%（近战）/7%（远程）移速，2秒内持续衰减。\n锋愈：每次普攻命中为自身回复点生命值。",
+   "id": "gunmetal_greaves",
    "internal_id": "gunmetal_greaves",
-   "tencent_id": null,
    "en_name": "Gunmetal Greaves",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
+   "en_description": "Tier 3 upgrade of Berserker's Greaves (10:00+): attacks grant 10% (melee) / 7% (ranged) MS for 2s.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (Tier 3 of 2403, 诺克萨斯的步法 MS on hit; AS differs by the 7.3g change); not by stats (D-027)"
+   ],
    "notes": [
-    "not linked to an official record: no stat match",
-    "review candidates (same stat fields, not linked): 炮铜胫甲 [2412] 2200g {'attack_speed': 0.5, 'move_speed_flat': 45.0}, 狂战士胫甲 [2403] 1200g {'attack_speed': 0.35, 'move_speed_flat': 45.0}"
+    "stats differ (official vs project): {'attack_speed': (0.5, 0.45)}"
    ]
   },
   "harmonic_echo": {
-   "id": "harmonic_echo",
    "kind": "item",
+   "tencent_id": "2155",
+   "zh_name": "和音之律",
+   "zh_description": "生命值 +200 最大生命值\n法术强度 +40 法术强度\n +50% 基础法力回复\n冷却 +20 技能急速\n\n和声：为队友施加治疗或护盾时，会连接800范围内最近和血量百分比最低的队友，给予30%的本次治疗或35%的本次护盾效果。\n如果范围内没有其他友军英雄，则给予该目标一样的治疗或护盾值。",
+   "id": "harmonic_echo",
    "internal_id": "harmonic_echo",
-   "tencent_id": null,
    "en_name": "Harmonic Echo",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
+   "en_description": "Healing/shielding allies bounces 30% heal / 35% shield to the lowest-HP nearby ally.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (和声 shares heals/shields with a second ally; AP differs by the 7.3g change); not by stats (D-027)"
+   ],
    "notes": [
-    "not linked to an official record: no stat match",
-    "review candidates (same stat fields, not linked): 和音之律 [2155] 2500g {'ability_power': 40.0, 'health': 200.0}, 幽魂面具 [2123] 1300g {'ability_power': 30.0, 'health': 200.0}, 海灵之戟 [2170] 2600g {'ability_power': 80.0, 'health': 200.0}"
+    "stats differ (official vs project): {'ability_power': (40.0, 25.0)}"
    ]
   },
   "heartsteel": {
@@ -15753,30 +15780,39 @@
    "notes": []
   },
   "immortal_shieldbow": {
-   "id": "immortal_shieldbow",
    "kind": "item",
+   "tencent_id": "2279",
+   "zh_name": "不朽盾弓",
+   "zh_description": "攻击力 +55 攻击力\n暴击率 +25% 暴击率\n\n救主灵刃：在受到将使你的生命值跌到35%以下的伤害时，提供持续3秒的护盾值，近战350~650/远程300~550（随等级成长）。（70秒冷却时间）",
+   "id": "immortal_shieldbow",
    "internal_id": "immortal_shieldbow",
-   "tencent_id": null,
    "en_name": "Immortal Shieldbow",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 夺萃之镰 [2267] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 不朽盾弓 [2279] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 正午箭袋 [2233] 1300g {'attack_damage': 20.0, 'crit_chance': 0.15}"
-   ]
+   "en_description": "Below 35% HP, grants a 380-700 (melee) / 320-550 (ranged) shield for 3s (Patch 7.3g).",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (救主灵刃 low-HP shield); not by stats (D-027)"
+   ],
+   "notes": []
   },
   "immortal_treads": {
-   "id": "immortal_treads",
    "kind": "item",
+   "tencent_id": "2416",
+   "zh_name": "不朽战靴",
+   "zh_description": "移动速度 +45 移动速度\n\n均势：获得{0}攻击力或{1}法术强度（自适应）。\n转化：获得{0}%全能吸血，每次参与击杀敌方英雄额外获得{1}%全能吸血，最多额外获得{2}%。\n\n\n现在到永远：生命值高于50%时，获得5%额外伤害，低于50%时，自身获得12%的治疗提升和护盾强化。",
+   "id": "immortal_treads",
    "internal_id": "immortal_treads",
-   "tencent_id": null,
    "en_name": "Immortal Treads",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
+   "en_description": "Tier 3 upgrade of Gluttonous Greaves (10:00+): deal +5% bonus damage above 50% HP; +12% heal/shield below 50% HP.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (Tier 3 of 2408, 现在到永远 bonus damage above 50% HP); not by stats (D-027)"
+   ],
    "notes": [
-    "not linked to an official record: no stat match"
+    "stats differ (official vs project): {'attack_damage': (0.0, 12.0)}"
    ]
   },
   "imperial_mandate": {
@@ -15833,18 +15869,21 @@
    "notes": []
   },
   "ionian_boots_of_lucidity": {
-   "id": "ionian_boots_of_lucidity",
    "kind": "item",
+   "tencent_id": "2407",
+   "zh_name": "明朗之靴",
+   "zh_description": "+50% 基础法力回复\n冷却 +15 技能急速\n移动速度 +45 移动速度\n\n召唤：召唤师技能冷却时间减少15%。",
+   "id": "ionian_boots_of_lucidity",
    "internal_id": "ionian_boots_of_lucidity",
-   "tencent_id": null,
    "en_name": "Ionian Boots of Lucidity",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 明朗之靴 [2407] 1000g {'move_speed_flat': 45.0}, 贪婪之靴 [2408] 1000g {'move_speed_flat': 45.0}, 猩红明朗 [2415] 2000g {'move_speed_flat': 45.0}"
-   ]
+   "en_description": "Grants +10 Summoner Spell Haste.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (召唤 summoner spell haste, 15 ability haste); not by stats (D-027)"
+   ],
+   "notes": []
   },
   "kaenic_rookern": {
    "kind": "item",
@@ -16077,31 +16116,38 @@
    "notes": []
   },
   "navori_quickblades": {
-   "id": "navori_quickblades",
    "kind": "item",
+   "tencent_id": "2271",
+   "zh_name": "纳沃利迅刃",
+   "zh_description": "暴击率 +25% 暴击率\n攻击速度 +40% 攻击速度\n移动速度 +4% 移动速度\n\n灵巧打击：你的普攻会让非终极技能的剩余冷却时间缩短15%。",
+   "id": "navori_quickblades",
    "internal_id": "navori_quickblades",
-   "tencent_id": null,
    "en_name": "Navori Quickblades",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 疾射火炮 [2250] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 卢安娜的飓风 [2251] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 纳沃利迅刃 [2271] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}"
-   ]
+   "en_description": "Basic attacks reduce remaining basic ability cooldowns by 15%. Abilities deal up to +9% increased damage scaling with Critical Rate.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (灵巧打击: attacks cut non-ultimate cooldowns by 15%); not by stats (D-027)"
+   ],
+   "notes": []
   },
   "oceanids_trident": {
-   "id": "oceanids_trident",
    "kind": "item",
+   "tencent_id": "2170",
+   "zh_name": "海灵之戟",
+   "zh_description": "生命值 +200 最大生命值\n法术强度 +80 法术强度\n冷却 +10 技能急速\n\n强戈：使用技能对一名敌方英雄造成伤害时，会使其获得的任何护盾降低，持续3秒。群体技能会降低(5%法术强度法术强度+25)%的护盾值，上限为45%；单体技能会降低(5%法术强度法术强度+40)%的护盾值，上限为60%，当你对一名未被强戈影响的敌人造成伤害时，会使其身上的所有护盾降低相同数值。",
+   "id": "oceanids_trident",
    "internal_id": "oceanids_trident",
-   "tencent_id": null,
    "en_name": "Oceanid's Trident",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: no stat match"
-   ]
+   "en_description": "Ability damage reduces enemy shields for 3s.",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 80.0, 'health': 200.0}; unique on both sides"
+   ],
+   "notes": []
   },
   "overlords_bloodmail": {
    "kind": "item",
@@ -16215,18 +16261,21 @@
    "notes": []
   },
   "rapid_firecannon": {
-   "id": "rapid_firecannon",
    "kind": "item",
+   "tencent_id": "2250",
+   "zh_name": "疾射火炮",
+   "zh_description": "暴击率 +25% 暴击率\n攻击速度 +40% 攻击速度\n移动速度 +4% 移动速度\n\n神射手：移动和普攻会生成一次盈能攻击，获得35%额外攻击距离（攻击距离至多150）并造成80额外魔法伤害。",
+   "id": "rapid_firecannon",
    "internal_id": "rapid_firecannon",
-   "tencent_id": null,
    "en_name": "Rapid Firecannon",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 疾射火炮 [2250] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 卢安娜的飓风 [2251] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 纳沃利迅刃 [2271] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}"
-   ]
+   "en_description": "Energized attack deals 80 bonus magic damage and grants +35% Attack Range (max +150).",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (神射手 energized attack with bonus range); not by stats (D-027)"
+   ],
+   "notes": []
   },
   "redemption": {
    "kind": "item",
@@ -16293,18 +16342,21 @@
    "notes": []
   },
   "runaans_hurricane": {
-   "id": "runaans_hurricane",
    "kind": "item",
+   "tencent_id": "2251",
+   "zh_name": "卢安娜的飓风",
+   "zh_description": "暴击率 +25% 暴击率\n攻击速度 +40% 攻击速度\n移动速度 +4% 移动速度\n\n风怒：普攻命中时，会朝2个附近的目标发射微型弩箭，每支弩箭造成55%攻击力物理伤害。这些弩箭能够产生暴击，并对目标施加普攻特效。",
+   "id": "runaans_hurricane",
    "internal_id": "runaans_hurricane",
-   "tencent_id": null,
    "en_name": "Runaan's Hurricane",
-   "status": "unverified",
-   "source": "data/items/items.json (hand-entered English, unsourced)",
-   "source_version": "7.3h",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 疾射火炮 [2250] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 卢安娜的飓风 [2251] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 纳沃利迅刃 [2271] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}"
-   ]
+   "en_description": "Basic attacks fire bolts at up to 2 nearby enemies for 55% physical damage (ranged-focused).",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (风怒 bolts at 2 nearby targets); not by stats (D-027)"
+   ],
+   "notes": []
   },
   "rylais_crystal_scepter": {
    "kind": "item",
@@ -16876,20 +16928,6 @@
     "no one-to-one stat match with a project item record"
    ]
   },
-  "tencent_equip_2155": {
-   "kind": "item",
-   "tencent_id": "2155",
-   "zh_name": "和音之律",
-   "zh_description": "生命值 +200 最大生命值\n法术强度 +40 法术强度\n +50% 基础法力回复\n冷却 +20 技能急速\n\n和声：为队友施加治疗或护盾时，会连接800范围内最近和血量百分比最低的队友，给予30%的本次治疗或35%的本次护盾效果。\n如果范围内没有其他友军英雄，则给予该目标一样的治疗或护盾值。",
-   "id": "tencent_equip_2155",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
   "tencent_equip_2164": {
    "kind": "item",
    "tencent_id": "2164",
@@ -16910,20 +16948,6 @@
    "zh_name": "山脉壁垒",
    "zh_description": "生命值 +175 最大生命值\n冷却 +10 技能急速\n\n铸魂：每60秒获得60金币、25生命值，以及2攻击力或4法术强度（自适应），最多获得250生命值以及20攻击力或40法术强度（自适应）。\n对被神谕透镜、控制守卫和占卜花朵显形的侦查守卫伤害增加2。\n脱离战斗状态下，朝向最佳拍档移动获得10%移速加成，与最佳拍档的距离大于2500时，此加成提高到30%。",
    "id": "tencent_equip_2165",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2170": {
-   "kind": "item",
-   "tencent_id": "2170",
-   "zh_name": "海灵之戟",
-   "zh_description": "生命值 +200 最大生命值\n法术强度 +80 法术强度\n冷却 +10 技能急速\n\n强戈：使用技能对一名敌方英雄造成伤害时，会使其获得的任何护盾降低，持续3秒。群体技能会降低(5%法术强度法术强度+25)%的护盾值，上限为45%；单体技能会降低(5%法术强度法术强度+40)%的护盾值，上限为60%，当你对一名未被强戈影响的敌人造成伤害时，会使其身上的所有护盾降低相同数值。",
-   "id": "tencent_equip_2170",
    "internal_id": null,
    "status": "missing",
    "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
@@ -17240,34 +17264,6 @@
     "no one-to-one stat match with a project item record"
    ]
   },
-  "tencent_equip_2250": {
-   "kind": "item",
-   "tencent_id": "2250",
-   "zh_name": "疾射火炮",
-   "zh_description": "暴击率 +25% 暴击率\n攻击速度 +40% 攻击速度\n移动速度 +4% 移动速度\n\n神射手：移动和普攻会生成一次盈能攻击，获得35%额外攻击距离（攻击距离至多150）并造成80额外魔法伤害。",
-   "id": "tencent_equip_2250",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2251": {
-   "kind": "item",
-   "tencent_id": "2251",
-   "zh_name": "卢安娜的飓风",
-   "zh_description": "暴击率 +25% 暴击率\n攻击速度 +40% 攻击速度\n移动速度 +4% 移动速度\n\n风怒：普攻命中时，会朝2个附近的目标发射微型弩箭，每支弩箭造成55%攻击力物理伤害。这些弩箭能够产生暴击，并对目标施加普攻特效。",
-   "id": "tencent_equip_2251",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
   "tencent_equip_2263": {
    "kind": "item",
    "tencent_id": "2263",
@@ -17282,54 +17278,12 @@
     "no one-to-one stat match with a project item record"
    ]
   },
-  "tencent_equip_2267": {
-   "kind": "item",
-   "tencent_id": "2267",
-   "zh_name": "夺萃之镰",
-   "zh_description": "攻击力 +55 攻击力\n暴击率 +25% 暴击率\n冷却 +20 技能急速\n\n咒刃：施放技能后，10秒内你的下一次普攻会造成135%基础攻击力+0~80（每1%暴击率提高0.8）的额外物理伤害并回复50%上述伤害值的法力值。（1.5秒冷却时间）",
-   "id": "tencent_equip_2267",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2271": {
-   "kind": "item",
-   "tencent_id": "2271",
-   "zh_name": "纳沃利迅刃",
-   "zh_description": "暴击率 +25% 暴击率\n攻击速度 +40% 攻击速度\n移动速度 +4% 移动速度\n\n灵巧打击：你的普攻会让非终极技能的剩余冷却时间缩短15%。",
-   "id": "tencent_equip_2271",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
   "tencent_equip_2278": {
    "kind": "item",
    "tencent_id": "2278",
    "zh_name": "多米尼克领主的致意",
    "zh_description": "攻击力 +35 攻击力\n护甲穿透 +35% 护甲穿透率\n暴击率 +25% 暴击率\n\n巨人杀手：基于敌方英雄的额外生命值造成额外伤害。敌方英雄拥有1200额外生命值时，该伤害最高达到12%。",
    "id": "tencent_equip_2278",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2279": {
-   "kind": "item",
-   "tencent_id": "2279",
-   "zh_name": "不朽盾弓",
-   "zh_description": "攻击力 +55 攻击力\n暴击率 +25% 暴击率\n\n救主灵刃：在受到将使你的生命值跌到35%以下的伤害时，提供持续3秒的护盾值，近战350~650/远程300~550（随等级成长）。（70秒冷却时间）",
-   "id": "tencent_equip_2279",
    "internal_id": null,
    "status": "missing",
    "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
@@ -17736,90 +17690,6 @@
    "zh_name": "米凯尔的祝福",
    "zh_description": "生命值 +300 最大生命值\n +50% 基础法力回复\n冷却 +15 技能急速\n\n净除（主动）：移除一名友方英雄身上所有的控制效果（除击飞和压制以外），并免疫所有控制效果，持续0.2秒，还会治疗目标150~250生命值。（75秒冷却时间）",
    "id": "tencent_equip_2387",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2403": {
-   "kind": "item",
-   "tencent_id": "2403",
-   "zh_name": "狂战士胫甲",
-   "zh_description": "攻击速度 +35% 攻击速度\n移动速度 +45 移动速度\n\n锋愈：每次普攻命中为自身回复10点生命值。",
-   "id": "tencent_equip_2403",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2407": {
-   "kind": "item",
-   "tencent_id": "2407",
-   "zh_name": "明朗之靴",
-   "zh_description": "+50% 基础法力回复\n冷却 +15 技能急速\n移动速度 +45 移动速度\n\n召唤：召唤师技能冷却时间减少15%。",
-   "id": "tencent_equip_2407",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2408": {
-   "kind": "item",
-   "tencent_id": "2408",
-   "zh_name": "贪婪之靴",
-   "zh_description": "移动速度 +45 移动速度\n\n均势：获得{0}攻击力或{1}法术强度（自适应）。\n转化：获得{0}%全能吸血，每次参与击杀敌方英雄额外获得{1}%全能吸血，最多额外获得{2}%。",
-   "id": "tencent_equip_2408",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2412": {
-   "kind": "item",
-   "tencent_id": "2412",
-   "zh_name": "炮铜胫甲",
-   "zh_description": "攻击速度 +50% 攻击速度\n移动速度 +45 移动速度\n\n诺克萨斯的步法：普攻命中英雄时获得10%（近战）/7%（远程）移速，2秒内持续衰减。\n锋愈：每次普攻命中为自身回复点生命值。",
-   "id": "tencent_equip_2412",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2415": {
-   "kind": "item",
-   "tencent_id": "2415",
-   "zh_name": "猩红明朗",
-   "zh_description": "+75% 基础法力回复\n冷却 +25 技能急速\n移动速度 +45 移动速度\n\n召唤：召唤师技能冷却时间减少20%。\n\n诺克萨斯的急速：当你为队友提供治疗、护盾、自身使用召唤师技能或使用技能对敌人造成伤害时，自身获得10%（近战）/8%（远程）的移速，持续4秒。\n同一技能10秒内只会触发一次。",
-   "id": "tencent_equip_2415",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2416": {
-   "kind": "item",
-   "tencent_id": "2416",
-   "zh_name": "不朽战靴",
-   "zh_description": "移动速度 +45 移动速度\n\n均势：获得{0}攻击力或{1}法术强度（自适应）。\n转化：获得{0}%全能吸血，每次参与击杀敌方英雄额外获得{1}%全能吸血，最多额外获得{2}%。\n\n\n现在到永远：生命值高于50%时，获得5%额外伤害，低于50%时，自身获得12%的治疗提升和护盾强化。",
-   "id": "tencent_equip_2416",
    "internal_id": null,
    "status": "missing",
    "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",

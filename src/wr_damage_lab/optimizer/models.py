@@ -100,6 +100,8 @@ class OptimizerConfig(BaseModel):
     enemy_shield_threat_count: int = Field(default=0, ge=0)
     champion_focus_id: str | None = None
     fight_duration_seconds: float | None = Field(default=None, gt=0.0)
+    # D-027: average a timed fight over T - spread, T, T + spread to remove fight-length edge effects (0 = off).
+    fight_length_spread: float = Field(default=0.0, ge=0.0)
     include_e: bool = True
     include_r: bool = True
     target_weights: list[WeightedTarget] | None = None

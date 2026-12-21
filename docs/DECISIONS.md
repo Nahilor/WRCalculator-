@@ -2,6 +2,28 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-028 (2026-12-21): Focus fire, fight-length averaging, finalist reranking, item links by passive text
+
+Fixes KNOWN_ISSUES D39-D41.
+
+- **Focus fire (D39).** Incoming damage is the sum of the N hardest-hitting enemies, not one average enemy; the damage type is
+  weighted by their damage. N is a visible setting, "Enemies hitting you at once", default 1 (a duel with the hardest hitter).
+  Default 1, not 2: with 2, every carry and mage went full tank (Ahri with Thornmail and Sunfire), because the model has no
+  positioning or peel. This is an assumption the user can change, not a fact.
+- **Fight-length edge (D40).** `OptimizerConfig.fight_length_spread` averages a timed fight's damage rate over T-1, T and T+1 s.
+  It triples simulation cost, so the search runs without it and the API reranks the search's top 10 with it.
+- **Finalist reranking.** New `evaluate_builds()` scores given builds on one fixed reference (the champion with no items), so a
+  build's score does not depend on which other builds are in the list. The API uses it for the final ranking, the boots
+  comparison and "why these items" (leave-one-out; removing the boots removes the enchantment). Builds keep their enchantment:
+  dropping it hid most of a tank's effective HP (Stasis).
+- **Item links (D41).** `scripts/build_localization.py` gains a third pass: 13 items linked by their official passive text
+  (`MANUAL_ITEM_LINKS`, read by hand, not an authoritative translation), with stat differences noted. Linked items: 95 (was 82).
+  The 8 boot enchantments have no official record. Oceanid's Trident: the unsourced 7% magic pen removed (official record
+  [2170]; no patch overlay). Gluttonous/Immortal Treads: the official AD is a `{0}` placeholder, so the 12 AD is noted unsourced.
+- **Tests changed on purpose:** `test_api` (the API's order comes from reranking, so it checks every build comes from the
+  search); `test_team_comp` Hwei anti-shield (Oceanid's no longer wins without the unsourced pen, so it checks the counter
+  bonus applies and raises the score). Profile baseline: two scores lower on Oceanid's builds, same items.
+
 ## D-027 (2026-12-21): Build scoring fixes, enemy team input, honest near-ties, item stats from the official snapshot
 
 Problem: Armorcrusher Boots won almost every AD build, and Yone never took attack-speed boots.

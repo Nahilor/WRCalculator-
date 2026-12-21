@@ -41,6 +41,7 @@ export type OptimizeRequest = {
   max_gold: number | null
   top_k: number
   enemies: string[]
+  focus_count: number
 }
 
 export type VsBest = { damage_pct: number; ehp_pct: number; utility_pct?: number; close_call: boolean }
@@ -48,7 +49,8 @@ export type VsBest = { damage_pct: number; ehp_pct: number; utility_pct?: number
 export type BootOption = { id: string; name: string; cost: number; vs_best: VsBest }
 
 export type EnemySummary = {
-  champions: { id: string; name: string; archetype: string; damage: string; max_hp: number; armor: number; magic_resist: number }[]
+  champions: { id: string; name: string; archetype: string; damage: string; max_hp: number; armor: number; magic_resist: number; dps: number; focusing: boolean }[]
+  focus: string[]
   physical_share: number
   incoming_dps: number
   healers: string[]

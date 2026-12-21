@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from wr_damage_lab.champions.yone import TargetProfile
 from wr_damage_lab.data_loader import load_all_kits, load_game_database
 from wr_damage_lab.optimizer import OptimizationObjective, OptimizerConfig, optimize_champion_build
+from wr_damage_lab.optimizer.yone_optimizer import evaluate_builds
 from wr_damage_lab.optimizer.leaderboard import champion_archetype
 from wr_damage_lab.optimizer.role_defaults import role_defaults
 from wr_damage_lab.optimizer.team_comp import analyze_enemy_team, estimate_enemy_incoming_dps
@@ -23,6 +24,9 @@ ICONS = ROOT / "assets" / "icons"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 app = FastAPI(title="Wild Rift Build Optimizer API")
+
+FINALISTS = 10  # the search's best builds that are reranked with fight-length averaging (D-027)
+FIGHT_LENGTH_SPREAD = 1.0  # seconds either side of the fight length (D-027)
 
 
 @lru_cache(maxsize=1)
@@ -54,6 +58,7 @@ class OptimizeRequest(BaseModel):
     max_gold: int | None = Field(default=None, ge=0)
     top_k: int = Field(default=5, ge=1, le=10)
     enemies: list[str] = Field(default_factory=list, max_length=5)  # enemy champion ids; overrides the target
+    focus_count: int = Field(default=1, ge=1, le=5)  # how many enemies hit you at once (the hardest hitters)
 
 
 def champion_defaults(champion_id: str) -> dict[str, object]:
@@ -133,28 +138,37 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
     if req.enemies:
         # D-027: the enemy team sets the targets, the damage type you take, and how long you live.
         comp = analyze_enemy_team(req.enemies, db.champions, kits, enemy_level=req.level)
-        dps = [estimate_enemy_incoming_dps(db.get_champion(e), kits[e], list(db.items.values()), level=req.level)
-               for e in req.enemies]
-        incoming = sum(dps) / len(dps)
+        dps = {e: estimate_enemy_incoming_dps(db.get_champion(e), kits[e], list(db.items.values()), level=req.level)
+               for e in req.enemies}
+        # The N hardest-hitting enemies focus you (N is the user's setting, default 2).
+        focus = sorted(req.enemies, key=lambda e: -dps[e])[: min(req.focus_count, len(req.enemies))]
+        share = {e.champion_id: e.physical_share for e in comp.enemies}
+        incoming = sum(dps[e] for e in focus)
+        phys = sum(dps[e] * share[e] for e in focus) / incoming if incoming > 0 else 0.5
         enemy_cfg = {
             "target_weights": comp.weighted_targets,
-            "physical_threat_share": comp.physical_threat_share,
-            "magical_threat_share": comp.magical_threat_share,
+            "physical_threat_share": phys,
+            "magical_threat_share": 1.0 - phys,
             "enemy_heal_threat_count": len(comp.healing_threats),
             "enemy_shield_threat_count": len(comp.shield_threats),
             "enemy_incoming_dps": incoming,
-            "enemy_damage_phys_share": comp.physical_threat_share,
+            "enemy_damage_phys_share": phys,
         }
+        names = {e.champion_id: e.champion_name for e in comp.enemies}
         enemy_out = {
             "champions": [{"id": e.champion_id, "name": e.champion_name, "archetype": e.archetype,
                            "damage": e.damage_bias, "max_hp": round(e.target_profile.max_hp),
-                           "armor": round(e.target_profile.armor), "magic_resist": round(e.target_profile.magic_resist)}
+                           "armor": round(e.target_profile.armor), "magic_resist": round(e.target_profile.magic_resist),
+                           "dps": round(dps[e.champion_id]), "focusing": e.champion_id in focus}
                           for e in comp.enemies],
-            "physical_share": comp.physical_threat_share,
+            "focus": [names[e] for e in focus],
+            "physical_share": round(phys, 3),
             "incoming_dps": round(incoming),
             "healers": comp.healing_threats,
             "shielders": comp.shield_threats,
         }
+    champ, kit = db.get_champion(req.champion_id), kits[req.champion_id]
+    catalog = list(db.items.values())
     try:
         steps = parse_combo_string(str(combo)) if combo else []
         cfg = OptimizerConfig(
@@ -162,26 +176,36 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
             survivability_weight=float(defaults["survivability_weight"]) if req.goal is None else 0.0,
             objective=goal, num_core_items=req.num_core_items, include_boots=req.include_boots,
             fixed_item_ids=req.fixed_item_ids, excluded_item_ids=req.excluded_item_ids, max_gold=req.max_gold,
-            top_k=req.top_k, beam_width=10, analyze_attribution=True, **enemy_cfg,
+            top_k=max(req.top_k, FINALISTS), beam_width=10, analyze_attribution=False, **enemy_cfg,
         )
-        res = optimize_champion_build(
-            db.get_champion(req.champion_id), kits[req.champion_id], list(db.items.values()), steps,
-            level=req.level, target=target, config=cfg, rune_catalog=list(db.runes.values()),
-        )
-        boot_options = _boot_options(req, res.recommendations[0] if res.recommendations else None, cfg, steps, target)
+        res = optimize_champion_build(champ, kit, catalog, steps, level=req.level, target=target, config=cfg,
+                                      rune_catalog=list(db.runes.values()))
+        # D-027: rerank the finalists on one fixed reference, averaging the fight over T-1, T, T+1 s.
+        final_cfg = cfg.model_copy(update={"fight_length_spread": FIGHT_LENGTH_SPREAD if fight else 0.0})
+        finalists = []  # each build with its boots enchantment, which carries real stats (e.g. Stasis)
+        for r in res.recommendations:
+            full = list(r.item_ids)
+            if r.enchantment_id and r.enchantment_id not in full:
+                full.append(r.enchantment_id)
+            finalists.append(full)
+        ranked = evaluate_builds(champ, kit, catalog, steps, finalists, level=req.level, target=target,
+                                 config=final_cfg)[: req.top_k]
+        best = ranked[0] if ranked else None
+        boot_options = _boot_options(req, best, final_cfg, steps, target)
+        why = _why(req, best, final_cfg, steps, target)
     except (KeyError, ValueError) as exc:
         raise HTTPException(422, str(exc)) from exc
 
     items_by_id = db.items
     builds = []
-    best = res.recommendations[0] if res.recommendations else None
-    for rec in res.recommendations:
+    for rank, rec in enumerate(ranked, start=1):
         t = rec.simulation.totals
         total = t.total or 1.0
         builds.append({
-            "rank": rec.rank,
-            "items": [{"id": iid, "name": items_by_id[iid].name, "cost": items_by_id[iid].cost} for iid in rec.item_ids],
-            "enchantment": rec.enchantment_name,
+            "rank": rank,
+            "items": [{"id": iid, "name": items_by_id[iid].name, "cost": items_by_id[iid].cost}
+                      for iid in rec.item_ids if not items_by_id[iid].is_enchantment],
+            "enchantment": next((items_by_id[i].name for i in rec.item_ids if items_by_id[i].is_enchantment), None),
             "total_cost": rec.total_gold_cost,
             "score": round(rec.score, 1),
             "vs_best": _vs_best(rec, best, goal),
@@ -195,13 +219,7 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
             "ability_haste": round(rec.ability_haste),
             "support_utility": round(rec.support_utility_score),
         })
-    why = [
-        {"item_id": c.item_id, "item_name": c.item_name, "score_pct": round(c.score_delta_pct, 1),
-         "damage_pct": round(c.damage_delta_pct, 1), "ehp": round(c.ehp_delta),
-         "heal_shield": round(c.healing_delta + c.shielding_delta)}
-        for c in (res.attribution.contributions if res.attribution else [])
-    ]
-    kit = kits[req.champion_id]
+    fight_text += " (averaged over 1 s shorter and longer, so a cast landing just inside the cut-off does not decide it)" if fight else ""
     return {
         "champion_id": req.champion_id,
         "goal": {"id": goal.value, "label": OBJECTIVE_LABELS.get(goal.value, goal.value)},
@@ -217,8 +235,8 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
         "elapsed_ms": round(res.elapsed_ms),
         "assumptions": [
             (f"Level {req.level}, {fight_text} against the enemy team's estimated stats (weighted by role). "
-             f"You take the average enemy's estimated damage ({enemy_out['incoming_dps']} per second, "
-             f"{round(100 * float(enemy_out['physical_share']))}% physical); a build only scores while it is alive. "
+             f"{' and '.join(enemy_out['focus'])} focus you: about {enemy_out['incoming_dps']} damage per second, "  # type: ignore[arg-type]
+             f"{round(100 * float(enemy_out['physical_share']))}% physical (estimated); a build only scores while it is alive. "  # type: ignore[arg-type]
              "Enemy items are a standard set per role, not their real build; no runes."
              if enemy_out else
              f"Level {req.level}, {fight_text} against a stationary target that does not fight back; no runes."),
@@ -231,29 +249,43 @@ def optimize(req: OptimizeRequest) -> dict[str, object]:
 
 
 def _boot_options(req: OptimizeRequest, best, cfg: OptimizerConfig, steps, target) -> list[dict[str, object]]:  # type: ignore[no-untyped-def]
-    """Every boot on the best build's other items, scored relative to the best boot (D-027)."""
+    """Every boot on the best build's other items, best first, with real differences (D-027)."""
     db, kits = _data()
-    if best is None or not req.include_boots:
+    if best is None or not req.include_boots or not any(db.items[i].is_boots for i in best.item_ids):
         return []
-    core = [i for i in best.item_ids if not db.items[i].is_boots and not db.items[i].is_enchantment]
+    core = [i for i in best.item_ids if not db.items[i].is_boots]  # keeps the enchantment
     boots = [i.id for i in db.items.values() if i.is_boots and i.id not in req.excluded_item_ids]
-    bcfg = cfg.model_copy(update={
-        # Only the build's own items and the boots are allowed, so the boot is the only free choice.
-        "fixed_item_ids": [], "candidate_item_ids": core + boots, "num_core_items": len(core), "beam_width": None,
-        "include_boots": True, "include_enchantment": False, "top_k": len(boots), "max_gold": None,
-        "analyze_attribution": False, "refine_by_1_swap": False, "refine_by_2_swap": False,
-    })
-    res = optimize_champion_build(
-        db.get_champion(req.champion_id), kits[req.champion_id], list(db.items.values()), steps,
-        level=req.level, target=target, config=bcfg,
-    )
+    recs = evaluate_builds(db.get_champion(req.champion_id), kits[req.champion_id], list(db.items.values()), steps,
+                           [[b, *core] for b in boots], level=req.level, target=target, config=cfg)
+    boot_of = lambda r: next(i for i in r.item_ids if db.items[i].is_boots)  # noqa: E731
+    return [{"id": boot_of(r), "name": db.items[boot_of(r)].name, "cost": db.items[boot_of(r)].cost,
+             "vs_best": _vs_best(r, recs[0], cfg.objective)} for r in recs]
+
+
+def _why(req: OptimizeRequest, best, cfg: OptimizerConfig, steps, target) -> list[dict[str, object]]:  # type: ignore[no-untyped-def]
+    """What the best build loses without each item (leave-one-out on the same fixed reference)."""
+    db, kits = _data()
+    if best is None or len(best.item_ids) < 2:
+        return []
+    ids = list(best.item_ids)
+
+    def drop(x: str) -> list[str]:  # an enchantment needs boots, so removing the boots removes it too
+        return [i for i in ids if i != x and not (db.items[x].is_boots and db.items[i].is_enchantment)]
+
+    without = evaluate_builds(db.get_champion(req.champion_id), kits[req.champion_id], list(db.items.values()), steps,
+                              [drop(x) for x in ids], level=req.level, target=target, config=cfg)
+    by_items = {tuple(sorted(r.item_ids)): r for r in without}
     rows = []
-    for rec in res.recommendations:
-        boot = next((i for i in rec.item_ids if db.items[i].is_boots), None)
-        if boot and all(r["id"] != boot for r in rows):
-            rows.append({"id": boot, "name": db.items[boot].name, "cost": db.items[boot].cost,
-                         "vs_best": _vs_best(rec, res.recommendations[0], bcfg.objective)})
-    return rows  # already in score order
+    for x in ids:
+        r = by_items[tuple(sorted(drop(x)))]
+        rows.append({
+            "item_id": x, "item_name": db.items[x].name,
+            "score_pct": round(100.0 * (best.score - r.score) / abs(best.score), 1) if best.score else 0.0,
+            "damage_pct": round(-_pct(r.simulation.totals.total, best.simulation.totals.total), 1),
+            "ehp": round(best.average_ehp - r.average_ehp),
+            "heal_shield": round(best.support_utility_score - r.support_utility_score),
+        })
+    return sorted(rows, key=lambda w: -float(w["score_pct"]))
 
 
 def _pct(a: float, b: float) -> float:

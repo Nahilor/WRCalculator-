@@ -60,6 +60,25 @@ EQUIP_STATS: dict[str, tuple[str, float]] = {
     "magicPeneRate": ("pct_magic_pen", 1e4),
     "ductRate": ("tenacity", 1e4),
 }
+# Third pass (D-027): items the stat signature cannot link, because several records share the
+# same stats or a 7.3g/7.3h patch changed them since the snapshot. Linked by the official record's
+# passive text, read by hand (not an authoritative translation). Each entry: equipId, evidence.
+MANUAL_ITEM_LINKS: dict[str, tuple[str, str]] = {
+    "berserkers_greaves": ("2403", "锋愈 heal on hit; AS differs by the 7.3g change (35% -> 30%)"),
+    "gunmetal_greaves": ("2412", "Tier 3 of 2403, 诺克萨斯的步法 MS on hit; AS differs by the 7.3g change"),
+    "harmonic_echo": ("2155", "和声 shares heals/shields with a second ally; AP differs by the 7.3g change"),
+    "ionian_boots_of_lucidity": ("2407", "召唤 summoner spell haste, 15 ability haste"),
+    "crimson_lucidity": ("2415", "Tier 3 of 2407, 诺克萨斯的急速"),
+    "gluttonous_greaves": ("2408", "均势 adaptive AD/AP and 转化 omnivamp (amounts are {0} placeholders)"),
+    "immortal_treads": ("2416", "Tier 3 of 2408, 现在到永远 bonus damage above 50% HP"),
+    "essence_reaver": ("2267", "咒刃 spellblade that restores mana, 20 ability haste"),
+    "immortal_shieldbow": ("2279", "救主灵刃 low-HP shield"),
+    "navori_quickblades": ("2271", "灵巧打击: attacks cut non-ultimate cooldowns by 15%"),
+    "rapid_firecannon": ("2250", "神射手 energized attack with bonus range"),
+    "runaans_hurricane": ("2251", "风怒 bolts at 2 nearby targets"),
+    "oceanids_trident": ("2170", "强戈: ability damage reduces enemy shields"),
+}
+
 # Project stats with no Tencent field; ignored when comparing signatures.
 _UNCOMPARABLE = {
     "ability_haste", "ultimate_haste", "mana_regen_pct", "health_regen_pct", "omnivamp",
@@ -255,6 +274,13 @@ def build(
     }
     item_match2 = _one_to_one({k: v for k, v in cand2.items() if v})
     item_match.update(item_match2)
+    manual_evidence: dict[str, str] = {}
+    taken = set(item_match.values())
+    for iid, (eid, why) in MANUAL_ITEM_LINKS.items():
+        if iid in item_by_id and iid not in item_match and eid in equip_by_id and eid not in taken:
+            item_match[iid] = eid
+            taken.add(eid)
+            manual_evidence[iid] = f"linked by hand from the official passive text ({why}); not by stats (D-027)"
     equip_to_item = {v: k for k, v in item_match.items()}
     loc_items: dict[str, dict[str, object]] = {}
     for e in equip:
@@ -267,6 +293,11 @@ def build(
             notes = []
             if str(it.get("cost")) != e["price"]:
                 notes.append(f"price differs: project {it.get('cost')} vs official {e['price']}")
+            if iid in manual_evidence:
+                o, mine = _equip_signature(e), _item_signature(it)
+                diff = {k: (o.get(k, 0.0), mine.get(k, 0.0)) for k in sorted(set(o) | set(mine)) if o.get(k, 0.0) != mine.get(k, 0.0)}
+                if diff:
+                    notes.append(f"stats differ (official vs project): {diff}")
             desc = " ".join(str(p.get("description", "")) for p in it.get("passives", []) or []) or None  # type: ignore[union-attr]
             loc_items[iid] = {
                 **base, "id": iid, "internal_id": iid, "en_name": it["name"], "en_description": desc,
@@ -274,6 +305,7 @@ def build(
                 "source": "data/items/items.json (hand-entered English, unsourced) linked to " + t_src,
                 "source_version": f"{patch} / {t_version}",
                 "evidence": [
+                    manual_evidence[iid] if iid in manual_evidence else
                     f"identical comparable stats {_equip_signature(e)} and price {e['price']}; unique on both sides only with the price (second pass)"
                     if iid in item_match2 else f"identical comparable stats {_equip_signature(e)}; unique on both sides"
                 ],

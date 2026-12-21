@@ -85,14 +85,15 @@ export function Results({ res, itemsById, champions }: { res: OptimizeResponse; 
           <h3>Enemy team</h3>
           <div className="enemy-row">
             {res.enemies.champions.map(e => (
-              <figure key={e.id} title={`${e.max_hp} HP · ${e.armor} armor · ${e.magic_resist} MR (estimated)`}>
+              <figure key={e.id} className={e.focusing ? 'focusing' : ''}
+                title={`${e.max_hp} HP · ${e.armor} armor · ${e.magic_resist} MR · ~${e.dps} damage/s (estimated)${e.focusing ? ' · hitting you' : ''}`}>
                 {champIcon.get(e.id) ? <img src={champIcon.get(e.id)!} alt="" /> : <span className="noicon" />}
                 <figcaption>{e.name}<small>{e.damage}</small></figcaption>
               </figure>
             ))}
           </div>
           <p className="hint">
-            You take about {res.enemies.incoming_dps.toLocaleString()} damage per second (one average enemy),{' '}
+            {res.enemies.focus.join(' and ')} {res.enemies.focus.length > 1 ? 'hit' : 'hits'} you: about {res.enemies.incoming_dps.toLocaleString()} damage per second,{' '}
             {Math.round(res.enemies.physical_share * 100)}% physical / {100 - Math.round(res.enemies.physical_share * 100)}% magic.
             {res.enemies.healers.length > 0 && ` Healing: ${res.enemies.healers.join(', ')}.`}
             {res.enemies.shielders.length > 0 && ` Shields: ${res.enemies.shielders.join(', ')}.`}

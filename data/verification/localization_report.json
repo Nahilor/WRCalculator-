@@ -16,11 +16,11 @@
    "missing": 0
   },
   "items": {
-   "total": 207,
+   "total": 194,
    "official": 0,
-   "matched_unverified": 82,
-   "unverified": 21,
-   "missing": 104
+   "matched_unverified": 95,
+   "unverified": 8,
+   "missing": 91
   },
   "runes": {
    "total": 77,
@@ -1545,34 +1545,11 @@
   {
    "group": "items",
    "id": "berserkers_greaves",
-   "status": "unverified",
-   "zh_name": null,
+   "status": "matched_unverified",
+   "zh_name": "狂战士胫甲",
    "en_name": "Berserker's Greaves",
    "notes": [
-    "not linked to an official record: no stat match",
-    "review candidates (same stat fields, not linked): 狂战士胫甲 [2403] 1200g {'attack_speed': 0.35, 'move_speed_flat': 45.0}, 炮铜胫甲 [2412] 2200g {'attack_speed': 0.5, 'move_speed_flat': 45.0}"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "crimson_lucidity",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Crimson Lucidity",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 猩红明朗 [2415] 2000g {'move_speed_flat': 45.0}, 不朽战靴 [2416] 2000g {'move_speed_flat': 45.0}, 明朗之靴 [2407] 1000g {'move_speed_flat': 45.0}"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "essence_reaver",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Essence Reaver",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 夺萃之镰 [2267] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 不朽盾弓 [2279] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 正午箭袋 [2233] 1300g {'attack_damage': 20.0, 'crit_chance': 0.15}"
+    "stats differ (official vs project): {'attack_speed': (0.35, 0.3)}"
    ]
   },
   {
@@ -1598,54 +1575,41 @@
   {
    "group": "items",
    "id": "gluttonous_greaves",
-   "status": "unverified",
-   "zh_name": null,
+   "status": "matched_unverified",
+   "zh_name": "贪婪之靴",
    "en_name": "Gluttonous Greaves",
    "notes": [
-    "not linked to an official record: no stat match"
+    "stats differ (official vs project): {'attack_damage': (0.0, 12.0)}"
    ]
   },
   {
    "group": "items",
    "id": "gunmetal_greaves",
-   "status": "unverified",
-   "zh_name": null,
+   "status": "matched_unverified",
+   "zh_name": "炮铜胫甲",
    "en_name": "Gunmetal Greaves",
    "notes": [
-    "not linked to an official record: no stat match",
-    "review candidates (same stat fields, not linked): 炮铜胫甲 [2412] 2200g {'attack_speed': 0.5, 'move_speed_flat': 45.0}, 狂战士胫甲 [2403] 1200g {'attack_speed': 0.35, 'move_speed_flat': 45.0}"
+    "stats differ (official vs project): {'attack_speed': (0.5, 0.45)}"
    ]
   },
   {
    "group": "items",
    "id": "harmonic_echo",
-   "status": "unverified",
-   "zh_name": null,
+   "status": "matched_unverified",
+   "zh_name": "和音之律",
    "en_name": "Harmonic Echo",
    "notes": [
-    "not linked to an official record: no stat match",
-    "review candidates (same stat fields, not linked): 和音之律 [2155] 2500g {'ability_power': 40.0, 'health': 200.0}, 幽魂面具 [2123] 1300g {'ability_power': 30.0, 'health': 200.0}, 海灵之戟 [2170] 2600g {'ability_power': 80.0, 'health': 200.0}"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "immortal_shieldbow",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Immortal Shieldbow",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 夺萃之镰 [2267] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 不朽盾弓 [2279] 3000g {'attack_damage': 55.0, 'crit_chance': 0.25}, 正午箭袋 [2233] 1300g {'attack_damage': 20.0, 'crit_chance': 0.15}"
+    "stats differ (official vs project): {'ability_power': (40.0, 25.0)}"
    ]
   },
   {
    "group": "items",
    "id": "immortal_treads",
-   "status": "unverified",
-   "zh_name": null,
+   "status": "matched_unverified",
+   "zh_name": "不朽战靴",
    "en_name": "Immortal Treads",
    "notes": [
-    "not linked to an official record: no stat match"
+    "stats differ (official vs project): {'attack_damage': (0.0, 12.0)}"
    ]
   },
   {
@@ -1656,17 +1620,6 @@
    "en_name": "Infinity Edge",
    "notes": [
     "price differs: project 3500 vs official 3400"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "ionian_boots_of_lucidity",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Ionian Boots of Lucidity",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 明朗之靴 [2407] 1000g {'move_speed_flat': 45.0}, 贪婪之靴 [2408] 1000g {'move_speed_flat': 45.0}, 猩红明朗 [2415] 2000g {'move_speed_flat': 45.0}"
    ]
   },
   {
@@ -1691,27 +1644,6 @@
   },
   {
    "group": "items",
-   "id": "navori_quickblades",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Navori Quickblades",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 疾射火炮 [2250] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 卢安娜的飓风 [2251] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 纳沃利迅刃 [2271] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "oceanids_trident",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Oceanid's Trident",
-   "notes": [
-    "not linked to an official record: no stat match"
-   ]
-  },
-  {
-   "group": "items",
    "id": "protobelt_enchant",
    "status": "unverified",
    "zh_name": null,
@@ -1732,34 +1664,12 @@
   },
   {
    "group": "items",
-   "id": "rapid_firecannon",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Rapid Firecannon",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 疾射火炮 [2250] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 卢安娜的飓风 [2251] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 纳沃利迅刃 [2271] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}"
-   ]
-  },
-  {
-   "group": "items",
    "id": "repulsor_enchant",
    "status": "unverified",
    "zh_name": null,
    "en_name": "Repulsor Enchant",
    "notes": [
     "not linked to an official record: no comparable stats"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "runaans_hurricane",
-   "status": "unverified",
-   "zh_name": null,
-   "en_name": "Runaan's Hurricane",
-   "notes": [
-    "not linked to an official record: ambiguous stat match",
-    "review candidates (same stat fields, not linked): 疾射火炮 [2250] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 卢安娜的飓风 [2251] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}, 纳沃利迅刃 [2271] 2650g {'crit_chance': 0.25, 'attack_speed': 0.4, 'move_speed_pct': 0.04}"
    ]
   },
   {
@@ -2014,16 +1924,6 @@
   },
   {
    "group": "items",
-   "id": "tencent_equip_2155",
-   "status": "missing",
-   "zh_name": "和音之律",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
    "id": "tencent_equip_2164",
    "status": "missing",
    "zh_name": "黑雾巨镰",
@@ -2037,16 +1937,6 @@
    "id": "tencent_equip_2165",
    "status": "missing",
    "zh_name": "山脉壁垒",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2170",
-   "status": "missing",
-   "zh_name": "海灵之戟",
    "en_name": null,
    "notes": [
     "no one-to-one stat match with a project item record"
@@ -2274,26 +2164,6 @@
   },
   {
    "group": "items",
-   "id": "tencent_equip_2250",
-   "status": "missing",
-   "zh_name": "疾射火炮",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2251",
-   "status": "missing",
-   "zh_name": "卢安娜的飓风",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
    "id": "tencent_equip_2263",
    "status": "missing",
    "zh_name": "魔切",
@@ -2304,39 +2174,9 @@
   },
   {
    "group": "items",
-   "id": "tencent_equip_2267",
-   "status": "missing",
-   "zh_name": "夺萃之镰",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2271",
-   "status": "missing",
-   "zh_name": "纳沃利迅刃",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
    "id": "tencent_equip_2278",
    "status": "missing",
    "zh_name": "多米尼克领主的致意",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2279",
-   "status": "missing",
-   "zh_name": "不朽盾弓",
    "en_name": null,
    "notes": [
     "no one-to-one stat match with a project item record"
@@ -2627,66 +2467,6 @@
    "id": "tencent_equip_2387",
    "status": "missing",
    "zh_name": "米凯尔的祝福",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2403",
-   "status": "missing",
-   "zh_name": "狂战士胫甲",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2407",
-   "status": "missing",
-   "zh_name": "明朗之靴",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2408",
-   "status": "missing",
-   "zh_name": "贪婪之靴",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2412",
-   "status": "missing",
-   "zh_name": "炮铜胫甲",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2415",
-   "status": "missing",
-   "zh_name": "猩红明朗",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2416",
-   "status": "missing",
-   "zh_name": "不朽战靴",
    "en_name": null,
    "notes": [
     "no one-to-one stat match with a project item record"

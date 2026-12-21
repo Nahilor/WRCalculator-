@@ -20,6 +20,7 @@ const baseRequest = (championId: string): OptimizeRequest => ({
   max_gold: null,
   top_k: 5,
   enemies: [],
+  focus_count: 1,
 })
 
 export default function App() {
@@ -42,7 +43,7 @@ export default function App() {
   const champion = champions.find(c => c.id === req?.champion_id) ?? null
 
   const select = (id: string) => {
-    setReq(prev => ({ ...baseRequest(id), target_preset: prev?.target_preset ?? 'Practice Dummy', target: prev?.target ?? null, level: prev?.level ?? 15, enemies: (prev?.enemies ?? []).filter(e => e !== id) }))
+    setReq(prev => ({ ...baseRequest(id), target_preset: prev?.target_preset ?? 'Practice Dummy', target: prev?.target ?? null, level: prev?.level ?? 15, enemies: (prev?.enemies ?? []).filter(e => e !== id), focus_count: prev?.focus_count ?? 1 }))
     setResult(null)
     setRunError(null)
   }

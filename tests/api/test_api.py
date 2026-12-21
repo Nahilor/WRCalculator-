@@ -37,7 +37,17 @@ def test_optimize_matches_a_direct_optimizer_call() -> None:
                                analyze_attribution=True),
         rune_catalog=list(db.runes.values()),
     )
-    assert [[i["id"] for i in b["items"]] for b in data["builds"]] == [rec.item_ids for rec in direct.recommendations]
+    # D-027: the API reranks the search's finalists on one fixed reference, so its order can differ
+    # from the search's own; every build it returns must still come from the search.
+    direct10 = optimize_champion_build(
+        db.get_champion("ahri"), kits["ahri"], list(db.items.values()), parse_combo_string("Q, W, E, R, AA"),
+        level=15, target=TargetProfile(**TARGET_PRESETS["Practice Dummy"]),
+        config=OptimizerConfig(objective=OptimizationObjective.TOTAL_DAMAGE, top_k=10, beam_width=10),
+        rune_catalog=list(db.runes.values()),
+    )
+    found = [sorted(r.item_ids) for r in direct10.recommendations]
+    assert len(data["builds"]) == 3 and all(sorted(i["id"] for i in b["items"]) in found for b in data["builds"])
+    assert direct.recommendations
     assert data["why_top_build"] and "win probability" in " ".join(data["assumptions"])
 
 
