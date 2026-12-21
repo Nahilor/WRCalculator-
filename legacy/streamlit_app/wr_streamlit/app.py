@@ -66,7 +66,7 @@ from wr_damage_lab.simulator import (
     RealisticModeProfile,
     SimulationOptions,
 )
-from wr_damage_lab.ui.draft_tab import render_draft_tab
+from wr_streamlit.draft_tab import render_draft_tab
 from wr_damage_lab.ui.charts import (
     build_comparison_figure,
     combat_sequence_comparison_figure,

@@ -28,6 +28,6 @@ wr-lab = "wr_damage_lab.cli:main"
 packages = ["src/wr_damage_lab"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+testpaths = ["tests", "legacy/streamlit_app/tests"]
+pythonpath = ["src", "legacy/streamlit_app"]
 addopts = "-v"

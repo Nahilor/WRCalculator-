@@ -6,9 +6,9 @@ import streamlit as st
 
 from wr_damage_lab.draft import POSITIONS, ChampionDraftTraits
 from wr_damage_lab.draft.next_pick import Candidate, NextPickResult, load_next_pick_config
-from wr_damage_lab.ui.draft_helpers import POSITION_LABELS, champion_options
-from wr_damage_lab.ui.lane_helpers import score_rank_labels
-from wr_damage_lab.ui.next_pick_helpers import (
+from wr_streamlit.draft_helpers import POSITION_LABELS, champion_options
+from wr_streamlit.lane_helpers import score_rank_labels
+from wr_streamlit.next_pick_helpers import (
     PHASE_LABELS,
     PRIORITY_LABELS,
     build_state,

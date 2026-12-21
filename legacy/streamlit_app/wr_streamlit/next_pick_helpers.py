@@ -8,8 +8,8 @@ import pandas as pd
 
 from wr_damage_lab.draft import ChampionDraftTraits, load_draft_traits
 from wr_damage_lab.draft.next_pick import Candidate, DraftState, EnemyPick, NextPickResult, recommend_next_pick, validate_state
-from wr_damage_lab.ui.draft_helpers import DraftValidation
-from wr_damage_lab.ui.lane_helpers import score_rank_labels
+from wr_streamlit.draft_helpers import DraftValidation
+from wr_streamlit.lane_helpers import score_rank_labels
 
 PRIORITY_LABELS = {"balanced": "Balanced", "lane": "Lane priority", "teamfight": "Teamfight",
                    "counter": "Counter-pick", "scaling": "Scaling (limited: kit level curve only)"}

@@ -12,7 +12,7 @@ import pandas as pd
 
 from wr_damage_lab.draft import POSITIONS, ChampionDraftTraits, load_draft_traits
 from wr_damage_lab.draft.lane import LanePreferences, LaneRequest, LaneResult, LaneMatchup, recommend_counter_picks
-from wr_damage_lab.ui.draft_helpers import CONFIDENCE_BY_EVIDENCE, POSITION_LABELS, DraftValidation, confidence
+from wr_streamlit.draft_helpers import CONFIDENCE_BY_EVIDENCE, POSITION_LABELS, DraftValidation, confidence
 
 PREFERENCE_LABELS: dict[str, str] = {
     "aggressive": "Aggressive lane pressure",

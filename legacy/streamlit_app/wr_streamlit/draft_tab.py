@@ -7,9 +7,9 @@ import streamlit as st
 
 from wr_damage_lab.draft import POSITIONS, ChampionDraftTraits, load_draft_traits, score_composition
 from wr_damage_lab.ui.charts import draft_dimension_comparison_figure
-from wr_damage_lab.ui.lane_tab import render_lane_mode
-from wr_damage_lab.ui.next_pick_tab import render_next_pick_mode
-from wr_damage_lab.ui.draft_helpers import (
+from wr_streamlit.lane_tab import render_lane_mode
+from wr_streamlit.next_pick_tab import render_next_pick_mode
+from wr_streamlit.draft_helpers import (
     KNOWN_LIMITATIONS,
     POSITION_LABELS,
     DraftRun,

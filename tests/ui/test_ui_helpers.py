@@ -55,7 +55,7 @@ def test_format_stat_badges() -> None:
 
 
 def test_rendered_item_and_rune_cards_have_no_markdown_breaking_indents() -> None:
-    from wr_damage_lab.ui.app import _render_item_card_html, _render_rune_card_html
+    from wr_streamlit.app import _render_item_card_html, _render_rune_card_html
 
     db = load_game_database()
     for item in db.items.values():
@@ -137,7 +137,7 @@ def test_ui_optimization_dataframe() -> None:
 
 
 def test_streamlit_app_renders_and_handles_interactions() -> None:
-    app_path = Path(__file__).resolve().parents[2] / "src" / "wr_damage_lab" / "ui" / "app.py"
+    app_path = Path(__file__).resolve().parents[2] / "legacy" / "streamlit_app" / "wr_streamlit" / "app.py"
     at = AppTest.from_file(str(app_path), default_timeout=60)
     at.run()
     assert not at.exception
@@ -204,7 +204,7 @@ def test_streamlit_app_renders_and_handles_interactions() -> None:
 
 
 def test_root_streamlit_entrypoint_boots() -> None:
-    entrypoint = Path(__file__).resolve().parents[2] / "streamlit_app.py"
+    entrypoint = Path(__file__).resolve().parents[2] / "legacy" / "streamlit_app" / "streamlit_app.py"
     at = AppTest.from_file(str(entrypoint), default_timeout=30)
     at.run()
     assert not at.exception
@@ -222,7 +222,7 @@ def test_stale_reloaded_kit_types_and_cache_guard() -> None:
     )
     from wr_damage_lab.data_loader import load_all_kits
     from wr_damage_lab.optimizer import champion_archetype, kit_prefers_ap
-    from wr_damage_lab.ui.app import _resources_match_current_classes
+    from wr_streamlit.app import _resources_match_current_classes
 
     # Simulate hot-reloaded Pydantic kit classes that fail isinstance(..., CurrentClass)
     StaleYoneKit = type("YoneKitDefinition", (), {"champion_id": "yone"})
@@ -311,7 +311,7 @@ def test_phase6_ui_controls_charts_and_realistic_mode() -> None:
     assert len(item_marginal_attribution_figure(a_df).data) >= 1
 
     # AppTest toggles Combat Fidelity Mode -> Realistic and verifies clean re-render with lower Realistic DPS
-    app_path = Path(__file__).resolve().parents[2] / "src" / "wr_damage_lab" / "ui" / "app.py"
+    app_path = Path(__file__).resolve().parents[2] / "legacy" / "streamlit_app" / "wr_streamlit" / "app.py"
     at = AppTest.from_file(str(app_path), default_timeout=30)
     at.run()
     assert not at.exception

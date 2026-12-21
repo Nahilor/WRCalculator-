@@ -20,7 +20,7 @@ from wr_damage_lab.draft import (  # noqa: E402
     load_draft_traits,
     score_composition,
 )
-from wr_damage_lab.ui.draft_helpers import (  # noqa: E402
+from wr_streamlit.draft_helpers import (  # noqa: E402
     KNOWN_LIMITATIONS,
     comparison_dataframe,
     data_transparency,
@@ -32,7 +32,7 @@ from wr_damage_lab.ui.draft_helpers import (  # noqa: E402
     validate_draft_inputs,
 )
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]  # legacy/streamlit_app/tests -> repo root
 ENEMY = {"baron": "garen", "jungle": "amumu", "mid": "ahri", "dragon": "jinx", "support": "leona"}
 
 
@@ -244,7 +244,7 @@ def test_transparency_reports_patches_and_status() -> None:
 
 
 def _draft_page() -> None:
-    from wr_damage_lab.ui.draft_tab import render_draft_tab
+    from wr_streamlit.draft_tab import render_draft_tab
 
     render_draft_tab()
 
@@ -293,7 +293,7 @@ def test_draft_tab_flow_empty_state_errors_results_and_staleness() -> None:
 
 
 def test_full_app_keeps_build_optimizer_and_adds_draft_tab() -> None:
-    at = AppTest.from_file(str(ROOT / "src" / "wr_damage_lab" / "ui" / "app.py"), default_timeout=120)
+    at = AppTest.from_file(str(ROOT / "legacy" / "streamlit_app" / "wr_streamlit" / "app.py"), default_timeout=120)
     at.run()
     assert not at.exception
     labels = [t.label for t in at.tabs]
@@ -307,7 +307,7 @@ def test_full_app_keeps_build_optimizer_and_adds_draft_tab() -> None:
 # ---- M4.2 Lane Counter-Pick mode ----------------------------------------------------------------
 
 from wr_damage_lab.draft import load_draft_traits  # noqa: E402
-from wr_damage_lab.ui.lane_helpers import (  # noqa: E402
+from wr_streamlit.lane_helpers import (  # noqa: E402
     lane_explanation,
     lane_factor_dataframe,
     run_ui_lane,
@@ -372,7 +372,7 @@ def test_lane_mode_flow_in_the_draft_tab() -> None:
 
 def test_every_engine_dimension_is_shown_and_enemy_rules_are_tabulated() -> None:
     from wr_damage_lab.draft import analyze
-    from wr_damage_lab.ui.draft_helpers import DIMENSION_ORDER, enemy_rules_dataframe
+    from wr_streamlit.draft_helpers import DIMENSION_ORDER, enemy_rules_dataframe
 
     t = load_draft_traits()
     assert {d.id for d in analyze({"mid": "lux"}, t).dimensions} == set(DIMENSION_ORDER)
@@ -384,7 +384,7 @@ def test_every_engine_dimension_is_shown_and_enemy_rules_are_tabulated() -> None
 
 # ---- M4.3 Best Next Pick mode -------------------------------------------------------------------
 
-from wr_damage_lab.ui.next_pick_helpers import (  # noqa: E402
+from wr_streamlit.next_pick_helpers import (  # noqa: E402
     build_state,
     check_state,
     next_pick_ranking_dataframe,

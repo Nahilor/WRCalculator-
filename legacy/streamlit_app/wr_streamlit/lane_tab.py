@@ -6,8 +6,8 @@ import streamlit as st
 
 from wr_damage_lab.draft import POSITIONS, ChampionDraftTraits
 from wr_damage_lab.draft.lane import LaneMatchup, LaneResult, load_lane_heuristics
-from wr_damage_lab.ui.draft_helpers import POSITION_LABELS, champion_options
-from wr_damage_lab.ui.lane_helpers import (
+from wr_streamlit.draft_helpers import POSITION_LABELS, champion_options
+from wr_streamlit.lane_helpers import (
     PREFERENCE_LABELS,
     lane_explanation,
     lane_factor_dataframe,
