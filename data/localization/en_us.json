@@ -15099,6 +15099,23 @@
    ],
    "notes": []
   },
+  "archangels_staff": {
+   "kind": "item",
+   "tencent_id": "2142",
+   "zh_name": "大天使之杖",
+   "zh_description": "法术强度 +60 法术强度\n法力值 +500 最大法力值\n冷却 +25 技能急速\n\n敬畏：增加相当于1%最大法力值的法术强度，并返还25%总法力消耗。\n\n法力积攒：每次消耗法力时，增加14最大法力值。最多增加700最大法力值，此时该装备会自动升级为炽天使之拥。每10秒最多可触发3次效果。限持一件女神之泪系列的装备。",
+   "id": "archangels_staff",
+   "internal_id": "archangels_staff",
+   "en_name": "Archangel's Staff",
+   "en_description": "Grants bonus ability power equal to 1% maximum mana. Refunds 25% of mana spent. (Community wiki text; not simulated.) Generates a charge every 3.3 seconds, up to 3 charges. Each mana expenditure consumes a charge and grants +14 mana, stacking up to 700 mana. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 60.0, 'mana': 500.0}; unique on both sides"
+   ],
+   "notes": []
+  },
   "ardent_censer": {
    "kind": "item",
    "tencent_id": "2352",
@@ -15203,6 +15220,23 @@
    ],
    "notes": []
   },
+  "blackfire_torch": {
+   "kind": "item",
+   "tencent_id": "2804",
+   "zh_name": "黯炎火炬",
+   "zh_description": "法术强度 +80 法术强度\n法力值 +500 最大法力值\n冷却 +20 技能急速\n\n邪焰：技能伤害使人们灼烧。每秒造成20+2%法术强度的魔法伤害，持续3秒。\n对野怪会造成每秒0.5+20%法术强度魔法伤害。\n\n黯炎：被你的邪焰影响的每个敌方英雄和野怪都会为你提供4%法术强度。",
+   "id": "blackfire_torch",
+   "internal_id": "blackfire_torch",
+   "en_name": "Blackfire Torch",
+   "en_description": "Dealing ability damage burns enemies, causing them to take (Community wiki text; not simulated.) For each champion, and epic monster afflicted with your Baleful Blaze, increase your ability power by 4%. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 80.0, 'mana': 500.0}; unique on both sides"
+   ],
+   "notes": []
+  },
   "blade_of_the_ruined_king": {
    "kind": "item",
    "tencent_id": "2242",
@@ -15217,6 +15251,23 @@
    "source_version": "7.3h / 7.3",
    "evidence": [
     "identical comparable stats {'attack_damage': 40.0, 'attack_speed': 0.3}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "bloodletters_curse": {
+   "kind": "item",
+   "tencent_id": "2963",
+   "zh_name": "放血者的诅咒",
+   "zh_description": "生命值 +350 最大生命值\n法术强度 +65 法术强度\n冷却 +15 技能急速\n\n恶劣衰朽：用技能或被动对英雄造成魔法伤害时，会对其造成持续6秒的7.5%魔法抗性削减，至多可叠加至30%。",
+   "id": "bloodletters_curse",
+   "internal_id": "bloodletters_curse",
+   "en_name": "Bloodletter's Curse",
+   "en_description": null,
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 65.0, 'health': 350.0} and price 2900; unique on both sides only with the price (second pass)"
    ],
    "notes": []
   },
@@ -15424,6 +15475,23 @@
    ],
    "notes": []
   },
+  "dusk_and_dawn": {
+   "kind": "item",
+   "tencent_id": "2185",
+   "zh_name": "黄昏与黎明",
+   "zh_description": "生命值 +300 最大生命值\n攻击速度 +20% 攻击速度\n法术强度 +60 法术强度\n冷却 +20 技能急速\n\n咒刃：施放技能后，你的下一次攻击会造成（75%基础 攻击力+10%法术强度）额外魔法伤害并恢复自身3%额外 +10%法术强度的生命值，短暂时间后对目标施加额外的一次攻击特效。（1.5秒冷却时间）\n对建筑伤害降低。",
+   "id": "dusk_and_dawn",
+   "internal_id": "dusk_and_dawn",
+   "en_name": "Dusk and Dawn",
+   "en_description": "After using an ability, your next basic attack within 10 seconds deals 75% base AD (+ 10% AP) bonus magic damage and heals you for 10% AP (+ 3% bonus health) on-hit, and applies on-hit effects to the target again after a 0.2-second delay, starts after using the empowered attack). (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 60.0, 'health': 300.0, 'attack_speed': 0.2}; unique on both sides"
+   ],
+   "notes": []
+  },
   "duskblade_of_draktharr": {
    "kind": "item",
    "tencent_id": "2256",
@@ -15438,6 +15506,23 @@
    "source_version": "7.3h / 7.3",
    "evidence": [
     "identical comparable stats {'attack_damage': 55.0, 'flat_armor_pen': 18.0}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "echoes_of_helia": {
+   "kind": "item",
+   "tencent_id": "2188",
+   "zh_name": "海力亚的回响",
+   "zh_description": "生命值 +200 最大生命值\n法术强度 +40 法术强度\n +50% 基础法力回复\n冷却 +20 技能急速\n\n灵魂虹吸：对敌方英雄造成折前伤害的30%会储存为灵魂碎片，数额至多80~250（随等级成长），当你为队友治疗或施加护盾时，会消耗全部的灵魂碎片来治疗对应的血量。",
+   "id": "echoes_of_helia",
+   "internal_id": "echoes_of_helia",
+   "en_name": "Echoes of Helia",
+   "en_description": "Gain 30% of pre-mitigation damage dealt to champions as Soul Charges, up to 80 to 250. Healing or shielding an allied champion (excluding yourself) consumes all charges to heal them equal to the consumed amount (Community wiki text; not simulated.) Gain 5 (+20% bonus AD) ability haste. (Community wiki text; not simulated.) Scoring a takedown against an enemy champion within 3 seconds of damaging them grants you 15% omnivamp for 8 seconds. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 40.0, 'health': 200.0} and price 2400; unique on both sides only with the price (second pass)"
    ],
    "notes": []
   },
@@ -15577,6 +15662,23 @@
    ],
    "notes": []
   },
+  "galeforce": {
+   "kind": "item",
+   "tencent_id": "2296",
+   "zh_name": "狂风之力",
+   "zh_description": "攻击力 +60 攻击力\n暴击率 +25% 暴击率\n移动速度 +4% 移动速度\n\n暴雨（主动）：向指定方向位移一段距离并对终点附近生命值最低的敌方单位发射3个弹体，优先选择英雄，共造成40-125（随等级成长） +35%额外攻击力的物理伤害。（60秒冷却时间）",
+   "id": "galeforce",
+   "internal_id": "galeforce",
+   "en_name": "Galeforce",
+   "en_description": "Dash in the target direction (325-range), firing three missiles to the most wounded enemy, prioritizing enemy champions (600-range). (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'attack_damage': 60.0, 'crit_chance': 0.25, 'move_speed_pct': 0.04}; unique on both sides"
+   ],
+   "notes": []
+  },
   "gargoyle_enchant": {
    "id": "gargoyle_enchant",
    "kind": "item",
@@ -15589,6 +15691,23 @@
    "notes": [
     "not linked to an official record: no comparable stats"
    ]
+  },
+  "gargoyle_stoneplate": {
+   "kind": "item",
+   "tencent_id": "2383",
+   "zh_name": "石像鬼石板甲",
+   "zh_description": "生命值 +200 最大生命值\n护甲 +45 护甲\n魔法抗性 +45 魔法抗性\n冷却 +10 技能急速\n\n石板甲（主动）：获得（100+90%额外）的护盾和体型增大，在2.5秒内不断衰减。（60秒冷却时间）",
+   "id": "gargoyle_stoneplate",
+   "internal_id": "gargoyle_stoneplate",
+   "en_name": "Gargoyle Stoneplate",
+   "en_description": "Gain a shield equal to 100 (+9% bonus health) decaying over 2.5 seconds. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 200.0, 'armor': 45.0, 'magic_resist': 45.0}; unique on both sides"
+   ],
+   "notes": []
   },
   "glorious_enchant": {
    "id": "glorious_enchant",
@@ -15655,6 +15774,25 @@
     "identical comparable stats {'attack_damage': 45.0, 'armor': 40.0}; unique on both sides"
    ],
    "notes": []
+  },
+  "guinsoos_rageblade": {
+   "kind": "item",
+   "tencent_id": "2291",
+   "zh_name": "鬼索的狂暴之刃",
+   "zh_description": "攻击力 +35 攻击力\n攻击速度 +30% 攻击速度\n法术强度 +30 法术强度\n\n怨怒：普攻附带额外30魔法伤害。\n\n沸腾打击：普攻会提供8%攻击速度，至多可叠加4层（32%攻击速度）。在满层状态下，每第3次普攻会额外触发1次普攻特效。",
+   "id": "guinsoos_rageblade",
+   "internal_id": "guinsoos_rageblade",
+   "en_name": "Guinsoo's Rageblade",
+   "en_description": "Basic attacks deal 30 bonus magic damage on-hit. (Community wiki text; not simulated.) Basic attacks grant 8% bonus attack speed for 3 seconds, stacking up to 32%. At maximum stacks, basic attacks on-attack also generate a Phantom stack for 6 seconds, stacking up to 3 times upon which they are consumed on-attack to trigger a Phantom Hit that applies on-hit effects to the target after a 0.15-second delay. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "linked by hand from the official passive text (怨怒 on-hit magic damage and 沸腾打击 stacking attack speed; AS differs by the 7.3g change); not by stats (D-027)"
+   ],
+   "notes": [
+    "stats differ (official vs project): {'attack_speed': (0.3, 0.25)}"
+   ]
   },
   "gunmetal_greaves": {
    "kind": "item",
@@ -15725,6 +15863,40 @@
    "source_version": "7.3h / 7.3",
    "evidence": [
     "identical comparable stats {'attack_damage': 55.0, 'crit_chance': 0.25} and price 2900; unique on both sides only with the price (second pass)"
+   ],
+   "notes": []
+  },
+  "hextech_rocketbelt": {
+   "kind": "item",
+   "tencent_id": "2385",
+   "zh_name": "海克斯科技火箭腰带",
+   "zh_description": "生命值 +300 最大生命值\n法术强度 +70 法术强度\n冷却 +20 技能急速\n\n火箭弹（主动）：向前冲刺并释放呈锥形的火焰弹，造成110+15%法术强度的魔法伤害。（30秒冷却时间）\n若英雄或野怪被一枚以上的导弹命中，后续导弹仅会造成10%伤害。",
+   "id": "hextech_rocketbelt",
+   "internal_id": "hextech_rocketbelt",
+   "en_name": "Hextech Rocketbelt",
+   "en_description": "Dash forward and unleash a cone of missiles that deals 100 (+15% ap) magic damage (1075-range). (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 70.0, 'health': 300.0}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "hollow_radiance": {
+   "kind": "item",
+   "tencent_id": "2183",
+   "zh_name": "璀璨回响",
+   "zh_description": "生命值 +400 最大生命值\n魔法抗性 +40 魔法抗性\n冷却 +15 技能急速\n\n献祭：进入战斗状态后，每秒对附近敌人造成（20-30+1%额外）魔法伤害，持续5秒。对野怪造成125%伤害， 对小兵造成200%伤害。\n\n荒弃：击败一名中立或敌方单位时，会在其周围造成一次（30+2%额外）魔法伤害。",
+   "id": "hollow_radiance",
+   "internal_id": "hollow_radiance",
+   "en_name": "Hollow Radiance",
+   "en_description": "While in combat, deal 20 to 30 for 15 (+ 1% bonus health) magic damage every second to nearby enemies, increased to 130% against monsters and 200% against minions. (Community wiki text; not simulated.) Killing an enemy will cause them to explode dealing 30 (+ 2% bonus health) magic damage to nearby enemies. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 400.0, 'magic_resist': 40.0}; unique on both sides"
    ],
    "notes": []
   },
@@ -15902,6 +16074,40 @@
    ],
    "notes": []
   },
+  "knights_vow": {
+   "kind": "item",
+   "tencent_id": "2379",
+   "zh_name": "骑士之誓",
+   "zh_description": "生命值 +200 最大生命值\n +100% 基础生命回复\n护甲 +40 护甲\n冷却 +10 技能急速\n\n牺牲：当你的誓约者在附近时，将其所受的12%伤害转移到你身上，并为你提供相当于其对英雄的10%已造成伤害值的治疗效果。\n\n立誓：购买或再次购买此装备时指定一名友方英雄作为你的誓约者。",
+   "id": "knights_vow",
+   "internal_id": "knights_vow",
+   "en_name": "Knight's Vow",
+   "en_description": "Upon purchase, you can elect an ally champion deemed Worthy, forming a tether between you and them. Champions can be under one Pledge at a time. (Community wiki text; not simulated.) While the Worthy is tethered to you and you are above 30% health, redirect 12% of the pre-mitigation physical and magic damage they take to you as the respective damage type. Additionally, you heal for 10% of the post-mitigation damage dealt by the Worthy against champions. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 200.0, 'armor': 40.0}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "kraken_slayer": {
+   "kind": "item",
+   "tencent_id": "2292",
+   "zh_name": "海妖杀手",
+   "zh_description": "攻击力 +45 攻击力\n攻击速度 +35% 攻击速度\n移动速度 +4% 移动速度\n\n放倒它：每第三次攻击造成150-210（远程英雄120-168）额外物理伤害，这个伤害会基于目标的已损失生命值获得提升，目标每损失1%生命值伤害提升0.75%，最多提升75%。",
+   "id": "kraken_slayer",
+   "internal_id": "kraken_slayer",
+   "en_name": "Kraken Slayer",
+   "en_description": "Basic attacks on-hit grant a stack for 3 seconds, stacking up to 3 times upon which they are consumed to deal on-hit, increased by 0 to 75, for up to . (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'attack_damage': 45.0, 'attack_speed': 0.35, 'move_speed_pct': 0.04}; unique on both sides"
+   ],
+   "notes": []
+  },
   "liandrys_torment": {
    "kind": "item",
    "tencent_id": "2141",
@@ -15948,6 +16154,40 @@
    "notes": [
     "not linked to an official record: no comparable stats"
    ]
+  },
+  "locket_of_the_iron_solari": {
+   "kind": "item",
+   "tencent_id": "2380",
+   "zh_name": "钢铁烈阳之匣",
+   "zh_description": "生命值 +300 最大生命值\n护甲 +30 护甲\n魔法抗性 +30 魔法抗性\n冷却 +10 技能急速\n\n贯日（主动）：为自己和附近的队友提供一道可吸收250-370伤害的护盾，持续2.5秒。（60秒冷却时间）\n若该目标在过去20秒内受到过另一道贯日的影响，此效果将减半。",
+   "id": "locket_of_the_iron_solari",
+   "internal_id": "locket_of_the_iron_solari",
+   "en_name": "Locket of the Iron Solari",
+   "en_description": "shield yourself and nearby allied champions for 250 to 370 for 15 lasting 2.5 seconds (1000-range). (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 300.0, 'armor': 30.0, 'magic_resist': 30.0} and price 2500; unique on both sides only with the price (second pass)"
+   ],
+   "notes": []
+  },
+  "lord_dominiks_regard": {
+   "kind": "item",
+   "tencent_id": "2278",
+   "zh_name": "多米尼克领主的致意",
+   "zh_description": "攻击力 +35 攻击力\n护甲穿透 +35% 护甲穿透率\n暴击率 +25% 暴击率\n\n巨人杀手：基于敌方英雄的额外生命值造成额外伤害。敌方英雄拥有1200额外生命值时，该伤害最高达到12%。",
+   "id": "lord_dominiks_regard",
+   "internal_id": "lord_dominiks_regard",
+   "en_name": "Lord Dominik's Regard",
+   "en_description": null,
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'attack_damage': 35.0, 'crit_chance': 0.25, 'pct_armor_pen': 0.35}; unique on both sides"
+   ],
+   "notes": []
   },
   "ludens_echo": {
    "kind": "item",
@@ -16000,6 +16240,23 @@
    ],
    "notes": []
   },
+  "mantle_of_the_twelfth_hour": {
+   "kind": "item",
+   "tencent_id": "2363",
+   "zh_name": "午时斗篷",
+   "zh_description": "生命值 +600 最大生命值\n冷却 +20 技能急速\n\n救主灵刃：受到可令自己生命值降至30%以下的伤害时，5秒内获得200~300额外生命值的最大生命值加成，并获得10%体型增大、10%额外移速和20%韧性，持续5秒，期间获得治疗量为200~400（随等级成长）+120%额外 armour_ratio\n+120%额外 魔法抗性加成+15%额外 。（70秒冷却时间）",
+   "id": "mantle_of_the_twelfth_hour",
+   "internal_id": "mantle_of_the_twelfth_hour",
+   "en_name": "Mantle of the Twelfth Hour",
+   "en_description": "Upon taking damage that would reduce you below 30% maximum health, you gain base health equal to over 5 seconds, as well as tenacity and 10% bonus move speed. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 600.0}; unique on both sides"
+   ],
+   "notes": []
+  },
   "maw_of_malmortius": {
    "kind": "item",
    "tencent_id": "2246",
@@ -16034,6 +16291,23 @@
    ],
    "notes": []
   },
+  "mercurial_scimitar": {
+   "kind": "item",
+   "tencent_id": "2297",
+   "zh_name": "水银弯刀",
+   "zh_description": "攻击力 +45 攻击力\n魔法抗性 +40 魔法抗性\n\n流珠（主动）：移除英雄身上的所有控制效果，并免疫所有控制效果，持续0.25秒。\n坚韧（被动）：在流珠效果结束后，获得30%韧性和30%减速抗性，持续1.5秒。（60秒冷却时间）\n受到击飞或击退期间无法使用。",
+   "id": "mercurial_scimitar",
+   "internal_id": "mercurial_scimitar",
+   "en_name": "Mercurial Scimitar",
+   "en_description": "Cleanse all crowd control (except Airborne) effects, and gain Cc-immunity for 0.25 seconds. (Community wiki text; not simulated.) After Quicksilver ends, gain Tenacity and slow resist for 1.5 seconds. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'attack_damage': 45.0, 'magic_resist': 40.0}; unique on both sides"
+   ],
+   "notes": []
+  },
   "mercurys_treads": {
    "kind": "item",
    "tencent_id": "2405",
@@ -16063,6 +16337,23 @@
    "notes": [
     "not linked to an official record: no comparable stats"
    ]
+  },
+  "mikaels_blessing": {
+   "kind": "item",
+   "tencent_id": "2387",
+   "zh_name": "米凯尔的祝福",
+   "zh_description": "生命值 +300 最大生命值\n +50% 基础法力回复\n冷却 +15 技能急速\n\n净除（主动）：移除一名友方英雄身上所有的控制效果（除击飞和压制以外），并免疫所有控制效果，持续0.2秒，还会治疗目标150~250生命值。（75秒冷却时间）",
+   "id": "mikaels_blessing",
+   "internal_id": "mikaels_blessing",
+   "en_name": "Mikael's Blessing",
+   "en_description": "Remove all crowd control debuffs (except Airborne and Suppression) from the target allied champion and heal the target for 150 to 250 for 15. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 300.0} and price 2500; unique on both sides only with the price (second pass)"
+   ],
+   "notes": []
   },
   "morellonomicon": {
    "kind": "item",
@@ -16240,6 +16531,23 @@
    "source_version": "7.3h / 7.3",
    "evidence": [
     "identical comparable stats {'ability_power': 130.0}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "radiant_virtue": {
+   "kind": "item",
+   "tencent_id": "2377",
+   "zh_name": "辉耀美德",
+   "zh_description": "生命值 +300 最大生命值\n护甲 +30 护甲\n魔法抗性 +30 魔法抗性\n冷却 +10 技能急速\n\n指引之光：释放终极技能时进入超凡入圣状态，自身获得10%最大生命值提升，持续6秒。在超凡入圣状态下，每秒为你和你周围1200范围内的所有友方英雄提供相当于你2.5%最大生命值的治疗效果。（60秒冷却时间）\n远程英雄使用时回复量减少50%。",
+   "id": "radiant_virtue",
+   "internal_id": "radiant_virtue",
+   "en_name": "Radiant Virtue",
+   "en_description": "Upon casting your ultimate, you enter Transcended for 6 seconds, increasing your maximum health by 10%. You also emit an aura that heals nearby allied champions equal to{{ft| over the duration.| every second.}}Ranged champions take 50% reduced healing. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 300.0, 'armor': 30.0, 'magic_resist': 30.0} and price 2650; unique on both sides only with the price (second pass)"
    ],
    "notes": []
   },
@@ -16426,6 +16734,23 @@
    ],
    "notes": []
   },
+  "shurelyas_battlesong": {
+   "kind": "item",
+   "tencent_id": "2381",
+   "zh_name": "舒瑞娅的战歌",
+   "zh_description": "法术强度 +55 法术强度\n +50% 基础法力回复\n冷却 +20 技能急速\n移动速度 +4% 移动速度\n\n鼓舞演讲（主动）：为附近友军们提供持续4秒的30%移动速度。（60秒冷却时间）",
+   "id": "shurelyas_battlesong",
+   "internal_id": "shurelyas_battlesong",
+   "en_name": "Shurelya's Battlesong",
+   "en_description": "Grant you and nearby allies within 800 units 30% bonus movement speed for 4 seconds (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 55.0, 'move_speed_pct': 0.04}; unique on both sides"
+   ],
+   "notes": []
+  },
   "spear_of_shojin": {
    "kind": "item",
    "tencent_id": "2281",
@@ -16538,6 +16863,23 @@
    "source_version": "7.3h / 7.3",
    "evidence": [
     "identical comparable stats {'attack_damage': 50.0, 'crit_chance': 0.25, 'attack_speed': 0.2}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "stormsurge": {
+   "kind": "item",
+   "tencent_id": "2701",
+   "zh_name": "风暴狂涌",
+   "zh_description": "法术强度 +90 法术强度\n增加法术穿透 +15 法术穿透\n移动速度 +6% 移动速度\n\n风暴掠袭：在2.5秒内对一个英雄造成相当于其25%最大生命值的伤害时，对其施加风啸，并为自身提供持续2.5秒的25%移动速度加成。（25秒冷却时间）\n\n风啸：在2秒后，打击该目标，从而对其造成魔法伤害（125+10%法术强度）。如果敌人在打击前被击败，那么它会立刻引爆，造成大范围爆炸并提供25金币。",
+   "id": "stormsurge",
+   "internal_id": "stormsurge",
+   "en_name": "Stormsurge",
+   "en_description": "Dealing damage to an enemy champion equal to 25% of their maximum health within 2.5 seconds will inflict them with Squall and grant you 25% bonus move speed for 2.5 seconds. (Community wiki text; not simulated.) After 2 seconds of having applied Squall, strike the target with lightning, dealing to them. If the target dies before being struck, they emit an electric field instantly that shocks nearby enemy champions, dealing the same damage and granting you 25. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 90.0, 'move_speed_pct': 0.06, 'flat_magic_pen': 15.0}; unique on both sides"
    ],
    "notes": []
   },
@@ -16900,20 +17242,6 @@
     "no one-to-one stat match with a project item record"
    ]
   },
-  "tencent_equip_2142": {
-   "kind": "item",
-   "tencent_id": "2142",
-   "zh_name": "大天使之杖",
-   "zh_description": "法术强度 +60 法术强度\n法力值 +500 最大法力值\n冷却 +25 技能急速\n\n敬畏：增加相当于1%最大法力值的法术强度，并返还25%总法力消耗。\n\n法力积攒：每次消耗法力时，增加14最大法力值。最多增加700最大法力值，此时该装备会自动升级为炽天使之拥。每10秒最多可触发3次效果。限持一件女神之泪系列的装备。",
-   "id": "tencent_equip_2142",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
   "tencent_equip_2153": {
    "kind": "item",
    "tencent_id": "2153",
@@ -16962,48 +17290,6 @@
    "zh_name": "救赎",
    "zh_description": "生命值 +400 最大生命值\n法力值 +300 最大法力值\n冷却 +20 技能急速\n\n永恒：承受来自英雄的伤害时，返还相当于15%伤害值的法力。消耗法力时，返还相当于20%法力消耗的生命值。每次施法，最多可返还15生命值。\n\n救赎：每8秒为身边350范围内的所有我方英雄提供治疗（40+7%额外）。若身边无我方英雄，则不触发该效果。",
    "id": "tencent_equip_2179",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2183": {
-   "kind": "item",
-   "tencent_id": "2183",
-   "zh_name": "璀璨回响",
-   "zh_description": "生命值 +400 最大生命值\n魔法抗性 +40 魔法抗性\n冷却 +15 技能急速\n\n献祭：进入战斗状态后，每秒对附近敌人造成（20-30+1%额外）魔法伤害，持续5秒。对野怪造成125%伤害， 对小兵造成200%伤害。\n\n荒弃：击败一名中立或敌方单位时，会在其周围造成一次（30+2%额外）魔法伤害。",
-   "id": "tencent_equip_2183",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2185": {
-   "kind": "item",
-   "tencent_id": "2185",
-   "zh_name": "黄昏与黎明",
-   "zh_description": "生命值 +300 最大生命值\n攻击速度 +20% 攻击速度\n法术强度 +60 法术强度\n冷却 +20 技能急速\n\n咒刃：施放技能后，你的下一次攻击会造成（75%基础 攻击力+10%法术强度）额外魔法伤害并恢复自身3%额外 +10%法术强度的生命值，短暂时间后对目标施加额外的一次攻击特效。（1.5秒冷却时间）\n对建筑伤害降低。",
-   "id": "tencent_equip_2185",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2188": {
-   "kind": "item",
-   "tencent_id": "2188",
-   "zh_name": "海力亚的回响",
-   "zh_description": "生命值 +200 最大生命值\n法术强度 +40 法术强度\n +50% 基础法力回复\n冷却 +20 技能急速\n\n灵魂虹吸：对敌方英雄造成折前伤害的30%会储存为灵魂碎片，数额至多80~250（随等级成长），当你为队友治疗或施加护盾时，会消耗全部的灵魂碎片来治疗对应的血量。",
-   "id": "tencent_equip_2188",
    "internal_id": null,
    "status": "missing",
    "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
@@ -17278,82 +17564,12 @@
     "no one-to-one stat match with a project item record"
    ]
   },
-  "tencent_equip_2278": {
-   "kind": "item",
-   "tencent_id": "2278",
-   "zh_name": "多米尼克领主的致意",
-   "zh_description": "攻击力 +35 攻击力\n护甲穿透 +35% 护甲穿透率\n暴击率 +25% 暴击率\n\n巨人杀手：基于敌方英雄的额外生命值造成额外伤害。敌方英雄拥有1200额外生命值时，该伤害最高达到12%。",
-   "id": "tencent_equip_2278",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2291": {
-   "kind": "item",
-   "tencent_id": "2291",
-   "zh_name": "鬼索的狂暴之刃",
-   "zh_description": "攻击力 +35 攻击力\n攻击速度 +30% 攻击速度\n法术强度 +30 法术强度\n\n怨怒：普攻附带额外30魔法伤害。\n\n沸腾打击：普攻会提供8%攻击速度，至多可叠加4层（32%攻击速度）。在满层状态下，每第3次普攻会额外触发1次普攻特效。",
-   "id": "tencent_equip_2291",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2292": {
-   "kind": "item",
-   "tencent_id": "2292",
-   "zh_name": "海妖杀手",
-   "zh_description": "攻击力 +45 攻击力\n攻击速度 +35% 攻击速度\n移动速度 +4% 移动速度\n\n放倒它：每第三次攻击造成150-210（远程英雄120-168）额外物理伤害，这个伤害会基于目标的已损失生命值获得提升，目标每损失1%生命值伤害提升0.75%，最多提升75%。",
-   "id": "tencent_equip_2292",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
   "tencent_equip_2295": {
    "kind": "item",
    "tencent_id": "2295",
    "zh_name": "水银饰带",
    "zh_description": "魔法抗性 +30 魔法抗性\n\n流珠（主动）：移除英雄身上的所有控制效果，并免疫所有控制效果，持续0.25秒。\n坚韧（被动）：在流珠效果结束后，获得30%韧性和30%减速抗性，持续1.5秒。（60秒冷却时间）\n受到击飞或击退期间无法使用。",
    "id": "tencent_equip_2295",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2296": {
-   "kind": "item",
-   "tencent_id": "2296",
-   "zh_name": "狂风之力",
-   "zh_description": "攻击力 +60 攻击力\n暴击率 +25% 暴击率\n移动速度 +4% 移动速度\n\n暴雨（主动）：向指定方向位移一段距离并对终点附近生命值最低的敌方单位发射3个弹体，优先选择英雄，共造成40-125（随等级成长） +35%额外攻击力的物理伤害。（60秒冷却时间）",
-   "id": "tencent_equip_2296",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2297": {
-   "kind": "item",
-   "tencent_id": "2297",
-   "zh_name": "水银弯刀",
-   "zh_description": "攻击力 +45 攻击力\n魔法抗性 +40 魔法抗性\n\n流珠（主动）：移除英雄身上的所有控制效果，并免疫所有控制效果，持续0.25秒。\n坚韧（被动）：在流珠效果结束后，获得30%韧性和30%减速抗性，持续1.5秒。（60秒冷却时间）\n受到击飞或击退期间无法使用。",
-   "id": "tencent_equip_2297",
    "internal_id": null,
    "status": "missing",
    "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
@@ -17544,194 +17760,12 @@
     "no one-to-one stat match with a project item record"
    ]
   },
-  "tencent_equip_2355": {
-   "kind": "item",
-   "tencent_id": "2355",
-   "zh_name": "冬之降临",
-   "zh_description": "生命值 +500 最大生命值\n法力值 +500 最大法力值\n冷却 +15 技能急速\n\n敬畏：增加相当于15%最大法力值的额外生命值，并返还15%总法力消耗。\n\n法力积攒：每次发起普攻、消耗法力或受到英雄、建筑和史诗野怪伤害时，增加14最大法力值。最多可增加700最大法力值，此时该装备将自动升级为芬布尔之冬。每10秒最多可触发3次效果。限持一件女神之泪系列装备。",
-   "id": "tencent_equip_2355",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2363": {
-   "kind": "item",
-   "tencent_id": "2363",
-   "zh_name": "午时斗篷",
-   "zh_description": "生命值 +600 最大生命值\n冷却 +20 技能急速\n\n救主灵刃：受到可令自己生命值降至30%以下的伤害时，5秒内获得200~300额外生命值的最大生命值加成，并获得10%体型增大、10%额外移速和20%韧性，持续5秒，期间获得治疗量为200~400（随等级成长）+120%额外 armour_ratio\n+120%额外 魔法抗性加成+15%额外 。（70秒冷却时间）",
-   "id": "tencent_equip_2363",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2374": {
-   "kind": "item",
-   "tencent_id": "2374",
-   "zh_name": "约德尔诱捕装置",
-   "zh_description": "生命值 +200 最大生命值\n护甲 +20 护甲\n魔法抗性 +20 魔法抗性\n冷却 +15 技能急速\n\n捕手：减速或定身敌方英雄会强化自己8秒（远程4秒），获得20点移速。当被强化时，自己和周围队友获得30%攻击速度（远程20%）\n如果你或队友在强化状态下击杀了敌方英雄，你获得额外20金币。",
-   "id": "tencent_equip_2374",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2377": {
-   "kind": "item",
-   "tencent_id": "2377",
-   "zh_name": "辉耀美德",
-   "zh_description": "生命值 +300 最大生命值\n护甲 +30 护甲\n魔法抗性 +30 魔法抗性\n冷却 +10 技能急速\n\n指引之光：释放终极技能时进入超凡入圣状态，自身获得10%最大生命值提升，持续6秒。在超凡入圣状态下，每秒为你和你周围1200范围内的所有友方英雄提供相当于你2.5%最大生命值的治疗效果。（60秒冷却时间）\n远程英雄使用时回复量减少50%。",
-   "id": "tencent_equip_2377",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2379": {
-   "kind": "item",
-   "tencent_id": "2379",
-   "zh_name": "骑士之誓",
-   "zh_description": "生命值 +200 最大生命值\n +100% 基础生命回复\n护甲 +40 护甲\n冷却 +10 技能急速\n\n牺牲：当你的誓约者在附近时，将其所受的12%伤害转移到你身上，并为你提供相当于其对英雄的10%已造成伤害值的治疗效果。\n\n立誓：购买或再次购买此装备时指定一名友方英雄作为你的誓约者。",
-   "id": "tencent_equip_2379",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2380": {
-   "kind": "item",
-   "tencent_id": "2380",
-   "zh_name": "钢铁烈阳之匣",
-   "zh_description": "生命值 +300 最大生命值\n护甲 +30 护甲\n魔法抗性 +30 魔法抗性\n冷却 +10 技能急速\n\n贯日（主动）：为自己和附近的队友提供一道可吸收250-370伤害的护盾，持续2.5秒。（60秒冷却时间）\n若该目标在过去20秒内受到过另一道贯日的影响，此效果将减半。",
-   "id": "tencent_equip_2380",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2381": {
-   "kind": "item",
-   "tencent_id": "2381",
-   "zh_name": "舒瑞娅的战歌",
-   "zh_description": "法术强度 +55 法术强度\n +50% 基础法力回复\n冷却 +20 技能急速\n移动速度 +4% 移动速度\n\n鼓舞演讲（主动）：为附近友军们提供持续4秒的30%移动速度。（60秒冷却时间）",
-   "id": "tencent_equip_2381",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2383": {
-   "kind": "item",
-   "tencent_id": "2383",
-   "zh_name": "石像鬼石板甲",
-   "zh_description": "生命值 +200 最大生命值\n护甲 +45 护甲\n魔法抗性 +45 魔法抗性\n冷却 +10 技能急速\n\n石板甲（主动）：获得（100+90%额外）的护盾和体型增大，在2.5秒内不断衰减。（60秒冷却时间）",
-   "id": "tencent_equip_2383",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2385": {
-   "kind": "item",
-   "tencent_id": "2385",
-   "zh_name": "海克斯科技火箭腰带",
-   "zh_description": "生命值 +300 最大生命值\n法术强度 +70 法术强度\n冷却 +20 技能急速\n\n火箭弹（主动）：向前冲刺并释放呈锥形的火焰弹，造成110+15%法术强度的魔法伤害。（30秒冷却时间）\n若英雄或野怪被一枚以上的导弹命中，后续导弹仅会造成10%伤害。",
-   "id": "tencent_equip_2385",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2386": {
-   "kind": "item",
-   "tencent_id": "2386",
-   "zh_name": "中娅沙漏",
-   "zh_description": "护甲 +40 护甲\n法术强度 +110 法术强度\n\n凝滞（主动）：使用后2.5秒内对伤害免疫且无法被选定，但无法移动、发起普攻、施放技能或再使用装备。（90秒冷却时间）",
-   "id": "tencent_equip_2386",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2387": {
-   "kind": "item",
-   "tencent_id": "2387",
-   "zh_name": "米凯尔的祝福",
-   "zh_description": "生命值 +300 最大生命值\n +50% 基础法力回复\n冷却 +15 技能急速\n\n净除（主动）：移除一名友方英雄身上所有的控制效果（除击飞和压制以外），并免疫所有控制效果，持续0.2秒，还会治疗目标150~250生命值。（75秒冷却时间）",
-   "id": "tencent_equip_2387",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
   "tencent_equip_2601": {
    "kind": "item",
    "tencent_id": "2601",
    "zh_name": "速度之靴",
    "zh_description": "移动速度 +25 移动速度",
    "id": "tencent_equip_2601",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2701": {
-   "kind": "item",
-   "tencent_id": "2701",
-   "zh_name": "风暴狂涌",
-   "zh_description": "法术强度 +90 法术强度\n增加法术穿透 +15 法术穿透\n移动速度 +6% 移动速度\n\n风暴掠袭：在2.5秒内对一个英雄造成相当于其25%最大生命值的伤害时，对其施加风啸，并为自身提供持续2.5秒的25%移动速度加成。（25秒冷却时间）\n\n风啸：在2秒后，打击该目标，从而对其造成魔法伤害（125+10%法术强度）。如果敌人在打击前被击败，那么它会立刻引爆，造成大范围爆炸并提供25金币。",
-   "id": "tencent_equip_2701",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2804": {
-   "kind": "item",
-   "tencent_id": "2804",
-   "zh_name": "黯炎火炬",
-   "zh_description": "法术强度 +80 法术强度\n法力值 +500 最大法力值\n冷却 +20 技能急速\n\n邪焰：技能伤害使人们灼烧。每秒造成20+2%法术强度的魔法伤害，持续3秒。\n对野怪会造成每秒0.5+20%法术强度魔法伤害。\n\n黯炎：被你的邪焰影响的每个敌方英雄和野怪都会为你提供4%法术强度。",
-   "id": "tencent_equip_2804",
    "internal_id": null,
    "status": "missing",
    "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
@@ -17844,20 +17878,6 @@
    "zh_name": "祖安药剂",
    "zh_description": "10秒内会不断发送表情。",
    "id": "tencent_equip_2913",
-   "internal_id": null,
-   "status": "missing",
-   "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
-   "source_version": "7.3",
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  "tencent_equip_2963": {
-   "kind": "item",
-   "tencent_id": "2963",
-   "zh_name": "放血者的诅咒",
-   "zh_description": "生命值 +350 最大生命值\n法术强度 +65 法术强度\n冷却 +15 技能急速\n\n恶劣衰朽：用技能或被动对英雄造成魔法伤害时，会对其造成持续6秒的7.5%魔法抗性削减，至多可叠加至30%。",
-   "id": "tencent_equip_2963",
    "internal_id": null,
    "status": "missing",
    "source": "Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
@@ -18002,6 +18022,23 @@
    ],
    "notes": []
   },
+  "winters_approach": {
+   "kind": "item",
+   "tencent_id": "2355",
+   "zh_name": "冬之降临",
+   "zh_description": "生命值 +500 最大生命值\n法力值 +500 最大法力值\n冷却 +15 技能急速\n\n敬畏：增加相当于15%最大法力值的额外生命值，并返还15%总法力消耗。\n\n法力积攒：每次发起普攻、消耗法力或受到英雄、建筑和史诗野怪伤害时，增加14最大法力值。最多可增加700最大法力值，此时该装备将自动升级为芬布尔之冬。每10秒最多可触发3次效果。限持一件女神之泪系列装备。",
+   "id": "winters_approach",
+   "internal_id": "winters_approach",
+   "en_name": "Winter's Approach",
+   "en_description": "Grants bonus health equal to 15% maximum mana. Refunds 15% of mana spent. (Community wiki text; not simulated.) Generates a charge every 3.3 seconds, stacking up to 3 charges. Each basic attack on-hit, mana expenditure, or taking damage from champions, epic monsters, or turrets consumes a charge and grants +30 max mana, stacking up to 700 mana. (Community wiki text; not simulated.) Grants heal and shield power equal to . Refunds 25% of mana spent. (Community wiki text; not simulated.) Generates a charge every 3.3 seconds, up to 3 charges. Each mana expenditure consumes a charge and grants +14 mana, stacking up to 700 mana. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 500.0, 'mana': 500.0}; unique on both sides"
+   ],
+   "notes": []
+  },
   "wits_end": {
    "kind": "item",
    "tencent_id": "2266",
@@ -18016,6 +18053,23 @@
    "source_version": "7.3h / 7.3",
    "evidence": [
     "identical comparable stats {'magic_resist': 45.0, 'attack_speed': 0.5, 'tenacity': 0.2}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "yordle_trap": {
+   "kind": "item",
+   "tencent_id": "2374",
+   "zh_name": "约德尔诱捕装置",
+   "zh_description": "生命值 +200 最大生命值\n护甲 +20 护甲\n魔法抗性 +20 魔法抗性\n冷却 +15 技能急速\n\n捕手：减速或定身敌方英雄会强化自己8秒（远程4秒），获得20点移速。当被强化时，自己和周围队友获得30%攻击速度（远程20%）\n如果你或队友在强化状态下击杀了敌方英雄，你获得额外20金币。",
+   "id": "yordle_trap",
+   "internal_id": "yordle_trap",
+   "en_name": "Yordle Trap",
+   "en_description": "Upon slowing or immobilize an enemy champion, you become empowered for 8 seconds, gaining . While empowered, you and nearby allied champions gain . If an enemy champion dies while empowered, you gain 20 bonus gold. (Community wiki text; not simulated.)",
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'health': 200.0, 'armor': 20.0, 'magic_resist': 20.0}; unique on both sides"
    ],
    "notes": []
   },
@@ -18067,6 +18121,23 @@
    "source_version": "7.3h / 7.3",
    "evidence": [
     "identical comparable stats {'health': 300.0, 'armor': 25.0, 'magic_resist': 25.0}; unique on both sides"
+   ],
+   "notes": []
+  },
+  "zhonyas_hourglass": {
+   "kind": "item",
+   "tencent_id": "2386",
+   "zh_name": "中娅沙漏",
+   "zh_description": "护甲 +40 护甲\n法术强度 +110 法术强度\n\n凝滞（主动）：使用后2.5秒内对伤害免疫且无法被选定，但无法移动、发起普攻、施放技能或再使用装备。（90秒冷却时间）",
+   "id": "zhonyas_hourglass",
+   "internal_id": "zhonyas_hourglass",
+   "en_name": "Zhonya's Hourglass",
+   "en_description": null,
+   "status": "matched_unverified",
+   "source": "data/items/items.json (hand-entered English, unsourced) linked to Tencent Wild Rift lrlib API version 7.3 (zh-CN), snapshot data/raw/tencent_lrlib/7.3",
+   "source_version": "7.3h / 7.3",
+   "evidence": [
+    "identical comparable stats {'ability_power': 110.0, 'armor': 40.0}; unique on both sides"
    ],
    "notes": []
   }

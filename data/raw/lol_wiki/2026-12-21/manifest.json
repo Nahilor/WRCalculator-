@@ -1,0 +1,6 @@
+{
+  "source": "https://wiki.leagueoflegends.com/en-us/Module:WRItemData/data?action=raw",
+  "authority": "community",
+  "fetched": "2026-12-21",
+  "use": "English item names only, matched to official Tencent records by id and checked against stats and cost (approved by the user 2026-12-21). Not verified."
+}

@@ -9393,10 +9393,10 @@
      "item_ids": [
       "armorcrusher_boots",
       "mortal_reminder",
-      "serpents_fang",
+      "essence_reaver",
       "infinity_edge",
       "duskblade_of_draktharr",
-      "essence_reaver"
+      "serpents_fang"
      ],
      "keystone_id": null,
      "score": 7950.625324
@@ -9405,10 +9405,10 @@
      "item_ids": [
       "armorcrusher_boots",
       "mortal_reminder",
-      "serpents_fang",
       "infinity_edge",
       "duskblade_of_draktharr",
-      "the_collector"
+      "the_collector",
+      "serpents_fang"
      ],
      "keystone_id": null,
      "score": 7792.02
@@ -9417,10 +9417,10 @@
      "item_ids": [
       "boots_of_dynamism",
       "mortal_reminder",
-      "serpents_fang",
+      "essence_reaver",
       "infinity_edge",
       "duskblade_of_draktharr",
-      "essence_reaver"
+      "serpents_fang"
      ],
      "keystone_id": null,
      "score": 7740.610088

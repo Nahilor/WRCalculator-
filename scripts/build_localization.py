@@ -77,6 +77,7 @@ MANUAL_ITEM_LINKS: dict[str, tuple[str, str]] = {
     "rapid_firecannon": ("2250", "神射手 energized attack with bonus range"),
     "runaans_hurricane": ("2251", "风怒 bolts at 2 nearby targets"),
     "oceanids_trident": ("2170", "强戈: ability damage reduces enemy shields"),
+    "guinsoos_rageblade": ("2291", "怨怒 on-hit magic damage and 沸腾打击 stacking attack speed; AS differs by the 7.3g change"),
 }
 
 # Project stats with no Tencent field; ignored when comparing signatures.

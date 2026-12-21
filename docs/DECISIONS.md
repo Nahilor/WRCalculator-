@@ -2,6 +2,25 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-029 (2026-12-21): 23 missing finished items added; community wiki approved for English item names
+
+Context: real Yone builds (WildRiftFire, 7.3h) use Lord Dominik's Regard and Mercurial Scimitar, which were not in
+`data/items/items.json`. 29 finished items in the official Tencent snapshot were missing, so the optimizer could never
+recommend them. No official English item source exists.
+
+Decision (user-approved 2026-12-21): the community LoL wiki's Wild Rift item data (snapshot
+`data/raw/lol_wiki/2026-12-21/WRItemData_data.lua`) supplies **English names only**. `scripts/import_missing_items.py`
+adds 23 items: stats and cost from the official record; the name from the wiki entry with the same id, checked against
+cost; four names (Lord Dominik's, Zhonya's, Mikael's, Bloodletter's Curse) from their official passive text, because the
+wiki has no id for them or gives the wrong one. Passive/active effects are wiki text marked "not simulated". Exclusive
+groups by passive: Lord Dominik's in armor_pen, Mantle of the Twelfth Hour in lifeline, Archangel's and Winter's
+Approach in tear. Guinsoo's Rageblade takes the 7.3g attack-speed cut (30% -> 25%); that overlay entry is now applied.
+Skipped as ambiguous: 2179, 2263 (Manamune or Muramana), 2118, 2119 and two 500-gold support upgrades.
+
+Consequences: catalog 126 items (was 103); localization links 118. With the full catalog the optimizer picks Lord
+Dominik's and Essence Reaver for Yone, as real builds do. The anti-heal test now checks the counter mechanism, because a
+Lord Dominik's build out-scores Mortal Reminder against healers (KNOWN_ISSUES D43).
+
 ## D-028 (2026-12-21): Focus fire, fight-length averaging, finalist reranking, item links by passive text
 
 Fixes KNOWN_ISSUES D39-D41.

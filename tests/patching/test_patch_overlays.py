@@ -270,7 +270,7 @@ def test_documented_but_unapplied_changes_are_reported(ps: PatchSet) -> None:
     documented = {(d["patch"], d["entity"], d["notes_text"]) for d in rep["documented_not_applied"]}
     expected = {(ov.patch, f"{e.entity_type}:{e.entity_id}", e.notes_text)
                 for ov in ps.overlays.values() for e in ov.entries if e.action != OverlayAction.SET}
-    assert documented == expected and len(expected) == 24
+    assert documented == expected and len(expected) == 23  # D-029: Guinsoo's Rageblade added, its 7.3g change now applied
     unresolved = [d for d in rep["documented_not_applied"] if d["action"] == "unresolved"]
     assert [d["entity"] for d in unresolved] == ["champion:rek_sai"]
     prov = load_patch_provenance()

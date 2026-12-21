@@ -60,7 +60,7 @@
    "source_url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
    "scope": "Every Summoner's Rift champion, item and rune change in the official 7.3g notes. AAA ARAM-only changes (Easter egg, season-exclusive Bard/Irelia buffs, ARAM damage modifiers and ARAM item adjustments) are out of scope: the project does not model ARAM.",
    "entries": 26,
-   "set": 17
+   "set": 18
   },
   "7.3h": {
    "published": "2026-12-09",
@@ -75,7 +75,7 @@
    "7.3h": 144
   },
   "item": {
-   "7.3h": 103
+   "7.3h": 126
   },
   "kit": {
    "7.3h": 144
@@ -520,6 +520,13 @@
    "baseline": "project_records_7.3h"
   },
   {
+   "entity": "item:guinsoos_rageblade",
+   "field": "stats.attack_speed",
+   "patch": "7.3g",
+   "value": 0.25,
+   "baseline": "project_records_7.3h"
+  },
+  {
    "entity": "mechanic:blade_of_the_ruined_king",
    "field": "values.ruined_strike_melee_current_hp",
    "patch": "7.3h",
@@ -639,14 +646,6 @@
    "action": "not_represented",
    "notes_text": "Ardent Censer - Censer Attack Speed gained: 30% → 25%",
    "explanation": "The ally attack-speed grant is not simulated (support utility is a flat estimate). The passive text was corrected to 25% in the baseline (DECISIONS D-016)."
-  },
-  {
-   "patch": "7.3g",
-   "entity": "item:guinsoos_rageblade",
-   "field": null,
-   "action": "not_represented",
-   "notes_text": "Guinsoo's Rageblade - Base Stats Attack Speed: 30% → 25%",
-   "explanation": "Guinsoo's Rageblade is not in the project's item records (KNOWN_ISSUES D17)."
   },
   {
    "patch": "7.3h",

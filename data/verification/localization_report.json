@@ -18,9 +18,9 @@
   "items": {
    "total": 194,
    "official": 0,
-   "matched_unverified": 95,
+   "matched_unverified": 118,
    "unverified": 8,
-   "missing": 91
+   "missing": 68
   },
   "runes": {
    "total": 77,
@@ -1584,6 +1584,16 @@
   },
   {
    "group": "items",
+   "id": "guinsoos_rageblade",
+   "status": "matched_unverified",
+   "zh_name": "鬼索的狂暴之刃",
+   "en_name": "Guinsoo's Rageblade",
+   "notes": [
+    "stats differ (official vs project): {'attack_speed': (0.3, 0.25)}"
+   ]
+  },
+  {
+   "group": "items",
    "id": "gunmetal_greaves",
    "status": "matched_unverified",
    "zh_name": "炮铜胫甲",
@@ -1904,16 +1914,6 @@
   },
   {
    "group": "items",
-   "id": "tencent_equip_2142",
-   "status": "missing",
-   "zh_name": "大天使之杖",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
    "id": "tencent_equip_2153",
    "status": "missing",
    "zh_name": "湮灭宝珠",
@@ -1947,36 +1947,6 @@
    "id": "tencent_equip_2179",
    "status": "missing",
    "zh_name": "救赎",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2183",
-   "status": "missing",
-   "zh_name": "璀璨回响",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2185",
-   "status": "missing",
-   "zh_name": "黄昏与黎明",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2188",
-   "status": "missing",
-   "zh_name": "海力亚的回响",
    "en_name": null,
    "notes": [
     "no one-to-one stat match with a project item record"
@@ -2174,59 +2144,9 @@
   },
   {
    "group": "items",
-   "id": "tencent_equip_2278",
-   "status": "missing",
-   "zh_name": "多米尼克领主的致意",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2291",
-   "status": "missing",
-   "zh_name": "鬼索的狂暴之刃",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2292",
-   "status": "missing",
-   "zh_name": "海妖杀手",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
    "id": "tencent_equip_2295",
    "status": "missing",
    "zh_name": "水银饰带",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2296",
-   "status": "missing",
-   "zh_name": "狂风之力",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2297",
-   "status": "missing",
-   "zh_name": "水银弯刀",
    "en_name": null,
    "notes": [
     "no one-to-one stat match with a project item record"
@@ -2364,139 +2284,9 @@
   },
   {
    "group": "items",
-   "id": "tencent_equip_2355",
-   "status": "missing",
-   "zh_name": "冬之降临",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2363",
-   "status": "missing",
-   "zh_name": "午时斗篷",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2374",
-   "status": "missing",
-   "zh_name": "约德尔诱捕装置",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2377",
-   "status": "missing",
-   "zh_name": "辉耀美德",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2379",
-   "status": "missing",
-   "zh_name": "骑士之誓",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2380",
-   "status": "missing",
-   "zh_name": "钢铁烈阳之匣",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2381",
-   "status": "missing",
-   "zh_name": "舒瑞娅的战歌",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2383",
-   "status": "missing",
-   "zh_name": "石像鬼石板甲",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2385",
-   "status": "missing",
-   "zh_name": "海克斯科技火箭腰带",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2386",
-   "status": "missing",
-   "zh_name": "中娅沙漏",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2387",
-   "status": "missing",
-   "zh_name": "米凯尔的祝福",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
    "id": "tencent_equip_2601",
    "status": "missing",
    "zh_name": "速度之靴",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2701",
-   "status": "missing",
-   "zh_name": "风暴狂涌",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2804",
-   "status": "missing",
-   "zh_name": "黯炎火炬",
    "en_name": null,
    "notes": [
     "no one-to-one stat match with a project item record"
@@ -2577,16 +2367,6 @@
    "id": "tencent_equip_2913",
    "status": "missing",
    "zh_name": "祖安药剂",
-   "en_name": null,
-   "notes": [
-    "no one-to-one stat match with a project item record"
-   ]
-  },
-  {
-   "group": "items",
-   "id": "tencent_equip_2963",
-   "status": "missing",
-   "zh_name": "放血者的诅咒",
    "en_name": null,
    "notes": [
     "no one-to-one stat match with a project item record"

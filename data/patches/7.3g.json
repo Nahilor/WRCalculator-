@@ -297,11 +297,12 @@
   {
    "entity_type": "item",
    "entity_id": "guinsoos_rageblade",
-   "field": null,
-   "action": "not_represented",
+   "field": "stats.attack_speed",
+   "action": "set",
+   "previous": 0.3,
+   "value": 0.25,
    "notes_text": "Guinsoo's Rageblade - Base Stats Attack Speed: 30% → 25%",
-   "status": "documented_only",
-   "explanation": "Guinsoo's Rageblade is not in the project's item records (KNOWN_ISSUES D17)."
+   "status": "official_explicit"
   },
   {
    "entity_type": "mechanic",

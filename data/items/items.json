@@ -2312,6 +2312,654 @@
       "unverified_notes": [
         "Active engage speed bonus approximated in Mobility/Gap-close utility."
       ]
+    },
+    {
+      "id": "archangels_staff",
+      "name": "Archangel's Staff",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": "tear",
+      "stats": {
+        "ability_power": 60.0,
+        "mana": 500.0,
+        "ability_haste": 25.0
+      },
+      "passives": [
+        {
+          "id": "awe",
+          "name": "Awe",
+          "description": "Grants bonus ability power equal to 1% maximum mana. Refunds 25% of mana spent. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "mana_charge",
+          "name": "Mana Charge",
+          "description": "Generates a charge every 3.3 seconds, up to 3 charges. Each mana expenditure consumes a charge and grants +14 mana, stacking up to 700 mana. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2142] 大天使之杖); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "hollow_radiance",
+      "name": "Hollow Radiance",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 400.0,
+        "magic_resist": 40.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "immolate",
+          "name": "Immolate",
+          "description": "While in combat, deal 20 to 30 for 15 (+ 1% bonus health) magic damage every second to nearby enemies, increased to 130% against monsters and 200% against minions. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "desolate",
+          "name": "Desolate",
+          "description": "Killing an enemy will cause them to explode dealing 30 (+ 2% bonus health) magic damage to nearby enemies. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2183] 璀璨回响); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "dusk_and_dawn",
+      "name": "Dusk and Dawn",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 60.0,
+        "health": 300.0,
+        "attack_speed": 0.2,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "spellblade",
+          "name": "Spellblade",
+          "description": "After using an ability, your next basic attack within 10 seconds deals 75% base AD (+ 10% AP) bonus magic damage and heals you for 10% AP (+ 3% bonus health) on-hit, and applies on-hit effects to the target again after a 0.2-second delay, starts after using the empowered attack). (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2185] 黄昏与黎明); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "echoes_of_helia",
+      "name": "Echoes of Helia",
+      "patch_version": "7.3h",
+      "cost": 2400,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 40.0,
+        "health": 200.0,
+        "ability_haste": 20.0,
+        "mana_regen_pct": 0.5
+      },
+      "passives": [
+        {
+          "id": "soul_siphon",
+          "name": "Soul Siphon",
+          "description": "Gain 30% of pre-mitigation damage dealt to champions as Soul Charges, up to 80 to 250. Healing or shielding an allied champion (excluding yourself) consumes all charges to heal them equal to the consumed amount (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "famine",
+          "name": "Famine",
+          "description": "Gain 5 (+20% bonus AD) ability haste. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "feast",
+          "name": "Feast",
+          "description": "Scoring a takedown against an enemy champion within 3 seconds of damaging them grants you 15% omnivamp for 8 seconds. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2188] 海力亚的回响); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "guinsoos_rageblade",
+      "name": "Guinsoo's Rageblade",
+      "patch_version": "7.3h",
+      "cost": 3000,
+      "is_boots": false,
+      "tier": 3,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 35.0,
+        "ability_power": 30.0,
+        "attack_speed": 0.25
+      },
+      "passives": [
+        {
+          "id": "wrath",
+          "name": "Wrath",
+          "description": "Basic attacks deal 30 bonus magic damage on-hit. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "seething_strike",
+          "name": "Seething Strike",
+          "description": "Basic attacks grant 8% bonus attack speed for 3 seconds, stacking up to 32%. At maximum stacks, basic attacks on-attack also generate a Phantom stack for 6 seconds, stacking up to 3 times upon which they are consumed on-attack to trigger a Phantom Hit that applies on-hit effects to the target after a 0.15-second delay. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2291] 鬼索的狂暴之刃); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer.",
+        "[patched] attack_speed 0.3 -> 0.25 by the 7.3g patch notes (data/patches/7.3g.json)."
+      ]
+    },
+    {
+      "id": "kraken_slayer",
+      "name": "Kraken Slayer",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "tier": 3,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 45.0,
+        "attack_speed": 0.35,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "bring_it_down",
+          "name": "Bring it Down",
+          "description": "Basic attacks on-hit grant a stack for 3 seconds, stacking up to 3 times upon which they are consumed to deal on-hit, increased by 0 to 75, for up to . (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2292] 海妖杀手); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "galeforce",
+      "name": "Galeforce",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "tier": 3,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 60.0,
+        "crit_chance": 0.25,
+        "move_speed_pct": 0.04
+      },
+      "passives": [
+        {
+          "id": "cloudburst",
+          "name": "Cloudburst",
+          "description": "Dash in the target direction (325-range), firing three missiles to the most wounded enemy, prioritizing enemy champions (600-range). (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2296] 狂风之力); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "mercurial_scimitar",
+      "name": "Mercurial Scimitar",
+      "patch_version": "7.3h",
+      "cost": 3100,
+      "is_boots": false,
+      "tier": 3,
+      "category": "physical",
+      "exclusive_group": null,
+      "stats": {
+        "attack_damage": 45.0,
+        "magic_resist": 40.0
+      },
+      "passives": [
+        {
+          "id": "quicksilver",
+          "name": "Quicksilver",
+          "description": "Cleanse all crowd control (except Airborne) effects, and gain Cc-immunity for 0.25 seconds. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "perseverance",
+          "name": "Perseverance",
+          "description": "After Quicksilver ends, gain Tenacity and slow resist for 1.5 seconds. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2297] 水银弯刀); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "winters_approach",
+      "name": "Winter's Approach",
+      "patch_version": "7.3h",
+      "cost": 2600,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": "tear",
+      "stats": {
+        "health": 500.0,
+        "mana": 500.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "awe",
+          "name": "Awe",
+          "description": "Grants bonus health equal to 15% maximum mana. Refunds 15% of mana spent. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "mana_charge",
+          "name": "Mana Charge",
+          "description": "Generates a charge every 3.3 seconds, stacking up to 3 charges. Each basic attack on-hit, mana expenditure, or taking damage from champions, epic monsters, or turrets consumes a charge and grants +30 max mana, stacking up to 700 mana. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "harmony",
+          "name": "Harmony",
+          "description": "Grants heal and shield power equal to . Refunds 25% of mana spent. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "mana_charge",
+          "name": "Mana Charge",
+          "description": "Generates a charge every 3.3 seconds, up to 3 charges. Each mana expenditure consumes a charge and grants +14 mana, stacking up to 700 mana. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2355] 冬之降临); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "mantle_of_the_twelfth_hour",
+      "name": "Mantle of the Twelfth Hour",
+      "patch_version": "7.3h",
+      "cost": 2550,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": "lifeline",
+      "stats": {
+        "health": 600.0,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "lifeline",
+          "name": "Lifeline",
+          "description": "Upon taking damage that would reduce you below 30% maximum health, you gain base health equal to over 5 seconds, as well as tenacity and 10% bonus move speed. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2363] 午时斗篷); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "yordle_trap",
+      "name": "Yordle Trap",
+      "patch_version": "7.3h",
+      "cost": 2400,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 200.0,
+        "armor": 20.0,
+        "magic_resist": 20.0,
+        "ability_haste": 15.0
+      },
+      "passives": [
+        {
+          "id": "catcher",
+          "name": "Catcher",
+          "description": "Upon slowing or immobilize an enemy champion, you become empowered for 8 seconds, gaining . While empowered, you and nearby allied champions gain . If an enemy champion dies while empowered, you gain 20 bonus gold. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2374] 约德尔诱捕装置); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "radiant_virtue",
+      "name": "Radiant Virtue",
+      "patch_version": "7.3h",
+      "cost": 2650,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 300.0,
+        "armor": 30.0,
+        "magic_resist": 30.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "guiding_light",
+          "name": "Guiding Light",
+          "description": "Upon casting your ultimate, you enter Transcended for 6 seconds, increasing your maximum health by 10%. You also emit an aura that heals nearby allied champions equal to{{ft| over the duration.| every second.}}Ranged champions take 50% reduced healing. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2377] 辉耀美德); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "knights_vow",
+      "name": "Knight's Vow",
+      "patch_version": "7.3h",
+      "cost": 2450,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 200.0,
+        "armor": 40.0,
+        "ability_haste": 10.0,
+        "health_regen_pct": 1.0
+      },
+      "passives": [
+        {
+          "id": "pledge",
+          "name": "Pledge",
+          "description": "Upon purchase, you can elect an ally champion deemed Worthy, forming a tether between you and them. Champions can be under one Pledge at a time. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "sacrifice",
+          "name": "Sacrifice",
+          "description": "While the Worthy is tethered to you and you are above 30% health, redirect 12% of the pre-mitigation physical and magic damage they take to you as the respective damage type. Additionally, you heal for 10% of the post-mitigation damage dealt by the Worthy against champions. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2379] 骑士之誓); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "locket_of_the_iron_solari",
+      "name": "Locket of the Iron Solari",
+      "patch_version": "7.3h",
+      "cost": 2500,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 300.0,
+        "armor": 30.0,
+        "magic_resist": 30.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "locket",
+          "name": "Locket",
+          "description": "shield yourself and nearby allied champions for 250 to 370 for 15 lasting 2.5 seconds (1000-range). (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2380] 钢铁烈阳之匣); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "shurelyas_battlesong",
+      "name": "Shurelya's Battlesong",
+      "patch_version": "7.3h",
+      "cost": 2500,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 55.0,
+        "move_speed_pct": 0.04,
+        "ability_haste": 20.0,
+        "mana_regen_pct": 0.5
+      },
+      "passives": [
+        {
+          "id": "inspiring_speech",
+          "name": "Inspiring Speech",
+          "description": "Grant you and nearby allies within 800 units 30% bonus movement speed for 4 seconds (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2381] 舒瑞娅的战歌); English name: wiki entry with the same id and cost (the wiki also lists Mikael's under 2381; the official passive here is a movement-speed active, so Shurelya's) (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "gargoyle_stoneplate",
+      "name": "Gargoyle Stoneplate",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 200.0,
+        "armor": 45.0,
+        "magic_resist": 45.0,
+        "ability_haste": 10.0
+      },
+      "passives": [
+        {
+          "id": "stoneplate",
+          "name": "Stoneplate",
+          "description": "Gain a shield equal to 100 (+9% bonus health) decaying over 2.5 seconds. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2383] 石像鬼石板甲); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "hextech_rocketbelt",
+      "name": "Hextech Rocketbelt",
+      "patch_version": "7.3h",
+      "cost": 2650,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 70.0,
+        "health": 300.0,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "protobelt",
+          "name": "Protobelt",
+          "description": "Dash forward and unleash a cone of missiles that deals 100 (+15% ap) magic damage (1075-range). (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2385] 海克斯科技火箭腰带); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "stormsurge",
+      "name": "Stormsurge",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 90.0,
+        "move_speed_pct": 0.06,
+        "flat_magic_pen": 15.0
+      },
+      "passives": [
+        {
+          "id": "stormraider",
+          "name": "Stormraider",
+          "description": "Dealing damage to an enemy champion equal to 25% of their maximum health within 2.5 seconds will inflict them with Squall and grant you 25% bonus move speed for 2.5 seconds. (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "squall",
+          "name": "Squall",
+          "description": "After 2 seconds of having applied Squall, strike the target with lightning, dealing to them. If the target dies before being struck, they emit an electric field instantly that shocks nearby enemy champions, dealing the same damage and granting you 25. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2701] 风暴狂涌); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "blackfire_torch",
+      "name": "Blackfire Torch",
+      "patch_version": "7.3h",
+      "cost": 2800,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 80.0,
+        "mana": 500.0,
+        "ability_haste": 20.0
+      },
+      "passives": [
+        {
+          "id": "baleful_blaze",
+          "name": "Baleful Blaze",
+          "description": "Dealing ability damage burns enemies, causing them to take (Community wiki text; not simulated.)"
+        },
+        {
+          "id": "blackfire",
+          "name": "Blackfire",
+          "description": "For each champion, and epic monster afflicted with your Baleful Blaze, increase your ability power by 4%. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2804] 黯炎火炬); English name: wiki entry with the same id and cost (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "lord_dominiks_regard",
+      "name": "Lord Dominik's Regard",
+      "patch_version": "7.3h",
+      "cost": 3300,
+      "is_boots": false,
+      "tier": 3,
+      "category": "physical",
+      "exclusive_group": "armor_pen",
+      "stats": {
+        "attack_damage": 35.0,
+        "crit_chance": 0.25,
+        "pct_armor_pen": [
+          0.35
+        ]
+      },
+      "passives": [],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2278] 多米尼克领主的致意); English name: official passive 巨人杀手 (Giant Slayer: bonus damage vs high bonus HP); the wiki has no id for it; the name is in WildRiftFire's 7.3h item list (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "zhonyas_hourglass",
+      "name": "Zhonya's Hourglass",
+      "patch_version": "7.3h",
+      "cost": 3300,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 110.0,
+        "armor": 40.0
+      },
+      "passives": [],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2386] 中娅沙漏); English name: official active 凝滞 (Stasis); the wiki has no id for it; the name is in WildRiftFire's 7.3h item list (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "mikaels_blessing",
+      "name": "Mikael's Blessing",
+      "patch_version": "7.3h",
+      "cost": 2500,
+      "is_boots": false,
+      "tier": 3,
+      "category": "defense",
+      "exclusive_group": null,
+      "stats": {
+        "health": 300.0,
+        "ability_haste": 15.0,
+        "mana_regen_pct": 0.5
+      },
+      "passives": [
+        {
+          "id": "purify",
+          "name": "Purify",
+          "description": "Remove all crowd control debuffs (except Airborne and Suppression) from the target allied champion and heal the target for 150 to 250 for 15. (Community wiki text; not simulated.)"
+        }
+      ],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2387] 米凯尔的祝福); English name: official active 净除 (cleanse an ally); the wiki gives it 2381 by mistake (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
+    },
+    {
+      "id": "bloodletters_curse",
+      "name": "Bloodletter's Curse",
+      "patch_version": "7.3h",
+      "cost": 2900,
+      "is_boots": false,
+      "tier": 3,
+      "category": "magical",
+      "exclusive_group": null,
+      "stats": {
+        "ability_power": 65.0,
+        "health": 350.0,
+        "ability_haste": 15.0
+      },
+      "passives": [],
+      "unverified_notes": [
+        "[added] Stats and cost from the official Tencent 7.3 snapshot (equip.js [2963] 放血者的诅咒); English name: official passive 恶劣衰朽 (Vile Decay); the wiki has no id for it; the name is in WildRiftFire's 7.3h item list (community LoL wiki snapshot data/raw/lol_wiki/2026-12-21) (D-029). Not checked in-game.",
+        "[not simulated] Passive and active effects are text only; only the stat lines count in the optimizer."
+      ]
     }
   ]
 }

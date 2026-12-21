@@ -112,7 +112,20 @@ def test_new_optimization_goals_and_team_comp_progression() -> None:
         runes=yone_runes,
         config=comp_cfg,
     )
-    assert set(comp_opt.recommendations[0].item_ids) & ANTI_HEAL_ITEMS
+    # D-029: with Lord Dominik's Regard in the catalog, a Lord Dominik's build out-scores Mortal
+    # Reminder here: enemy healing is a fixed ~55 HP/s estimate, so Grievous Wounds barely changes
+    # damage (KNOWN_ISSUES D43). What this checks is the counter mechanism: the heal threat adds a
+    # bonus to the anti-heal build and raises its score.
+    with_mr = optimize_champion_build(champion=yone, kit=yone_kit, item_catalog=list(db.items.values()), steps=[],
+                                      level=15, runes=yone_runes,
+                                      config=comp_cfg.model_copy(update={"fixed_item_ids": ["mortal_reminder"]}))
+    no_threat = optimize_champion_build(champion=yone, kit=yone_kit, item_catalog=list(db.items.values()), steps=[],
+                                        level=15, runes=yone_runes,
+                                        config=comp_cfg.model_copy(update={"fixed_item_ids": ["mortal_reminder"],
+                                                                           "enemy_heal_threat_count": 0}))
+    assert heal_comp.healing_threats and comp_opt.recommendations
+    assert with_mr.recommendations[0].counter_bonus > 0.0 == no_threat.recommendations[0].counter_bonus
+    assert with_mr.recommendations[0].score > no_threat.recommendations[0].score
 
     prog = optimize_champion_build_progression(
         champion=yone,
