@@ -174,9 +174,9 @@ def recommendation_metric_value(
             return float(rec.penetration_score)
         return float(rec.flat_magic_pen / 50.0 + rec.pct_magic_pen)
     if metric == "burst_ttk":
-        if rec.simulation.target_killed and rec.simulation.time_to_kill is not None:
-            return 100.0 - min(99.0, float(rec.simulation.time_to_kill) * 5.0) + float(rec.simulation.totals.total) * 1e-4
-        return float(rec.simulation.totals.total) * 1e-3
+        from wr_damage_lab.optimizer.yone_optimizer import kill_progress  # local: avoids an import cycle
+
+        return kill_progress(rec.simulation) * 100.0  # 0..200, no cliff at the kill (D-027)
     if metric == "duel_margin":
         return float(rec.duel_win_margin_seconds) if rec.duel_win_margin_seconds is not None else float(rec.simulation.dps) * 1e-3
     return float(getattr(rec, metric, 0.0))

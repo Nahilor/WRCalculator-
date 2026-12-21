@@ -40,6 +40,19 @@ export type OptimizeRequest = {
   excluded_item_ids: string[]
   max_gold: number | null
   top_k: number
+  enemies: string[]
+}
+
+export type VsBest = { damage_pct: number; ehp_pct: number; utility_pct?: number; close_call: boolean }
+
+export type BootOption = { id: string; name: string; cost: number; vs_best: VsBest }
+
+export type EnemySummary = {
+  champions: { id: string; name: string; archetype: string; damage: string; max_hp: number; armor: number; magic_resist: number }[]
+  physical_share: number
+  incoming_dps: number
+  healers: string[]
+  shielders: string[]
 }
 
 export type Build = {
@@ -55,6 +68,8 @@ export type Build = {
   average_ehp: number
   ability_haste: number
   support_utility: number
+  vs_best: VsBest
+  alive_fraction: number | null
 }
 
 export type Why = {
@@ -75,6 +90,8 @@ export type OptimizeResponse = {
   target: Target
   builds: Build[]
   why_top_build: Why[]
+  boot_options: BootOption[]
+  enemies: EnemySummary | null
   evaluated_builds: number
   elapsed_ms: number
   assumptions: string[]

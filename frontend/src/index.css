@@ -128,3 +128,18 @@ code { background: var(--panel-2); padding: 2px 6px; border-radius: 6px; }
 .notes ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; }
 .notes details { margin-top: 10px; font-size: 0.8rem; }
 .notes summary { cursor: pointer; color: var(--muted); }
+
+/* D-027: real differences, close calls, boots and enemy team */
+.delta { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; }
+.delta .up { color: #6fd39a; }
+.delta .down { color: #f08a8a; }
+.badge { border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; border: 1px solid var(--line); }
+.badge.tie { background: var(--accent-2); border-color: var(--accent); }
+.boot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.boot .name { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.boot img, .boot .noicon { width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--line); }
+.enemy-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.enemy-row figure { margin: 0; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.enemy-row img, .enemy-row .noicon { width: 44px; height: 44px; border-radius: 8px; }
+.enemy-row figcaption { font-size: 0.72rem; text-align: center; line-height: 1.15; display: flex; flex-direction: column; }
+.enemy-row small { color: var(--muted); text-transform: capitalize; }

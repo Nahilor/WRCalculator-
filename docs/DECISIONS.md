@@ -2,6 +2,32 @@
 
 Newest first. Each entry records the context, the decision, and its consequences.
 
+## D-027 (2026-12-21): Build scoring fixes, enemy team input, honest near-ties, item stats from the official snapshot
+
+Problem: Armorcrusher Boots won almost every AD build, and Yone never took attack-speed boots.
+
+Causes found, and what changed:
+- **Item data.** Armorcrusher was entered with the pre-7.2a stats (25 AD, 12 armor pen); the official 7.3 snapshot says 20 / 10.
+  Twelve items not touched by any 7.3g/7.3h patch overlay were set to the snapshot, each with a `[corrected] ... (D-027)` note:
+  Armorcrusher, Boots of Mana, Ionian Boots, Mercury's Treads, Plated Steelcaps, Dead Man's Plate, Rod of Ages, Hullbreaker,
+  Mejai's, Staff of Flowing Waters, Warmog's, Zeke's. Items a patch overlay changes (Berserker's, Gunmetal, Harmonic Echo)
+  keep the newer patch-note values; the Infinity Edge cost conflict stays flagged. Localization links 82 items (was 72).
+- **Scripted combos.** Mages, assassins, Yone and Hwei defaulted to one scripted combo that casts each step once, so attack speed
+  and ability haste were worth nothing. Every role now defaults to the 6-second timed fight (`role_defaults`; tests updated).
+- **Fastest-kill cliff.** A kill scored about 1,000,000 and anything short of it scored its damage. `kill_progress` is now smooth:
+  share of HP removed below a kill, 1 + share of the fight left after a kill.
+- **Enemy team.** The API and UI take up to 5 enemies. They set the weighted targets (`analyze_enemy_team`), the damage type you
+  take, heal/shield threats, and the incoming damage (mean of `estimate_enemy_incoming_dps`). With an enemy team, the score is
+  multiplied by the share of the fight the build survives (`alive_fraction`).
+- **Score display.** Final scores are min-max rescaled within the result list, so "% of best" was meaningless (the worst boot showed 0%).
+  The app now shows real differences from the best build (damage, effective HP, heal/shield) and marks a **close call** when every
+  quantity the goal uses is within 3%. A boots comparison scores every boot on the best build's other items.
+
+Profile baseline regenerated: same builds with lower scores where Armorcrusher appears, and a few near-tied alternatives swapped.
+
+Result: Yone defaults to Gunmetal Greaves (Armorcrusher a close call at -2% damage); Jinx takes armor boots against an all-AD team.
+No weights were tuned to reach these results.
+
 ## D-026 (2026-12-21): React Build Optimizer; role-aware defaults; heals and shields from the kit
 
 **Context.** A 32-champion diagnostic of the Build Optimizer on its defaults found 5 distinct top builds across 32 champions, from 27 of 103 items:

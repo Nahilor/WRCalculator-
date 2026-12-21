@@ -1,6 +1,21 @@
-import type { Build, Item, OptimizeResponse } from '../api'
+import type { Build, Champion, Item, OptimizeResponse, VsBest } from '../api'
 
 const signed = (n: number, unit = '') => `${n > 0 ? '+' : ''}${n}${unit}`
+
+/** Real differences from the best build; the score itself is only for ranking. */
+function Delta({ v, utility }: { v: VsBest; utility: boolean }) {
+  const parts: [string, number][] = [['damage', v.damage_pct], ['toughness', v.ehp_pct]]
+  if (utility && v.utility_pct !== undefined) parts.unshift(['heal/shield', v.utility_pct])
+  const shown = parts.filter(([, n]) => Math.abs(n) >= 0.5)
+  return (
+    <span className="delta">
+      {v.close_call && <span className="badge tie" title="Within 3% of the best: small model errors can swap the order">close call</span>}
+      {shown.length === 0 ? <span className="muted">same as best</span> : shown.map(([k, n]) => (
+        <span key={k} className={n > 0 ? 'up' : 'down'}>{signed(n, '%')} {k}</span>
+      ))}
+    </span>
+  )
+}
 
 const ACTION_LABELS: Record<string, string> = { aa: 'Basic attacks', passive: 'Passive', e_start: 'E' }
 
@@ -27,12 +42,17 @@ function Split({ s }: { s: Build['damage_split'] }) {
   )
 }
 
-export function Results({ res, itemsById }: { res: OptimizeResponse; itemsById: Map<string, Item> }) {
+export function Results({ res, itemsById, champions }: { res: OptimizeResponse; itemsById: Map<string, Item>; champions: Champion[] }) {
   const [top, ...rest] = res.builds
   if (!top) return <section className="panel"><p>No build satisfied the constraints. Try removing a lock or the gold limit.</p></section>
   const maxWhy = Math.max(1, ...res.why_top_build.map(w => Math.abs(w.score_pct)))
   const actions = Object.entries(top.damage_by_action).sort((a, b) => b[1] - a[1])
   const actionTotal = actions.reduce((s, [, v]) => s + v, 0) || 1
+  const utility = res.goal.id === 'enchanter_utility'
+  const champIcon = new Map(champions.map(c => [c.id, c.icon]))
+  const bestBoot = top.items.find(i => itemsById.get(i.id)?.is_boots)?.id
+  const boots = res.boot_options.filter(b => b.id !== bestBoot)
+  const closeBoots = boots.filter(b => b.vs_best.close_call)
 
   return (
     <div className="results">
@@ -44,7 +64,7 @@ export function Results({ res, itemsById }: { res: OptimizeResponse; itemsById: 
         <ItemRow build={top} itemsById={itemsById} big />
         {top.enchantment && <p className="muted">Boots enchantment: {top.enchantment}</p>}
         <div className="stats">
-          <div><b>{top.damage.toLocaleString()}</b><span>combo damage</span></div>
+          <div><b>{top.damage.toLocaleString()}</b><span>{res.fight_seconds ? `damage in ${res.fight_seconds}s` : 'combo damage'}</span></div>
           <div><b>{top.dps.toLocaleString()}</b><span>damage / sec</span></div>
           <div><b>{top.average_ehp.toLocaleString()}</b><span>effective HP</span></div>
           <div><b>{top.ability_haste}</b><span>ability haste</span></div>
@@ -55,7 +75,66 @@ export function Results({ res, itemsById }: { res: OptimizeResponse; itemsById: 
           <i className="mag" /> Magic {Math.round(top.damage_split.magical * 100)}%
           <i className="true" /> True {Math.round(top.damage_split.true * 100)}%
         </p>
+        {top.alive_fraction !== null && top.alive_fraction < 1 && (
+          <p className="hint">This build survives about {Math.round(top.alive_fraction * 100)}% of the fight against the enemy team's damage.</p>
+        )}
       </section>
+
+      {res.enemies && (
+        <section className="panel">
+          <h3>Enemy team</h3>
+          <div className="enemy-row">
+            {res.enemies.champions.map(e => (
+              <figure key={e.id} title={`${e.max_hp} HP · ${e.armor} armor · ${e.magic_resist} MR (estimated)`}>
+                {champIcon.get(e.id) ? <img src={champIcon.get(e.id)!} alt="" /> : <span className="noicon" />}
+                <figcaption>{e.name}<small>{e.damage}</small></figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="hint">
+            You take about {res.enemies.incoming_dps.toLocaleString()} damage per second (one average enemy),{' '}
+            {Math.round(res.enemies.physical_share * 100)}% physical / {100 - Math.round(res.enemies.physical_share * 100)}% magic.
+            {res.enemies.healers.length > 0 && ` Healing: ${res.enemies.healers.join(', ')}.`}
+            {res.enemies.shielders.length > 0 && ` Shields: ${res.enemies.shielders.join(', ')}.`}
+          </p>
+        </section>
+      )}
+
+      {boots.length > 0 && (
+        <section className="panel">
+          <h3>Boots</h3>
+          <p className="hint">
+            {itemsById.get(bestBoot ?? '')?.name ?? 'The chosen boots'} came out on top with the rest of the build unchanged.
+            {closeBoots.length > 0
+              ? ` ${closeBoots.map(b => b.name).join(', ')} ${closeBoots.length > 1 ? 'are' : 'is'} a close call: pick by preference.`
+              : ' No other boots came within 3%.'}
+          </p>
+          <ul className="alts">
+            {boots.slice(0, 5).map(b => (
+              <li key={b.id} className="boot">
+                <span className="name">
+                  {itemsById.get(b.id)?.icon ? <img src={itemsById.get(b.id)!.icon!} alt="" /> : <span className="noicon" />}
+                  {b.name}
+                </span>
+                <Delta v={b.vs_best} utility={utility} />
+              </li>
+            ))}
+          </ul>
+          {boots.length > 5 && (
+            <details>
+              <summary className="muted">All {boots.length + 1} boots</summary>
+              <ul className="alts">
+                {boots.slice(5).map(b => (
+                  <li key={b.id} className="boot">
+                    <span className="name">{b.name}</span>
+                    <Delta v={b.vs_best} utility={utility} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      )}
 
       <section className="panel">
         <h3>Why these items</h3>
@@ -98,9 +177,7 @@ export function Results({ res, itemsById }: { res: OptimizeResponse; itemsById: 
             {rest.map(b => (
               <li key={b.rank}>
                 <ItemRow build={b} itemsById={itemsById} />
-                <span className="muted">
-                  {b.damage.toLocaleString()} dmg · {b.average_ehp.toLocaleString()} EHP · score {Math.round((b.score / top.score) * 100)}% of best
-                </span>
+                <Delta v={b.vs_best} utility={utility} />
               </li>
             ))}
           </ul>

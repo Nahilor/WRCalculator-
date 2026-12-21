@@ -93,6 +93,20 @@ ChampionKit = YoneKitDefinition | HweiKitDefinition | GenericChampionKitDefiniti
 ChampionSkillRanks = YoneSkillRanks | HweiSkillRanks | GenericSkillRanks
 
 
+def kill_progress(result: ComboSimulationResult) -> float:
+    """Fastest-kill progress without a cliff (D-027).
+
+    Below a kill: the fraction of the target's HP removed (0..1). With a kill: 1 plus the share of
+    the fight still left at the kill (1..2). Both sides meet at 1.0, so a build that falls 20 HP
+    short is scored next to one that just kills, not a million points below it.
+    """
+    hp0 = max(1.0, result.target_initial_hp)
+    if result.target_killed and result.time_to_kill is not None:
+        window = max(result.duration_seconds, result.time_to_kill, 1e-6)
+        return 1.0 + max(0.0, window - result.time_to_kill) / window
+    return max(0.0, min(1.0, (hp0 - result.target_remaining_hp) / hp0))
+
+
 def score_simulation(
     result: ComboSimulationResult,
     objective: OptimizationObjective,
@@ -109,9 +123,7 @@ def score_simulation(
             return 0.0
         return (result.totals.total / result.total_gold_cost) * 1000.0
     if objective == OptimizationObjective.BURST_TTK:
-        if result.target_killed and result.time_to_kill is not None:
-            return 1_000_000.0 - result.time_to_kill * 1_000.0 + result.totals.total * 1e-3
-        return result.totals.total
+        return kill_progress(result) * 1_000.0
     if objective == OptimizationObjective.BALANCED_BRUISER:
         return result.totals.total * 0.80
     if objective == OptimizationObjective.ANTI_TANK:
@@ -979,6 +991,8 @@ def _evaluate_loadout(
 
     goal_bonus = 0.0
     duel_margin: float | None = None
+    # D-027: with an enemy that fights back, a build only contributes while it is alive.
+    alive_fraction: float | None = None
     kit_util = kit_utility_output(kit, ranks, agg, eff_ap, config.fight_duration_seconds or UTILITY_WINDOW_SECONDS)
     support_util = _compute_support_utility_score(agg, item_ids, eff_ap, avg_ehp, kit_util)
 
@@ -995,6 +1009,9 @@ def _evaluate_loadout(
             else (target.resolved_current_hp() / max(1.0, sim.dps))
         )
         duel_margin = round(survive_time_s - kill_time_s, 3)
+        window = config.fight_duration_seconds or sim.duration_seconds
+        if window > 0.0:
+            alive_fraction = min(1.0, survive_time_s / window)
 
     if config.objective == OptimizationObjective.BALANCED_BRUISER:
         goal_bonus += 0.24 * capped_ehp
@@ -1045,6 +1062,8 @@ def _evaluate_loadout(
         if multi_weights is not None
         else base_score + goal_bonus + config.survivability_weight * threat_ehp + counter_bonus
     )
+    if alive_fraction is not None:
+        final_score *= alive_fraction
     resolved_keystone = keystone or next((r for r in runes if r.slot == RuneSlot.KEYSTONE), None)
     minor_runes_used = [r for r in runes if r.slot != RuneSlot.KEYSTONE]
     enchant_item = next((i for i in loadout if i.is_enchantment), None)
@@ -1078,6 +1097,7 @@ def _evaluate_loadout(
         counter_bonus=round(counter_bonus, 3),
         support_utility_score=round(support_util, 1),
         duel_win_margin_seconds=duel_margin,
+        alive_fraction=alive_fraction,
         simulation=sim,
     )
     if multi_weights is not None:
@@ -1090,6 +1110,8 @@ def _evaluate_loadout(
         )
         ref_score = score_candidate_with_reference(rec, config, eff_ref)
         if ref_score is not None:
+            if alive_fraction is not None:
+                ref_score *= alive_fraction
             return rec.model_copy(update={"score": ref_score})
     return rec
 

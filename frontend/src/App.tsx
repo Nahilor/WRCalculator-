@@ -19,6 +19,7 @@ const baseRequest = (championId: string): OptimizeRequest => ({
   excluded_item_ids: [],
   max_gold: null,
   top_k: 5,
+  enemies: [],
 })
 
 export default function App() {
@@ -41,7 +42,7 @@ export default function App() {
   const champion = champions.find(c => c.id === req?.champion_id) ?? null
 
   const select = (id: string) => {
-    setReq(prev => ({ ...baseRequest(id), target_preset: prev?.target_preset ?? 'Practice Dummy', target: prev?.target ?? null, level: prev?.level ?? 15 }))
+    setReq(prev => ({ ...baseRequest(id), target_preset: prev?.target_preset ?? 'Practice Dummy', target: prev?.target ?? null, level: prev?.level ?? 15, enemies: (prev?.enemies ?? []).filter(e => e !== id) }))
     setResult(null)
     setRunError(null)
   }
@@ -90,10 +91,10 @@ export default function App() {
             </section>
           ) : (
             <>
-              <Settings champion={champion} options={options} items={items} req={req} setReq={setReq} onRun={run} running={running} />
+              <Settings champion={champion} champions={champions} options={options} items={items} req={req} setReq={setReq} onRun={run} running={running} />
               {runError && <section className="panel error">{runError}</section>}
               {running && !result && <section className="panel loading">Searching thousands of builds…</section>}
-              {result && result.champion_id === champion.id && <Results res={result} itemsById={itemsById} />}
+              {result && result.champion_id === champion.id && <Results res={result} itemsById={itemsById} champions={champions} />}
             </>
           )}
         </div>

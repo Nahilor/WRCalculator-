@@ -1,4 +1,5 @@
 import type { Champion, Item, OptimizeRequest, Options, Target } from '../api'
+import { EnemyTeam } from './EnemyTeam'
 import { ItemSelect } from './ItemSelect'
 
 const ENEMY_LABELS: Record<string, string> = {
@@ -8,8 +9,9 @@ const ENEMY_LABELS: Record<string, string> = {
   'Practice Dummy': 'Practice dummy',
 }
 
-export function Settings({ champion, options, items, req, setReq, onRun, running }: {
+export function Settings({ champion, champions, options, items, req, setReq, onRun, running }: {
   champion: Champion
+  champions: Champion[]
   options: Options
   items: Item[]
   req: OptimizeRequest
@@ -38,7 +40,17 @@ export function Settings({ champion, options, items, req, setReq, onRun, running
       </div>
 
       <div className="field">
-        <label>Enemy you are building against</label>
+        <label>Enemy team <span className="muted">(recommended, up to 5)</span></label>
+        <EnemyTeam champions={champions} self={champion.id} value={req.enemies} onChange={v => set('enemies', v)} />
+        <p className="hint">
+          {req.enemies.length
+            ? 'Builds are tested against these champions, and you take their damage: armor, magic resist and toughness now count.'
+            : 'Without a team, builds are tested on a single target that does not fight back.'}
+        </p>
+      </div>
+
+      {req.enemies.length === 0 && <div className="field">
+        <label>Test target</label>
         <div className="chips">
           {Object.keys(options.target_presets).map(name => (
             <button
@@ -64,7 +76,7 @@ export function Settings({ champion, options, items, req, setReq, onRun, running
             ))}
           </div>
         )}
-      </div>
+      </div>}
 
       <div className="field">
         <label>Champion level: <b>{req.level}</b></label>

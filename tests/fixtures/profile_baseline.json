@@ -9273,19 +9273,7 @@
       "infinity_edge"
      ],
      "keystone_id": null,
-     "score": 5917.140747
-    },
-    {
-     "item_ids": [
-      "armorcrusher_boots",
-      "mortal_reminder",
-      "serpents_fang",
-      "essence_reaver",
-      "infinity_edge",
-      "the_collector"
-     ],
-     "keystone_id": null,
-     "score": 5801.436585
+     "score": 5823.73337
     },
     {
      "item_ids": [
@@ -9297,7 +9285,19 @@
       "the_collector"
      ],
      "keystone_id": null,
-     "score": 5794.083333
+     "score": 5759.583333
+    },
+    {
+     "item_ids": [
+      "armorcrusher_boots",
+      "mortal_reminder",
+      "serpents_fang",
+      "essence_reaver",
+      "infinity_edge",
+      "the_collector"
+     ],
+     "keystone_id": null,
+     "score": 5713.011929
     }
    ],
    "recommended_enchant_id": "stasis_enchant"
@@ -9315,19 +9315,7 @@
       "duskblade_of_draktharr"
      ],
      "keystone_id": null,
-     "score": 6492.720178
-    },
-    {
-     "item_ids": [
-      "armorcrusher_boots",
-      "mortal_reminder",
-      "serpents_fang",
-      "essence_reaver",
-      "infinity_edge",
-      "the_collector"
-     ],
-     "keystone_id": null,
-     "score": 6462.582728
+     "score": 6359.477076
     },
     {
      "item_ids": [
@@ -9339,7 +9327,19 @@
       "the_collector"
      ],
      "keystone_id": null,
-     "score": 6391.133333
+     "score": 6343.033333
+    },
+    {
+     "item_ids": [
+      "armorcrusher_boots",
+      "mortal_reminder",
+      "serpents_fang",
+      "essence_reaver",
+      "infinity_edge",
+      "the_collector"
+     ],
+     "keystone_id": null,
+     "score": 6333.387737
     }
    ],
    "recommended_enchant_id": "stasis_enchant"
@@ -9357,7 +9357,7 @@
       "serpents_fang"
      ],
      "keystone_id": null,
-     "score": 4131.848755
+     "score": 4077.622522
     },
     {
      "item_ids": [
@@ -9369,7 +9369,7 @@
       "serpents_fang"
      ],
      "keystone_id": null,
-     "score": 4095.127407
+     "score": 4042.450414
     },
     {
      "item_ids": [
@@ -9381,7 +9381,7 @@
       "serpents_fang"
      ],
      "keystone_id": null,
-     "score": 4016.466667
+     "score": 3998.966667
     }
    ],
    "recommended_enchant_id": "gargoyle_enchant"
@@ -9393,37 +9393,37 @@
      "item_ids": [
       "armorcrusher_boots",
       "mortal_reminder",
-      "infinity_edge",
       "serpents_fang",
+      "infinity_edge",
       "duskblade_of_draktharr",
       "essence_reaver"
      ],
      "keystone_id": null,
-     "score": 8103.263729
+     "score": 7950.625324
     },
     {
      "item_ids": [
       "armorcrusher_boots",
       "mortal_reminder",
-      "infinity_edge",
       "serpents_fang",
+      "infinity_edge",
       "duskblade_of_draktharr",
       "the_collector"
      ],
      "keystone_id": null,
-     "score": 7848.95625
+     "score": 7792.02
     },
     {
      "item_ids": [
-      "armorcrusher_boots",
+      "boots_of_dynamism",
       "mortal_reminder",
-      "infinity_edge",
       "serpents_fang",
-      "essence_reaver",
-      "youmuus_ghostblade"
+      "infinity_edge",
+      "duskblade_of_draktharr",
+      "essence_reaver"
      ],
      "keystone_id": null,
-     "score": 7759.124121
+     "score": 7740.610088
     }
    ],
    "recommended_enchant_id": "stasis_enchant"

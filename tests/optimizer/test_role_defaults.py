@@ -8,29 +8,27 @@ from fastapi.testclient import TestClient
 from wr_damage_lab.api import app
 from wr_damage_lab.data_loader import load_all_kits, load_game_database
 from wr_damage_lab.optimizer import OptimizationObjective as O
-from wr_damage_lab.optimizer.role_defaults import ONE_ROTATION, role_defaults
+from wr_damage_lab.optimizer.role_defaults import FIGHT_SECONDS, role_defaults
 
 db = load_game_database()
 KITS = load_all_kits(expected_patch=db.metadata.patch_version)
 
 
-@pytest.mark.parametrize("cid,goal,timed", [
-    ("jinx", O.DPS, True), ("darius", O.BALANCED_BRUISER, True), ("ahri", O.BURST_TTK, False),
-    ("zed", O.BURST_TTK, False), ("leona", O.BALANCED_BRUISER, True), ("soraka", O.ENCHANTER_UTILITY, True),
+@pytest.mark.parametrize("cid,goal", [
+    ("jinx", O.DPS), ("darius", O.BALANCED_BRUISER), ("ahri", O.BURST_TTK),
+    ("zed", O.BURST_TTK), ("leona", O.BALANCED_BRUISER), ("soraka", O.ENCHANTER_UTILITY),
 ])
-def test_role_picks_goal_and_fight_model(cid: str, goal: O, timed: bool) -> None:
+def test_role_picks_goal_in_a_timed_fight(cid: str, goal: O) -> None:
+    # D-027: every role is tested in a timed fight. A scripted combo casts each step once, so attack
+    # speed and ability haste were worth nothing there (Yone never valued attack-speed boots).
     d = role_defaults(KITS[cid])
-    assert d.goal == goal and (d.fight_seconds is not None) == timed and d.reason
-    assert (d.combo is None) == timed
-    if not timed:
-        assert d.combo == ONE_ROTATION  # one cast of each ability, not the old double-Q, triple-attack combo
+    assert d.goal == goal and d.fight_seconds == FIGHT_SECONDS and d.combo is None and d.reason
 
 
-def test_every_champion_has_defaults_and_dedicated_kits_keep_their_combo() -> None:
+def test_every_champion_has_defaults_including_dedicated_kits() -> None:
     for cid, kit in KITS.items():
-        assert role_defaults(kit).reason, cid
-    assert role_defaults(KITS["yone"]).combo and "E2" in str(role_defaults(KITS["yone"]).combo)
-    assert role_defaults(KITS["hwei"]).combo and "QQ" in str(role_defaults(KITS["hwei"]).combo)
+        d = role_defaults(kit)
+        assert d.reason and d.fight_seconds == FIGHT_SECONDS, cid
 
 
 def test_api_uses_role_defaults_unless_the_user_overrides() -> None:

@@ -174,6 +174,7 @@ class BuildRecommendation(BaseModel):
     counter_bonus: float = 0.0
     support_utility_score: float = 0.0
     duel_win_margin_seconds: float | None = None
+    alive_fraction: float | None = None  # share of the fight survived vs the enemy's damage (D-027)
     simulation: ComboSimulationResult
 
 
